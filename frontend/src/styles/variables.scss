@@ -1,0 +1,103 @@
+// ========== 主色调 ==========
+$color-primary: #1a73e8;
+$color-primary-light: #4a90e2;
+$color-primary-lighter: #7eb5f0;
+$color-primary-dark: #1557b0;
+$color-primary-darker: #0d3b7a;
+
+// ========== 功能色 ==========
+$color-success: #34a853;
+$color-success-light: #5cb874;
+$color-success-dark: #1e7e34;
+
+$color-warning: #fbbc04;
+$color-warning-light: #fcc934;
+$color-warning-dark: #d49b00;
+
+$color-danger: #ea4335;
+$color-danger-light: #ee675c;
+$color-danger-dark: #c5221f;
+
+$color-info: #4285f4;
+$color-info-light: #669df6;
+$color-info-dark: #1967d2;
+
+// ========== 中性色 ==========
+$color-white: #ffffff;
+$color-black: #000000;
+$color-text-primary: #202124;
+$color-text-regular: #5f6368;
+$color-text-secondary: #80868b;
+$color-text-placeholder: #9aa0a6;
+$color-border: #dadce0;
+$color-border-light: #e8eaed;
+$color-border-dark: #bdc1c6;
+$color-bg: #f8f9fa;
+$color-bg-dark: #f1f3f4;
+$color-bg-light: #fafbfc;
+
+// ========== 暗色主题变量 ==========
+$dark-bg-primary: #1e1e2e;
+$dark-bg-secondary: #2a2a3d;
+$dark-bg-card: #313148;
+$dark-bg-elevated: #3a3a52;
+$dark-text-primary: #e8eaed;
+$dark-text-regular: #bdc1c6;
+$dark-text-secondary: #80868b;
+$dark-border: #3a3a52;
+$dark-border-light: #4a4a62;
+
+// ========== 间距 ==========
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// ========== 圆角 ==========
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-round: 50%;
+
+// ========== 阴影 ==========
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+// ========== 字体 ==========
+$font-family-base: 'Roboto', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+$font-family-mono: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-md: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-xxl: 24px;
+$font-size-title: 20px;
+$font-size-h1: 28px;
+$font-size-h2: 24px;
+$font-size-h3: 20px;
+
+// ========== 动画 ==========
+$transition-fast: 0.15s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// ========== 布局 ==========
+$sidebar-width: 240px;
+$sidebar-collapsed-width: 64px;
+$header-height: 56px;
+$content-max-width: 1400px;
+
+// ========== z-index ==========
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
