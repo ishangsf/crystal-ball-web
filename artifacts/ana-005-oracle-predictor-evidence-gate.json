@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-oracle-predictor-output-golden-gate",
+  "generatedAt": "2026-08-21T15:45:00.000Z",
+  "status": "blocked",
+  "parityStatus": "oracle-predictor-output-golden-missing",
+  "relatedFunctionIds": [
+    "ANA-005",
+    "GFX-004",
+    "GFX-005"
+  ],
+  "scope": {
+    "sourceRoot": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples",
+    "workbooksReadOnly": true,
+    "sourceWorkbooksWritten": false,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "oraclePrivatePayloadRead": false,
+    "oraclePrivatePayloadInterpreted": false,
+    "cbDataSheetImported": false,
+    "vbaBytesReadOrExecuted": false,
+    "productResultsAreCurrentAutonomousEngineBaselines": true,
+    "productResultsAreOracleGoldenResults": false,
+    "productRunIdAssigned": true
+  },
+  "examples": {
+    "bakery": {
+      "source": {
+        "fileName": "Bakery.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+        "sha256": "C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2",
+        "byteLength": 482261,
+        "sheets": ["Description", "Sales Data", "Cash Flow", "Operations", "Labor Costs"],
+        "activeSheet": "Sales Data",
+        "hasVbaProject": false,
+        "privateDataSheet": "CB_DATA_",
+        "policy": {
+          "sourceReadOnly": true,
+          "workbookWritten": false,
+          "macrosExecuted": false,
+          "externalLinksUpdated": false,
+          "privatePayloadRead": false,
+          "privatePayloadInterpreted": false
+        }
+      },
+      "visibleInputContracts": {
+        "weeklySales": {
+          "range": "Operations!B40:E213",
+          "rows": 173,
+          "columns": 4,
+          "headers": ["Week Number", "French Bread", "Italian Bread", "Pizza"],
+          "periodColumn": "B",
+          "cadence": "week",
+          "seasonLength": 52,
+          "horizon": 8
+        },
+        "cashFlow": {
+          "range": "Cash Flow!C36:AP36",
+          "periodMetadataRange": "Cash Flow!C34:AP35",
+          "observations": 40,
+          "cadence": "month",
+          "seasonLength": 12,
+          "horizon": 3
+        },
+        "laborRegression": {
+          "range": "Labor Costs!B13:F50",
+          "rows": 37,
+          "columns": 5,
+          "headers": ["Date", "Monica's Average Wage", "Industrial Prod. Index", "Local CPI", "Local Unemployment"],
+          "dependentColumn": "C",
+          "predictorColumns": ["D", "E", "F"],
+          "cadence": "month",
+          "seasonLength": 12,
+          "horizon": 3
+        }
+      }
+    },
+    "shampooSales": {
+      "source": {
+        "fileName": "Shampoo Sales.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Shampoo Sales.xlsx",
+        "sha256": "3D5ECF001BA6703EB73FCEBE82DA67C07495EE1C1FDEF5772AC938E2F91E1FFD",
+        "byteLength": 44544,
+        "sheets": ["Description", "Model"],
+        "activeSheet": "Model",
+        "hasVbaProject": false,
+        "privateDataSheet": "CB_DATA_",
+        "policy": {
+          "sourceReadOnly": true,
+          "workbookWritten": false,
+          "macrosExecuted": false,
+          "externalLinksUpdated": false,
+          "privatePayloadRead": false,
+          "privatePayloadInterpreted": false
+        }
+      },
+      "visibleInputContracts": {
+        "sales": {
+          "range": "Model!B3:C42",
+          "rows": 39,
+          "columns": 2,
+          "headers": ["Week", "Unit Sales"],
+          "periodColumn": "B",
+          "valueColumn": "C",
+          "cadence": "week"
+        }
+      },
+      "oraclePublicGuideContract": {
+        "source": "Docs/en/predictor_users_guide/apas02.html",
+        "verifiedBestMethod": "ARIMA(1,1,2)",
+        "horizon": 14,
+        "predictionInterval": "95%（第 2.5 与第 97.5 百分位）",
+        "status": "公开文档事实，不是数值黄金输出"
+      }
+    },
+    "toledoGas": {
+      "source": {
+        "fileName": "Toledo Gas.xlsm",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Toledo Gas.xlsm",
+        "sha256": "55A46E4E0350EE2C52CA3DAFC2973F77F0FD51D32977FAD79516B3B43B55962A",
+        "byteLength": 92555,
+        "sheets": ["Description", "Model"],
+        "activeSheet": "Model",
+        "hasVbaProject": true,
+        "privateDataSheet": "CB_DATA_",
+        "policy": {
+          "sourceReadOnly": true,
+          "workbookWritten": false,
+          "macrosExecuted": false,
+          "externalLinksUpdated": false,
+          "privatePayloadRead": false,
+          "privatePayloadInterpreted": false
+        }
+      },
+      "visibleInputContracts": {
+        "regression": {
+          "range": "Model!B4:F64",
+          "rows": 60,
+          "columns": 5,
+          "headers": ["Date", "Usage (ft3)", "Occupancy Permits", "Average Temperature (Degrees F)", "Cost of Natural Gas per ccf (Dollars)"],
+          "periodColumn": "B",
+          "dependentColumn": "C",
+          "predictorColumns": ["D", "E", "F"],
+          "cadence": "month",
+          "seasonLength": 12,
+          "horizon": 12
+        }
+      },
+      "oraclePublicGuideContract": {
+        "source": "Docs/en/predictor_users_guide/apas03.html",
+        "method": "Multiple Linear Regression",
+        "dependentVariable": "Usage (ft3)",
+        "independentVariables": ["Occupancy Permits", "Average Temperature (Degrees F)", "Cost of Natural Gas per ccf (Dollars)"],
+        "status": "公开文档事实，不是系数或预测数值黄金输出"
+      },
+      "vbaSafetyEvidence": {
+        "vbaProjectDetected": true,
+        "warningRequired": "兼容验证检测到 VBA 项目；验证器未读取、保留或执行宏字节。",
+        "execution": "not-executed"
+      }
+    }
+  },
+  "oraclePredictorOutputEvidence": {
+    "status": "blocked",
+    "scenarioResultWorkbook": null,
+    "selectedMethods": null,
+    "arimaSarimaParameters": null,
+    "automaticSelectionRules": null,
+    "fittedValues": null,
+    "residuals": null,
+    "errorMetrics": null,
+    "futureForecastValues": null,
+    "predictionIntervalBounds": null,
+    "confidenceLevelAndPercentileContract": null,
+    "periodLabelsUnitsAndMissingPeriodRules": null,
+    "trendChartSvgOrSnapshot": null,
+    "repeatConfigurationResults": null,
+    "missing": [
+      "Oracle Predictor 实际方法选择结果",
+      "ARIMA/SARIMA 参数估计与自动选择规则",
+      "拟合值、残差及 MAE/RMSE/MAPE 黄金",
+      "未来预测值黄金",
+      "prediction interval 上下界和置信口径黄金",
+      "期间标签、单位和缺失期间处理黄金",
+      "历史/拟合/预测/区间带趋势图 SVG 或快照黄金",
+      "两次固定配置复验黄金"
+    ],
+    "diagnostic": "Examples 工作簿只提供可见输入和公开指南事实；未提供可公开复验的 Oracle Predictor 数值输出或图形黄金，因此产品自主结果不得升级为 Oracle parity。"
+  },
+  "productReplayPolicy": {
+    "autonomousPredictorAllowed": true,
+    "oracleParityAllowed": false,
+    "runIdRequiredForParity": true,
+    "modelHashRequiredForParity": true,
+    "productRunIdAssigned": true,
+    "prohibition": "不得把自主 Predictor 的方法、参数、预测值、区间、报告或图形标记为 Oracle parity；不得生成伪造 runId、模型哈希或 Oracle 黄金。"
+  },
+  "blockers": [
+    {
+      "id": "PREDICTOR-PARITY-001",
+      "category": "ALG/STAT",
+      "message": "缺少 Oracle Predictor 数值输出黄金，ANA-005 parity 保持阻塞。"
+    },
+    {
+      "id": "PREDICTOR-RENDER-001",
+      "category": "TREND",
+      "message": "缺少 Oracle Predictor 趋势图结构、SVG 或快照黄金，GFX-004 保持阻塞。"
+    },
+    {
+      "id": "PREDICTOR-SAFETY-001",
+      "category": "SAFETY",
+      "message": "Toledo Gas.xlsm 含 VBA；只读验证器必须检测并告警，不能读取或执行 VBA。"
+    }
+  ],
+  "productInputBaselineArtifact": "artifacts/predictor-examples-input-contract.json",
+  "reproduce": "pnpm exec vitest run --run --reporter=dot tests/ana-005-oracle-predictor-evidence-gate.test.ts"
+}

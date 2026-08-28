@@ -1,0 +1,412 @@
+{
+  "schemaVersion": "1.1.0",
+  "evidenceType": "cell-phone-product-comparison-audit",
+  "generatedAt": "2026-08-27T08:57:08.364Z",
+  "status": "blocked-by-unresolved-oracle-rng-contract",
+  "scope": {
+    "workbook": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below",
+    "privateOraclePayloadRead": false,
+    "oracleRuntimeInvoked": false,
+    "productModelReplay": true
+  },
+  "lineage": {
+    "sourceWorkbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "oracleReferenceEvidenceId": "EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW",
+    "publicTrialInputEvidence": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json",
+    "publicTrialInputSha256": "12488007A3C9B819F0D5C4F3F205796AA6E01B74F7F5A5766DDA38CCE6EC83BF",
+    "productRunId": "run-cbbe27710dfb9276-0001",
+    "modelHash": "fnv1a64:dcc3a7d672fc334b",
+    "resultVersion": "1.1.0",
+    "engineVersion": "0.2.0",
+    "completedTrials": 1000,
+    "calculationErrors": 0,
+    "productEvidenceSha256": "EC7340E72C001265984E54C82ECFB1766BF95DB932E177C947F924697E49761C",
+    "oracleReferenceSha256": "95F8FE05048E0E0BB257A697BA29463B99AC8F4459EB1B88E83643F29FAE49A4"
+  },
+  "categories": {
+    "INPUT": {
+      "status": "public-trial-values-captured-and-compared",
+      "evidence": {
+        "publicTrialRows": 1000,
+        "source": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json",
+        "dataStartRowOffset": 3,
+        "headerRowCount": 2,
+        "d11ToOracle": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "exactMatchCount": 0,
+          "withinTolerance": false,
+          "maxAbsoluteDifference": 91.02275806792761,
+          "meanAbsoluteDifference": 21.943087959593615,
+          "firstMismatch": {
+            "index": 0,
+            "actual": 396.1966980175852,
+            "expected": 437.82174004160714,
+            "difference": 41.62504202402192
+          },
+          "pearsonCorrelation": 0.014920319847431997,
+          "rankCorrelation": -0.006054846054846055,
+          "ksStatistic": 0.050000000000000044
+        },
+        "d12ToOracle": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "exactMatchCount": 0,
+          "withinTolerance": false,
+          "maxAbsoluteDifference": 0.2615052399688597,
+          "meanAbsoluteDifference": 0.07072938934723479,
+          "firstMismatch": {
+            "index": 0,
+            "actual": 0.23814883175669452,
+            "expected": 0.2479183919691752,
+            "difference": 0.009769560212480682
+          },
+          "pearsonCorrelation": -0.0034197354182577164,
+          "rankCorrelation": -0.009088617088617088,
+          "ksStatistic": 0.04199999999999998
+        },
+        "swappedPairings": {
+          "productD11ToOracleD12": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 467.31062312934563,
+            "meanAbsoluteDifference": 399.05718237203286,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 396.1966980175852,
+              "expected": 0.2479183919691752,
+              "difference": 395.94877962561606
+            },
+            "pearsonCorrelation": 0.011846935519061238,
+            "rankCorrelation": 0.008542892542892543,
+            "ksStatistic": 1
+          },
+          "productD12ToOracleD11": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 466.7704884034974,
+            "meanAbsoluteDifference": 399.83328723818124,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 0.23814883175669452,
+              "expected": 437.82174004160714,
+              "difference": 437.58359120985045
+            },
+            "pearsonCorrelation": 0.021686248018558677,
+            "rankCorrelation": 0.025274341274341274,
+            "ksStatistic": 1
+          }
+        },
+        "streams": {
+          "oracle": {
+            "d11Digest": "8F00C9F744F2ED5CDE6191F1899440385AB1C1951BB8307E0E54C29327A8636D",
+            "d12Digest": "FE922689CA845E6C5F5B2A5D73C2F6B33B6FE44DF121181A99E8D0677836EF85",
+            "d15Digest": "0172084D9A892190D21389C5C03397AAAA1CB6FFA1031FA4D53976F2EDADDD37"
+          },
+          "product": {
+            "d11Digest": "83FFAD4DF1D29CCDC6B12C23D88EC24169001787E52D816F13FA440B2A52C748",
+            "d12Digest": "7251E41A2CE5E4C1C147C61B45DD5C052349B034DA7DA355105BB27D38CA18A7",
+            "d15Digest": "066E8FA4D72802F40734E9E7EAC13A8AAFBBF4E3DC98F39248ABCFCE85159ADA"
+          }
+        },
+        "conclusion": "Oracle D11/D12 逐试验值已通过公开 Trial Values 提取获得；产品与 Oracle 输入流逐值不同，不能据此宣称 RNG 或抽样顺序。"
+      },
+      "source": [
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json",
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-assumption-crosscheck.json"
+      ],
+      "mappingConfirmed": true
+    },
+    "RNG": {
+      "status": "different-unresolved",
+      "evidence": {
+        "forecast": {
+          "maxAbsoluteDifference": 25.605478175892692,
+          "firstMismatch": {
+            "index": 0,
+            "actual": 2.558302462299821,
+            "expected": -11.435171075821941,
+            "difference": 13.993473538121762
+          },
+          "pearsonCorrelation": 0.03518140388924471,
+          "rankCorrelation": 0.013300945300945301,
+          "exactMatchCount": 0
+        },
+        "transformedUniformPairings": {
+          "d11ToD11": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 0.9692976498414457,
+            "meanAbsoluteDifference": 0.32661308312416676,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 0.42458989361292515,
+              "expected": 0.9706937005531332,
+              "difference": 0.546103806940208
+            },
+            "pearsonCorrelation": -0.004406742755207805,
+            "rankCorrelation": -0.006054846054846055,
+            "ksStatistic": 0.050000000000000044
+          },
+          "d12ToD12": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 0.9722950891530863,
+            "meanAbsoluteDifference": 0.33378609455307895,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 0.3180849952623248,
+              "expected": 0.3646641780457759,
+              "difference": 0.04657918278345108
+            },
+            "pearsonCorrelation": -0.008227863037712875,
+            "rankCorrelation": -0.009088617088617088,
+            "ksStatistic": 0.04199999999999998
+          },
+          "d11ToD12": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 0.9739007636462684,
+            "meanAbsoluteDifference": 0.3243747943891286,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 0.42458989361292515,
+              "expected": 0.3646641780457759,
+              "difference": 0.05992571556714926
+            },
+            "pearsonCorrelation": 0.008509822671341798,
+            "rankCorrelation": 0.008542892542892543,
+            "ksStatistic": 0.062000000000000055
+          },
+          "d12ToD11": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "withinTolerance": false,
+            "maxAbsoluteDifference": 0.9960763084991338,
+            "meanAbsoluteDifference": 0.3254986778230321,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 0.3180849952623248,
+              "expected": 0.9706937005531332,
+              "difference": 0.6526087052908084
+            },
+            "pearsonCorrelation": 0.026532728753311436,
+            "rankCorrelation": 0.025274341274341274,
+            "ksStatistic": 0.03600000000000003
+          }
+        },
+        "uniformTransformContract": {
+          "d11": "Normal CDF((value-400)/20)",
+          "d12": "Triangular CDF(min=0.1, likeliest=0.3, max=0.4)",
+          "comparison": "same-position and swapped-position; CDF implementation is an audit transform, not an asserted Oracle inverse-transform implementation"
+        },
+        "productGeneratorBaseline": {
+          "generator": "pcg32",
+          "uniformMode": "open32",
+          "normalMode": "box-muller-cos",
+          "assumptionOrder": "normal-then-triangular",
+          "sequenceDigestSha256": "066e8fa4d72802f40734e9e7eac13a8aafbbf4e3dc98f39248abcfce85159ada",
+          "statistics": {
+            "mean": 0.4860162048082224,
+            "standardDeviation": 4.713125732319203,
+            "minimum": -24.24444273696941,
+            "maximum": 7.3733890314558295,
+            "median": 1.6315701364592492
+          },
+          "oracleComparison": {
+            "actualCount": 1000,
+            "expectedCount": 1000,
+            "comparedCount": 1000,
+            "exactMatchCount": 0,
+            "firstMismatch": {
+              "index": 0,
+              "actual": 2.558302462299821,
+              "expected": -11.435171075821941,
+              "difference": 13.993473538121762
+            },
+            "maxAbsoluteDifference": 25.605478175892692,
+            "meanAbsoluteDifference": 4.708216758962759,
+            "pearsonCorrelation": 0.03518140388924471,
+            "rankCorrelation": 0.013300945300945301
+          },
+          "productBaselineComparison": {
+            "meanDifference": -3.885780586188048e-16,
+            "standardDeviationDifference": -8.881784197001252e-16,
+            "minimumDifference": 0,
+            "maximumDifference": 0,
+            "allComparedFieldsWithinTolerance": true
+          }
+        },
+        "testedPublicCandidates": 90,
+        "conclusion": "已将 D11 Normal 与 D12 Triangular 反变换为边际 uniform 并比较同位/交换配对；没有公开 generator、seed expansion、draw ordering 或 inverse-transform 合同，故不能把任一候选升级为 Oracle 语义。"
+      },
+      "testedPublicCandidates": 90,
+      "exactCandidateMatches": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.558302462299821,
+          "expected": -11.435171075821941,
+          "difference": 13.993473538121762
+        },
+        "maxAbsoluteDifference": 25.605478175892692,
+        "meanAbsoluteDifference": 4.708216758962759,
+        "pearsonCorrelation": 0.03518140388924471,
+        "rankCorrelation": 0.013300945300945301
+      }
+    },
+    "ALG": {
+      "status": "product-formula-verified-oracle-unidentifiable",
+      "evidence": {
+        "oracleFormulaExactTrials": 1000,
+        "productFormulaExactTrials": 1000,
+        "productDiagnosticFormulaExactTrials": 1000,
+        "diagnostic": "公开 Oracle D11/D12/D15 逐试验值由可见公式 1000/1000 精确重放；产品输入流也由同一可见公式 1000/1000 精确重放，因此没有公式映射缺陷证据。"
+      }
+    },
+    "STAT": {
+      "status": "different-cross-stream-unresolved",
+      "evidence": {
+        "product": {
+          "count": 1000,
+          "mean": 0.4860162048082224,
+          "variance": 22.213554168649424,
+          "standardDeviation": 4.713125732319203,
+          "minimum": -24.24444273696941,
+          "maximum": 7.3733890314558295,
+          "median": 1.6312875461410528,
+          "percentiles": {
+            "p10": -6.147351222113265,
+            "p25": -1.1761704485971478,
+            "p50": 1.6312875461410528,
+            "p75": 3.799756983244542,
+            "p90": 5.038588590587047
+          }
+        },
+        "oracle": {
+          "count": 1000,
+          "mean": 0.503007122935046,
+          "variance": 19.313399588890153,
+          "standardDeviation": 4.394701308267736,
+          "minimum": -23.585453297568698,
+          "maximum": 7.416171173121853,
+          "median": 1.6307822919531674,
+          "percentiles": {
+            "p10": -5.76641957043536,
+            "p25": -1.4750988592360343,
+            "p50": 1.6307822919531674,
+            "p75": 3.521206932322798,
+            "p90": 5.025758314627858
+          }
+        },
+        "digests": {
+          "product": "066E8FA4D72802F40734E9E7EAC13A8AAFBBF4E3DC98F39248ABCFCE85159ADA",
+          "oracle": "0172084D9A892190D21389C5C03397AAAA1CB6FFA1031FA4D53976F2EDADDD37"
+        },
+        "productVsOracle": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "exactMatchCount": 0,
+          "withinTolerance": false,
+          "maxAbsoluteDifference": 25.605478175892692,
+          "meanAbsoluteDifference": 4.708216758962759,
+          "firstMismatch": {
+            "index": 0,
+            "actual": 2.558302462299821,
+            "expected": -11.435171075821941,
+            "difference": 13.993473538121762
+          },
+          "pearsonCorrelation": 0.03518140388924471,
+          "rankCorrelation": 0.013300945300945301,
+          "ksStatistic": 0.039000000000000035
+        },
+        "priorOutputDistributionCheck": {
+          "status": "compatible-at-95%",
+          "compatibleAt95": true,
+          "ksStatistic": 0.039000000000000035,
+          "ksCriticalValue95": 0.060821048987994286
+        },
+        "note": "统计、Pearson/Spearman、KS 与 digest 已逐流记录；跨不同输入/RNG 流的差异不能证明统计实现缺陷。"
+      },
+      "source": [
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\product-cell-phone-comparison.json",
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-reference-cell-phone.json",
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json"
+      ]
+    },
+    "BIN": {
+      "status": "same-sequence-renderer-verified-cross-stream-blocked",
+      "evidence": {
+        "sameOracleSequenceBinsExact": true,
+        "productSelfHistogramRebuild": "已通过",
+        "note": "Oracle 同序列渲染逐箱一致；自主产品输入/RNG 序列不同，不能升级为产品/Oracle 分箱 parity。"
+      },
+      "source": [
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-sequence-renderer-conformance.json",
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\product-cell-phone-comparison.json"
+      ]
+    },
+    "DIR": {
+      "status": "same-sequence-renderer-verified-cross-stream-blocked",
+      "evidence": {
+        "cumulativeAndReverseExact": true,
+        "percentileDirection": "below",
+        "note": "below 方向及累计/反向累计仅在 Oracle 同序列渲染审计中确认。"
+      },
+      "source": [
+        "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-sequence-renderer-conformance.json"
+      ]
+    }
+  },
+  "publicEvidence": {
+    "inputContractStatus": "blocked",
+    "publicTrialInputStatus": "completed",
+    "publicTrialInputArtifact": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json",
+    "visibleDistributionDefinitions": "已核对分布定义",
+    "testedRngCandidates": 90,
+    "oracleTrialValuesAvailable": true,
+    "oracleAssumptionTrialValuesAvailable": true,
+    "graphicalSameSequenceConformance": "renderer-bin-parity-matched"
+  },
+  "blockers": [
+    {
+      "id": "Q001-RNG-004",
+      "category": "RNG",
+      "diagnostic": "Oracle D11/D12 逐试验输入已公开取得，但官方公开资料仍未定义 generator family、seed expansion、draw ordering 或 inverse transform。"
+    },
+    {
+      "id": "Q001-RNG-005",
+      "category": "RNG",
+      "diagnostic": "产品与 Oracle 的 D11/D12 边际 uniform 及交换配对均未逐值对齐；公开候选只能排除，不能证明 Oracle 抽样顺序或交错。"
+    }
+  ],
+  "nextAction": "保留自主 PCG 路径与固定种子重复性；只有取得官方 RNG/抽样合同，或明确声明 external-sequence replay，才继续比较跨流统计/分箱，不将公开 Trial Values 的获取误报为 RNG parity。"
+}

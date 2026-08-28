@@ -1,0 +1,4869 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "roi-input-formula-contract-investigation",
+  "generatedAt": "2026-08-27T04:37:54.398Z",
+  "status": "blocked",
+  "scope": {
+    "queueId": "Q-003-preparation",
+    "recordIds": [
+      "EX-ROI-GFX-003"
+    ],
+    "relatedFunctionIds": [
+      "GFX-002",
+      "GFX-003"
+    ],
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+    "sourceReference": "artifacts/crystal-ball-reference-roi-irr.json",
+    "sourceArtifacts": [
+      "artifacts/crystal-ball-reference-roi-irr.json",
+      "artifacts/crystal-ball-public-assumption-query-roi.json",
+      "artifacts/crystal-ball-public-correlation-roi.json"
+    ],
+    "workbookReadOnly": true,
+    "workbookWritten": false,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "privateStructurePolicy": "The Oracle recognizer is used only for structural counts and visible object-target metadata; CB_DATA_ payload bytes and CBCR semantics are not exported or interpreted."
+  },
+  "sourceBinding": {
+    "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "referenceWorkbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "hashMatchesReference": true,
+    "crystalBallVersion": "11.1.4323.0",
+    "excelVersion": "16.0",
+    "officeVersion": "16.0.17932.20884",
+    "sourceReadOnly": true,
+    "sourceMacrosDisabled": true,
+    "sourceExternalLinksUpdated": false
+  },
+  "referenceRun": {
+    "evidenceId": "EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW",
+    "capturedAt": "2026-08-13T06:05:12.0801250Z",
+    "forecast": {
+      "reference": "ROI Model!D15",
+      "worksheet": "ROI Model",
+      "cell": "D15",
+      "name": "IRR",
+      "units": ""
+    },
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below",
+    "statistics": {
+      "trials": 1000,
+      "mean": 0.509092582300868,
+      "median": 0.5118983698731865,
+      "mode": "#NUM!",
+      "standardDeviation": 0.07471113624750687,
+      "variance": 0.005581753879393536,
+      "skewness": -0.22028394408804602,
+      "kurtosis": 2.6837872731862458,
+      "coefficientOfVariation": 0.14675353529970198,
+      "minimum": 0.26432155262032675,
+      "maximum": 0.7088793304805084,
+      "range": 0.4445577778601817,
+      "meanStandardError": 0.00236257357121287,
+      "baseCase": 0.48679859971865036
+    }
+  },
+  "standardXlsxImport": {
+    "importer": "importXlsxForCompatibilityValidation",
+    "sheets": [
+      "Description",
+      "ROI Model"
+    ],
+    "activeSheet": "ROI Model",
+    "visibleSheetCellCounts": {
+      "Description": 16,
+      "ROI Model": 261
+    },
+    "definedNameCount": 154,
+    "mergedRangeCounts": {
+      "Description": 0,
+      "ROI Model": 0
+    },
+    "warnings": [
+      "兼容验证已跳过 Oracle 私有数据页 CB_DATA_。"
+    ],
+    "calculation": {
+      "iterative": false
+    },
+    "excludedPrivateSheet": "CB_DATA_"
+  },
+  "oracleRecognition": {
+    "recognized": true,
+    "confidence": "high",
+    "sourceType": "xlsx",
+    "hasVbaProject": false,
+    "hiddenDataSheet": "CB_DATA_",
+    "versions": [
+      "11.1.2.4.000",
+      "11.1.3833.0",
+      "7.0.0.0"
+    ],
+    "adapter": {
+      "id": "oracle-mixed",
+      "label": "7.x / 11.1.x 只读适配器",
+      "family": "mixed",
+      "status": "supported",
+      "evidence": [
+        "识别版本：11.1.2.4.000、11.1.3833.0、7.0.0.0",
+        "已定位 31 个可审计对象引用"
+      ]
+    },
+    "objectReferenceCount": 31,
+    "correlationReferenceCount": 100,
+    "privateDataBlockCount": 4,
+    "blockMetadataNames": [
+      "CB_Block_00000000000000000000000000000000",
+      "CB_Block_00000000000000000000000000000001",
+      "CB_Block_00000000000000000000000000000001",
+      "CB_Block_00000000000000000000000000000003",
+      "CB_BlockExt_00000000000000000000000000000003"
+    ],
+    "warnings": [
+      "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+      "发现 100 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+      "已生成只读语义候选；导入开放模型前必须人工确认。"
+    ]
+  },
+  "formulaContract": {
+    "target": {
+      "reference": "ROI Model!D15",
+      "formula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+      "expectedFormula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+      "exactFormulaMatch": true,
+      "cachedValue": 0.48679859971865036,
+      "directDependencies": [
+        "ROI Model!C53",
+        "ROI Model!D53",
+        "ROI Model!E53",
+        "ROI Model!F53",
+        "ROI Model!G53",
+        "ROI Model!H53"
+      ],
+      "expandedFormula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))"
+    },
+    "dependencyClosure": {
+      "visitedReferenceCount": 102,
+      "formulaCount": 60,
+      "inputLeafCount": 42,
+      "unresolvedReferenceCount": 0,
+      "unresolvedReferences": [],
+      "formulas": [
+        {
+          "reference": "ROI Model!C53",
+          "formula": "=-SUM(D57:H57)",
+          "expandedFormula": "=-SUM(D57:H57)",
+          "dependencies": [
+            "ROI Model!D57",
+            "ROI Model!E57",
+            "ROI Model!F57",
+            "ROI Model!G57",
+            "ROI Model!H57"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!D15",
+          "formula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+          "expandedFormula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+          "dependencies": [
+            "ROI Model!C53",
+            "ROI Model!D53",
+            "ROI Model!E53",
+            "ROI Model!F53",
+            "ROI Model!G53",
+            "ROI Model!H53"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!D18",
+          "formula": "=Year+1",
+          "expandedFormula": "=('ROI Model'!$H$6)+1",
+          "dependencies": [
+            "ROI Model!H6"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!D57",
+          "formula": "=IF(Discrete=1,D49/(1+DiscountCost)^(D18-Year),IF(Discrete=2,D49*EXP(-DiscountCost*(D18-Year)),IF(Discrete=3,D49/(1+DiscountCost)^(D18-Year-0.5),IF(Discrete=4,D49*EXP(-DiscountCost*(D18-Year-0.5))))))",
+          "expandedFormula": "=IF(('ROI Model'!$G$2)=1,D49/(1+('ROI Model'!$D$7))^(D18-('ROI Model'!$H$6)),IF(('ROI Model'!$G$2)=2,D49*EXP(-('ROI Model'!$D$7)*(D18-('ROI Model'!$H$6))),IF(('ROI Model'!$G$2)=3,D49/(1+('ROI Model'!$D$7))^(D18-('ROI Model'!$H$6)-0.5),IF(('ROI Model'!$G$2)=4,D49*EXP(-('ROI Model'!$D$7)*(D18-('ROI Model'!$H$6)-0.5))))))",
+          "dependencies": [
+            "ROI Model!D7",
+            "ROI Model!G2",
+            "ROI Model!H6",
+            "ROI Model!D18",
+            "ROI Model!D49"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E18",
+          "formula": "=D18+1",
+          "expandedFormula": "=D18+1",
+          "dependencies": [
+            "ROI Model!D18"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E19",
+          "formula": "=E21",
+          "expandedFormula": "=E21",
+          "dependencies": [
+            "ROI Model!E21"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E23",
+          "formula": "=E25",
+          "expandedFormula": "=E25",
+          "dependencies": [
+            "ROI Model!E25"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E27",
+          "formula": "=E19-E23",
+          "expandedFormula": "=E19-E23",
+          "dependencies": [
+            "ROI Model!E19",
+            "ROI Model!E23"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E28",
+          "formula": "=E30",
+          "expandedFormula": "=E30",
+          "dependencies": [
+            "ROI Model!E30"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E32",
+          "formula": "=E34",
+          "expandedFormula": "=E34",
+          "dependencies": [
+            "ROI Model!E34"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E36",
+          "formula": "=E38",
+          "expandedFormula": "=E38",
+          "dependencies": [
+            "ROI Model!E38"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E40",
+          "formula": "=E27-E28-E32-E36",
+          "expandedFormula": "=E27-E28-E32-E36",
+          "dependencies": [
+            "ROI Model!E27",
+            "ROI Model!E28",
+            "ROI Model!E32",
+            "ROI Model!E36"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E41",
+          "formula": "=E40*$D$8",
+          "expandedFormula": "=E40*$D$8",
+          "dependencies": [
+            "ROI Model!D8",
+            "ROI Model!E40"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E42",
+          "formula": "=E40-E41",
+          "expandedFormula": "=E40-E41",
+          "dependencies": [
+            "ROI Model!E40",
+            "ROI Model!E41"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E43",
+          "formula": "=SUM(E44:E46)",
+          "expandedFormula": "=SUM(E44:E46)",
+          "dependencies": [
+            "ROI Model!E44",
+            "ROI Model!E45",
+            "ROI Model!E46"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E47",
+          "formula": "=E42+E43",
+          "expandedFormula": "=E42+E43",
+          "dependencies": [
+            "ROI Model!E42",
+            "ROI Model!E43"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E53",
+          "formula": "=E47",
+          "expandedFormula": "=E47",
+          "dependencies": [
+            "ROI Model!E47"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!E57",
+          "formula": "=IF(Discrete=1,E49/(1+DiscountCost)^(E18-Year),IF(Discrete=2,E49*EXP(-DiscountCost*(E18-Year)),IF(Discrete=3,E49/(1+DiscountCost)^(E18-Year-0.5),IF(Discrete=4,E49*EXP(-DiscountCost*(E18-Year-0.5))))))",
+          "expandedFormula": "=IF(('ROI Model'!$G$2)=1,E49/(1+('ROI Model'!$D$7))^(E18-('ROI Model'!$H$6)),IF(('ROI Model'!$G$2)=2,E49*EXP(-('ROI Model'!$D$7)*(E18-('ROI Model'!$H$6))),IF(('ROI Model'!$G$2)=3,E49/(1+('ROI Model'!$D$7))^(E18-('ROI Model'!$H$6)-0.5),IF(('ROI Model'!$G$2)=4,E49*EXP(-('ROI Model'!$D$7)*(E18-('ROI Model'!$H$6)-0.5))))))",
+          "dependencies": [
+            "ROI Model!D7",
+            "ROI Model!G2",
+            "ROI Model!H6",
+            "ROI Model!E18",
+            "ROI Model!E49"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F18",
+          "formula": "=E18+1",
+          "expandedFormula": "=E18+1",
+          "dependencies": [
+            "ROI Model!E18"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F19",
+          "formula": "=F21",
+          "expandedFormula": "=F21",
+          "dependencies": [
+            "ROI Model!F21"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F23",
+          "formula": "=F25",
+          "expandedFormula": "=F25",
+          "dependencies": [
+            "ROI Model!F25"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F27",
+          "formula": "=F19-F23",
+          "expandedFormula": "=F19-F23",
+          "dependencies": [
+            "ROI Model!F19",
+            "ROI Model!F23"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F28",
+          "formula": "=F30",
+          "expandedFormula": "=F30",
+          "dependencies": [
+            "ROI Model!F30"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F32",
+          "formula": "=F34",
+          "expandedFormula": "=F34",
+          "dependencies": [
+            "ROI Model!F34"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F36",
+          "formula": "=F38",
+          "expandedFormula": "=F38",
+          "dependencies": [
+            "ROI Model!F38"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F40",
+          "formula": "=F27-F28-F32-F36",
+          "expandedFormula": "=F27-F28-F32-F36",
+          "dependencies": [
+            "ROI Model!F27",
+            "ROI Model!F28",
+            "ROI Model!F32",
+            "ROI Model!F36"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F41",
+          "formula": "=F40*$D$8",
+          "expandedFormula": "=F40*$D$8",
+          "dependencies": [
+            "ROI Model!D8",
+            "ROI Model!F40"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F42",
+          "formula": "=F40-F41",
+          "expandedFormula": "=F40-F41",
+          "dependencies": [
+            "ROI Model!F40",
+            "ROI Model!F41"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F43",
+          "formula": "=SUM(F44:F46)",
+          "expandedFormula": "=SUM(F44:F46)",
+          "dependencies": [
+            "ROI Model!F44",
+            "ROI Model!F45",
+            "ROI Model!F46"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F47",
+          "formula": "=F42+F43",
+          "expandedFormula": "=F42+F43",
+          "dependencies": [
+            "ROI Model!F42",
+            "ROI Model!F43"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F53",
+          "formula": "=F47",
+          "expandedFormula": "=F47",
+          "dependencies": [
+            "ROI Model!F47"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!F57",
+          "formula": "=IF(Discrete=1,F49/(1+DiscountCost)^(F18-Year),IF(Discrete=2,F49*EXP(-DiscountCost*(F18-Year)),IF(Discrete=3,F49/(1+DiscountCost)^(F18-Year-0.5),IF(Discrete=4,F49*EXP(-DiscountCost*(F18-Year-0.5))))))",
+          "expandedFormula": "=IF(('ROI Model'!$G$2)=1,F49/(1+('ROI Model'!$D$7))^(F18-('ROI Model'!$H$6)),IF(('ROI Model'!$G$2)=2,F49*EXP(-('ROI Model'!$D$7)*(F18-('ROI Model'!$H$6))),IF(('ROI Model'!$G$2)=3,F49/(1+('ROI Model'!$D$7))^(F18-('ROI Model'!$H$6)-0.5),IF(('ROI Model'!$G$2)=4,F49*EXP(-('ROI Model'!$D$7)*(F18-('ROI Model'!$H$6)-0.5))))))",
+          "dependencies": [
+            "ROI Model!D7",
+            "ROI Model!G2",
+            "ROI Model!H6",
+            "ROI Model!F18",
+            "ROI Model!F49"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G18",
+          "formula": "=F18+1",
+          "expandedFormula": "=F18+1",
+          "dependencies": [
+            "ROI Model!F18"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G19",
+          "formula": "=G21",
+          "expandedFormula": "=G21",
+          "dependencies": [
+            "ROI Model!G21"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G23",
+          "formula": "=G25",
+          "expandedFormula": "=G25",
+          "dependencies": [
+            "ROI Model!G25"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G27",
+          "formula": "=G19-G23",
+          "expandedFormula": "=G19-G23",
+          "dependencies": [
+            "ROI Model!G19",
+            "ROI Model!G23"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G28",
+          "formula": "=G30",
+          "expandedFormula": "=G30",
+          "dependencies": [
+            "ROI Model!G30"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G32",
+          "formula": "=G34",
+          "expandedFormula": "=G34",
+          "dependencies": [
+            "ROI Model!G34"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G36",
+          "formula": "=G38",
+          "expandedFormula": "=G38",
+          "dependencies": [
+            "ROI Model!G38"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G40",
+          "formula": "=G27-G28-G32-G36",
+          "expandedFormula": "=G27-G28-G32-G36",
+          "dependencies": [
+            "ROI Model!G27",
+            "ROI Model!G28",
+            "ROI Model!G32",
+            "ROI Model!G36"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G41",
+          "formula": "=G40*$D$8",
+          "expandedFormula": "=G40*$D$8",
+          "dependencies": [
+            "ROI Model!D8",
+            "ROI Model!G40"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G42",
+          "formula": "=G40-G41",
+          "expandedFormula": "=G40-G41",
+          "dependencies": [
+            "ROI Model!G40",
+            "ROI Model!G41"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G43",
+          "formula": "=SUM(G44:G46)",
+          "expandedFormula": "=SUM(G44:G46)",
+          "dependencies": [
+            "ROI Model!G44",
+            "ROI Model!G45",
+            "ROI Model!G46"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G47",
+          "formula": "=G42+G43",
+          "expandedFormula": "=G42+G43",
+          "dependencies": [
+            "ROI Model!G42",
+            "ROI Model!G43"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G53",
+          "formula": "=G47",
+          "expandedFormula": "=G47",
+          "dependencies": [
+            "ROI Model!G47"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!G57",
+          "formula": "=IF(Discrete=1,G49/(1+DiscountCost)^(G18-Year),IF(Discrete=2,G49*EXP(-DiscountCost*(G18-Year)),IF(Discrete=3,G49/(1+DiscountCost)^(G18-Year-0.5),IF(Discrete=4,G49*EXP(-DiscountCost*(G18-Year-0.5))))))",
+          "expandedFormula": "=IF(('ROI Model'!$G$2)=1,G49/(1+('ROI Model'!$D$7))^(G18-('ROI Model'!$H$6)),IF(('ROI Model'!$G$2)=2,G49*EXP(-('ROI Model'!$D$7)*(G18-('ROI Model'!$H$6))),IF(('ROI Model'!$G$2)=3,G49/(1+('ROI Model'!$D$7))^(G18-('ROI Model'!$H$6)-0.5),IF(('ROI Model'!$G$2)=4,G49*EXP(-('ROI Model'!$D$7)*(G18-('ROI Model'!$H$6)-0.5))))))",
+          "dependencies": [
+            "ROI Model!D7",
+            "ROI Model!G2",
+            "ROI Model!H6",
+            "ROI Model!G18",
+            "ROI Model!G49"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H18",
+          "formula": "=G18+1",
+          "expandedFormula": "=G18+1",
+          "dependencies": [
+            "ROI Model!G18"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H19",
+          "formula": "=H21",
+          "expandedFormula": "=H21",
+          "dependencies": [
+            "ROI Model!H21"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H23",
+          "formula": "=H25",
+          "expandedFormula": "=H25",
+          "dependencies": [
+            "ROI Model!H25"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H27",
+          "formula": "=H19-H23",
+          "expandedFormula": "=H19-H23",
+          "dependencies": [
+            "ROI Model!H19",
+            "ROI Model!H23"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H28",
+          "formula": "=H30",
+          "expandedFormula": "=H30",
+          "dependencies": [
+            "ROI Model!H30"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H32",
+          "formula": "=H34",
+          "expandedFormula": "=H34",
+          "dependencies": [
+            "ROI Model!H34"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H36",
+          "formula": "=H38",
+          "expandedFormula": "=H38",
+          "dependencies": [
+            "ROI Model!H38"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H40",
+          "formula": "=H27-H28-H32-H36",
+          "expandedFormula": "=H27-H28-H32-H36",
+          "dependencies": [
+            "ROI Model!H27",
+            "ROI Model!H28",
+            "ROI Model!H32",
+            "ROI Model!H36"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H41",
+          "formula": "=H40*$D$8",
+          "expandedFormula": "=H40*$D$8",
+          "dependencies": [
+            "ROI Model!D8",
+            "ROI Model!H40"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H42",
+          "formula": "=H40-H41",
+          "expandedFormula": "=H40-H41",
+          "dependencies": [
+            "ROI Model!H40",
+            "ROI Model!H41"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H43",
+          "formula": "=SUM(H44:H46)",
+          "expandedFormula": "=SUM(H44:H46)",
+          "dependencies": [
+            "ROI Model!H44",
+            "ROI Model!H45",
+            "ROI Model!H46"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H47",
+          "formula": "=H42+H43",
+          "expandedFormula": "=H42+H43",
+          "dependencies": [
+            "ROI Model!H42",
+            "ROI Model!H43"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H53",
+          "formula": "=H47",
+          "expandedFormula": "=H47",
+          "dependencies": [
+            "ROI Model!H47"
+          ],
+          "parseError": null
+        },
+        {
+          "reference": "ROI Model!H57",
+          "formula": "=IF(Discrete=1,H49/(1+DiscountCost)^(H18-Year),IF(Discrete=2,H49*EXP(-DiscountCost*(H18-Year)),IF(Discrete=3,H49/(1+DiscountCost)^(H18-Year-0.5),IF(Discrete=4,H49*EXP(-DiscountCost*(H18-Year-0.5))))))",
+          "expandedFormula": "=IF(('ROI Model'!$G$2)=1,H49/(1+('ROI Model'!$D$7))^(H18-('ROI Model'!$H$6)),IF(('ROI Model'!$G$2)=2,H49*EXP(-('ROI Model'!$D$7)*(H18-('ROI Model'!$H$6))),IF(('ROI Model'!$G$2)=3,H49/(1+('ROI Model'!$D$7))^(H18-('ROI Model'!$H$6)-0.5),IF(('ROI Model'!$G$2)=4,H49*EXP(-('ROI Model'!$D$7)*(H18-('ROI Model'!$H$6)-0.5))))))",
+          "dependencies": [
+            "ROI Model!D7",
+            "ROI Model!G2",
+            "ROI Model!H6",
+            "ROI Model!H18",
+            "ROI Model!H49"
+          ],
+          "parseError": null
+        }
+      ],
+      "inputLeaves": [
+        {
+          "reference": "ROI Model!D49",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!D53",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!D7",
+          "value": 0.05,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!D8",
+          "value": 0.1,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E21",
+          "value": 85,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E25",
+          "value": 35,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E30",
+          "value": 8,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E34",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E38",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E44",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E45",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E46",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!E49",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F21",
+          "value": 95,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F25",
+          "value": 45,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F30",
+          "value": 9,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F34",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F38",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F44",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F45",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F46",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!F49",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G2",
+          "value": 1,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G21",
+          "value": 105,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G25",
+          "value": 55,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G30",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G34",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G38",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G44",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G45",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G46",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!G49",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H21",
+          "value": 115,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H25",
+          "value": 65,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H30",
+          "value": 11,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H34",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H38",
+          "value": 2,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H44",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H45",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H46",
+          "value": 0,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H49",
+          "value": 10,
+          "formula": null
+        },
+        {
+          "reference": "ROI Model!H6",
+          "value": 2015,
+          "formula": null
+        }
+      ]
+    },
+    "visibleFormulaCount": 97,
+    "visibleFormulaParseErrorCount": 0,
+    "visibleFormulaParseErrors": [],
+    "inMemoryRecalculation": {
+      "diagnostics": [],
+      "evaluationOrderCount": 97,
+      "targetValue": 0.48679859971865036,
+      "targetCachedDifference": 0
+    },
+    "noProductRun": true,
+    "noProductRunId": true
+  },
+  "visibleInputContract": {
+    "namedControlTargets": [
+      {
+        "name": "DiscountCost",
+        "formula": "='ROI Model'!$D$7",
+        "scopeSheet": null,
+        "hidden": false
+      },
+      {
+        "name": "DiscountRate",
+        "formula": "='ROI Model'!$D$6",
+        "scopeSheet": null,
+        "hidden": false
+      },
+      {
+        "name": "Discrete",
+        "formula": "='ROI Model'!$G$2",
+        "scopeSheet": null,
+        "hidden": false
+      },
+      {
+        "name": "Growth",
+        "formula": "='ROI Model'!$D$9",
+        "scopeSheet": null,
+        "hidden": false
+      },
+      {
+        "name": "Tax",
+        "formula": "='ROI Model'!$D$8",
+        "scopeSheet": null,
+        "hidden": false
+      },
+      {
+        "name": "Year",
+        "formula": "='ROI Model'!$H$6",
+        "scopeSheet": null,
+        "hidden": false
+      }
+    ],
+    "scalarControls": [
+      {
+        "reference": "ROI Model!G2",
+        "label": "Discounting convention selector (Discrete)",
+        "definedName": "Discrete",
+        "cell": {
+          "address": "G2",
+          "value": 1,
+          "formula": null,
+          "styleIndex": 4
+        }
+      },
+      {
+        "reference": "ROI Model!D6",
+        "label": "Discount Rate (Cash Flow)",
+        "definedName": "DiscountRate",
+        "cell": {
+          "address": "D6",
+          "value": 0.15,
+          "formula": null,
+          "styleIndex": 23
+        }
+      },
+      {
+        "reference": "ROI Model!D7",
+        "label": "Discount Rate (Cost)",
+        "definedName": "DiscountCost",
+        "cell": {
+          "address": "D7",
+          "value": 0.05,
+          "formula": null,
+          "styleIndex": 23
+        }
+      },
+      {
+        "reference": "ROI Model!D8",
+        "label": "Tax Rate",
+        "definedName": "Tax",
+        "cell": {
+          "address": "D8",
+          "value": 0.1,
+          "formula": null,
+          "styleIndex": 23
+        }
+      },
+      {
+        "reference": "ROI Model!D9",
+        "label": "Terminal Growth Rate",
+        "definedName": "Growth",
+        "cell": {
+          "address": "D9",
+          "value": 0.05,
+          "formula": null,
+          "styleIndex": 23
+        }
+      },
+      {
+        "reference": "ROI Model!H6",
+        "label": "Valuation Year",
+        "definedName": "Year",
+        "cell": {
+          "address": "H6",
+          "value": 2015,
+          "formula": null,
+          "styleIndex": 53
+        }
+      }
+    ],
+    "groups": [
+      {
+        "name": "Revenue",
+        "outputRow": 19,
+        "minimumRow": 20,
+        "likelyRow": 21,
+        "maximumRow": 22,
+        "outputCells": [
+          {
+            "address": "D19",
+            "value": 75,
+            "formula": "=D21",
+            "styleIndex": 32
+          },
+          {
+            "address": "E19",
+            "value": 85,
+            "formula": "=E21",
+            "styleIndex": 33
+          },
+          {
+            "address": "F19",
+            "value": 95,
+            "formula": "=F21",
+            "styleIndex": 33
+          },
+          {
+            "address": "G19",
+            "value": 105,
+            "formula": "=G21",
+            "styleIndex": 33
+          },
+          {
+            "address": "H19",
+            "value": 115,
+            "formula": "=H21",
+            "styleIndex": 34
+          }
+        ],
+        "parameterRows": {
+          "minimum": [
+            {
+              "address": "D20",
+              "value": 50,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E20",
+              "value": 60,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F20",
+              "value": 70,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G20",
+              "value": 80,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H20",
+              "value": 90,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ],
+          "likely": [
+            {
+              "address": "D21",
+              "value": 75,
+              "formula": null,
+              "styleIndex": 35
+            },
+            {
+              "address": "E21",
+              "value": 85,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "F21",
+              "value": 95,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "G21",
+              "value": 105,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "H21",
+              "value": 115,
+              "formula": null,
+              "styleIndex": 36
+            }
+          ],
+          "maximum": [
+            {
+              "address": "D22",
+              "value": 100,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E22",
+              "value": 110,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F22",
+              "value": 120,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G22",
+              "value": 130,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H22",
+              "value": 140,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ]
+        },
+        "oracleObjectTargets": [
+          {
+            "name": "CB_0c229d15456a49dc8e60cfb10b4e0658",
+            "reference": "ROI Model!H21",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_951ba6447a1040e58a2a9b8dfe96bfa7",
+            "reference": "ROI Model!D21",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_97d252bcb24544c9adf8c1572f115ded",
+            "reference": "ROI Model!G21",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_d21b261e1c5f4b07bee9279a48d49b32",
+            "reference": "ROI Model!E21",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_ddae76bff93b4d1693f8dd3790d9112f",
+            "reference": "ROI Model!F21",
+            "confidence": "medium"
+          }
+        ],
+        "distributionContract": {
+          "status": "confirmed-public-percentile-crosscheck",
+          "visibleDistributionText": null,
+          "type": "triangular",
+          "requiresManualConfirmation": false,
+          "publicEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+          "matchedAssumptionCount": 5,
+          "matchedPercentileCount": 55,
+          "reason": "The visible minimum/most-likely/maximum parameters reproduce all audited public GetAssumPercent values under the triangular inverse CDF."
+        }
+      },
+      {
+        "name": "Cost of Revenue",
+        "outputRow": 23,
+        "minimumRow": 24,
+        "likelyRow": 25,
+        "maximumRow": 26,
+        "outputCells": [
+          {
+            "address": "D23",
+            "value": 25,
+            "formula": "=D25",
+            "styleIndex": 37
+          },
+          {
+            "address": "E23",
+            "value": 35,
+            "formula": "=E25",
+            "styleIndex": 27
+          },
+          {
+            "address": "F23",
+            "value": 45,
+            "formula": "=F25",
+            "styleIndex": 27
+          },
+          {
+            "address": "G23",
+            "value": 55,
+            "formula": "=G25",
+            "styleIndex": 27
+          },
+          {
+            "address": "H23",
+            "value": 65,
+            "formula": "=H25",
+            "styleIndex": 38
+          }
+        ],
+        "parameterRows": {
+          "minimum": [
+            {
+              "address": "D24",
+              "value": 15,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E24",
+              "value": 25,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F24",
+              "value": 35,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G24",
+              "value": 45,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H24",
+              "value": 55,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ],
+          "likely": [
+            {
+              "address": "D25",
+              "value": 25,
+              "formula": null,
+              "styleIndex": 35
+            },
+            {
+              "address": "E25",
+              "value": 35,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "F25",
+              "value": 45,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "G25",
+              "value": 55,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "H25",
+              "value": 65,
+              "formula": null,
+              "styleIndex": 36
+            }
+          ],
+          "maximum": [
+            {
+              "address": "D26",
+              "value": 30,
+              "formula": null,
+              "styleIndex": 76
+            },
+            {
+              "address": "E26",
+              "value": 40,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "F26",
+              "value": 50,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "G26",
+              "value": 60,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "H26",
+              "value": 70,
+              "formula": null,
+              "styleIndex": 78
+            }
+          ]
+        },
+        "oracleObjectTargets": [
+          {
+            "name": "CB_1c94b41769074cd597fb4c878babc52a",
+            "reference": "ROI Model!E25",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_3d6815d03902494da5b399ca5a319f76",
+            "reference": "ROI Model!G25",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_9b5af48cf4b84701aa566367f8f3abf3",
+            "reference": "ROI Model!F25",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_d220cef02be64d55a16553822e15b78f",
+            "reference": "ROI Model!H25",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_f5f9abf316f84913a2c3419d16e8b9ce",
+            "reference": "ROI Model!D25",
+            "confidence": "medium"
+          }
+        ],
+        "distributionContract": {
+          "status": "confirmed-public-percentile-crosscheck",
+          "visibleDistributionText": null,
+          "type": "triangular",
+          "requiresManualConfirmation": false,
+          "publicEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+          "matchedAssumptionCount": 5,
+          "matchedPercentileCount": 55,
+          "reason": "The visible minimum/most-likely/maximum parameters reproduce all audited public GetAssumPercent values under the triangular inverse CDF."
+        }
+      },
+      {
+        "name": "Operating Expenses",
+        "outputRow": 28,
+        "minimumRow": 29,
+        "likelyRow": 30,
+        "maximumRow": 31,
+        "outputCells": [
+          {
+            "address": "D28",
+            "value": 7,
+            "formula": "=D30",
+            "styleIndex": 32
+          },
+          {
+            "address": "E28",
+            "value": 8,
+            "formula": "=E30",
+            "styleIndex": 33
+          },
+          {
+            "address": "F28",
+            "value": 9,
+            "formula": "=F30",
+            "styleIndex": 33
+          },
+          {
+            "address": "G28",
+            "value": 10,
+            "formula": "=G30",
+            "styleIndex": 33
+          },
+          {
+            "address": "H28",
+            "value": 11,
+            "formula": "=H30",
+            "styleIndex": 34
+          }
+        ],
+        "parameterRows": {
+          "minimum": [
+            {
+              "address": "D29",
+              "value": 5,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E29",
+              "value": 6,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F29",
+              "value": 7,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G29",
+              "value": 8,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H29",
+              "value": 9,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ],
+          "likely": [
+            {
+              "address": "D30",
+              "value": 7,
+              "formula": null,
+              "styleIndex": 35
+            },
+            {
+              "address": "E30",
+              "value": 8,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "F30",
+              "value": 9,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "G30",
+              "value": 10,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "H30",
+              "value": 11,
+              "formula": null,
+              "styleIndex": 36
+            }
+          ],
+          "maximum": [
+            {
+              "address": "D31",
+              "value": 9,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E31",
+              "value": 10,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F31",
+              "value": 11,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G31",
+              "value": 12,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H31",
+              "value": 13,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ]
+        },
+        "oracleObjectTargets": [
+          {
+            "name": "CB_19e43830c8b1481dbcb5acaecb694b61",
+            "reference": "ROI Model!E30",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_4a0e7e4d1e28493c8be1e5fa1fa93554",
+            "reference": "ROI Model!H30",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_7ab77a2b2790497792a5f181c0f3816a",
+            "reference": "ROI Model!F30",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_804ca749fb8340838bb05962d906e1d7",
+            "reference": "ROI Model!D30",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_a8c2ed587439477ea5cedc52920806f0",
+            "reference": "ROI Model!G30",
+            "confidence": "medium"
+          }
+        ],
+        "distributionContract": {
+          "status": "confirmed-public-percentile-crosscheck",
+          "visibleDistributionText": null,
+          "type": "triangular",
+          "requiresManualConfirmation": false,
+          "publicEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+          "matchedAssumptionCount": 5,
+          "matchedPercentileCount": 55,
+          "reason": "The visible minimum/most-likely/maximum parameters reproduce all audited public GetAssumPercent values under the triangular inverse CDF."
+        }
+      },
+      {
+        "name": "Depreciation Expense",
+        "outputRow": 32,
+        "minimumRow": 33,
+        "likelyRow": 34,
+        "maximumRow": 35,
+        "outputCells": [
+          {
+            "address": "D32",
+            "value": 2,
+            "formula": "=D34",
+            "styleIndex": 37
+          },
+          {
+            "address": "E32",
+            "value": 2,
+            "formula": "=E34",
+            "styleIndex": 27
+          },
+          {
+            "address": "F32",
+            "value": 2,
+            "formula": "=F34",
+            "styleIndex": 27
+          },
+          {
+            "address": "G32",
+            "value": 2,
+            "formula": "=G34",
+            "styleIndex": 27
+          },
+          {
+            "address": "H32",
+            "value": 2,
+            "formula": "=H34",
+            "styleIndex": 38
+          }
+        ],
+        "parameterRows": {
+          "minimum": [
+            {
+              "address": "D33",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E33",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F33",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G33",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H33",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ],
+          "likely": [
+            {
+              "address": "D34",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 35
+            },
+            {
+              "address": "E34",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "F34",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "G34",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "H34",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 36
+            }
+          ],
+          "maximum": [
+            {
+              "address": "D35",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E35",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F35",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G35",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H35",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ]
+        },
+        "oracleObjectTargets": [
+          {
+            "name": "CB_594c813282ad47f4a4dce08ee56ee0ff",
+            "reference": "ROI Model!E34",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_a444946fe8f846509744c1b44b957c21",
+            "reference": "ROI Model!F34",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_af3a3bd140dd4e8085db7561140bb72d",
+            "reference": "ROI Model!G34",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_d60c5e6687fe45c2bff98d364ad3db66",
+            "reference": "ROI Model!D34",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_e5e155bd860e4360977f728f6584dbb7",
+            "reference": "ROI Model!H34",
+            "confidence": "medium"
+          }
+        ],
+        "distributionContract": {
+          "status": "confirmed-public-percentile-crosscheck",
+          "visibleDistributionText": null,
+          "type": "triangular",
+          "requiresManualConfirmation": false,
+          "publicEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+          "matchedAssumptionCount": 5,
+          "matchedPercentileCount": 55,
+          "reason": "The visible minimum/most-likely/maximum parameters reproduce all audited public GetAssumPercent values under the triangular inverse CDF."
+        }
+      },
+      {
+        "name": "Interest Expense",
+        "outputRow": 36,
+        "minimumRow": 37,
+        "likelyRow": 38,
+        "maximumRow": 39,
+        "outputCells": [
+          {
+            "address": "D36",
+            "value": 2,
+            "formula": "=D38",
+            "styleIndex": 37
+          },
+          {
+            "address": "E36",
+            "value": 2,
+            "formula": "=E38",
+            "styleIndex": 27
+          },
+          {
+            "address": "F36",
+            "value": 2,
+            "formula": "=F38",
+            "styleIndex": 27
+          },
+          {
+            "address": "G36",
+            "value": 2,
+            "formula": "=G38",
+            "styleIndex": 27
+          },
+          {
+            "address": "H36",
+            "value": 2,
+            "formula": "=H38",
+            "styleIndex": 38
+          }
+        ],
+        "parameterRows": {
+          "minimum": [
+            {
+              "address": "D37",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 73
+            },
+            {
+              "address": "E37",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "F37",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "G37",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 74
+            },
+            {
+              "address": "H37",
+              "value": 1,
+              "formula": null,
+              "styleIndex": 75
+            }
+          ],
+          "likely": [
+            {
+              "address": "D38",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 35
+            },
+            {
+              "address": "E38",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "F38",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "G38",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 28
+            },
+            {
+              "address": "H38",
+              "value": 2,
+              "formula": null,
+              "styleIndex": 36
+            }
+          ],
+          "maximum": [
+            {
+              "address": "D39",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 76
+            },
+            {
+              "address": "E39",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "F39",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "G39",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 77
+            },
+            {
+              "address": "H39",
+              "value": 3,
+              "formula": null,
+              "styleIndex": 78
+            }
+          ]
+        },
+        "oracleObjectTargets": [
+          {
+            "name": "CB_518290ad9e194bfab55f54c35dbf38dc",
+            "reference": "ROI Model!D38",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_79eb39c5eceb4ea58d82f57474441dda",
+            "reference": "ROI Model!E38",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_dfd43a1ff9a54bdbb02d41a14ded7a6d",
+            "reference": "ROI Model!H38",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_e1608486e4d24d54ac87ce0d2dab717e",
+            "reference": "ROI Model!G38",
+            "confidence": "medium"
+          },
+          {
+            "name": "CB_ff12e089ae0e4d84a720526801b2e428",
+            "reference": "ROI Model!F38",
+            "confidence": "medium"
+          }
+        ],
+        "distributionContract": {
+          "status": "confirmed-public-percentile-crosscheck",
+          "visibleDistributionText": null,
+          "type": "triangular",
+          "requiresManualConfirmation": false,
+          "publicEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+          "matchedAssumptionCount": 5,
+          "matchedPercentileCount": 55,
+          "reason": "The visible minimum/most-likely/maximum parameters reproduce all audited public GetAssumPercent values under the triangular inverse CDF."
+        }
+      }
+    ],
+    "ordinaryInputs": [
+      {
+        "label": "Non-Cash Expenses",
+        "references": [
+          "D44:H46"
+        ]
+      },
+      {
+        "label": "Capital Cost",
+        "references": [
+          "D49:H49"
+        ]
+      }
+    ]
+  },
+  "publicDistributionContract": {
+    "evidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+    "status": "confirmed-univariate-triangular-definitions-not-trial-stream-confirmed",
+    "assumptionCount": 25,
+    "percentileLevels": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95,
+      99,
+      100
+    ],
+    "matchedComparisonCount": 275,
+    "totalComparisonCount": 275,
+    "comparisons": [
+      {
+        "group": "Revenue",
+        "reference": "ROI Model!D21",
+        "definition": {
+          "type": "triangular",
+          "minimum": 50,
+          "likeliest": 75,
+          "maximum": 100
+        },
+        "parameterCells": {
+          "minimum": "D20",
+          "mode": "D21",
+          "maximum": "D22"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 50,
+            "definitionValue": 50,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 53.53553390593274,
+            "definitionValue": 53.53553390593274,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 57.90569415042095,
+            "definitionValue": 57.90569415042095,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 61.180339887498945,
+            "definitionValue": 61.180339887498945,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 67.67766952966369,
+            "definitionValue": 67.67766952966369,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 75,
+            "definitionValue": 75,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 82.32233047033631,
+            "definitionValue": 82.32233047033631,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 88.81966011250105,
+            "definitionValue": 88.81966011250105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 92.09430584957904,
+            "definitionValue": 92.09430584957904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 96.46446609406726,
+            "definitionValue": 96.46446609406726,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 100,
+            "definitionValue": 100,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Revenue",
+        "reference": "ROI Model!E21",
+        "definition": {
+          "type": "triangular",
+          "minimum": 60,
+          "likeliest": 85,
+          "maximum": 110
+        },
+        "parameterCells": {
+          "minimum": "E20",
+          "mode": "E21",
+          "maximum": "E22"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 60,
+            "definitionValue": 60,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 63.53553390593274,
+            "definitionValue": 63.53553390593274,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 67.90569415042094,
+            "definitionValue": 67.90569415042094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 71.18033988749895,
+            "definitionValue": 71.18033988749895,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 77.67766952966369,
+            "definitionValue": 77.67766952966369,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 85,
+            "definitionValue": 85,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 92.32233047033631,
+            "definitionValue": 92.32233047033631,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 98.81966011250105,
+            "definitionValue": 98.81966011250105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 102.09430584957904,
+            "definitionValue": 102.09430584957904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 106.46446609406726,
+            "definitionValue": 106.46446609406726,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 110,
+            "definitionValue": 110,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Revenue",
+        "reference": "ROI Model!F21",
+        "definition": {
+          "type": "triangular",
+          "minimum": 70,
+          "likeliest": 95,
+          "maximum": 120
+        },
+        "parameterCells": {
+          "minimum": "F20",
+          "mode": "F21",
+          "maximum": "F22"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 70,
+            "definitionValue": 70,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 73.53553390593274,
+            "definitionValue": 73.53553390593274,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 77.90569415042094,
+            "definitionValue": 77.90569415042094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 81.18033988749895,
+            "definitionValue": 81.18033988749895,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 87.67766952966369,
+            "definitionValue": 87.67766952966369,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 95,
+            "definitionValue": 95,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 102.32233047033631,
+            "definitionValue": 102.32233047033631,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 108.81966011250105,
+            "definitionValue": 108.81966011250105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 112.09430584957904,
+            "definitionValue": 112.09430584957904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 116.46446609406726,
+            "definitionValue": 116.46446609406726,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 120,
+            "definitionValue": 120,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Revenue",
+        "reference": "ROI Model!G21",
+        "definition": {
+          "type": "triangular",
+          "minimum": 80,
+          "likeliest": 105,
+          "maximum": 130
+        },
+        "parameterCells": {
+          "minimum": "G20",
+          "mode": "G21",
+          "maximum": "G22"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 80,
+            "definitionValue": 80,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 83.53553390593274,
+            "definitionValue": 83.53553390593274,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 87.90569415042094,
+            "definitionValue": 87.90569415042094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 91.18033988749895,
+            "definitionValue": 91.18033988749895,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 97.67766952966369,
+            "definitionValue": 97.67766952966369,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 105,
+            "definitionValue": 105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 112.32233047033631,
+            "definitionValue": 112.32233047033631,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 118.81966011250105,
+            "definitionValue": 118.81966011250105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 122.09430584957904,
+            "definitionValue": 122.09430584957904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 126.46446609406726,
+            "definitionValue": 126.46446609406726,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 130,
+            "definitionValue": 130,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Revenue",
+        "reference": "ROI Model!H21",
+        "definition": {
+          "type": "triangular",
+          "minimum": 90,
+          "likeliest": 115,
+          "maximum": 140
+        },
+        "parameterCells": {
+          "minimum": "H20",
+          "mode": "H21",
+          "maximum": "H22"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 90,
+            "definitionValue": 90,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 93.53553390593274,
+            "definitionValue": 93.53553390593274,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 97.90569415042094,
+            "definitionValue": 97.90569415042094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 101.18033988749895,
+            "definitionValue": 101.18033988749895,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 107.67766952966369,
+            "definitionValue": 107.67766952966369,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 115,
+            "definitionValue": 115,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 122.32233047033631,
+            "definitionValue": 122.32233047033631,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 128.81966011250105,
+            "definitionValue": 128.81966011250105,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 132.09430584957906,
+            "definitionValue": 132.09430584957906,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 136.46446609406726,
+            "definitionValue": 136.46446609406726,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 140,
+            "definitionValue": 140,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Cost of Revenue",
+        "reference": "ROI Model!D25",
+        "definition": {
+          "type": "triangular",
+          "minimum": 15,
+          "likeliest": 25,
+          "maximum": 30
+        },
+        "parameterCells": {
+          "minimum": "D24",
+          "mode": "D25",
+          "maximum": "D26"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 15,
+            "definitionValue": 15,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 16.22474487139159,
+            "definitionValue": 16.22474487139159,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 17.73861278752583,
+            "definitionValue": 17.73861278752583,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 18.872983346207416,
+            "definitionValue": 18.872983346207416,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 21.123724356957943,
+            "definitionValue": 21.123724356957943,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 23.66025403784439,
+            "definitionValue": 23.66025403784439,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 25.669872981077805,
+            "definitionValue": 25.669872981077805,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 27.26138721247417,
+            "definitionValue": 27.26138721247417,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 28.06350832689629,
+            "definitionValue": 28.06350832689629,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 29.133974596215563,
+            "definitionValue": 29.133974596215563,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 30,
+            "definitionValue": 30,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Cost of Revenue",
+        "reference": "ROI Model!E25",
+        "definition": {
+          "type": "triangular",
+          "minimum": 25,
+          "likeliest": 35,
+          "maximum": 40
+        },
+        "parameterCells": {
+          "minimum": "E24",
+          "mode": "E25",
+          "maximum": "E26"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 25,
+            "definitionValue": 25,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 26.22474487139159,
+            "definitionValue": 26.22474487139159,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 27.73861278752583,
+            "definitionValue": 27.73861278752583,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 28.872983346207416,
+            "definitionValue": 28.872983346207416,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 31.123724356957943,
+            "definitionValue": 31.123724356957943,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 33.66025403784439,
+            "definitionValue": 33.66025403784439,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 35.66987298107781,
+            "definitionValue": 35.66987298107781,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 37.26138721247417,
+            "definitionValue": 37.26138721247417,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 38.06350832689629,
+            "definitionValue": 38.06350832689629,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 39.13397459621556,
+            "definitionValue": 39.13397459621556,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 40,
+            "definitionValue": 40,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Cost of Revenue",
+        "reference": "ROI Model!F25",
+        "definition": {
+          "type": "triangular",
+          "minimum": 35,
+          "likeliest": 45,
+          "maximum": 50
+        },
+        "parameterCells": {
+          "minimum": "F24",
+          "mode": "F25",
+          "maximum": "F26"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 35,
+            "definitionValue": 35,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 36.224744871391586,
+            "definitionValue": 36.224744871391586,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 37.73861278752583,
+            "definitionValue": 37.73861278752583,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 38.87298334620742,
+            "definitionValue": 38.87298334620742,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 41.12372435695794,
+            "definitionValue": 41.12372435695794,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 43.66025403784439,
+            "definitionValue": 43.66025403784439,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 45.66987298107781,
+            "definitionValue": 45.66987298107781,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 47.26138721247417,
+            "definitionValue": 47.26138721247417,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 48.06350832689629,
+            "definitionValue": 48.06350832689629,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 49.13397459621556,
+            "definitionValue": 49.13397459621556,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 50,
+            "definitionValue": 50,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Cost of Revenue",
+        "reference": "ROI Model!G25",
+        "definition": {
+          "type": "triangular",
+          "minimum": 45,
+          "likeliest": 55,
+          "maximum": 60
+        },
+        "parameterCells": {
+          "minimum": "G24",
+          "mode": "G25",
+          "maximum": "G26"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 45,
+            "definitionValue": 45,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 46.224744871391586,
+            "definitionValue": 46.224744871391586,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 47.73861278752583,
+            "definitionValue": 47.73861278752583,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 48.87298334620742,
+            "definitionValue": 48.87298334620742,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 51.12372435695794,
+            "definitionValue": 51.12372435695794,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 53.66025403784439,
+            "definitionValue": 53.66025403784439,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 55.66987298107781,
+            "definitionValue": 55.66987298107781,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 57.26138721247417,
+            "definitionValue": 57.26138721247417,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 58.06350832689629,
+            "definitionValue": 58.06350832689629,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 59.13397459621556,
+            "definitionValue": 59.13397459621556,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 60,
+            "definitionValue": 60,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Cost of Revenue",
+        "reference": "ROI Model!H25",
+        "definition": {
+          "type": "triangular",
+          "minimum": 55,
+          "likeliest": 65,
+          "maximum": 70
+        },
+        "parameterCells": {
+          "minimum": "H24",
+          "mode": "H25",
+          "maximum": "H26"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 55,
+            "definitionValue": 55,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 56.224744871391586,
+            "definitionValue": 56.224744871391586,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 57.73861278752583,
+            "definitionValue": 57.73861278752583,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 58.87298334620742,
+            "definitionValue": 58.87298334620742,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 61.12372435695794,
+            "definitionValue": 61.12372435695794,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 63.66025403784439,
+            "definitionValue": 63.66025403784439,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 65.6698729810778,
+            "definitionValue": 65.6698729810778,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 67.26138721247418,
+            "definitionValue": 67.26138721247418,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 68.0635083268963,
+            "definitionValue": 68.0635083268963,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 69.13397459621557,
+            "definitionValue": 69.13397459621557,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 70,
+            "definitionValue": 70,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Operating Expenses",
+        "reference": "ROI Model!D30",
+        "definition": {
+          "type": "triangular",
+          "minimum": 5,
+          "likeliest": 7,
+          "maximum": 9
+        },
+        "parameterCells": {
+          "minimum": "D29",
+          "mode": "D30",
+          "maximum": "D31"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 5,
+            "definitionValue": 5,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 5.282842712474619,
+            "definitionValue": 5.282842712474619,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 5.632455532033676,
+            "definitionValue": 5.632455532033676,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 5.894427190999916,
+            "definitionValue": 5.894427190999916,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 6.414213562373095,
+            "definitionValue": 6.414213562373095,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 7,
+            "definitionValue": 7,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 7.585786437626905,
+            "definitionValue": 7.585786437626905,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 8.105572809000083,
+            "definitionValue": 8.105572809000083,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 8.367544467966324,
+            "definitionValue": 8.367544467966324,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 8.717157287525382,
+            "definitionValue": 8.717157287525382,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 9,
+            "definitionValue": 9,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Operating Expenses",
+        "reference": "ROI Model!E30",
+        "definition": {
+          "type": "triangular",
+          "minimum": 6,
+          "likeliest": 8,
+          "maximum": 10
+        },
+        "parameterCells": {
+          "minimum": "E29",
+          "mode": "E30",
+          "maximum": "E31"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 6,
+            "definitionValue": 6,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 6.282842712474619,
+            "definitionValue": 6.282842712474619,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 6.632455532033676,
+            "definitionValue": 6.632455532033676,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 6.894427190999916,
+            "definitionValue": 6.894427190999916,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 7.414213562373095,
+            "definitionValue": 7.414213562373095,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 8,
+            "definitionValue": 8,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 8.585786437626904,
+            "definitionValue": 8.585786437626904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 9.105572809000083,
+            "definitionValue": 9.105572809000083,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 9.367544467966324,
+            "definitionValue": 9.367544467966324,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 9.717157287525382,
+            "definitionValue": 9.717157287525382,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 10,
+            "definitionValue": 10,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Operating Expenses",
+        "reference": "ROI Model!F30",
+        "definition": {
+          "type": "triangular",
+          "minimum": 7,
+          "likeliest": 9,
+          "maximum": 11
+        },
+        "parameterCells": {
+          "minimum": "F29",
+          "mode": "F30",
+          "maximum": "F31"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 7,
+            "definitionValue": 7,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 7.282842712474619,
+            "definitionValue": 7.282842712474619,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 7.632455532033676,
+            "definitionValue": 7.632455532033676,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 7.894427190999916,
+            "definitionValue": 7.894427190999916,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 8.414213562373096,
+            "definitionValue": 8.414213562373096,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 9,
+            "definitionValue": 9,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 9.585786437626904,
+            "definitionValue": 9.585786437626904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 10.105572809000083,
+            "definitionValue": 10.105572809000083,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 10.367544467966324,
+            "definitionValue": 10.367544467966324,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 10.717157287525382,
+            "definitionValue": 10.717157287525382,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 11,
+            "definitionValue": 11,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Operating Expenses",
+        "reference": "ROI Model!G30",
+        "definition": {
+          "type": "triangular",
+          "minimum": 8,
+          "likeliest": 10,
+          "maximum": 12
+        },
+        "parameterCells": {
+          "minimum": "G29",
+          "mode": "G30",
+          "maximum": "G31"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 8,
+            "definitionValue": 8,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 8.282842712474618,
+            "definitionValue": 8.282842712474618,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 8.632455532033676,
+            "definitionValue": 8.632455532033676,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 8.894427190999917,
+            "definitionValue": 8.894427190999917,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 9.414213562373096,
+            "definitionValue": 9.414213562373096,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 10,
+            "definitionValue": 10,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 10.585786437626904,
+            "definitionValue": 10.585786437626904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 11.105572809000083,
+            "definitionValue": 11.105572809000083,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 11.367544467966324,
+            "definitionValue": 11.367544467966324,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 11.717157287525382,
+            "definitionValue": 11.717157287525382,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 12,
+            "definitionValue": 12,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Operating Expenses",
+        "reference": "ROI Model!H30",
+        "definition": {
+          "type": "triangular",
+          "minimum": 9,
+          "likeliest": 11,
+          "maximum": 13
+        },
+        "parameterCells": {
+          "minimum": "H29",
+          "mode": "H30",
+          "maximum": "H31"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 9,
+            "definitionValue": 9,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 9.282842712474618,
+            "definitionValue": 9.282842712474618,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 9.632455532033676,
+            "definitionValue": 9.632455532033676,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 9.894427190999917,
+            "definitionValue": 9.894427190999917,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 10.414213562373096,
+            "definitionValue": 10.414213562373096,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 11,
+            "definitionValue": 11,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 11.585786437626904,
+            "definitionValue": 11.585786437626904,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 12.105572809000083,
+            "definitionValue": 12.105572809000083,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 12.367544467966324,
+            "definitionValue": 12.367544467966324,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 12.717157287525382,
+            "definitionValue": 12.717157287525382,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 13,
+            "definitionValue": 13,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Depreciation Expense",
+        "reference": "ROI Model!D34",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "D33",
+          "mode": "D34",
+          "maximum": "D35"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Depreciation Expense",
+        "reference": "ROI Model!E34",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "E33",
+          "mode": "E34",
+          "maximum": "E35"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Depreciation Expense",
+        "reference": "ROI Model!F34",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "F33",
+          "mode": "F34",
+          "maximum": "F35"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Depreciation Expense",
+        "reference": "ROI Model!G34",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "G33",
+          "mode": "G34",
+          "maximum": "G35"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Depreciation Expense",
+        "reference": "ROI Model!H34",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "H33",
+          "mode": "H34",
+          "maximum": "H35"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Interest Expense",
+        "reference": "ROI Model!D38",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "D37",
+          "mode": "D38",
+          "maximum": "D39"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Interest Expense",
+        "reference": "ROI Model!E38",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "E37",
+          "mode": "E38",
+          "maximum": "E39"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Interest Expense",
+        "reference": "ROI Model!F38",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "F37",
+          "mode": "F38",
+          "maximum": "F39"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Interest Expense",
+        "reference": "ROI Model!G38",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "G37",
+          "mode": "G38",
+          "maximum": "G39"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      },
+      {
+        "group": "Interest Expense",
+        "reference": "ROI Model!H38",
+        "definition": {
+          "type": "triangular",
+          "minimum": 1,
+          "likeliest": 2,
+          "maximum": 3
+        },
+        "parameterCells": {
+          "minimum": "H37",
+          "mode": "H38",
+          "maximum": "H39"
+        },
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": 1,
+            "definitionValue": 1,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": 1.1414213562373094,
+            "definitionValue": 1.1414213562373094,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 1.316227766016838,
+            "definitionValue": 1.316227766016838,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 1.4472135954999579,
+            "definitionValue": 1.4472135954999579,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 1.7071067811865475,
+            "definitionValue": 1.7071067811865475,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 2,
+            "definitionValue": 2,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 2.2928932188134525,
+            "definitionValue": 2.2928932188134525,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 2.552786404500042,
+            "definitionValue": 2.552786404500042,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 2.683772233983162,
+            "definitionValue": 2.683772233983162,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 2.8585786437626903,
+            "definitionValue": 2.8585786437626903,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 3,
+            "definitionValue": 3,
+            "difference": 0,
+            "tolerance": 1e-9,
+            "matched": true
+          }
+        ],
+        "allPercentilesMatched": true,
+        "publicTrialData": {
+          "requestedCount": 1,
+          "status": "unavailable",
+          "valueCount": 0,
+          "errorCount": 1
+        }
+      }
+    ],
+    "conclusion": "25 个可见假设的三角分布参数与公开 GetAssumPercent 值逐点一致；该证据只确认单变量边际分布，不确认逐试验序列、相关结构或 RNG。"
+  },
+  "publicCorrelationContract": {
+    "evidence": "artifacts/crystal-ball-public-correlation-roi.json",
+    "status": "unresolved-public-api-returned-status-values",
+    "pairCount": 325,
+    "repeatMatchedPairCount": 325,
+    "finiteRangePairCount": 0,
+    "validDiagonalPairCount": 0,
+    "matrixProbeCount": 625,
+    "enumerationCount": 2,
+    "interpretation": "公共 GetCorrelationByRef/GetCorrelation 对所有引用和索引只返回重复的状态值 2，EnumCorrelation 返回 0 且未填充输出参数；这些值超出相关系数范围，不得解释为相关矩阵。",
+    "conclusion": "公共 GetCorrelationByRef/GetCorrelation 只返回非系数状态值 2，EnumCorrelation 返回 0 且未填充输出；不得解释为零相关、变量独立或相关矩阵。"
+  },
+  "evidenceCoverage": {
+    "oracleObjectReferenceCount": 31,
+    "semanticMappingCount": 31,
+    "uniqueMappedTargetCount": 31,
+    "mappedTargetCoverage": 1,
+    "confidence": {
+      "high": 0,
+      "medium": 31,
+      "unknown": 0
+    },
+    "byKind": {
+      "unknown": 25,
+      "forecast": 6
+    },
+    "candidateInputObjectTargetCount": 25,
+    "candidateInputTargetCoverageOfVisibleParameterRange": 0.3333333333333333,
+    "visibleParameterRangeCellCount": 75,
+    "candidateGroupsWithLikelyRowObjectEvidence": 5,
+    "candidateGroupCount": 5,
+    "unresolvedDistributionGroupCount": 0
+  },
+  "blockers": [
+    {
+      "id": "ROI-INPUT-001",
+      "category": "INPUT",
+      "evidence": "The 25 visible triangular definitions reproduce all 275 audited public GetAssumPercent values, but GetAssumData returned no trial values; the per-trial input stream remains unavailable."
+    },
+    {
+      "id": "ROI-ALG-001",
+      "category": "ALG/STAT",
+      "evidence": "The public correlation probe returned raw status 2 for all 325 repeated pairs and 625 matrix calls, while EnumCorrelation returned 0 with null outputs; these are not coefficients. The recognizer also reports 100 CBCR references whose private semantics were not read or inferred."
+    },
+    {
+      "id": "ROI-ALG-002",
+      "category": "ALG/STAT",
+      "evidence": "The reference fixes Monte Carlo, seed 999, and same-random-number repeatability, but does not provide a supported Oracle RNG, draw-order, or distribution transform contract."
+    },
+    {
+      "id": "ROI-LINEAGE-001",
+      "category": "LINEAGE",
+      "evidence": "No product run was executed or assigned a runId; a product statistics/parity claim would be unsupported until the missing input and correlation contracts are confirmed."
+    }
+  ],
+  "nextVerification": {
+    "requiredEvidence": "Obtain an official, supported Oracle export of the 25 assumption trial streams and correlation semantics, or an official RNG/draw-order contract. The univariate triangular definitions are confirmed, but this does not disclose the joint or per-trial sampling contract. Keep CB_DATA_ and CBCR private payloads uninterpreted.",
+    "reproduce": "pnpm exec tsx scripts/build-roi-input-contract-evidence.ts",
+    "sourceWorkbookHashCheck": "Get-FileHash -Algorithm SHA256 \"C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx\"",
+    "referenceEvidence": "artifacts/crystal-ball-reference-roi-irr.json",
+    "publicDistributionEvidence": "artifacts/crystal-ball-public-assumption-query-roi.json",
+    "publicCorrelationEvidence": "artifacts/crystal-ball-public-correlation-roi.json"
+  }
+}

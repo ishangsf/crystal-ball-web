@@ -1,0 +1,39 @@
+services:
+  cbw-api:
+    build:
+      context: ..
+      dockerfile: deploy/Containerfile
+    image: ${CBW_API_IMAGE:-cbw-risk-platform:local}
+    restart: unless-stopped
+    environment:
+      CBW_API_HOST: 0.0.0.0
+      CBW_API_PORT: 8787
+      CBW_AUTH_MODE: jwt
+      CBW_AUTH_ISSUER: ${CBW_AUTH_ISSUER:?CBW_AUTH_ISSUER is required}
+      CBW_AUTH_AUDIENCE: ${CBW_AUTH_AUDIENCE:?CBW_AUTH_AUDIENCE is required}
+      CBW_AUTH_JWKS_FILE: /run/secrets/cbw-jwks.json
+      CBW_REQUIRE_DURABLE_PERSISTENCE: "true"
+      CBW_DATABASE_URL: ${CBW_DATABASE_URL:?CBW_DATABASE_URL is required}
+      CBW_DATABASE_KIND: ${CBW_DATABASE_KIND:-postgresql}
+      CBW_WORKER_ENABLED: ${CBW_WORKER_ENABLED:-true}
+    volumes:
+      - ${CBW_JWKS_FILE:?CBW_JWKS_FILE is required}:/run/secrets/cbw-jwks.json:ro
+    ports:
+      - "${CBW_API_PORT:-8787}:8787"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  cbw-web:
+    image: ${CBW_WEB_IMAGE:-cbw-risk-platform-web:local}
+    build:
+      context: ..
+      dockerfile: deploy/Web.Containerfile
+    restart: unless-stopped
+    ports:
+      - "${CBW_WEB_PORT:-5173}:5173"
+    depends_on:
+      cbw-api:
+        condition: service_healthy

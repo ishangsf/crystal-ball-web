@@ -1,0 +1,3732 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-rng-contract-investigation",
+  "generatedAt": "2026-08-14T07:29:08.436Z",
+  "status": "blocked",
+  "scope": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx",
+    "referencePath": "artifacts/crystal-ball-reference-cell-phone.json",
+    "productComparisonPath": "artifacts/product-cell-phone-comparison.json",
+    "readOnly": true,
+    "macrosExecuted": false,
+    "workbookWritten": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false
+  },
+  "reference": {
+    "evidenceId": "EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx",
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "liveWorkbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "crystalBallVersion": "11.1.4323.0",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "trialCount": 1000,
+    "statistics": {
+      "trials": 1000,
+      "mean": 0.503007122935046,
+      "median": 1.635395823078067,
+      "mode": "#NUM!",
+      "standardDeviation": 4.394701308267738,
+      "variance": 19.313399588890167,
+      "skewness": -1.336606056866369,
+      "kurtosis": 5.13112102644603,
+      "coefficientOfVariation": 8.736857010343433,
+      "minimum": -23.585453297568698,
+      "maximum": 7.416171173121853,
+      "range": 31.00162447069055,
+      "meanStandardError": 0.13897265770247816,
+      "baseCase": 4.609999999999999
+    }
+  },
+  "documentedEvidence": [
+    {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\crystal_ball_users_guide\\rp_sampling_tab.htm",
+      "claims": [
+        "Use Same Sequence Of Random Numbers repeats the random number set for assumptions.",
+        "Initial Seed Value determines the first number in the assumption-cell sequence.",
+        "Sampling Method distinguishes Monte Carlo and Latin Hypercube; Sample Size applies to Latin Hypercube.",
+        "The guide does not identify the generator family, seed-to-state algorithm, assumption draw ordering, or inverse-CDF implementation."
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\crystal_ball_users_guide\\apas08s02.html",
+      "claims": [
+        "Defined assumptions use the same random-number sequence across simulation speed settings.",
+        "Probability-function assumptions can use different sequences for Extreme and Normal speed."
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\crystal_ball_users_guide\\apds03s03s06.html",
+      "claims": [
+        "The tutorial specifies Use Same Sequence, seed 999, and Monte Carlo as a reproducible run configuration."
+      ]
+    }
+  ],
+  "productBaseline": {
+    "candidate": {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "066e8fa4d72802f40734e9e7eac13a8aafbbf4e3dc98f39248abcfce85159ada",
+      "statistics": {
+        "mean": 0.4860162048082224,
+        "standardDeviation": 4.713125732319203,
+        "minimum": -24.24444273696941,
+        "maximum": 7.3733890314558295,
+        "median": 1.6315701364592492
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.558302462299821,
+          "expected": -11.435171075821941,
+          "difference": 13.993473538121762
+        },
+        "maxAbsoluteDifference": 25.605478175892692,
+        "meanAbsoluteDifference": 4.708216758962759,
+        "pearsonCorrelation": 0.03518140388924471,
+        "rankCorrelation": 0.013300945300945301
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.885780586188048e-16,
+        "standardDeviationDifference": -8.881784197001252e-16,
+        "minimumDifference": 0,
+        "maximumDifference": 0,
+        "allComparedFieldsWithinTolerance": true
+      }
+    },
+    "formulaExactTrialCount": 1000,
+    "formulaComparedTrialCount": 1000,
+    "repeatabilityExactTrialCount": 1000,
+    "repeatabilityComparedTrialCount": 1000,
+    "rootCauseAssessment": "公式重算与产品引擎重复运行一致；输出分布在双样本 KS 检验下相容，但逐试验序列仍未对齐，无法从预测输出单独识别 Crystal Ball 随机数/抽样实现。"
+  },
+  "candidateMethod": {
+    "generators": [
+      "pcg32",
+      "mt19937",
+      "xorshift32",
+      "lcg32",
+      "park-miller"
+    ],
+    "uniformModes": [
+      "open32",
+      "closed32",
+      "high53"
+    ],
+    "normalModes": [
+      "box-muller-cos",
+      "box-muller-sin",
+      "inverse-normal"
+    ],
+    "assumptionOrders": [
+      "normal-then-triangular",
+      "triangular-then-normal"
+    ],
+    "candidateCount": 90,
+    "formula": "D15 = IF(D11 <= 400, 35 + D11*D12*0.08 - 39.99, 35 + D11*D12*0.08 - (39.99 + 0.4*(D11-400)))",
+    "visibleParameters": {
+      "actualMinutes": {
+        "mean": 400,
+        "standardDeviation": 20
+      },
+      "longDistanceRate": {
+        "minimum": 0.1,
+        "likeliest": 0.3,
+        "maximum": 0.4
+      }
+    },
+    "comparisonTolerance": 1e-12,
+    "interpretation": "Candidates are common public algorithms implemented independently for elimination only; no candidate is accepted as Oracle semantics."
+  },
+  "candidateResults": [
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "066e8fa4d72802f40734e9e7eac13a8aafbbf4e3dc98f39248abcfce85159ada",
+      "statistics": {
+        "mean": 0.4860162048082224,
+        "standardDeviation": 4.713125732319203,
+        "minimum": -24.24444273696941,
+        "maximum": 7.3733890314558295,
+        "median": 1.6315701364592492
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.558302462299821,
+          "expected": -11.435171075821941,
+          "difference": 13.993473538121762
+        },
+        "maxAbsoluteDifference": 25.605478175892692,
+        "meanAbsoluteDifference": 4.708216758962759,
+        "pearsonCorrelation": 0.03518140388924471,
+        "rankCorrelation": 0.013300945300945301
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.885780586188048e-16,
+        "standardDeviationDifference": -8.881784197001252e-16,
+        "minimumDifference": 0,
+        "maximumDifference": 0,
+        "allComparedFieldsWithinTolerance": true
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "896455b76bd5642ac7ab0dd6c0e4ac152c9668e4273cda99acbb0f434edb16a9",
+      "statistics": {
+        "mean": 0.29905321649099914,
+        "standardDeviation": 4.85809126963224,
+        "minimum": -26.164739740136383,
+        "maximum": 7.304972491306948,
+        "median": 1.6621208262497298
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.129076504461061,
+          "expected": -11.435171075821941,
+          "difference": 13.564247580283002
+        },
+        "maxAbsoluteDifference": 31.76235710935736,
+        "meanAbsoluteDifference": 4.641022173481398,
+        "pearsonCorrelation": 0.10514007545418673,
+        "rankCorrelation": 0.11403403803403804
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.18696298831722363,
+        "standardDeviationDifference": 0.14496553731303585,
+        "minimumDifference": -1.9202970031669722,
+        "maximumDifference": -0.06841654014888121,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "6e4229367fe73cc5f44b3c45f3b8bc4f526e98c07da738464b46b31eb3d421d2",
+      "statistics": {
+        "mean": 0.3872745772809031,
+        "standardDeviation": 4.532474084658216,
+        "minimum": -24.360466869123968,
+        "maximum": 7.455472845936285,
+        "median": 1.6088638021450876
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -9.395342417031927,
+          "expected": -11.435171075821941,
+          "difference": 2.0398286587900145
+        },
+        "maxAbsoluteDifference": 25.52674849286828,
+        "meanAbsoluteDifference": 4.807126044893585,
+        "pearsonCorrelation": -0.021736639611724996,
+        "rankCorrelation": -0.015367599367599367
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.09874162752731969,
+        "standardDeviationDifference": -0.18065164766098807,
+        "minimumDifference": -0.11602413215455698,
+        "maximumDifference": 0.08208381448045543,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "5fcf187b48a8c783a1412dffc770f4db6aee957604f6ec8c10398448ad078ae6",
+      "statistics": {
+        "mean": 0.382018590254528,
+        "standardDeviation": 4.683744529000389,
+        "minimum": -23.919656707084613,
+        "maximum": 7.208876209148514,
+        "median": 1.516631846443456
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -8.874803367836755,
+          "expected": -11.435171075821941,
+          "difference": 2.5603677079851863
+        },
+        "maxAbsoluteDifference": 25.264908856432157,
+        "meanAbsoluteDifference": 4.770564405347138,
+        "pearsonCorrelation": 0.01578789251952113,
+        "rankCorrelation": 0.02701189501189501
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.10399761455369477,
+        "standardDeviationDifference": -0.029381203318814997,
+        "minimumDifference": 0.3247860298847982,
+        "maximumDifference": -0.1645128223073158,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "25018e5c32a010337f8bc688c795d52df1c2fd17907975674505a508e5b1951d",
+      "statistics": {
+        "mean": 0.05019078293855084,
+        "standardDeviation": 4.797854299057791,
+        "minimum": -23.36238993716458,
+        "maximum": 7.238800283121883,
+        "median": 1.2686656401009238
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.0670308464863894,
+          "expected": -11.435171075821941,
+          "difference": 13.50220192230833
+        },
+        "maxAbsoluteDifference": 29.103606883055697,
+        "meanAbsoluteDifference": 4.749000412195848,
+        "pearsonCorrelation": 0.02543926221430112,
+        "rankCorrelation": 0.050055446055446054
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.43582542186967194,
+        "standardDeviationDifference": 0.08472856673858686,
+        "minimumDifference": 0.882052799804832,
+        "maximumDifference": -0.13458874833394674,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "b8dc69ca18f23b26f2b4a5c4835e07bb30393c0a4b855b3ebefdca355c700446",
+      "statistics": {
+        "mean": 0.6834683699942209,
+        "standardDeviation": 4.6138844393775615,
+        "minimum": -24.472107587701778,
+        "maximum": 7.538056413919449,
+        "median": 1.905221833952325
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.149932634818974,
+          "expected": -11.435171075821941,
+          "difference": 13.585103710640915
+        },
+        "maxAbsoluteDifference": 28.22414205281001,
+        "meanAbsoluteDifference": 4.7746349232464125,
+        "pearsonCorrelation": -0.02967530730628254,
+        "rankCorrelation": -0.030854694854694855
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.19745216518599812,
+        "standardDeviationDifference": -0.09924129294164263,
+        "minimumDifference": -0.22766485073236709,
+        "maximumDifference": 0.16466738246361956,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "d7005c714d1e083e673ae8a609b3e1f8e56ea07c461b4789b6dd67337734ef1e",
+      "statistics": {
+        "mean": 0.4860162036166199,
+        "standardDeviation": 4.713125734290986,
+        "minimum": -24.244442780158437,
+        "maximum": 7.373389031430371,
+        "median": 1.6315701363748971
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.5583024622880117,
+          "expected": -11.435171075821941,
+          "difference": 13.993473538109953
+        },
+        "maxAbsoluteDifference": 25.605478174968866,
+        "meanAbsoluteDifference": 4.708216759598167,
+        "pearsonCorrelation": 0.03518140391517908,
+        "rankCorrelation": 0.013300945300945301
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.1916028719305416e-9,
+        "standardDeviationDifference": 1.9717818489084493e-9,
+        "minimumDifference": -4.3189025689116534e-8,
+        "maximumDifference": -2.545874622228439e-11,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "32070ccdb0d38ce5c4987f50034269666b99a135fb4dbc57dd8014e882d846a6",
+      "statistics": {
+        "mean": 0.2990532149909728,
+        "standardDeviation": 4.858091273174247,
+        "minimum": -26.164739784593344,
+        "maximum": 7.304972491267357,
+        "median": 1.6621208257778548
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.1290765044202544,
+          "expected": -11.435171075821941,
+          "difference": 13.564247580242196
+        },
+        "maxAbsoluteDifference": 31.76235715381432,
+        "meanAbsoluteDifference": 4.6410221745315345,
+        "pearsonCorrelation": 0.1051400753409833,
+        "rankCorrelation": 0.11403403803403804
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.18696298981724996,
+        "standardDeviationDifference": 0.14496554085504254,
+        "minimumDifference": -1.920297047623933,
+        "maximumDifference": -0.06841654018847265,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "724b2d92ae44f788a2e5214b4d1f47147ce48cf08b754ab2407a5bad9b02653f",
+      "statistics": {
+        "mean": 0.3872745759909482,
+        "standardDeviation": 4.532474087053308,
+        "minimum": -24.360467101103566,
+        "maximum": 7.455472845925826,
+        "median": 1.6088638020300827
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -9.39534241899208,
+          "expected": -11.435171075821941,
+          "difference": 2.0398286568298616
+        },
+        "maxAbsoluteDifference": 25.526748724847877,
+        "meanAbsoluteDifference": 4.807126045708241,
+        "pearsonCorrelation": -0.02173663955971872,
+        "rankCorrelation": -0.015367599367599367
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.09874162881727455,
+        "standardDeviationDifference": -0.18065164526589594,
+        "minimumDifference": -0.11602436413415518,
+        "maximumDifference": 0.08208381446999624,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "07791d4925267e58c4e5db3c3457172ef403d45555d6b72b789e427d0255da67",
+      "statistics": {
+        "mean": 0.3820185888108705,
+        "standardDeviation": 4.683744532291667,
+        "minimum": -23.919656740872007,
+        "maximum": 7.208876209026499,
+        "median": 1.5166318458595995
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -8.874803369690817,
+          "expected": -11.435171075821941,
+          "difference": 2.5603677061311245
+        },
+        "maxAbsoluteDifference": 25.26490885642196,
+        "meanAbsoluteDifference": 4.770564406369241,
+        "pearsonCorrelation": 0.01578789255888879,
+        "rankCorrelation": 0.02701189501189501
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.1039976159973523,
+        "standardDeviationDifference": -0.029381200027537524,
+        "minimumDifference": 0.324785996097404,
+        "maximumDifference": -0.16451282242933019,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "5166ccddfb2b81c7c56af1b972a3313bf617528c97786f21a659510dcb6b7f34",
+      "statistics": {
+        "mean": 0.05019078642318797,
+        "standardDeviation": 4.797854290221548,
+        "minimum": -23.36238977291402,
+        "maximum": 7.238800282934399,
+        "median": 1.2686656399015632
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.0670308463612983,
+          "expected": -11.435171075821941,
+          "difference": 13.50220192218324
+        },
+        "maxAbsoluteDifference": 29.10360671880514,
+        "meanAbsoluteDifference": 4.7490004093236555,
+        "pearsonCorrelation": 0.0254392622783269,
+        "rankCorrelation": 0.050055446055446054
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.4358254183850348,
+        "standardDeviationDifference": 0.08472855790234401,
+        "minimumDifference": 0.88205296405539,
+        "maximumDifference": -0.13458874852143055,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "00540d7b41853569ae3922730943b97d486fb7f1205e76c5ddda9b840a7577a3",
+      "statistics": {
+        "mean": 0.6834683726606208,
+        "standardDeviation": 4.613884432505439,
+        "minimum": -24.472107356682073,
+        "maximum": 7.538056416071107,
+        "median": 1.9052218336122557
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.1499326346890655,
+          "expected": -11.435171075821941,
+          "difference": 13.585103710511007
+        },
+        "maxAbsoluteDifference": 28.22414198790772,
+        "meanAbsoluteDifference": 4.774634921169034,
+        "pearsonCorrelation": -0.029675307261317674,
+        "rankCorrelation": -0.030854694854694855
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.197452167852398,
+        "standardDeviationDifference": -0.09924129981376506,
+        "minimumDifference": -0.22766461971266239,
+        "maximumDifference": 0.16466738461527797,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "4fd178d1e87233894089210d199fed019b8b35333faf745f0be6e49806d9b5e7",
+      "statistics": {
+        "mean": -23.828919359154575,
+        "standardDeviation": 2.4505698690441022,
+        "minimum": -37.03425264267878,
+        "maximum": -20.61867694882843,
+        "median": -23.15037069772147
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -24.667931829289955,
+          "expected": -11.435171075821941,
+          "difference": -13.232760753468014
+        },
+        "maxAbsoluteDifference": 39.6090128318234,
+        "meanAbsoluteDifference": 24.333062755411184,
+        "pearsonCorrelation": -0.10364865238860531,
+        "rankCorrelation": -0.09180437580437581
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.3149355639628,
+        "standardDeviationDifference": -2.262555863275102,
+        "minimumDifference": -12.789809905709369,
+        "maximumDifference": -27.99206598028426,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "0f9b3ff6369ef83fbae066f75dc6376565ddc971e2fa82cb3712490d81ab1be9",
+      "statistics": {
+        "mean": -23.789767822780416,
+        "standardDeviation": 2.47226625692267,
+        "minimum": -38.45494207090149,
+        "maximum": -20.695365535564548,
+        "median": -23.08862019156733
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -24.611282562713804,
+          "expected": -11.435171075821941,
+          "difference": -13.176111486891863
+        },
+        "maxAbsoluteDifference": 40.39701765122509,
+        "meanAbsoluteDifference": 24.297287951477443,
+        "pearsonCorrelation": -0.00543612200855857,
+        "rankCorrelation": -0.02270961470961471
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.27578402758864,
+        "standardDeviationDifference": -2.240859475396534,
+        "minimumDifference": -14.210499333932077,
+        "maximumDifference": -28.068754567020378,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "a51a483a353d97d29a8f11756df52b3b42aafdfb25073e32c41ddce9e0a17437",
+      "statistics": {
+        "mean": -3.1928195971830515,
+        "standardDeviation": 1.3801689661559324,
+        "minimum": -7.356842313664508,
+        "maximum": -0.4456086714169416,
+        "median": -3.1862355477514974
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -2.2556011996789778,
+          "expected": -11.435171075821941,
+          "difference": 9.179569876142963
+        },
+        "maxAbsoluteDifference": 18.362053287026775,
+        "meanAbsoluteDifference": 5.201419111066555,
+        "pearsonCorrelation": -0.032373574149227896,
+        "rankCorrelation": -0.027036675036675038
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.678835801991274,
+        "standardDeviationDifference": -3.3329567661632717,
+        "minimumDifference": 16.887600423304903,
+        "maximumDifference": -7.818997702872771,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "835d0efd5ae6251fe92d92c18af5fdc8e7d4a18aeccb2846ff5a9579a1f6d6bf",
+      "statistics": {
+        "mean": -3.1558761395464185,
+        "standardDeviation": 1.3758058671126723,
+        "minimum": -6.891976858744194,
+        "maximum": -0.5271839728096737,
+        "median": -3.149567383495061
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -3.61688115837061,
+          "expected": -11.435171075821941,
+          "difference": 7.818289917451331
+        },
+        "maxAbsoluteDifference": 21.193067903628496,
+        "meanAbsoluteDifference": 5.119019183600137,
+        "pearsonCorrelation": 0.030441402465106966,
+        "rankCorrelation": 0.038815574815574815
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.641892344354641,
+        "standardDeviationDifference": -3.337319865206532,
+        "minimumDifference": 17.352465878225217,
+        "maximumDifference": -7.900573004265503,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "adf48df65e300410bcc61c109a1b2013bbfef50e3a7cefdb5b655631856d453c",
+      "statistics": {
+        "mean": -1.3285791999361538,
+        "standardDeviation": 0.30293597741460215,
+        "minimum": -2.171060777699523,
+        "maximum": -0.8356230116420704,
+        "median": -1.2832937083265108
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.4808469779525026,
+          "expected": -11.435171075821941,
+          "difference": 9.954324097869439
+        },
+        "maxAbsoluteDifference": 22.51078258011276,
+        "meanAbsoluteDifference": 4.027781982336876,
+        "pearsonCorrelation": -0.0022585956482333563,
+        "rankCorrelation": 0.008011340011340011
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8145954047443766,
+        "standardDeviationDifference": -4.410189754904602,
+        "minimumDifference": 22.073381959269888,
+        "maximumDifference": -8.2090120430979,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "pcg32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "3fcb54a749b5cc54fff888430c716715bb4aa4c5599ad38b28b3bd60e4e7800e",
+      "statistics": {
+        "mean": -1.3117046467050515,
+        "standardDeviation": 0.2974948764911332,
+        "minimum": -2.1678660764448097,
+        "maximum": -0.8335764007541542,
+        "median": -1.2600255582720834
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.5117635814506372,
+          "expected": -11.435171075821941,
+          "difference": 9.923407494371304
+        },
+        "maxAbsoluteDifference": 22.46589568533164,
+        "meanAbsoluteDifference": 4.024109586736005,
+        "pearsonCorrelation": -0.03443064869977289,
+        "rankCorrelation": -0.01541892341892342
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.7977208515132743,
+        "standardDeviationDifference": -4.415630855828071,
+        "minimumDifference": 22.0765766605246,
+        "maximumDifference": -8.206965432209984,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "721be315e3183468967b7e1d01c1245faec34f1089d9029a62078a1418cb271e",
+      "statistics": {
+        "mean": 0.2821343593365807,
+        "standardDeviation": 4.920262498083675,
+        "minimum": -24.11069934735376,
+        "maximum": 7.6014851960059175,
+        "median": 1.6310546987753654
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 0.9900579637494218,
+          "expected": -11.435171075821941,
+          "difference": 12.425229039571363
+        },
+        "maxAbsoluteDifference": 26.232769054258988,
+        "meanAbsoluteDifference": 4.86682342449584,
+        "pearsonCorrelation": 0.010150883152148973,
+        "rankCorrelation": 0.01921961521961522
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.20388184547164206,
+        "standardDeviationDifference": 0.2071367657644707,
+        "minimumDifference": 0.13374338961565257,
+        "maximumDifference": 0.22809616455008808,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "043d7b3a89a4d674276253cdcda5ec960299f70f10653b4ac5eeaceac35f971f",
+      "statistics": {
+        "mean": -0.1315137112605593,
+        "standardDeviation": 5.2267771956196,
+        "minimum": -28.41688252256261,
+        "maximum": 7.2152313088822595,
+        "median": 1.4185082952641075
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.362058497709043,
+          "expected": -11.435171075821941,
+          "difference": 15.797229573530984
+        },
+        "maxAbsoluteDifference": 30.65346875985429,
+        "meanAbsoluteDifference": 5.139945403456819,
+        "pearsonCorrelation": -0.009528516168905833,
+        "rankCorrelation": -0.020044316044316043
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.617529916068782,
+        "standardDeviationDifference": 0.5136514633003957,
+        "minimumDifference": -4.172439785593198,
+        "maximumDifference": -0.15815772257356997,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "30b26776875577bdf2a20d840f39d3adf2dfa4deccaa3fd807e7f004be0aa603",
+      "statistics": {
+        "mean": 0.4078727681542076,
+        "standardDeviation": 4.945713862582862,
+        "minimum": -23.768313452395525,
+        "maximum": 7.331135320115955,
+        "median": 1.718146597239791
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.1591727285781488,
+          "expected": -11.435171075821941,
+          "difference": 11.275998347243792
+        },
+        "maxAbsoluteDifference": 25.615045027857832,
+        "meanAbsoluteDifference": 4.932027875444578,
+        "pearsonCorrelation": -0.011825307747654076,
+        "rankCorrelation": -0.004745572745572746
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.07814343665401519,
+        "standardDeviationDifference": 0.23258813026365743,
+        "minimumDifference": 0.4761292845738865,
+        "maximumDifference": -0.042253711339874656,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "f9a6b523837c125ff494440afc3cf1060b30630496aa205645c51ef3961f0bf1",
+      "statistics": {
+        "mean": 0.5098933223948316,
+        "standardDeviation": 4.582443483235826,
+        "minimum": -24.4720738140067,
+        "maximum": 7.607712911260549,
+        "median": 1.691949240676184
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 5.179600722891713,
+          "expected": -11.435171075821941,
+          "difference": 16.614771798713655
+        },
+        "maxAbsoluteDifference": 21.934704119044007,
+        "meanAbsoluteDifference": 4.79724469723903,
+        "pearsonCorrelation": 0.01567195769753534,
+        "rankCorrelation": -0.018641346641346642
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.023877117586608876,
+        "standardDeviationDifference": -0.1306822490833781,
+        "minimumDifference": -0.22763107703728735,
+        "maximumDifference": 0.23432387980471958,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "8467e59336941fe3b5ebcb0942343f196f3fec4ba90c254e2fffb19d45e8ca6a",
+      "statistics": {
+        "mean": 0.37202958832535254,
+        "standardDeviation": 4.909913301189145,
+        "minimum": -27.04429705866645,
+        "maximum": 7.526712721050529,
+        "median": 1.6490396539138068
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -5.308990596352217,
+          "expected": -11.435171075821941,
+          "difference": 6.126180479469724
+        },
+        "maxAbsoluteDifference": 33.760989878011,
+        "meanAbsoluteDifference": 4.868121803212488,
+        "pearsonCorrelation": 0.014203196013379101,
+        "rankCorrelation": 0.03782856182856183
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.11398661648287023,
+        "standardDeviationDifference": 0.19678756886994098,
+        "minimumDifference": -2.7998543216970404,
+        "maximumDifference": 0.15332368959469989,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "7a97679a796c74fd04b51af15a161118c32b24efd308fc3d400480e0fe59a3e9",
+      "statistics": {
+        "mean": 0.12631524838716385,
+        "standardDeviation": 4.847681080496207,
+        "minimum": -22.52729477289237,
+        "maximum": 7.551092868463435,
+        "median": 1.3350347782606171
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.818841132547632,
+          "expected": -11.435171075821941,
+          "difference": 16.254012208369574
+        },
+        "maxAbsoluteDifference": 24.440083656033345,
+        "meanAbsoluteDifference": 5.0762684052343,
+        "pearsonCorrelation": -0.03830229289132284,
+        "rankCorrelation": -0.01878891078891079
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3597009564210589,
+        "standardDeviationDifference": 0.13455534817700254,
+        "minimumDifference": 1.7171479640770428,
+        "maximumDifference": 0.17770383700760561,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "5ada9423c706c0403c0790990527959380213bb8f5e1813190fdc8228908e1d9",
+      "statistics": {
+        "mean": 0.28213435741730225,
+        "standardDeviation": 4.920262503207229,
+        "minimum": -24.110700142860964,
+        "maximum": 7.601485195983429,
+        "median": 1.6310546987188452
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 0.9900579627851513,
+          "expected": -11.435171075821941,
+          "difference": 12.425229038607092
+        },
+        "maxAbsoluteDifference": 26.232769849766193,
+        "meanAbsoluteDifference": 4.866823425738922,
+        "pearsonCorrelation": 0.010150883126437145,
+        "rankCorrelation": 0.01921961521961522
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.20388184739092052,
+        "standardDeviationDifference": 0.20713677088802473,
+        "minimumDifference": 0.13374259410844758,
+        "maximumDifference": 0.2280961645275994,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "874eeb257560b3d5e73faedcf36e75badff4fbea8dd23a836284360ce7f014ff",
+      "statistics": {
+        "mean": -0.1315137127509465,
+        "standardDeviation": 5.226777198571201,
+        "minimum": -28.416882697457154,
+        "maximum": 7.215231308820584,
+        "median": 1.4185082937402562
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.36205849750705,
+          "expected": -11.435171075821941,
+          "difference": 15.797229573328991
+        },
+        "maxAbsoluteDifference": 30.653468934748837,
+        "meanAbsoluteDifference": 5.139945404367047,
+        "pearsonCorrelation": -0.009528516169941688,
+        "rankCorrelation": -0.020044316044316043
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.6175299175591693,
+        "standardDeviationDifference": 0.5136514662519964,
+        "minimumDifference": -4.172439960487743,
+        "maximumDifference": -0.15815772263524508,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "3af0140d0145b5bb6eb2ff2b085000c3deb9940442d3b01926f048b8e226bfe2",
+      "statistics": {
+        "mean": 0.40787276647191506,
+        "standardDeviation": 4.9457138658970505,
+        "minimum": -23.7683134885041,
+        "maximum": 7.331135319947812,
+        "median": 1.7181465969389542
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.1591727299228296,
+          "expected": -11.435171075821941,
+          "difference": 11.275998345899112
+        },
+        "maxAbsoluteDifference": 25.615045027811476,
+        "meanAbsoluteDifference": 4.9320278765571794,
+        "pearsonCorrelation": -0.011825307749434973,
+        "rankCorrelation": -0.004745572745572746
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.07814343833630771,
+        "standardDeviationDifference": 0.23258813357784636,
+        "minimumDifference": 0.47612924846531257,
+        "maximumDifference": -0.04225371150801749,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "13481ee2f22542f5c6ed644bb395560401175aacb7b90956b7856de918d3523b",
+      "statistics": {
+        "mean": 0.5098933213223783,
+        "standardDeviation": 4.582443484891003,
+        "minimum": -24.47207389413495,
+        "maximum": 7.6077129112141435,
+        "median": 1.6919492406590422
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 5.179600722856428,
+          "expected": -11.435171075821941,
+          "difference": 16.61477179867837
+        },
+        "maxAbsoluteDifference": 21.934704118979433,
+        "meanAbsoluteDifference": 4.79724469784902,
+        "pearsonCorrelation": 0.015671957753091968,
+        "rankCorrelation": -0.018641346641346642
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.023877116514155527,
+        "standardDeviationDifference": -0.13068224742820078,
+        "minimumDifference": -0.22763115716553983,
+        "maximumDifference": 0.23432387975831404,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "17bdb1271755a25bcc5dbc94bfc81c205c8d2b34a962dca27ba32be19283b407",
+      "statistics": {
+        "mean": 0.37202959285565307,
+        "standardDeviation": 4.9099132861536265,
+        "minimum": -27.044295753963823,
+        "maximum": 7.526712720857994,
+        "median": 1.6490396534672058
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -5.3089905931219405,
+          "expected": -11.435171075821941,
+          "difference": 6.126180482700001
+        },
+        "maxAbsoluteDifference": 33.760988573308374,
+        "meanAbsoluteDifference": 4.868121799354176,
+        "pearsonCorrelation": 0.014203196448167775,
+        "rankCorrelation": 0.03782856182856183
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.1139866119525697,
+        "standardDeviationDifference": 0.19678755383442237,
+        "minimumDifference": -2.799853016994412,
+        "maximumDifference": 0.15332368940216412,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "4026d9c7f2896edd11adcc28ac677f40597f2269fa5609f24aec8daa03d57844",
+      "statistics": {
+        "mean": 0.12631525199562027,
+        "standardDeviation": 4.847681071221634,
+        "minimum": -22.52729411347096,
+        "maximum": 7.551092868277117,
+        "median": 1.3350347778748777
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.818841132290558,
+          "expected": -11.435171075821941,
+          "difference": 16.2540122081125
+        },
+        "maxAbsoluteDifference": 24.440083655927744,
+        "meanAbsoluteDifference": 5.076268402220393,
+        "pearsonCorrelation": -0.03830229295610391,
+        "rankCorrelation": -0.01878891078891079
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3597009528126025,
+        "standardDeviationDifference": 0.13455533890242943,
+        "minimumDifference": 1.7171486234984528,
+        "maximumDifference": 0.1777038368212871,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "7651a34e08a3b6e44af6c0db5357ef62f865b9c09dfc96c3530add6083f33cde",
+      "statistics": {
+        "mean": -23.992870392562406,
+        "standardDeviation": 2.495927712585514,
+        "minimum": -39.14002089149713,
+        "maximum": -20.509828668432355,
+        "median": -23.301431312379837
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -22.41584055702922,
+          "expected": -11.435171075821941,
+          "difference": -10.98066948120728
+        },
+        "maxAbsoluteDifference": 40.64469709218442,
+        "meanAbsoluteDifference": 24.49587751549739,
+        "pearsonCorrelation": -0.00266925772329513,
+        "rankCorrelation": 0.0009792969792969794
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.47888659737063,
+        "standardDeviationDifference": -2.21719801973369,
+        "minimumDifference": -14.895578154527719,
+        "maximumDifference": -27.883217699888185,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "3e4e58a0d4a227e1354ddd4e5c9bf750a383e2b0a234f42dbbebc9ad238ba607",
+      "statistics": {
+        "mean": -23.914209187006854,
+        "standardDeviation": 2.442680896729891,
+        "minimum": -37.37520007785689,
+        "maximum": -20.513775209075874,
+        "median": -23.154899989817448
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -22.82880289528297,
+          "expected": -11.435171075821941,
+          "difference": -11.393631819461028
+        },
+        "maxAbsoluteDifference": 41.517570223101494,
+        "meanAbsoluteDifference": 24.417743446967567,
+        "pearsonCorrelation": 0.024439104336752213,
+        "rankCorrelation": -0.010087234087234087
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.400225391815077,
+        "standardDeviationDifference": -2.270444835589313,
+        "minimumDifference": -13.130757340887477,
+        "maximumDifference": -27.887164240531703,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "5189c9e4022eef353b3642668f88113e2548a5e95da53b108c0954955757bca2",
+      "statistics": {
+        "mean": -3.1452948986791345,
+        "standardDeviation": 1.3862484427184505,
+        "minimum": -7.787823262056527,
+        "maximum": -0.5449175540850391,
+        "median": -3.1362842013756094
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -3.5055646380657635,
+          "expected": -11.435171075821941,
+          "difference": 7.929606437756178
+        },
+        "maxAbsoluteDifference": 20.193437842168102,
+        "meanAbsoluteDifference": 5.116429346203447,
+        "pearsonCorrelation": 0.013497577387487561,
+        "rankCorrelation": 0.02744009144009144
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.631311103487357,
+        "standardDeviationDifference": -3.3268772896007537,
+        "minimumDifference": 16.456619474912884,
+        "maximumDifference": -7.9183065855408685,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "c3fbf37646dd9f9475bbedf00b43f40099251a58f15730a4d40b99c79b94cbf5",
+      "statistics": {
+        "mean": -3.138730929039171,
+        "standardDeviation": 1.361860917487838,
+        "minimum": -6.948761523795632,
+        "maximum": -0.4680709793050397,
+        "median": -3.0832805003218624
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.069180071680364,
+          "expected": -11.435171075821941,
+          "difference": 10.365991004141577
+        },
+        "maxAbsoluteDifference": 19.391587776652315,
+        "meanAbsoluteDifference": 5.111845423602283,
+        "pearsonCorrelation": -0.009703623707930806,
+        "rankCorrelation": -0.03154791154791155
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.6247471338473938,
+        "standardDeviationDifference": -3.3512648148313664,
+        "minimumDifference": 17.29568121317378,
+        "maximumDifference": -7.841460010760869,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "8e1548fb290a5fb99b897979a404fdde9fdfd43b33211f20ba549f9363fc600b",
+      "statistics": {
+        "mean": -1.3426125850366437,
+        "standardDeviation": 0.29983492195300876,
+        "minimum": -2.1523055109003053,
+        "maximum": -0.833735517740287,
+        "median": -1.2873093610626078
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.1954337825144066,
+          "expected": -11.435171075821941,
+          "difference": 10.239737293307535
+        },
+        "maxAbsoluteDifference": 22.391121571222214,
+        "meanAbsoluteDifference": 4.037920755057459,
+        "pearsonCorrelation": 0.03221858420160873,
+        "rankCorrelation": 0.03426404226404226
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8286287898448665,
+        "standardDeviationDifference": -4.413290810366195,
+        "minimumDifference": 22.092137226069106,
+        "maximumDifference": -8.207124549196116,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "mt19937",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "94778e5dadd28f08468db1ce9561b9730eac61e96413c1733ebe5ed2db557d8a",
+      "statistics": {
+        "mean": -1.3377788091342866,
+        "standardDeviation": 0.29539225697106203,
+        "minimum": -2.1354833941004046,
+        "maximum": -0.839148281451763,
+        "median": -1.281345903561025
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.02160992882024,
+          "expected": -11.435171075821941,
+          "difference": 10.413561147001701
+        },
+        "maxAbsoluteDifference": 22.608155154826626,
+        "meanAbsoluteDifference": 4.03159869826822,
+        "pearsonCorrelation": -0.006566016315730882,
+        "rankCorrelation": -0.005244713244713245
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8237950139425094,
+        "standardDeviationDifference": -4.417733475348142,
+        "minimumDifference": 22.108959342869007,
+        "maximumDifference": -8.212537312907592,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "3580bfbacee9bdfbc300d9cbaa6a6f6a1df0576f8acde19becca62115f95f7c0",
+      "statistics": {
+        "mean": 0.5390424951565949,
+        "standardDeviation": 4.5272286414779215,
+        "minimum": -23.191873872886248,
+        "maximum": 7.2928352601552575,
+        "median": 1.762233862312673
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 1.8890405871396254,
+          "expected": -11.435171075821941,
+          "difference": 13.324211662961567
+        },
+        "maxAbsoluteDifference": 23.959402970767705,
+        "meanAbsoluteDifference": 4.5348536070666015,
+        "pearsonCorrelation": 0.0925549756147579,
+        "rankCorrelation": 0.061972789972789974
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.053026290348372085,
+        "standardDeviationDifference": -0.1858970908412827,
+        "minimumDifference": 1.0525688640831632,
+        "maximumDifference": -0.08055377130057195,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "97e9b4f934bd5bd48ea3ed5765e504a33db1a132e47a299eba40a9188a06e6b9",
+      "statistics": {
+        "mean": 0.38365262571564696,
+        "standardDeviation": 4.668575762063067,
+        "minimum": -20.487735000111172,
+        "maximum": 7.346404733976307,
+        "median": 1.7243719936016895
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.0035614008863262825,
+          "expected": -11.435171075821941,
+          "difference": 11.431609674935615
+        },
+        "maxAbsoluteDifference": 22.87631696997824,
+        "meanAbsoluteDifference": 4.6883414515173385,
+        "pearsonCorrelation": 0.05004515846172107,
+        "rankCorrelation": 0.02939003339003339
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.10236357909257582,
+        "standardDeviationDifference": -0.044549970256137605,
+        "minimumDifference": 3.756707736858239,
+        "maximumDifference": -0.026984297479522468,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "b095f9fb13e9a5335a20272338c6e112286fd6c9da4619cb758bf07441953566",
+      "statistics": {
+        "mean": 0.12146375611836967,
+        "standardDeviation": 4.968221359604091,
+        "minimum": -23.164850681049096,
+        "maximum": 7.593881087324611,
+        "median": 1.4850791095852962
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.737184763390708,
+          "expected": -11.435171075821941,
+          "difference": 14.17235583921265
+        },
+        "maxAbsoluteDifference": 28.421280210733784,
+        "meanAbsoluteDifference": 4.839831186409306,
+        "pearsonCorrelation": 0.05256210961032132,
+        "rankCorrelation": 0.06010892410892411
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3645524486898531,
+        "standardDeviationDifference": 0.255095627284887,
+        "minimumDifference": 1.0795920559203154,
+        "maximumDifference": 0.22049205586878173,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "38d77c64e1647d97b57c684b11e988fbbfe3ca4d1e30b4440a48f6a1c315ca66",
+      "statistics": {
+        "mean": 0.26086342939553736,
+        "standardDeviation": 4.757824668138883,
+        "minimum": -22.06849525337853,
+        "maximum": 7.450320376093991,
+        "median": 1.5526535469933478
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -7.288397662735946,
+          "expected": -11.435171075821941,
+          "difference": 4.146773413085995
+        },
+        "maxAbsoluteDifference": 25.826586040353817,
+        "meanAbsoluteDifference": 4.795823834032955,
+        "pearsonCorrelation": 0.03477407035087048,
+        "rankCorrelation": 0.039710727710727714
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.2251527754126854,
+        "standardDeviationDifference": 0.04469893581967899,
+        "minimumDifference": 2.175947483590882,
+        "maximumDifference": 0.07693134463816165,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "207adb6c86c12602a8c2e2d46b45a4a22607c1a02d8b7b50bed051f0a69bb760",
+      "statistics": {
+        "mean": 0.24148301799819985,
+        "standardDeviation": 4.879414909325467,
+        "minimum": -22.54080727349605,
+        "maximum": 7.188378966253914,
+        "median": 1.6525798895239028
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 3.140582178302772,
+          "expected": -11.435171075821941,
+          "difference": 14.575753254124713
+        },
+        "maxAbsoluteDifference": 27.363565628871328,
+        "meanAbsoluteDifference": 4.870396368188288,
+        "pearsonCorrelation": -0.024946190025581,
+        "rankCorrelation": -0.008582912582912583
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.24453318681002292,
+        "standardDeviationDifference": 0.1662891770062629,
+        "minimumDifference": 1.7036354634733613,
+        "maximumDifference": -0.1850100652019151,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "0b49487af2d0d74d68cc0d1cc982a795611c325c47eb67e415bcfa301e6edf3c",
+      "statistics": {
+        "mean": 0.6231481710640691,
+        "standardDeviation": 4.416833261036978,
+        "minimum": -22.344421615589972,
+        "maximum": 7.47237238439552,
+        "median": 1.9014544201508734
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.06818122607106147,
+          "expected": -11.435171075821941,
+          "difference": 11.36698984975088
+        },
+        "maxAbsoluteDifference": 26.29448389399343,
+        "meanAbsoluteDifference": 4.694135337354515,
+        "pearsonCorrelation": 0.014340541113731882,
+        "rankCorrelation": 0.004346920346920347
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.13713196625584628,
+        "standardDeviationDifference": -0.2962924712822259,
+        "minimumDifference": 1.9000211213794387,
+        "maximumDifference": 0.0989833529396904,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "1080bf9c93d4b80566bcfc4c8e9920e689a26d14ae37abc7543fc19e6b5eeac6",
+      "statistics": {
+        "mean": 0.5390424940502168,
+        "standardDeviation": 4.52722864298332,
+        "minimum": -23.191873895411383,
+        "maximum": 7.292835260143825,
+        "median": 1.7622338622560427
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 1.8890405868302196,
+          "expected": -11.435171075821941,
+          "difference": 13.32421166265216
+        },
+        "maxAbsoluteDifference": 23.959403054195207,
+        "meanAbsoluteDifference": 4.534853607708502,
+        "pearsonCorrelation": 0.09255497557304865,
+        "rankCorrelation": 0.061972789972789974
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.053026289241993985,
+        "standardDeviationDifference": -0.18589708933588422,
+        "minimumDifference": 1.0525688415580277,
+        "maximumDifference": -0.08055377131200459,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "4368b49092f5b098e86b1081633c51cb2acf4d05d3d40fb9fa0d04c512cd3fb4",
+      "statistics": {
+        "mean": 0.38365262473589656,
+        "standardDeviation": 4.668575763246831,
+        "minimum": -20.487735027691578,
+        "maximum": 7.346404733934953,
+        "median": 1.724371993109333
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.0035614009144566694,
+          "expected": -11.435171075821941,
+          "difference": 11.431609674907484
+        },
+        "maxAbsoluteDifference": 22.87631696990058,
+        "meanAbsoluteDifference": 4.688341452012478,
+        "pearsonCorrelation": 0.050045158459017094,
+        "rankCorrelation": 0.02939003339003339
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.10236358007232621,
+        "standardDeviationDifference": -0.04454996907237341,
+        "minimumDifference": 3.7567077092778334,
+        "maximumDifference": -0.026984297520876055,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "4c66623f7a8a9a4d6c82af11e5c29c09214317d4cfb3ef5a670b20ef6cb0e9d3",
+      "statistics": {
+        "mean": 0.12146375480115057,
+        "standardDeviation": 4.968221361629886,
+        "minimum": -23.164850736590807,
+        "maximum": 7.593881087307622,
+        "median": 1.4850791091206226
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.737184763367601,
+          "expected": -11.435171075821941,
+          "difference": 14.172355839189542
+        },
+        "maxAbsoluteDifference": 28.421280266275495,
+        "meanAbsoluteDifference": 4.839831187258484,
+        "pearsonCorrelation": 0.05256210955076497,
+        "rankCorrelation": 0.06010892410892411
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3645524500070722,
+        "standardDeviationDifference": 0.25509562931068164,
+        "minimumDifference": 1.0795920003786037,
+        "maximumDifference": 0.22049205585179266,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "f967ce218515032c9848a0eb582f1dfc4d1493ad1a5c06631edd5e36f57c5e76",
+      "statistics": {
+        "mean": 0.26086342838872345,
+        "standardDeviation": 4.757824669514447,
+        "minimum": -22.068495276982738,
+        "maximum": 7.450320376002587,
+        "median": 1.5526535468118574
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -7.288397664001074,
+          "expected": -11.435171075821941,
+          "difference": 4.146773411820867
+        },
+        "maxAbsoluteDifference": 25.826586040260246,
+        "meanAbsoluteDifference": 4.795823834627645,
+        "pearsonCorrelation": 0.0347740703326788,
+        "rankCorrelation": 0.039710727710727714
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.22515277641949932,
+        "standardDeviationDifference": 0.04469893719524265,
+        "minimumDifference": 2.1759474599866735,
+        "maximumDifference": 0.07693134454675743,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "17eb8e113a3758cb73ad702ad98810286499c5f3072c59e43d8b9592d8b94cf0",
+      "statistics": {
+        "mean": 0.2414830229938956,
+        "standardDeviation": 4.8794148942615685,
+        "minimum": -22.54080692918655,
+        "maximum": 7.188378966052348,
+        "median": 1.6525798885068852
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 3.1405821778833953,
+          "expected": -11.435171075821941,
+          "difference": 14.575753253705336
+        },
+        "maxAbsoluteDifference": 27.36356563107526,
+        "meanAbsoluteDifference": 4.8703963638142485,
+        "pearsonCorrelation": -0.02494619007016501,
+        "rankCorrelation": -0.008582912582912583
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.24453318181432718,
+        "standardDeviationDifference": 0.16628916194236432,
+        "minimumDifference": 1.7036358077828595,
+        "maximumDifference": -0.18501006540348186,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "d6f5d49f3d0e772475784416b7bdf44e97b28c96a070cbd2f0d4a30b9722932c",
+      "statistics": {
+        "mean": 0.6231481732881058,
+        "standardDeviation": 4.416833256216142,
+        "minimum": -22.344421356745507,
+        "maximum": 7.472372384206906,
+        "median": 1.901454420004395
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.06818122381074687,
+          "expected": -11.435171075821941,
+          "difference": 11.366989852011194
+        },
+        "maxAbsoluteDifference": 26.294483896223838,
+        "meanAbsoluteDifference": 4.694135335567464,
+        "pearsonCorrelation": 0.01434054114597949,
+        "rankCorrelation": 0.004346920346920347
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.13713196847988302,
+        "standardDeviationDifference": -0.2962924761030621,
+        "minimumDifference": 1.9000213802239045,
+        "maximumDifference": 0.09898335275107684,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "eecb41a4adbe5d0f6214244dd2daac56a6ef55ae45a9bb005f62605221e86c4c",
+      "statistics": {
+        "mean": -23.859466012860697,
+        "standardDeviation": 2.402838622386164,
+        "minimum": -35.37225837250356,
+        "maximum": -20.557986716685058,
+        "median": -23.216928068816898
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -27.859187885200058,
+          "expected": -11.435171075821941,
+          "difference": -16.424016809378116
+        },
+        "maxAbsoluteDifference": 38.80736334669637,
+        "meanAbsoluteDifference": 24.36732823521678,
+        "pearsonCorrelation": -0.01012888424987356,
+        "rankCorrelation": 0.009657489657489658
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.34548221766892,
+        "standardDeviationDifference": -2.31028710993304,
+        "minimumDifference": -11.127815635534148,
+        "maximumDifference": -27.931375748140887,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "926d022d863c4687a699e9ebf4139e00836e8c418fd076f42981444239ace76c",
+      "statistics": {
+        "mean": -23.86834090562926,
+        "standardDeviation": 2.4337296221318883,
+        "minimum": -37.73776338900451,
+        "maximum": -20.729922119828736,
+        "median": -23.238017652326466
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -24.603336838695967,
+          "expected": -11.435171075821941,
+          "difference": -13.168165762874025
+        },
+        "maxAbsoluteDifference": 37.87625237593751,
+        "meanAbsoluteDifference": 24.373882315110915,
+        "pearsonCorrelation": -0.013099106953644893,
+        "rankCorrelation": 0.002083178083178083
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.354357110437483,
+        "standardDeviationDifference": -2.279396110187316,
+        "minimumDifference": -13.493320652035102,
+        "maximumDifference": -28.103311151284565,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "4303164de97de98e6126e2a7d7af0b815d45be02f7db0a8800c658ad4674d575",
+      "statistics": {
+        "mean": -3.1228441485068923,
+        "standardDeviation": 1.3530753897761736,
+        "minimum": -7.788131870605781,
+        "maximum": -0.5128882670657262,
+        "median": -3.0973915387759376
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -2.3018238420286394,
+          "expected": -11.435171075821941,
+          "difference": 9.133347233793302
+        },
+        "maxAbsoluteDifference": 20.58195719989775,
+        "meanAbsoluteDifference": 5.092927006910913,
+        "pearsonCorrelation": 0.014389833995838871,
+        "rankCorrelation": -0.003017907017907018
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.608860353315115,
+        "standardDeviationDifference": -3.3600503425430306,
+        "minimumDifference": 16.45631086636363,
+        "maximumDifference": -7.886277298521556,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "33ac31d7e7334e3670812b82953166aee3afdae04b5e0bd319ddd7cd9a1f619c",
+      "statistics": {
+        "mean": -3.1254796451279456,
+        "standardDeviation": 1.333432327215013,
+        "minimum": -7.745446084315915,
+        "maximum": -0.5125743304544841,
+        "median": -3.0978857769684467
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -5.752657126963939,
+          "expected": -11.435171075821941,
+          "difference": 5.682513948858002
+        },
+        "maxAbsoluteDifference": 20.496395803771982,
+        "meanAbsoluteDifference": 5.1207883431505525,
+        "pearsonCorrelation": -0.009142422913490537,
+        "rankCorrelation": 0.00286007086007086
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.6114958499361682,
+        "standardDeviationDifference": -3.379693405104191,
+        "minimumDifference": 16.498996652653496,
+        "maximumDifference": -7.8859633619103136,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "64aa44aeced3d94eef1e2df298ab15e3fae3af7c876de4e12c0b86a0d057a31d",
+      "statistics": {
+        "mean": -1.3219405610391526,
+        "standardDeviation": 0.28675233524544635,
+        "minimum": -2.2988238935805825,
+        "maximum": -0.8384409079623936,
+        "median": -1.2917618123688115
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.5570019602111387,
+          "expected": -11.435171075821941,
+          "difference": 9.878169115610802
+        },
+        "maxAbsoluteDifference": 22.48057837838686,
+        "meanAbsoluteDifference": 4.03087475547769,
+        "pearsonCorrelation": -0.007771591689411153,
+        "rankCorrelation": 0.012778164778164779
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8079567658473754,
+        "standardDeviationDifference": -4.426373397073758,
+        "minimumDifference": 21.94561884338883,
+        "maximumDifference": -8.211829939418223,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "xorshift32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "70dedeb394356f6e41285c7ea7d32ef860e5d7bc987cd2591f09b4ff3bb261cd",
+      "statistics": {
+        "mean": -1.3261557413173315,
+        "standardDeviation": 0.2927733912351637,
+        "minimum": -2.3268648678341677,
+        "maximum": -0.8458068615147241,
+        "median": -1.288694528532968
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.8524918047691799,
+          "expected": -11.435171075821941,
+          "difference": 9.582679271052761
+        },
+        "maxAbsoluteDifference": 22.197448235443126,
+        "meanAbsoluteDifference": 4.017609076278588,
+        "pearsonCorrelation": 0.042564158408198195,
+        "rankCorrelation": 0.05692174492174492
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8121719461255543,
+        "standardDeviationDifference": -4.42035234108404,
+        "minimumDifference": 21.917577869135243,
+        "maximumDifference": -8.219195892970554,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "099bbd0447516e13f8260758ac2d0c9b2d61bfe40fc58af78a35cb4c452c484e",
+      "statistics": {
+        "mean": 0.3036917581075114,
+        "standardDeviation": 4.5987414121866745,
+        "minimum": -17.453776878741124,
+        "maximum": 7.268535826290055,
+        "median": 1.474193585482979
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.029562285458254678,
+          "expected": -11.435171075821941,
+          "difference": 11.405608790363686
+        },
+        "maxAbsoluteDifference": 27.49249400434617,
+        "meanAbsoluteDifference": 4.878151631782784,
+        "pearsonCorrelation": -0.030687681355117256,
+        "rankCorrelation": -0.0297988017988018
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.18232444670071135,
+        "standardDeviationDifference": -0.11438432013252964,
+        "minimumDifference": 6.790665858228287,
+        "maximumDifference": -0.10485320516577445,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "caa4c755c3b5f76875bed722d55247cbe29f0a3633063551552927dba0c7a737",
+      "statistics": {
+        "mean": 0.37718750057707645,
+        "standardDeviation": 4.821491986834195,
+        "minimum": -22.307194989440724,
+        "maximum": 7.4139559574885325,
+        "median": 1.7299401920525312
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.406410781049651,
+          "expected": -11.435171075821941,
+          "difference": 13.841581856871592
+        },
+        "maxAbsoluteDifference": 27.88354113654733,
+        "meanAbsoluteDifference": 4.983222465485824,
+        "pearsonCorrelation": -0.07605914485686366,
+        "rankCorrelation": -0.04347009147009147
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.10882870423114632,
+        "standardDeviationDifference": 0.1083662545149906,
+        "minimumDifference": 1.9372477475286871,
+        "maximumDifference": 0.040566926032703066,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "af77d5354e523d3c86d8f665ecfa5c9f5e86ecb2f51bca2f9ffad2b62f53b371",
+      "statistics": {
+        "mean": 0.3276185230446115,
+        "standardDeviation": 4.615063097304071,
+        "minimum": -18.76000534063064,
+        "maximum": 7.396049672443311,
+        "median": 1.5998860406072914
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 5.289953987743466,
+          "expected": -11.435171075821941,
+          "difference": 16.725125063565407
+        },
+        "maxAbsoluteDifference": 27.494160771619264,
+        "meanAbsoluteDifference": 4.736825872985727,
+        "pearsonCorrelation": -0.002758851092723424,
+        "rankCorrelation": 0.005337269337269337
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.1583976817636113,
+        "standardDeviationDifference": -0.09806263501513346,
+        "minimumDifference": 5.48443739633877,
+        "maximumDifference": 0.022660640987481884,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "1f6237b789b3b9c098700a5aa33ceb26813891fe683d4b2032117019f87a102b",
+      "statistics": {
+        "mean": 0.11113681085477138,
+        "standardDeviation": 4.938363347825774,
+        "minimum": -23.650911050766894,
+        "maximum": 7.323488257540319,
+        "median": 1.5139104102205465
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.21055832143692,
+          "expected": -11.435171075821941,
+          "difference": 15.645729397258862
+        },
+        "maxAbsoluteDifference": 27.2894646086242,
+        "meanAbsoluteDifference": 5.0529263502745065,
+        "pearsonCorrelation": -0.02023958863353319,
+        "rankCorrelation": -0.03174156774156774
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3748793939534514,
+        "standardDeviationDifference": 0.22523761550657007,
+        "minimumDifference": 0.5935316862025175,
+        "maximumDifference": -0.0499007739155104,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "461a3b4e5ca5a69232e88e71b351d6edca3fdc5358e2a422535ac8e2b96df043",
+      "statistics": {
+        "mean": 0.14621103001507912,
+        "standardDeviation": 4.830809509688058,
+        "minimum": -21.931960713171215,
+        "maximum": 7.618566187635409,
+        "median": 1.3819984521933186
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 3.6458402381198525,
+          "expected": -11.435171075821941,
+          "difference": 15.081011313941794
+        },
+        "maxAbsoluteDifference": 23.956477879853757,
+        "meanAbsoluteDifference": 5.065070506179619,
+        "pearsonCorrelation": -0.06377884367153339,
+        "rankCorrelation": -0.039174591174591177
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.33980517479314365,
+        "standardDeviationDifference": 0.11768377736885416,
+        "minimumDifference": 2.3124820237981965,
+        "maximumDifference": 0.24517715617957947,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "6234cf5754c9060c20b28f2fceb62a31acdbd977881f4ba3c0758f7f7c9de23a",
+      "statistics": {
+        "mean": 0.5553234951292254,
+        "standardDeviation": 4.6084935937352665,
+        "minimum": -20.30049629143307,
+        "maximum": 7.190931963905662,
+        "median": 1.7239339038787982
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -4.904046959017151,
+          "expected": -11.435171075821941,
+          "difference": 6.53112411680479
+        },
+        "maxAbsoluteDifference": 27.901825525895234,
+        "meanAbsoluteDifference": 4.660206035137952,
+        "pearsonCorrelation": 0.03469755129801594,
+        "rankCorrelation": 0.04502770502770503
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.06930729032100263,
+        "standardDeviationDifference": -0.10463213858393772,
+        "minimumDifference": 3.9439464455363407,
+        "maximumDifference": -0.18245706755016755,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "9dd8874dd144b18d8588c7ccee6e8d68053d1dc3a5261b4f959dcf86cf4cb8f5",
+      "statistics": {
+        "mean": 0.3036917571043407,
+        "standardDeviation": 4.598741413296479,
+        "minimum": -17.453776885781778,
+        "maximum": 7.268535825874217,
+        "median": 1.4741935852131967
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.029562286573103336,
+          "expected": -11.435171075821941,
+          "difference": 11.405608789248838
+        },
+        "maxAbsoluteDifference": 27.492494004282364,
+        "meanAbsoluteDifference": 4.878151632299209,
+        "pearsonCorrelation": -0.030687681353633287,
+        "rankCorrelation": -0.0297988017988018
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.18232444770388206,
+        "standardDeviationDifference": -0.11438431902272495,
+        "minimumDifference": 6.790665851187633,
+        "maximumDifference": -0.10485320558161249,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "b4a9a83537459cc7b7a5fd32670547884eba17521d8a7f1cfb92d5c07c440e80",
+      "statistics": {
+        "mean": 0.3771874940584983,
+        "standardDeviation": 4.821492013198977,
+        "minimum": -22.307195144960886,
+        "maximum": 7.413955957484809,
+        "median": 1.7299401919962882
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.406410779916186,
+          "expected": -11.435171075821941,
+          "difference": 13.841581855738127
+        },
+        "maxAbsoluteDifference": 27.88354129206749,
+        "meanAbsoluteDifference": 4.9832224716114455,
+        "pearsonCorrelation": -0.07605914483430255,
+        "rankCorrelation": -0.04347009147009147
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.1088287107497245,
+        "standardDeviationDifference": 0.10836628087977296,
+        "minimumDifference": 1.937247592008525,
+        "maximumDifference": 0.04056692602897982,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "a02a2b64cab01c73fdace5871a0b0463d16d7cd2d7bd9c18e7c6552eb5512831",
+      "statistics": {
+        "mean": 0.32761852198847585,
+        "standardDeviation": 4.615063098521652,
+        "minimum": -18.760005347633196,
+        "maximum": 7.396049672431296,
+        "median": 1.5998860405137023
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 5.289953987679361,
+          "expected": -11.435171075821941,
+          "difference": 16.725125063501302
+        },
+        "maxAbsoluteDifference": 27.494160771555748,
+        "meanAbsoluteDifference": 4.7368258735462865,
+        "pearsonCorrelation": -0.0027588510950909777,
+        "rankCorrelation": 0.005337269337269337
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.15839768281974692,
+        "standardDeviationDifference": -0.09806263379755187,
+        "minimumDifference": 5.484437389336215,
+        "maximumDifference": 0.022660640975466606,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "35babe5c768a65dffd243eb20a937e3c4ad2aa6c467c1c11019587d8140ddf85",
+      "statistics": {
+        "mean": 0.11113680377755258,
+        "standardDeviation": 4.938363378010895,
+        "minimum": -23.650917009471655,
+        "maximum": 7.323488257534422,
+        "median": 1.513910409640392
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 4.2105583213302324,
+          "expected": -11.435171075821941,
+          "difference": 15.645729397152174
+        },
+        "maxAbsoluteDifference": 27.28946460857444,
+        "meanAbsoluteDifference": 5.05292635695023,
+        "pearsonCorrelation": -0.020239588856663025,
+        "rankCorrelation": -0.03174156774156774
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3748794010306702,
+        "standardDeviationDifference": 0.22523764569169114,
+        "minimumDifference": 0.5935257274977559,
+        "maximumDifference": -0.049900773921407904,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "124d3c5172f2bbce64ef46c3cfffcee4933409f55bbc7f12b3502d78a0f08a36",
+      "statistics": {
+        "mean": 0.14621103281994668,
+        "standardDeviation": 4.830809503004644,
+        "minimum": -21.93196053110251,
+        "maximum": 7.618566187450618,
+        "median": 1.3819984534856111
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 3.6458402404040484,
+          "expected": -11.435171075821941,
+          "difference": 15.08101131622599
+        },
+        "maxAbsoluteDifference": 23.956477882210798,
+        "meanAbsoluteDifference": 5.065070503967122,
+        "pearsonCorrelation": -0.06377884375319462,
+        "rankCorrelation": -0.039174591174591177
+      },
+      "productBaselineComparison": {
+        "meanDifference": -0.3398051719882761,
+        "standardDeviationDifference": 0.11768377068543945,
+        "minimumDifference": 2.3124822058668997,
+        "maximumDifference": 0.24517715599478862,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "2c0e8cea43805f1cd0709b32ba59c67c7e054b2f0f9d99f275a46f7119b52eeb",
+      "statistics": {
+        "mean": 0.5553234978109605,
+        "standardDeviation": 4.608493587820749,
+        "minimum": -20.30049596502893,
+        "maximum": 7.1909319637165865,
+        "median": 1.723933903769467
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -4.904046954304626,
+          "expected": -11.435171075821941,
+          "difference": 6.5311241215173155
+        },
+        "maxAbsoluteDifference": 27.90182552575041,
+        "meanAbsoluteDifference": 4.66020603301291,
+        "pearsonCorrelation": 0.03469755144080919,
+        "rankCorrelation": 0.04502770502770503
+      },
+      "productBaselineComparison": {
+        "meanDifference": 0.06930729300273769,
+        "standardDeviationDifference": -0.10463214449845548,
+        "minimumDifference": 3.9439467719404817,
+        "maximumDifference": -0.18245706773924297,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "68774be2ccff6f148d11182573a6035c237a33927981741b2a08eff572225d52",
+      "statistics": {
+        "mean": -23.801650456947087,
+        "standardDeviation": 2.4481061778109288,
+        "minimum": -38.53728126831822,
+        "maximum": -20.63893372073423,
+        "median": -23.113359020688232
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -22.816723365616035,
+          "expected": -11.435171075821941,
+          "difference": -11.381552289794094
+        },
+        "maxAbsoluteDifference": 41.3575544028452,
+        "meanAbsoluteDifference": 24.30751045862175,
+        "pearsonCorrelation": 0.015226271192249003,
+        "rankCorrelation": 0.027065343065343066
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.28766666175531,
+        "standardDeviationDifference": -2.2650195545082754,
+        "minimumDifference": -14.292838531348806,
+        "maximumDifference": -28.01232275219006,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "1ed70c3a27d2d89af92713a22966f2e1e78ae8811a979989eb932972aadd121e",
+      "statistics": {
+        "mean": -23.825486740410657,
+        "standardDeviation": 2.3091106818262075,
+        "minimum": -35.55408901006012,
+        "maximum": -20.70394184962001,
+        "median": -23.240922226236105
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -21.677958114574707,
+          "expected": -11.435171075821941,
+          "difference": -10.242787038752766
+        },
+        "maxAbsoluteDifference": 39.24593675190939,
+        "meanAbsoluteDifference": 24.328493863345706,
+        "pearsonCorrelation": -0.07297297411700725,
+        "rankCorrelation": -0.02792211992211992
+      },
+      "productBaselineComparison": {
+        "meanDifference": -24.31150294521888,
+        "standardDeviationDifference": -2.4040150504929967,
+        "minimumDifference": -11.309646273090706,
+        "maximumDifference": -28.077330881075838,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "ec5d086c4e642c852e1de957172da15719d27d2623ce162ef4db3514f35c22ea",
+      "statistics": {
+        "mean": -3.1232229708777046,
+        "standardDeviation": 1.364551450905552,
+        "minimum": -7.162190325048698,
+        "maximum": -0.5076707578611206,
+        "median": -3.1120025797572843
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -4.808057435246155,
+          "expected": -11.435171075821941,
+          "difference": 6.627113640575786
+        },
+        "maxAbsoluteDifference": 21.356025716472082,
+        "meanAbsoluteDifference": 5.034847516710265,
+        "pearsonCorrelation": 0.0696779248426828,
+        "rankCorrelation": 0.03251534051534052
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.6092391756859272,
+        "standardDeviationDifference": -3.348574281413652,
+        "minimumDifference": 17.082252411920713,
+        "maximumDifference": -7.88105978931695,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "a5cc9a530440ec022409d09ffbd83b6f60b0eb2847e895105b19d85722fcc5f6",
+      "statistics": {
+        "mean": -3.1053091279381224,
+        "standardDeviation": 1.371358258841647,
+        "minimum": -6.913767742645646,
+        "maximum": -0.5042452243138271,
+        "median": -3.100657651012604
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.4539331426576751,
+          "expected": -11.435171075821941,
+          "difference": 9.981237933164266
+        },
+        "maxAbsoluteDifference": 19.90426488664675,
+        "meanAbsoluteDifference": 5.108815726562033,
+        "pearsonCorrelation": 0.01159507740162905,
+        "rankCorrelation": 0.019087327087327088
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.591325332746345,
+        "standardDeviationDifference": -3.341767473477557,
+        "minimumDifference": 17.330674994323765,
+        "maximumDifference": -7.877634255769657,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "ea86e80ffa63edeb05042240e8a30da9c14f5555539da548f5790b35cf512cd0",
+      "statistics": {
+        "mean": -1.3227526174902369,
+        "standardDeviation": 0.2989165155868412,
+        "minimum": -2.232838104625287,
+        "maximum": -0.8371252942488496,
+        "median": -1.2748079964863699
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -0.97939601478555,
+          "expected": -11.435171075821941,
+          "difference": 10.455775061036391
+        },
+        "maxAbsoluteDifference": 22.52674860905116,
+        "meanAbsoluteDifference": 4.011140644729785,
+        "pearsonCorrelation": 0.02356888414966642,
+        "rankCorrelation": -0.004166128166128166
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8087688222984597,
+        "standardDeviationDifference": -4.414209216732363,
+        "minimumDifference": 22.011604632344124,
+        "maximumDifference": -8.210514325704679,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "lcg32",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "500264732dc32194dc825c3fb6624370c1ecca74b6f0d582a0f644e21835a516",
+      "statistics": {
+        "mean": -1.3327505652665899,
+        "standardDeviation": 0.2970144177052177,
+        "minimum": -2.224133521284017,
+        "maximum": -0.8365390707354052,
+        "median": -1.284717593088132
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.1120591142186385,
+          "expected": -11.435171075821941,
+          "difference": 10.323111961603303
+        },
+        "maxAbsoluteDifference": 22.011609806513974,
+        "meanAbsoluteDifference": 4.014820644091911,
+        "pearsonCorrelation": 0.043925588731258666,
+        "rankCorrelation": 0.04068875268875269
+      },
+      "productBaselineComparison": {
+        "meanDifference": -1.8187667700748127,
+        "standardDeviationDifference": -4.416111314613986,
+        "minimumDifference": 22.020309215685394,
+        "maximumDifference": -8.209928102191235,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "29c7a0add78039fa31af69c9a825f51b1e899ed226ee83e4b3fb987679605b66",
+      "statistics": {
+        "mean": -2.4900821893073055,
+        "standardDeviation": 5.415445371425934,
+        "minimum": -23.604219884171194,
+        "maximum": 3.6205703272559333,
+        "median": -0.18747084878307163
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.374124825461763,
+          "expected": -11.435171075821941,
+          "difference": 13.809295901283704
+        },
+        "maxAbsoluteDifference": 28.181582069571462,
+        "meanAbsoluteDifference": 5.658711156106681,
+        "pearsonCorrelation": 0.0305996770958939,
+        "rankCorrelation": 0.026821370821370823
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.976098394115528,
+        "standardDeviationDifference": 0.7023196391067295,
+        "minimumDifference": 0.6402228527982174,
+        "maximumDifference": -3.752818704199896,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "cc469f30f2f80de8ebf0871fc11cafbdf2efb602a337319bab3a0d17a99fc04e",
+      "statistics": {
+        "mean": -2.6193535916583643,
+        "standardDeviation": 5.372949599136464,
+        "minimum": -32.092505042568554,
+        "maximum": 3.502995669247859,
+        "median": -0.4099285671158768
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.3968237916701156,
+          "expected": -11.435171075821941,
+          "difference": 10.038347284151826
+        },
+        "maxAbsoluteDifference": 34.36661468604687,
+        "meanAbsoluteDifference": 5.673323806814324,
+        "pearsonCorrelation": 0.036871655227171285,
+        "rankCorrelation": 0.028877116877116877
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.105369796466587,
+        "standardDeviationDifference": 0.65982386681726,
+        "minimumDifference": -7.848062305599143,
+        "maximumDifference": -3.8703933622079703,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "2a11ebd494cf8eb3a5690a38f3a7c67cc4e423f3f40b4a1bc1d65e08f51e2612",
+      "statistics": {
+        "mean": -6.923480635627613,
+        "standardDeviation": 5.149453302600164,
+        "minimum": -27.66613612803104,
+        "maximum": 3.4692153857911663,
+        "median": -7.051265123616613
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -22.685883767916742,
+          "expected": -11.435171075821941,
+          "difference": -11.250712692094801
+        },
+        "maxAbsoluteDifference": 24.084399133714733,
+        "meanAbsoluteDifference": 8.223132576169206,
+        "pearsonCorrelation": 0.11938378136914192,
+        "rankCorrelation": 0.10781371181371181
+      },
+      "productBaselineComparison": {
+        "meanDifference": -7.409496840435836,
+        "standardDeviationDifference": 0.4363275702809597,
+        "minimumDifference": -3.4216933910616305,
+        "maximumDifference": -3.904173645664663,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "423f78271284c49c5fef2385767e74a10fd1d1e1ef26a6d655e359283128beab",
+      "statistics": {
+        "mean": -6.858310467824699,
+        "standardDeviation": 5.137312864268659,
+        "minimum": -29.383629330775506,
+        "maximum": 3.7108813621127084,
+        "median": -6.738817296848346
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -13.27962155983169,
+          "expected": -11.435171075821941,
+          "difference": -1.844450484009748
+        },
+        "maxAbsoluteDifference": 31.81835221824324,
+        "meanAbsoluteDifference": 8.34255871314072,
+        "pearsonCorrelation": 0.056951335792364007,
+        "rankCorrelation": 0.07505268305268305
+      },
+      "productBaselineComparison": {
+        "meanDifference": -7.344326672632922,
+        "standardDeviationDifference": 0.4241871319494548,
+        "minimumDifference": -5.1391865938060945,
+        "maximumDifference": -3.662507669343121,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "54e54191fb7635bd98913bdf95697c0debbce88efd6d3fdb49c1b8d4cc5f9835",
+      "statistics": {
+        "mean": 1.614922135558105,
+        "standardDeviation": 1.2424778885809957,
+        "minimum": -1.950389446122351,
+        "maximum": 3.721408817470639,
+        "median": 1.7841363041542415
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 1.3085877543808166,
+          "expected": -11.435171075821941,
+          "difference": 12.743758830202758
+        },
+        "maxAbsoluteDifference": 23.80886035603954,
+        "meanAbsoluteDifference": 3.367445349912333,
+        "pearsonCorrelation": 0.04046446972710533,
+        "rankCorrelation": 0.022718818718818718
+      },
+      "productBaselineComparison": {
+        "meanDifference": 1.128905930749882,
+        "standardDeviationDifference": -3.4706478437382087,
+        "minimumDifference": 22.29405329084706,
+        "maximumDifference": -3.6519802139851905,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "open32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "e0b00571ad6067908edd3579e2e6d569958d1baedfe7f74f79f0906f093f0c1c",
+      "statistics": {
+        "mean": 1.600085848498505,
+        "standardDeviation": 1.285887216378092,
+        "minimum": -1.8403981987842144,
+        "maximum": 3.675982780627187,
+        "median": 1.8473683787512662
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.413359380690423,
+          "expected": -11.435171075821941,
+          "difference": 10.021811695131518
+        },
+        "maxAbsoluteDifference": 25.7623563148493,
+        "meanAbsoluteDifference": 3.3861316678421387,
+        "pearsonCorrelation": 0.02459470305972364,
+        "rankCorrelation": 0.007927783927783929
+      },
+      "productBaselineComparison": {
+        "meanDifference": 1.1140696436902822,
+        "standardDeviationDifference": -3.427238515941112,
+        "minimumDifference": 22.404044538185197,
+        "maximumDifference": -3.6974062508286423,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "9e7cc0e357ba430382bcbf8a151de95feaec086d376301246e12fc3c087e433d",
+      "statistics": {
+        "mean": -2.490082190852716,
+        "standardDeviation": 5.415445373928104,
+        "minimum": -23.604219954554118,
+        "maximum": 3.620570327254498,
+        "median": -0.18747084940224568
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 2.3741248250642997,
+          "expected": -11.435171075821941,
+          "difference": 13.80929590088624
+        },
+        "maxAbsoluteDifference": 28.181582139954386,
+        "meanAbsoluteDifference": 5.6587111574297975,
+        "pearsonCorrelation": 0.030599677085022158,
+        "rankCorrelation": 0.026821370821370823
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.9760983956609386,
+        "standardDeviationDifference": 0.7023196416088995,
+        "minimumDifference": 0.6402227824152931,
+        "maximumDifference": -3.7528187042013315,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "35292ea65daa0525e0602b84abd7f73bc04e6d19aa02670a2512ae048c4847c8",
+      "statistics": {
+        "mean": -2.6193535947110678,
+        "standardDeviation": 5.372949608538057,
+        "minimum": -32.09250646273839,
+        "maximum": 3.502995669235645,
+        "median": -0.409928567142952
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.3968237916861241,
+          "expected": -11.435171075821941,
+          "difference": 10.038347284135817
+        },
+        "maxAbsoluteDifference": 34.36661610621671,
+        "meanAbsoluteDifference": 5.67332380958999,
+        "pearsonCorrelation": 0.03687165502306131,
+        "rankCorrelation": 0.028877116877116877
+      },
+      "productBaselineComparison": {
+        "meanDifference": -3.1053697995192904,
+        "standardDeviationDifference": 0.6598238762188524,
+        "minimumDifference": -7.848063725768981,
+        "maximumDifference": -3.8703933622201845,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "697984ee4ad61e047da792565e8b76c8effd322f9fc6bc034c0ca4075ac706a4",
+      "statistics": {
+        "mean": -6.92348063905948,
+        "standardDeviation": 5.149453307532007,
+        "minimum": -27.666136473134685,
+        "maximum": 3.4692153857788526,
+        "median": -7.051265125178649
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -22.68588383555837,
+          "expected": -11.435171075821941,
+          "difference": -11.25071275973643
+        },
+        "maxAbsoluteDifference": 24.084399478818376,
+        "meanAbsoluteDifference": 8.223132579325402,
+        "pearsonCorrelation": 0.1193837813792482,
+        "rankCorrelation": 0.10781371181371181
+      },
+      "productBaselineComparison": {
+        "meanDifference": -7.409496843867703,
+        "standardDeviationDifference": 0.4363275752128031,
+        "minimumDifference": -3.421693736165274,
+        "maximumDifference": -3.904173645676977,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "bd8be68781d65bb473ed83a1f09a00a489e4b9a70b400fd9c889c409e704cfd1",
+      "statistics": {
+        "mean": -6.858310473818837,
+        "standardDeviation": 5.1373128789325575,
+        "minimum": -29.383631310508612,
+        "maximum": 3.710881362110328,
+        "median": -6.738817298167909
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -13.279621561806124,
+          "expected": -11.435171075821941,
+          "difference": -1.8444504859841828
+        },
+        "maxAbsoluteDifference": 31.818354197976348,
+        "meanAbsoluteDifference": 8.342558718937624,
+        "pearsonCorrelation": 0.05695133565035061,
+        "rankCorrelation": 0.07505268305268305
+      },
+      "productBaselineComparison": {
+        "meanDifference": -7.34432667862706,
+        "standardDeviationDifference": 0.4241871466133533,
+        "minimumDifference": -5.139188573539201,
+        "maximumDifference": -3.6625076693455014,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "3d526deb20d63fcf65cd45f8d2ae05c964a4e94ea6913e1a3c00520ae65caffa",
+      "statistics": {
+        "mean": 1.6149221351751615,
+        "standardDeviation": 1.24247788866654,
+        "minimum": -1.9503894462836513,
+        "maximum": 3.7214088173430255,
+        "median": 1.7841363040349876
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": 1.308587750740699,
+          "expected": -11.435171075821941,
+          "difference": 12.74375882656264
+        },
+        "maxAbsoluteDifference": 23.80886035595426,
+        "meanAbsoluteDifference": 3.3674453497525185,
+        "pearsonCorrelation": 0.04046446980048777,
+        "rankCorrelation": 0.022718818718818718
+      },
+      "productBaselineComparison": {
+        "meanDifference": 1.1289059303669386,
+        "standardDeviationDifference": -3.470647843652664,
+        "minimumDifference": 22.29405329068576,
+        "maximumDifference": -3.651980214112804,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "closed32",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "b99ab5dd0ac6819e13a354b30f092a1775cdd7813c92353a822f74ed37e92293",
+      "statistics": {
+        "mean": 1.6000858481266325,
+        "standardDeviation": 1.2858872164997832,
+        "minimum": -1.8403981988495914,
+        "maximum": 3.6759827805003837,
+        "median": 1.8473683786226758
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.413359380755523,
+          "expected": -11.435171075821941,
+          "difference": 10.021811695066418
+        },
+        "maxAbsoluteDifference": 25.76235631452733,
+        "meanAbsoluteDifference": 3.3861316678205475,
+        "pearsonCorrelation": 0.024594703066000558,
+        "rankCorrelation": 0.007927783927783929
+      },
+      "productBaselineComparison": {
+        "meanDifference": 1.1140696433184096,
+        "standardDeviationDifference": -3.427238515819421,
+        "minimumDifference": 22.40404453811982,
+        "maximumDifference": -3.6974062509554457,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "bb8e3fedd11a459df064b4a06a6370fdb9acfcb51b3cb7b3584c73f28bc75941",
+      "statistics": {
+        "mean": -26.209199914791736,
+        "standardDeviation": 2.3373619309205167,
+        "minimum": -37.61035870562109,
+        "maximum": -23.247959771710356,
+        "median": -25.49272675956962
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -33.970361716114795,
+          "expected": -11.435171075821941,
+          "difference": -22.535190640292853
+        },
+        "maxAbsoluteDifference": 41.90698746671676,
+        "meanAbsoluteDifference": 26.712207037726735,
+        "pearsonCorrelation": 0.046763695161722955,
+        "rankCorrelation": 0.03421881421881422
+      },
+      "productBaselineComparison": {
+        "meanDifference": -26.69521611959996,
+        "standardDeviationDifference": -2.3757638013986875,
+        "minimumDifference": -13.365915968651677,
+        "maximumDifference": -30.621348803166185,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-cos",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "896e864a37df60a0407e38c4f8c7b13f9ffc987edc5fb876fcfafe9296689d84",
+      "statistics": {
+        "mean": -26.042218824132444,
+        "standardDeviation": 2.2354465503827985,
+        "minimum": -37.38772610089852,
+        "maximum": -23.203298807633345,
+        "median": -25.432056707671904
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -25.55898734669762,
+          "expected": -11.435171075821941,
+          "difference": -14.123816270875679
+        },
+        "maxAbsoluteDifference": 39.606123112461255,
+        "meanAbsoluteDifference": 26.54522594706753,
+        "pearsonCorrelation": 0.012781423586267143,
+        "rankCorrelation": 0.0293004413004413
+      },
+      "productBaselineComparison": {
+        "meanDifference": -26.528235028940667,
+        "standardDeviationDifference": -2.4776791819364057,
+        "minimumDifference": -13.143283363929108,
+        "maximumDifference": -30.576687839089175,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "0bdf6b2637cee760d04ec2c6b6b78b9708b0da119d06c428ce408718bba332ea",
+      "statistics": {
+        "mean": -2.3673916826851746,
+        "standardDeviation": 0.7484744906823634,
+        "minimum": -4.397769976394272,
+        "maximum": -0.8428058867135562,
+        "median": -2.3369866205206016
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -2.8974873912937227,
+          "expected": -11.435171075821941,
+          "difference": 8.537683684528218
+        },
+        "maxAbsoluteDifference": 20.283048828083935,
+        "meanAbsoluteDifference": 4.61939329688371,
+        "pearsonCorrelation": -0.018068370218716576,
+        "rankCorrelation": -0.02601907401907402
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.8534078874933972,
+        "standardDeviationDifference": -3.9646512416368407,
+        "minimumDifference": 19.84667276057514,
+        "maximumDifference": -8.216194918169386,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "box-muller-sin",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "95102218599235da8af20f644002a06ec9750e6ae6ee0338bb7bcea8a5d033ac",
+      "statistics": {
+        "mean": -2.42760618119068,
+        "standardDeviation": 0.7522600436858414,
+        "minimum": -4.942634158967451,
+        "maximum": -0.8267330697544821,
+        "median": -2.461402794712086
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -3.5036154641467476,
+          "expected": -11.435171075821941,
+          "difference": 7.9315556116751935
+        },
+        "maxAbsoluteDifference": 21.85699090016268,
+        "meanAbsoluteDifference": 4.618208464044832,
+        "pearsonCorrelation": 0.037795436845041615,
+        "rankCorrelation": 0.04241899841899842
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.9136223859989028,
+        "standardDeviationDifference": -3.960865688633363,
+        "minimumDifference": 19.30180857800196,
+        "maximumDifference": -8.200122101210312,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "normal-then-triangular",
+      "sequenceDigestSha256": "1bad424dbabdd24893265c89d60babcb96d3d115125027218dba3b7e67a90b53",
+      "statistics": {
+        "mean": -1.6259932775621753,
+        "standardDeviation": 0.21736231466271425,
+        "minimum": -2.3046915890293533,
+        "maximum": -1.261324207514285,
+        "median": -1.589286742069941
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -1.754356065457479,
+          "expected": -11.435171075821941,
+          "difference": 9.680815010364462
+        },
+        "maxAbsoluteDifference": 22.284526740816183,
+        "meanAbsoluteDifference": 4.178371016224484,
+        "pearsonCorrelation": -0.0028259503268481894,
+        "rankCorrelation": 0.0037833517833517835
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.112009482370398,
+        "standardDeviationDifference": -4.49576341765649,
+        "minimumDifference": 21.939751147940058,
+        "maximumDifference": -8.634713238970114,
+        "allComparedFieldsWithinTolerance": false
+      }
+    },
+    {
+      "generator": "park-miller",
+      "uniformMode": "high53",
+      "normalMode": "inverse-normal",
+      "assumptionOrder": "triangular-then-normal",
+      "sequenceDigestSha256": "0b6a5204f31333942003ed38d3b869715d3567ee1c1f607f618bac9df35751a7",
+      "statistics": {
+        "mean": -1.6184686754613131,
+        "standardDeviation": 0.21455547902914981,
+        "minimum": -2.3083700325863816,
+        "maximum": -1.2646095428306339,
+        "median": -1.5770495522780124
+      },
+      "oracleComparison": {
+        "actualCount": 1000,
+        "expectedCount": 1000,
+        "comparedCount": 1000,
+        "exactMatchCount": 0,
+        "firstMismatch": {
+          "index": 0,
+          "actual": -2.0890407788888012,
+          "expected": -11.435171075821941,
+          "difference": 9.34613029693314
+        },
+        "maxAbsoluteDifference": 22.1562403937341,
+        "meanAbsoluteDifference": 4.169751029666881,
+        "pearsonCorrelation": 0.02128772642894139,
+        "rankCorrelation": 0.019962787962787963
+      },
+      "productBaselineComparison": {
+        "meanDifference": -2.1044848802695357,
+        "standardDeviationDifference": -4.498570253290055,
+        "minimumDifference": 21.93607270438303,
+        "maximumDifference": -8.637998574286463,
+        "allComparedFieldsWithinTolerance": false
+      }
+    }
+  ],
+  "bestCandidates": {
+    "byAbsolutePearson": [
+      {
+        "generator": "park-miller",
+        "uniformMode": "closed32",
+        "normalMode": "box-muller-sin",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.1193837813792482,
+        "rankCorrelation": 0.10781371181371181,
+        "meanAbsoluteDifference": 8.223132579325402,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "park-miller",
+        "uniformMode": "open32",
+        "normalMode": "box-muller-sin",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.11938378136914192,
+        "rankCorrelation": 0.10781371181371181,
+        "meanAbsoluteDifference": 8.223132576169206,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "pcg32",
+        "uniformMode": "open32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.10514007545418673,
+        "rankCorrelation": 0.11403403803403804,
+        "meanAbsoluteDifference": 4.641022173481398,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "pcg32",
+        "uniformMode": "closed32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.1051400753409833,
+        "rankCorrelation": 0.11403403803403804,
+        "meanAbsoluteDifference": 4.6410221745315345,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "pcg32",
+        "uniformMode": "high53",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": -0.10364865238860531,
+        "rankCorrelation": -0.09180437580437581,
+        "meanAbsoluteDifference": 24.333062755411184,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "xorshift32",
+        "uniformMode": "open32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.0925549756147579,
+        "rankCorrelation": 0.061972789972789974,
+        "meanAbsoluteDifference": 4.5348536070666015,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "xorshift32",
+        "uniformMode": "closed32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.09255497557304865,
+        "rankCorrelation": 0.061972789972789974,
+        "meanAbsoluteDifference": 4.534853607708502,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "lcg32",
+        "uniformMode": "open32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": -0.07605914485686366,
+        "rankCorrelation": -0.04347009147009147,
+        "meanAbsoluteDifference": 4.983222465485824,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "lcg32",
+        "uniformMode": "closed32",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": -0.07605914483430255,
+        "rankCorrelation": -0.04347009147009147,
+        "meanAbsoluteDifference": 4.9832224716114455,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "lcg32",
+        "uniformMode": "high53",
+        "normalMode": "box-muller-cos",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": -0.07297297411700725,
+        "rankCorrelation": -0.02792211992211992,
+        "meanAbsoluteDifference": 24.328493863345706,
+        "exactMatchCount": 0
+      }
+    ],
+    "byMeanAbsoluteDifference": [
+      {
+        "generator": "park-miller",
+        "uniformMode": "closed32",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.04046446980048777,
+        "rankCorrelation": 0.022718818718818718,
+        "meanAbsoluteDifference": 3.3674453497525185,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "park-miller",
+        "uniformMode": "open32",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.04046446972710533,
+        "rankCorrelation": 0.022718818718818718,
+        "meanAbsoluteDifference": 3.367445349912333,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "park-miller",
+        "uniformMode": "closed32",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.024594703066000558,
+        "rankCorrelation": 0.007927783927783929,
+        "meanAbsoluteDifference": 3.3861316678205475,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "park-miller",
+        "uniformMode": "open32",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.02459470305972364,
+        "rankCorrelation": 0.007927783927783929,
+        "meanAbsoluteDifference": 3.3861316678421387,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "lcg32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": 0.02356888414966642,
+        "rankCorrelation": -0.004166128166128166,
+        "meanAbsoluteDifference": 4.011140644729785,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "lcg32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.043925588731258666,
+        "rankCorrelation": 0.04068875268875269,
+        "meanAbsoluteDifference": 4.014820644091911,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "xorshift32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": 0.042564158408198195,
+        "rankCorrelation": 0.05692174492174492,
+        "meanAbsoluteDifference": 4.017609076278588,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "pcg32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "triangular-then-normal",
+        "pearsonCorrelation": -0.03443064869977289,
+        "rankCorrelation": -0.01541892341892342,
+        "meanAbsoluteDifference": 4.024109586736005,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "pcg32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": -0.0022585956482333563,
+        "rankCorrelation": 0.008011340011340011,
+        "meanAbsoluteDifference": 4.027781982336876,
+        "exactMatchCount": 0
+      },
+      {
+        "generator": "xorshift32",
+        "uniformMode": "high53",
+        "normalMode": "inverse-normal",
+        "assumptionOrder": "normal-then-triangular",
+        "pearsonCorrelation": -0.007771591689411153,
+        "rankCorrelation": 0.012778164778164779,
+        "meanAbsoluteDifference": 4.03087475547769,
+        "exactMatchCount": 0
+      }
+    ]
+  },
+  "findings": [
+    "The independent PCG32/open32/Box-Muller-cos/normal-then-triangular candidate matches the product baseline mean, sample standard deviation, minimum, and maximum within 1e-12.",
+    "The product formula comparison is exact for all 1000 trials and the repeated product run is exact for all 1000 trials; this excludes a demonstrated formula defect or product nondeterminism.",
+    "All 90 tested standard RNG/transform/order candidates have zero exact matches against the Oracle forecast sequence; no candidate constitutes a proven Oracle contract.",
+    "The documented Oracle sources establish repeatable seeded sampling but do not specify the generator family, seed expansion, draw ordering, or inverse-distribution implementation needed for sequence parity.",
+    "Forecast-only comparison cannot identify whether the remaining mismatch is caused by RNG state, assumption order, distribution parameter linkage, correlation, or another Crystal Ball runtime preference."
+  ],
+  "blockers": [
+    {
+      "id": "Q001-RNG-001",
+      "category": "ALG/STAT",
+      "description": "Oracle generator family and seed-to-state contract are undocumented in the installed public user guide and not exposed by the queried public DevKit macros."
+    },
+    {
+      "id": "Q001-RNG-002",
+      "category": "INPUT",
+      "description": "Oracle per-trial D11/D12 assumption values are unavailable through the attempted public GetAssumData call, so forecast values cannot be decomposed into RNG versus parameter mapping."
+    },
+    {
+      "id": "Q001-RNG-003",
+      "category": "INPUT",
+      "description": "Oracle correlation and assumption draw-order semantics are not available from the forecast sequence alone; no private CB_DATA_ interpretation is permitted."
+    }
+  ],
+  "excludedHypotheses": [
+    {
+      "hypothesis": "D15 formula is wrong",
+      "evidence": "Independent formula evaluation exactMatchCount=1000; base case is exact."
+    },
+    {
+      "hypothesis": "Product run is nondeterministic",
+      "evidence": "Repeated product run exactMatchCount=1000."
+    },
+    {
+      "hypothesis": "Seed/configuration was omitted",
+      "evidence": "Reference and product both use trials=1000, seed=999, samplingMethod=monte-carlo, percentileDirection=below."
+    },
+    {
+      "hypothesis": "A tested standard RNG variant is Oracle’s contract",
+      "evidence": "No tested candidate has an exact Oracle sequence match; best candidates remain low-correlation approximations only."
+    }
+  ],
+  "nextAction": "Obtain Oracle per-trial assumption data or an official RNG/distribution contract, then rerun this investigation with the actual D11/D12 streams before changing src/engine. Suggested public rerun: pwsh -NoProfile -STA -File scripts/query-crystal-ball-public-assumptions.ps1 -WorkbookPath \"C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx\" -AssumptionReference Model!D11,Model!D12 -ForecastReference Model!D15 -Trials 1000 -Seed 999 -DataCount 1000 -TimeoutSeconds 60 -OutputPath artifacts/crystal-ball-public-assumption-query-cell-phone.json"
+}

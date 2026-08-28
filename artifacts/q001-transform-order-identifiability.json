@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "q001-transform-order-identifiability-gate",
+  "status": "blocked-evidence-gap",
+  "decision": {
+    "canDeterministicallyDistinguishDistributionTransformFromDrawOrder": false,
+    "canEliminateTestedCompleteCandidates": true,
+    "eliminatedCompleteCandidateCount": 90,
+    "exactCompleteCandidateCount": 0,
+    "interpretation": "现有证据可排除 90 个完整候选元组，但不能把失败确定性归因到随机数生成器、均匀数映射、正态变换或假设抽样顺序中的某一项。"
+  },
+  "scope": {
+    "oracleInteraction": false,
+    "workbookOpened": false,
+    "workbookWritten": false,
+    "macrosExecuted": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "sourceArtifacts": [
+      {
+        "path": "artifacts/cell-phone-rng-investigation.json",
+        "sha256": "2bbd119e05e8ce3586c9e8f0920fdad10c6ed72f78a19ec3a7ba55a98f2ca0ef"
+      },
+      {
+        "path": "artifacts/cell-phone-input-contract-investigation.json",
+        "sha256": "c9544dff7a19c6b1f7fea5a8e43818a8f12c4ea859aed5903143289d8eaa2070"
+      },
+      {
+        "path": "artifacts/crystal-ball-reference-cell-phone.json",
+        "sha256": "95f8fe05048e0e0bb257a697ba29463b99ac8f4459eb1b88e83643f29fae49a4"
+      },
+      {
+        "path": "artifacts/product-cell-phone-comparison.json",
+        "sha256": "8eba85aa74697dab4fc1a7307d18709cbb4930f796c36c4ced9e69085e116076"
+      }
+    ]
+  },
+  "runIdentity": {
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "oracleForecastSequenceSha256": "0172084d9a892190d21389c5c03397aaaa1cb6ffa1031fa4d53976f2edaddd37"
+  },
+  "candidateCoverage": {
+    "generators": [
+      "pcg32",
+      "mt19937",
+      "xorshift32",
+      "lcg32",
+      "park-miller"
+    ],
+    "uniformModes": [
+      "open32",
+      "closed32",
+      "high53"
+    ],
+    "normalModes": [
+      "box-muller-cos",
+      "box-muller-sin",
+      "inverse-normal"
+    ],
+    "assumptionOrders": [
+      "normal-then-triangular",
+      "triangular-then-normal"
+    ],
+    "expectedCartesianCount": 90,
+    "actualCandidateCount": 90,
+    "uniqueCandidateCount": 90,
+    "fullCartesianCoverage": true,
+    "fullSequenceComparedCandidateCount": 90,
+    "zeroExactMatchCandidateCount": 90
+  },
+  "publicInputEvidence": {
+    "d11": {
+      "status": "unavailable",
+      "valueCount": 0,
+      "errorCount": 1000
+    },
+    "d12": {
+      "status": "unavailable",
+      "valueCount": 0,
+      "errorCount": 1000
+    },
+    "marginalDefinitionsCrosschecked": true,
+    "perTrialInputStreamAvailable": false
+  },
+  "identifiabilityProof": {
+    "forecastObservationDimensionPerTrial": 1,
+    "unknownAssumptionValuesPerTrial": 2,
+    "distinctRoundTripWitnessCount": 2,
+    "witnessDigests": [
+      "a4831101c323f5d6bb7e12a07ed1466c3e4631193adf59acf4e92515b15ff95d",
+      "99a160f9f0dc22380876b20156aaa629fc4bb21b440d9576049661270cfe142f"
+    ],
+    "conclusion": "D15 每次试验只给出一个标量，却由 D11、D12 两个未知输入共同决定；已保存至少两组不同输入见证，可在机器精度内回放全部预测值，因此仅凭 D15 无法恢复输入流。"
+  },
+  "factorIsolation": [
+    {
+      "factor": "generator",
+      "testedValues": [
+        "pcg32",
+        "mt19937",
+        "xorshift32",
+        "lcg32",
+        "park-miller"
+      ],
+      "controlledComparisonPresent": true,
+      "deterministicallyIdentified": false,
+      "reason": "没有任何完整候选精确匹配，且缺少 D11/D12 逐试验输入；单因素误差或相关排名无法把该因素与其他未知因素分离。"
+    },
+    {
+      "factor": "uniformMode",
+      "testedValues": [
+        "open32",
+        "closed32",
+        "high53"
+      ],
+      "controlledComparisonPresent": true,
+      "deterministicallyIdentified": false,
+      "reason": "没有任何完整候选精确匹配，且缺少 D11/D12 逐试验输入；单因素误差或相关排名无法把该因素与其他未知因素分离。"
+    },
+    {
+      "factor": "normalMode",
+      "testedValues": [
+        "box-muller-cos",
+        "box-muller-sin",
+        "inverse-normal"
+      ],
+      "controlledComparisonPresent": true,
+      "deterministicallyIdentified": false,
+      "reason": "没有任何完整候选精确匹配，且缺少 D11/D12 逐试验输入；单因素误差或相关排名无法把该因素与其他未知因素分离。"
+    },
+    {
+      "factor": "assumptionOrder",
+      "testedValues": [
+        "normal-then-triangular",
+        "triangular-then-normal"
+      ],
+      "controlledComparisonPresent": true,
+      "deterministicallyIdentified": false,
+      "reason": "没有任何完整候选精确匹配，且缺少 D11/D12 逐试验输入；单因素误差或相关排名无法把该因素与其他未知因素分离。"
+    }
+  ],
+  "evidenceRules": [
+    "候选完整序列零精确匹配只能排除该完整候选元组，不能证明其中哪一个因素错误。",
+    "Pearson、等级相关和平均绝对误差只用于候选排序，不是随机数、变换或抽样顺序的身份凭据。",
+    "输出分布相容不能替代逐试验输入或逐试验预测一致。",
+    "在取得受支持的 D11/D12 逐试验公开导出或官方 RNG/变换/顺序合同前，不修改产品随机数或分布实现来追逐该序列。"
+  ],
+  "blockers": [
+    {
+      "id": "Q001-IDENT-002",
+      "category": "INPUT",
+      "evidence": "公开 GetAssumData 对 D11/D12 均返回 0 个值和 1000 个错误。"
+    },
+    {
+      "id": "Q001-IDENT-003",
+      "category": "ALG/STAT",
+      "evidence": "90 个完整候选均为 0/1000 精确匹配，缺少可作为单因素消融基线的完整匹配候选。"
+    },
+    {
+      "id": "Q001-IDENT-004",
+      "category": "INPUT",
+      "evidence": "一个 D15 输出对应两个未知假设输入，且现有不同输入见证均可精确回放全部 D15 值。"
+    }
+  ],
+  "nextEvidenceRequired": {
+    "preferred": "受支持、公开、只读导出的 Model!D11 与 Model!D12 逐试验值，并与同一次 D15 运行绑定。",
+    "alternative": "Oracle 官方公开的 RNG 族、seed-to-state、每个分布耗用随机数数量、分布变换和假设抽样顺序合同。",
+    "retryCondition": "任一逐试验输入流 valueCount > 0，或出现 1000/1000 精确完整候选时，脚本将拒绝继续输出 blocked 结论并要求人工审查。"
+  },
+  "generatedAt": "2026-08-20T08:00:42.791Z",
+  "integrity": {
+    "canonicalEvidenceSha256": "d57799f8f60a7cf664733c0b82be9318c0ee3e4503ff44f7569b0bf56e2ca5ea"
+  }
+}

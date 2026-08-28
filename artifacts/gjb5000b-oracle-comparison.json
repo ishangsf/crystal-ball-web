@@ -1,0 +1,763 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-product-comparison",
+  "status": "不一致",
+  "comparedAt": "2026-08-25T07:04:57.432Z",
+  "model": {
+    "id": "gjb-defect-density-quantification",
+    "name": "GJB 5000B 质量目标与缺陷密度量化",
+    "sheets": [
+      "目标设置",
+      "项目策划模拟",
+      "阶段评审模拟",
+      "研制总结"
+    ],
+    "activeSheet": "项目策划模拟"
+  },
+  "runConfiguration": {
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "formulaContract": {
+    "status": "matched-product-baseline",
+    "formulas": {
+      "C13": "=C5*(1-C8)/C9",
+      "C14": "=C6*(1-C8)/C10",
+      "C15": "=C7*(1-C8)/C11"
+    },
+    "baseCase": {
+      "C13": 0.06,
+      "C14": 0.32,
+      "C15": 0.0192
+    }
+  },
+  "product": {
+    "runId": "run-831533ea2c17a487-0001",
+    "modelHash": "fnv1a64:115180263d709dd1",
+    "resultVersion": "1.1.0",
+    "engineVersion": "0.2.0",
+    "completedTrials": 1000,
+    "calculationErrors": 0,
+    "forecasts": {
+      "gjb-dd-f1": {
+        "name": "需求评审缺陷密度",
+        "address": "C13",
+        "statistics": {
+          "count": 1000,
+          "mean": 0.05947923831396392,
+          "median": 0.059444791929012294,
+          "variance": 0.00010218420139345903,
+          "standardDeviation": 0.01010862015279331,
+          "coefficientOfVariation": 0.16995207805847293,
+          "range": 0.06887779482715146,
+          "skewness": -0.0002909242107298812,
+          "kurtosis": 3.2093238645405324,
+          "meanStandardError": 0.00031966263684306154,
+          "minimum": 0.023783325256056212,
+          "maximum": 0.09266112008320768,
+          "percentiles": {
+            "p10": 0.04662434783212293,
+            "p25": 0.05293194799610627,
+            "p50": 0.05942649094217905,
+            "p75": 0.06611119381316177,
+            "p90": 0.07249287797740771
+          }
+        },
+        "percentiles": {
+          "p10": 0.04662434783212293,
+          "p25": 0.05293194799610627,
+          "p50": 0.05942649094217905,
+          "p75": 0.06611119381316177,
+          "p90": 0.07249287797740771
+        },
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.05809834900879261,
+          0.03950784581300713,
+          0.04819549770561934,
+          0.056918983516838766,
+          0.05931243393766217
+        ],
+        "trialSequenceSha256": "9a29f03f62a567dc5e88c2ccb0c7b1add114666be25a86e025b05cdbeb304f21"
+      },
+      "gjb-dd-f2": {
+        "name": "配置项缺陷密度",
+        "address": "C14",
+        "statistics": {
+          "count": 1000,
+          "mean": 0.32138245285710504,
+          "median": 0.3248295230711148,
+          "variance": 0.003972935717792783,
+          "standardDeviation": 0.06303122811585368,
+          "coefficientOfVariation": 0.1961252941954457,
+          "range": 0.397072532183762,
+          "skewness": -0.11901198321808559,
+          "kurtosis": 2.9223404864869873,
+          "meanStandardError": 0.0019932224456374117,
+          "minimum": 0.11240783653226387,
+          "maximum": 0.5094803687160259,
+          "percentiles": {
+            "p10": 0.24161544259597162,
+            "p25": 0.2776992042907762,
+            "p50": 0.3246014996996115,
+            "p75": 0.3643068149605563,
+            "p90": 0.4003867416582011
+          }
+        },
+        "percentiles": {
+          "p10": 0.24161544259597162,
+          "p25": 0.2776992042907762,
+          "p50": 0.3246014996996115,
+          "p75": 0.3643068149605563,
+          "p90": 0.4003867416582011
+        },
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.38879402085227993,
+          0.2772623315044449,
+          0.3920339982873035,
+          0.3559162665093834,
+          0.2589037453684879
+        ],
+        "trialSequenceSha256": "68aefc101ed9e2c1bf56bae111d159d9b026246c31ff880c8c780b0d215d114e"
+      },
+      "gjb-dd-f3": {
+        "name": "三方测试缺陷密度",
+        "address": "C15",
+        "statistics": {
+          "count": 1000,
+          "mean": 0.019184841075826346,
+          "median": 0.019136284701491348,
+          "variance": 0.00001465990242496162,
+          "standardDeviation": 0.0038288252016723903,
+          "coefficientOfVariation": 0.19957554959873294,
+          "range": 0.025782020056929027,
+          "skewness": 0.05941273791550822,
+          "kurtosis": 3.183393434276558,
+          "meanStandardError": 0.0001210780839993829,
+          "minimum": 0.007344497711696686,
+          "maximum": 0.03312651776862571,
+          "percentiles": {
+            "p10": 0.01431911844080079,
+            "p25": 0.01673519632012281,
+            "p50": 0.019127578813469995,
+            "p75": 0.021715920004738192,
+            "p90": 0.024045648750966427
+          }
+        },
+        "percentiles": {
+          "p10": 0.01431911844080079,
+          "p25": 0.01673519632012281,
+          "p50": 0.019127578813469995,
+          "p75": 0.021715920004738192,
+          "p90": 0.024045648750966427
+        },
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.020246350595043643,
+          0.01749051677470892,
+          0.01749083113040383,
+          0.0188132207356769,
+          0.017110922517195058
+        ],
+        "trialSequenceSha256": "fcb7b890169ac38483b5d030b1fbefe86f5aa32c43eec6d61ae0404f8b4a2c41"
+      }
+    }
+  },
+  "oracle": {
+    "probeStatus": "defined",
+    "runStatus": "completed",
+    "crystalBallVersion": "11.1.4323.0",
+    "source": {
+      "product": "Oracle Crystal Ball",
+      "crystalBallVersion": "11.1.4323.0",
+      "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\tmp\\gjb5000b-oracle-devkit-run\\GJB5000B_质量目标与缺陷密度量化.oracle-1000.xlsx",
+      "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+      "disposableDerivedWorkbook": true,
+      "workbookReadOnly": false,
+      "sourceWorkbookModified": false,
+      "sourceWorkbookVbaExecuted": false,
+      "privatePayloadPersisted": false,
+      "automationSecurity": 3,
+      "externalLinksUpdated": false
+    },
+    "definitionAudit": {
+      "assumptions": [
+        {
+          "reference": "项目策划模拟!C5",
+          "name": "需求评审有效缺陷数",
+          "defineResult": null,
+          "mean": 18,
+          "standardDeviation": 3
+        },
+        {
+          "reference": "项目策划模拟!C6",
+          "name": "配置项发现缺陷数",
+          "defineResult": null,
+          "mean": 24,
+          "standardDeviation": 4.8
+        },
+        {
+          "reference": "项目策划模拟!C7",
+          "name": "三方测试发现缺陷数",
+          "defineResult": null,
+          "mean": 12,
+          "standardDeviation": 2.4
+        }
+      ],
+      "forecasts": [
+        {
+          "reference": "项目策划模拟!C13",
+          "name": "需求评审缺陷密度",
+          "defineResult": null
+        },
+        {
+          "reference": "项目策划模拟!C14",
+          "name": "配置项缺陷密度",
+          "defineResult": null
+        },
+        {
+          "reference": "项目策划模拟!C15",
+          "name": "三方测试缺陷密度",
+          "defineResult": null
+        }
+      ]
+    },
+    "repeatRunStatus": "completed",
+    "repeatSequenceIdentical": true,
+    "forecasts": {
+      "项目策划模拟!C13": {
+        "name": "需求评审缺陷密度",
+        "reference": "项目策划模拟!C13",
+        "statistics": {
+          "trials": 1000,
+          "mean": 0.0607373497272865,
+          "median": 0.06111987968052811,
+          "mode": "#NUM!",
+          "standardDeviation": 0.010264102830054139,
+          "variance": 0.00010535180690592538,
+          "skewness": -0.12643593215879204,
+          "kurtosis": 2.772079937454382,
+          "coefficientOfVariation": 0.16899161514521846,
+          "minimum": 0.029803032196924147,
+          "maximum": 0.08804361356662457,
+          "range": 0.05824058136970042,
+          "meanStandardError": 0.0003245794308115124,
+          "baseCase": 0.060000000000000005
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "value": 0.029803032196924
+          },
+          {
+            "level": 1,
+            "value": 0.035382217762057
+          },
+          {
+            "level": 5,
+            "value": 0.043879796867015
+          },
+          {
+            "level": 10,
+            "value": 0.047069491535906
+          },
+          {
+            "level": 25,
+            "value": 0.05371289420476
+          },
+          {
+            "level": 50,
+            "value": 0.061117392033071
+          },
+          {
+            "level": 75,
+            "value": 0.068096687740436
+          },
+          {
+            "level": 90,
+            "value": 0.073808502276782
+          },
+          {
+            "level": 95,
+            "value": 0.077099143555005
+          },
+          {
+            "level": 99,
+            "value": 0.083206295290491
+          },
+          {
+            "level": 100,
+            "value": 0.088043613566625
+          }
+        ],
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.0789108700208036,
+          0.06696270018231691,
+          0.06323983952951219,
+          0.05696813532124031,
+          0.06630515107646918
+        ],
+        "trialSequenceSha256": "1eb57b2f4898ce3fdfd4ff34634f514a22726b814ebd5f2c046db2a2a7576801"
+      },
+      "项目策划模拟!C15": {
+        "name": "三方测试缺陷密度",
+        "reference": "项目策划模拟!C15",
+        "statistics": {
+          "trials": 1000,
+          "mean": 0.019279007352893864,
+          "median": 0.019416925031155656,
+          "mode": "#NUM!",
+          "standardDeviation": 0.0036805397311856706,
+          "variance": 0.000013546372712836289,
+          "skewness": -0.024187814252295176,
+          "kurtosis": 2.9505114417692133,
+          "coefficientOfVariation": 0.1909091927719611,
+          "minimum": 0.008124427366083466,
+          "maximum": 0.03161457535906037,
+          "range": 0.023490147992976905,
+          "meanStandardError": 0.00011638888569290577,
+          "baseCase": 0.019200000000000002
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "value": 0.008124427366083466
+          },
+          {
+            "level": 1,
+            "value": 0.010396276040946
+          },
+          {
+            "level": 5,
+            "value": 0.013155633375837
+          },
+          {
+            "level": 10,
+            "value": 0.014430132642241
+          },
+          {
+            "level": 25,
+            "value": 0.016683939536178
+          },
+          {
+            "level": 50,
+            "value": 0.019415571671451
+          },
+          {
+            "level": 75,
+            "value": 0.021896313548964
+          },
+          {
+            "level": 90,
+            "value": 0.023781422600559
+          },
+          {
+            "level": 95,
+            "value": 0.02552366465842
+          },
+          {
+            "level": 99,
+            "value": 0.027517952638654
+          },
+          {
+            "level": 100,
+            "value": 0.03161457535906
+          }
+        ],
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.017820955737290617,
+          0.02133154244105703,
+          0.0206672285617014,
+          0.018072695810337793,
+          0.02145204117013251
+        ],
+        "trialSequenceSha256": "ea384416e481273ce46f7439c5f1ebe6b71533c370326f51ac762dff10033cbf"
+      },
+      "项目策划模拟!C14": {
+        "name": "配置项缺陷密度",
+        "reference": "项目策划模拟!C14",
+        "statistics": {
+          "trials": 1000,
+          "mean": 0.31992421160274026,
+          "median": 0.31707348728856,
+          "mode": "#NUM!",
+          "standardDeviation": 0.06267863349245799,
+          "variance": 0.0039286110964818766,
+          "skewness": -0.032481842225466594,
+          "kurtosis": 3.176642005291329,
+          "coefficientOfVariation": 0.19591713043052825,
+          "minimum": 0.05141648644082518,
+          "maximum": 0.5348795166157813,
+          "range": 0.48346303017495607,
+          "meanStandardError": 0.0019820724246308145,
+          "baseCase": 0.32000000000000006
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "value": 0.051416486440825
+          },
+          {
+            "level": 1,
+            "value": 0.176632292031055
+          },
+          {
+            "level": 5,
+            "value": 0.221506638255094
+          },
+          {
+            "level": 10,
+            "value": 0.241225899146368
+          },
+          {
+            "level": 25,
+            "value": 0.276334215240497
+          },
+          {
+            "level": 50,
+            "value": 0.317008036390404
+          },
+          {
+            "level": 75,
+            "value": 0.363243313287668
+          },
+          {
+            "level": 90,
+            "value": 0.402178937484256
+          },
+          {
+            "level": 95,
+            "value": 0.421870380436603
+          },
+          {
+            "level": 99,
+            "value": 0.457061060811296
+          },
+          {
+            "level": 100,
+            "value": 0.534879516615781
+          }
+        ],
+        "sampleCount": 1000,
+        "finiteCount": 1000,
+        "firstFive": [
+          0.29785477721294107,
+          0.38222295385326416,
+          0.3643578801344665,
+          0.29431902033371865,
+          0.25409656537164
+        ],
+        "trialSequenceSha256": "fe1f7bcb8648416ea3a107ec0457fcf985384d8cfe7aaad3ff429f14ee97918e"
+      }
+    },
+    "diagnostics": [
+      "DevKitName=CBDevKit.xla; CBLoadedRaw=True; CBLoadedBool=True",
+      "公开 SimSetup.DefineAssumption/DefineForecast 在隔离衍生工作簿内存态完成；尚未运行模拟。",
+      "Oracle public DevKit simulation completed in disposable derived workbook; workbook was closed without saving."
+    ]
+  },
+  "graphicalComparison": {
+    "status": "图形合同已对齐，数值仍有差异",
+    "oracleEvidence": {
+      "runStatus": "completed",
+      "analysisStatus": "completed",
+      "chartBins": 50,
+      "nativeScreenshotNames": [
+        "frequency-column",
+        "frequency-area",
+        "frequency-outline",
+        "cumulative-outline",
+        "reverse-cumulative-outline",
+        "statistics-table",
+        "percentiles-table"
+      ],
+      "nativeScreenshotCount": 7,
+      "nativeScreenshotSha256": {
+        "frequency-column": "C91CA5E3F16CAE862001C8E0CCC252EB66AB4C89F4F991962AEC8780031652C6",
+        "frequency-area": "BF1E686FA50473FDD5FC73EFA7AEEE163D47036F19BCA9B5A8328F728DB87069",
+        "frequency-outline": "54E1A94F975E6282C3B4FFA51B2FF2EC76167B20C64B3EF4BCC31C29D62AA653",
+        "cumulative-outline": "EFF71EF49174A8F23B8EBF96A2D6A481E1E16A73AE437BEE1FC302C62566FE9E",
+        "reverse-cumulative-outline": "2CDA34D887C5C45B7D8B7AB08D9AB961C4A800AE628B48B745536D6D81D6A070",
+        "statistics-table": "FA3721546EDB240EB699AF87163EC68B04C84009FDA0730176972D96C9357316",
+        "percentiles-table": "5A7CDD5C4C2B0C7D58E067FC932CAD4C874A7A8AD8DD8E06995E8F4EAA24DBBC"
+      },
+      "extractedWorksheetShape": {
+        "rows": 82,
+        "columns": 10
+      },
+      "extractedBinCountTotals": [
+        1000,
+        1000,
+        1000
+      ],
+      "c13DisplayedTrialsAt2_8Sigma": 997,
+      "c13BelowRangeAt2_8Sigma": 3,
+      "c13AboveRangeAt2_8Sigma": 0
+    },
+    "productContract": {
+      "chartBins": 50,
+      "displayStandardDeviations": 2.8,
+      "availableFrequencyStyles": [
+        "column",
+        "area",
+        "outline"
+      ],
+      "cumulativeStyle": "outline",
+      "reverseCumulativeStyle": "outline",
+      "meanLine": true,
+      "dualFrequencyAxes": [
+        "probability",
+        "frequency"
+      ],
+      "c13DisplayedTrialsAt2_8Sigma": 994,
+      "c13BelowRangeAt2_8Sigma": 1,
+      "c13AboveRangeAt2_8Sigma": 5
+    },
+    "strictPixelParity": false,
+    "numericParityInheritedFromSimulation": false,
+    "diagnostic": "Oracle 原生窗口已覆盖频率柱形/面积/轮廓、累计/反向累计轮廓、统计表和百分位表；产品已对齐图形种类、50 分箱、2.8σ 显示范围、均值线与双轴语义。由于两端 RNG 序列不同，柱高、曲线点位和统计值仍不能逐像素或逐值一致。"
+  },
+  "comparisonMetrics": [
+    {
+      "productId": "gjb-dd-f1",
+      "oracleReference": "项目策划模拟!C13",
+      "address": "C13",
+      "theoreticalMean": 0.06,
+      "theoreticalStandardDeviation": 0.01,
+      "product": {
+        "mean": 0.05947923831396392,
+        "standardDeviation": 0.01010862015279331,
+        "firstTrial": 0.05809834900879261,
+        "trialSequenceSha256": "9a29f03f62a567dc5e88c2ccb0c7b1add114666be25a86e025b05cdbeb304f21"
+      },
+      "oracle": {
+        "mean": 0.0607373497272865,
+        "standardDeviation": 0.010264102830054139,
+        "firstTrial": 0.0789108700208036,
+        "trialSequenceSha256": "1eb57b2f4898ce3fdfd4ff34634f514a22726b814ebd5f2c046db2a2a7576801"
+      },
+      "meanAbsoluteDifference": 0.0012581114133225768,
+      "meanDifferenceZ": 2.7616737536442515,
+      "standardDeviationRelativeDifference": 0.01554826772608292,
+      "ksStatistic": 0.07800000000000007,
+      "ksCriticalAlpha01": 0.07289581606649315,
+      "percentileComparison": [
+        {
+          "level": 10,
+          "productValue": 0.04662434783212293,
+          "oracleValue": 0.047069491535906,
+          "absoluteDifference": 0.00044514370378306856
+        },
+        {
+          "level": 25,
+          "productValue": 0.05293194799610627,
+          "oracleValue": 0.05371289420476,
+          "absoluteDifference": 0.0007809462086537308
+        },
+        {
+          "level": 50,
+          "productValue": 0.05942649094217905,
+          "oracleValue": 0.061117392033071,
+          "absoluteDifference": 0.0016909010908919483
+        },
+        {
+          "level": 75,
+          "productValue": 0.06611119381316177,
+          "oracleValue": 0.068096687740436,
+          "absoluteDifference": 0.0019854939272742206
+        },
+        {
+          "level": 90,
+          "productValue": 0.07249287797740771,
+          "oracleValue": 0.073808502276782,
+          "absoluteDifference": 0.0013156242993742906
+        }
+      ],
+      "exactTrialMatches": 0,
+      "firstDifferentTrial": 1,
+      "statisticsCompatible": false,
+      "trialSequenceIdentical": false
+    },
+    {
+      "productId": "gjb-dd-f2",
+      "oracleReference": "项目策划模拟!C14",
+      "address": "C14",
+      "theoreticalMean": 0.32,
+      "theoreticalStandardDeviation": 0.064,
+      "product": {
+        "mean": 0.32138245285710504,
+        "standardDeviation": 0.06303122811585368,
+        "firstTrial": 0.38879402085227993,
+        "trialSequenceSha256": "68aefc101ed9e2c1bf56bae111d159d9b026246c31ff880c8c780b0d215d114e"
+      },
+      "oracle": {
+        "mean": 0.31992421160274026,
+        "standardDeviation": 0.06267863349245799,
+        "firstTrial": 0.29785477721294107,
+        "trialSequenceSha256": "fe1f7bcb8648416ea3a107ec0457fcf985384d8cfe7aaad3ff429f14ee97918e"
+      },
+      "meanAbsoluteDifference": 0.0014582412543647782,
+      "meanDifferenceZ": 0.5187681705382183,
+      "standardDeviationRelativeDifference": 0.0055092909905577175,
+      "ksStatistic": 0.051000000000000045,
+      "ksCriticalAlpha01": 0.07289581606649315,
+      "percentileComparison": [
+        {
+          "level": 10,
+          "productValue": 0.24161544259597162,
+          "oracleValue": 0.241225899146368,
+          "absoluteDifference": 0.0003895434496036243
+        },
+        {
+          "level": 25,
+          "productValue": 0.2776992042907762,
+          "oracleValue": 0.276334215240497,
+          "absoluteDifference": 0.0013649890502792084
+        },
+        {
+          "level": 50,
+          "productValue": 0.3246014996996115,
+          "oracleValue": 0.317008036390404,
+          "absoluteDifference": 0.0075934633092075154
+        },
+        {
+          "level": 75,
+          "productValue": 0.3643068149605563,
+          "oracleValue": 0.363243313287668,
+          "absoluteDifference": 0.0010635016728882674
+        },
+        {
+          "level": 90,
+          "productValue": 0.4003867416582011,
+          "oracleValue": 0.402178937484256,
+          "absoluteDifference": 0.0017921958260548876
+        }
+      ],
+      "exactTrialMatches": 0,
+      "firstDifferentTrial": 1,
+      "statisticsCompatible": true,
+      "trialSequenceIdentical": false
+    },
+    {
+      "productId": "gjb-dd-f3",
+      "oracleReference": "项目策划模拟!C15",
+      "address": "C15",
+      "theoreticalMean": 0.0192,
+      "theoreticalStandardDeviation": 0.00384,
+      "product": {
+        "mean": 0.019184841075826346,
+        "standardDeviation": 0.0038288252016723903,
+        "firstTrial": 0.020246350595043643,
+        "trialSequenceSha256": "fcb7b890169ac38483b5d030b1fbefe86f5aa32c43eec6d61ae0404f8b4a2c41"
+      },
+      "oracle": {
+        "mean": 0.019279007352893864,
+        "standardDeviation": 0.0036805397311856706,
+        "firstTrial": 0.017820955737290617,
+        "trialSequenceSha256": "ea384416e481273ce46f7439c5f1ebe6b71533c370326f51ac762dff10033cbf"
+      },
+      "meanAbsoluteDifference": 0.00009416627706751793,
+      "meanDifferenceZ": 0.560689640059703,
+      "standardDeviationRelativeDifference": 0.0386160079392499,
+      "ksStatistic": 0.034999999999999976,
+      "ksCriticalAlpha01": 0.07289581606649315,
+      "percentileComparison": [
+        {
+          "level": 10,
+          "productValue": 0.01431911844080079,
+          "oracleValue": 0.014430132642241,
+          "absoluteDifference": 0.00011101420144020956
+        },
+        {
+          "level": 25,
+          "productValue": 0.01673519632012281,
+          "oracleValue": 0.016683939536178,
+          "absoluteDifference": 0.00005125678394481137
+        },
+        {
+          "level": 50,
+          "productValue": 0.019127578813469995,
+          "oracleValue": 0.019415571671451,
+          "absoluteDifference": 0.000287992857981003
+        },
+        {
+          "level": 75,
+          "productValue": 0.021715920004738192,
+          "oracleValue": 0.021896313548964,
+          "absoluteDifference": 0.0001803935442258077
+        },
+        {
+          "level": 90,
+          "productValue": 0.024045648750966427,
+          "oracleValue": 0.023781422600559,
+          "absoluteDifference": 0.0002642261504074289
+        }
+      ],
+      "exactTrialMatches": 0,
+      "firstDifferentTrial": 1,
+      "statisticsCompatible": true,
+      "trialSequenceIdentical": false
+    }
+  ],
+  "acceptance": {
+    "formulaAndBaseCaseMatched": true,
+    "statisticsCompatible": false,
+    "trialSequencesIdentical": false,
+    "productRepeatable": true,
+    "oracleRepeatable": true,
+    "oracleNativeGraphEvidenceCaptured": true,
+    "oracleChartBinsCaptured": true,
+    "graphicalContractAligned": true,
+    "strictGraphicalParity": false,
+    "strictOracleParity": false,
+    "statisticalCriteria": {
+      "maximumMeanDifferenceZ": 3,
+      "maximumStandardDeviationRelativeDifference": 0.1,
+      "twoSampleKsAlpha": 0.01
+    }
+  },
+  "differenceAnalysis": [
+    {
+      "code": "INPUT",
+      "status": "matched",
+      "finding": "两端均使用三个 Normal 假设（18±3、24±4.8、12±2.4）、固定 C8=20%、同一公式和 1000 次/seed=999/Monte Carlo/低于方向配置。"
+    },
+    {
+      "code": "FORMULA",
+      "status": "matched",
+      "finding": "C13/C14/C15 基准值分别为 0.06、0.32、0.0192，Oracle 与产品一致。"
+    },
+    {
+      "code": "ALG/STAT",
+      "status": "different",
+      "finding": "至少一个预测未通过均值、标准差或双样本 K-S 统计门限。"
+    },
+    {
+      "code": "RNG",
+      "status": "different",
+      "finding": "产品固定种子复现=true，Oracle 固定种子复现=true；但两端三个预测从第 1 次试验起即不同，逐值哈希不一致。相同 seed 数字不代表采用同一 RNG、正态变换或变量展开顺序。"
+    },
+    {
+      "code": "GFX",
+      "status": "contract-aligned-numeric-different",
+      "finding": "已取得 Oracle 原生 7 类窗口截图和 3 个预测各 50 个原生分箱；产品已对齐柱形/面积/轮廓、累计/反向累计、统计/百分位入口、50 分箱、2.8σ 显示范围和均值线。受 RNG 数值差异影响，柱高、曲线点位和统计值仍不构成严格图形 parity。"
+    }
+  ],
+  "resolution": [
+    "产品验收应区分“统计兼容”和“逐试验 Oracle parity”：当前统计兼容已通过，但不得将不同 RNG 序列标为严格一致。",
+    "保持自主 PCG 随机内核，并将固定种子复现作为产品自身合同；不要为追逐 Oracle 未公开 RNG 而引入商业运行时依赖或私有格式逆向。",
+    "若业务必须逐试验一致，应由双方消费同一份公开、版本化的外部均匀随机矩阵；在 Oracle 不支持公开注入前，该项保持差异而非伪造通过。",
+    "Oracle 图形证据已补齐；后续若要求逐像素/逐柱一致，必须先解决 RNG/正态变换/变量展开顺序差异，再以相同逐试验序列执行像素与几何门限比较。"
+  ]
+}

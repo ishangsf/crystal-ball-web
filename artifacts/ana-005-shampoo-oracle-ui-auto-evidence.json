@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-predictor-ui-automatic-native-report-and-chart",
+  "capturedAt": "2026-08-26T23:54:00+08:00",
+  "evidenceRecordedAt": "2026-08-27T00:06:02.9216198+08:00",
+  "status": "oracle-ui-auto-numeric-raster-and-exact-repeat-captured",
+  "parityStatus": "engineering-numeric-aligned-exact-oracle-repeat-confirmed-product-pixel-different",
+  "relatedFunctionIds": [
+    "ANA-005",
+    "GFX-004"
+  ],
+  "scope": {
+    "oracleProduct": "Oracle Crystal Ball Predictor",
+    "oracleUiMode": "automatic-method-selection",
+    "sourceWorkbookReadOnly": true,
+    "sourceWorkbookWritten": false,
+    "sourceWorkbookMacrosExecuted": false,
+    "sourceWorkbookExternalLinksUpdated": false,
+    "oraclePrivatePayloadRead": false,
+    "oraclePrivatePayloadInterpreted": false,
+    "nativeReportCreatedInNewWorkbook": true,
+    "autonomousRuntimeDependencyOnOracle": false,
+    "secondIndependentUiRunCaptured": true,
+    "secondNativeReportCreated": true
+  },
+  "source": {
+    "fileName": "Shampoo Sales.xlsx",
+    "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Shampoo Sales.xlsx",
+    "sha256": "3D5ECF001BA6703EB73FCEBE82DA67C07495EE1C1FDEF5772AC938E2F91E1FFD",
+    "byteLength": 44544,
+    "sheet": "Model",
+    "visibleInputRange": "Model!B3:C42",
+    "seriesRange": "$C$4:$C$42",
+    "seriesName": "Unit Sales",
+    "observations": 39,
+    "cadence": "week"
+  },
+  "wizardConfiguration": {
+    "horizon": 12,
+    "fillMissingValues": true,
+    "adjustOutliers": false,
+    "seasonalityMode": "automatic",
+    "detectedSeasonality": "nonseasonal",
+    "methodFamilies": [
+      "nonseasonal",
+      "arima"
+    ],
+    "nonseasonalMethods": [
+      "single-moving-average",
+      "single-exponential-smoothing",
+      "double-moving-average",
+      "double-exponential-smoothing",
+      "damped-trend"
+    ],
+    "forecastTechnique": "standard",
+    "errorMeasure": "rmse",
+    "confidenceInterval": {
+      "lowerPercentile": 2.5,
+      "upperPercentile": 97.5
+    }
+  },
+  "oracleResult": {
+    "bestMethod": {
+      "displayName": "二次指数平滑法",
+      "canonicalMethod": "double-exponential-smoothing",
+      "rank": 1,
+      "rmse": 8738.807257320806,
+      "theilsU": 0.9247610685642486,
+      "durbinWatson": 1.7973170445531228,
+      "parameters": {
+        "alpha": 0.4369104502259221,
+        "beta": 0.015059409770449159
+      }
+    },
+    "rankedMethods": [
+      {
+        "rank": 1,
+        "displayName": "二次指数平滑法",
+        "canonicalMethod": "double-exponential-smoothing",
+        "rmse": 8738.807257320806,
+        "theilsU": 0.9247610685642486,
+        "durbinWatson": 1.7973170445531228
+      },
+      {
+        "rank": 2,
+        "displayName": "ARIMA(0,1,1)",
+        "canonicalMethod": "arima",
+        "arimaOrder": {
+          "p": 0,
+          "d": 1,
+          "q": 1
+        },
+        "rmse": 8755.148895967252,
+        "theilsU": 0.9280256134115372,
+        "durbinWatson": 1.843847781390478
+      },
+      {
+        "rank": 3,
+        "displayName": "一次指数平滑法",
+        "canonicalMethod": "single-exponential-smoothing",
+        "rmse": 8755.374837396135,
+        "theilsU": 0.9284861379297811,
+        "durbinWatson": 1.8439041833630885,
+        "parameters": {
+          "alpha": 0.47717250874638556
+        }
+      }
+    ],
+    "historyStatistics": {
+      "count": 39,
+      "minimum": 11850,
+      "mean": 33862.307692307695,
+      "maximum": 62190,
+      "standardDeviation": 13683.529115718968,
+      "ljungBoxAfterTrendRemoval": 21.58220302308357,
+      "screenedValues": 0
+    },
+    "forecasts": [
+      {
+        "dateLabel": "1-Oct",
+        "lower": 31480.584868437712,
+        "value": 48608.2975404962,
+        "upper": 65736.01021255468
+      },
+      {
+        "dateLabel": "8-Oct",
+        "lower": 29506.90865572464,
+        "value": 48976.95226683651,
+        "upper": 68446.99587794839
+      },
+      {
+        "dateLabel": "15-Oct",
+        "lower": 28316.71405128658,
+        "value": 49345.60699317683,
+        "upper": 70374.49993506708
+      },
+      {
+        "dateLabel": "22-Oct",
+        "lower": 27622.544348186057,
+        "value": 49714.26171951714,
+        "upper": 71805.97909084822
+      },
+      {
+        "dateLabel": "29-Oct",
+        "lower": 26513.154275626817,
+        "value": 50082.91644585746,
+        "upper": 73652.6786160881
+      },
+      {
+        "dateLabel": "5-Nov",
+        "lower": 26511.56041476632,
+        "value": 50451.57117219778,
+        "upper": 74391.58192962923
+      },
+      {
+        "dateLabel": "12-Nov",
+        "lower": 25521.42277038592,
+        "value": 50820.22589853809,
+        "upper": 76119.02902669026
+      },
+      {
+        "dateLabel": "19-Nov",
+        "lower": 24567.314281449064,
+        "value": 51188.88062487841,
+        "upper": 77810.44696830775
+      },
+      {
+        "dateLabel": "26-Nov",
+        "lower": 21994.972673958047,
+        "value": 51557.53535121873,
+        "upper": 81120.0980284794
+      },
+      {
+        "dateLabel": "3-Dec",
+        "lower": 20631.360234915603,
+        "value": 51926.19007755904,
+        "upper": 83221.01992020248
+      },
+      {
+        "dateLabel": "10-Dec",
+        "lower": 19592.36512139915,
+        "value": 52294.84480389936,
+        "upper": 84997.32448639956
+      },
+      {
+        "dateLabel": "17-Dec",
+        "lower": 19072.756631960438,
+        "value": 52663.49953023967,
+        "upper": 86254.2424285189
+      }
+    ]
+  },
+  "nativeReport": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-20260826.xlsx",
+    "sha256": "A72DA451FA068315E31F6C661FD5820E8ED6F6F6331B755F0D5DF152C442083D",
+    "byteLength": 31567,
+    "sheet": "报表",
+    "usedRange": "A1:J91",
+    "embeddedChartEntry": "xl/media/image1.png"
+  },
+  "oracleChartRaster": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-20260826.png",
+    "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+    "byteLength": 16642,
+    "width": 546,
+    "height": 326,
+    "pixelFormat": "24bpp-rgb",
+    "series": [
+      "fitted",
+      "history",
+      "forecast",
+      "lower-2.5-percentile",
+      "upper-97.5-percentile"
+    ],
+    "productDerived": false,
+    "oracleRasterGold": true
+  },
+  "repeatVerification": {
+    "artifact": "artifacts/ana-005-shampoo-oracle-ui-auto-repeat-evidence.json",
+    "status": "matched-at-oracle-binary64-and-chart-byte-level",
+    "sameSourceHash": true,
+    "sameWizardConfiguration": true,
+    "sameBestMethodAtDisplayedPrecision": true,
+    "sameStatisticsAtDisplayedPrecision": true,
+    "sameParameterValuesAtDisplayedPrecision": true,
+    "exactSecondNativeReportAvailable": true,
+    "sameReportValuesExcludingCreationTimestamp": true,
+    "exactBinary64RepeatClaimed": true,
+    "sameEmbeddedChartBytes": true,
+    "pixelRepeatClaimed": true,
+    "nativeReport": {
+      "path": "artifacts/Shampoo-Sales-auto-ui-report-repeat-20260827.xlsx",
+      "sha256": "7907A5DA0A4B975AAD4AF00F336D6C397CFDD648D7486555C0BA85E46078DE2F",
+      "byteLength": 31568,
+      "sheet": "报表",
+      "usedRange": "A1:J91"
+    },
+    "oracleChartRaster": {
+      "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-repeat-20260827.png",
+      "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+      "byteLength": 16642,
+      "width": 546,
+      "height": 326
+    },
+    "screenshot": {
+      "path": "artifacts/Shampoo-Sales-auto-ui-result-repeat-20260827.jpg",
+      "sha256": "F62EC168B4014692E21E8D8F0C9236DAEAB7604BC22EBFCC2E07C2E05260E534",
+      "byteLength": 76653,
+      "width": 836,
+      "height": 534
+    }
+  },
+  "separationFromPublicGuideBaseline": {
+    "publicGuideSource": "Docs/en/predictor_users_guide/apas02.html",
+    "publicGuideMethod": "ARIMA(1,1,2)",
+    "publicGuideHorizon": 14,
+    "publicGuideStatus": "公开教程方法事实及单独固定参数复算，不是本次 Oracle UI 自动选法",
+    "mustNotReplaceOrRelabel": true
+  },
+  "autonomousBaselineAtCapture": {
+    "sourceArtifact": "artifacts/predictor-examples-input-contract.json",
+    "runId": "predictor-caec3ac8d4031976-000f",
+    "engineVersion": "0.2.0",
+    "selectedMethod": "linear-trend",
+    "rmse": 8069.043954506237,
+    "forecastHorizon": 12,
+    "parityWithOracleUiAutomatic": false
+  },
+  "differencesAtCapture": [
+    {
+      "category": "ALG/STAT",
+      "message": "Oracle UI 自动选择二次指数平滑法，当前自主自动模式选择线性趋势，候选集、参数估计或排名口径尚未一致。"
+    },
+    {
+      "category": "ALG/STAT",
+      "message": "Oracle 二次指数平滑 RMSE、Alpha、Beta、Theil's U、Durbin-Watson 与 12 期预测区间已取得，当前自主结果尚未逐值对齐。"
+    },
+    {
+      "category": "TREND",
+      "message": "Oracle 原生 546x326 图像已取得；产品图形需使用同一历史、拟合、预测和上下区间数据及独立渲染合同进行像素比较。"
+    }
+  ],
+  "releaseGate": {
+    "numericParity": "matched-within-engineering-tolerance-not-bitwise",
+    "methodSelectionParity": "matched-double-exponential-selected",
+    "chartParity": "different-not-pixel-identical",
+    "repeatability": "oracle-binary64-values-and-chart-bytes-exact-repeat-confirmed",
+    "recoveryConditions": [
+      "自主引擎在相同输入和自动配置下选择二次指数平滑法。",
+      "最佳方法参数、误差指标、12 期预测和上下区间逐值通过约定容差。",
+      "产品预测图以 Oracle 原生栅格为外部黄金完成结构和像素差异报告。",
+      "第二次独立 Oracle UI 原生报告已确认除创建时间外的预测、区间、统计、排序和参数逐值一致，内嵌 PNG 逐字节一致。"
+    ]
+  }
+}

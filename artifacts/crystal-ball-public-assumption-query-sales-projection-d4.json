@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-devkit-public-assumption-query",
+  "capturedAt": "2026-08-14T09:15:17.5232878Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "devKitPath": "C:\\Program Files\\Oracle\\Crystal Ball\\CBDevKit.xla",
+    "crystalBallBinaryPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBAddIn.dll"
+  },
+  "request": {
+    "assumptionReferences": [
+      "Model!D4"
+    ],
+    "forecastReference": "Model!F15",
+    "percentiles": [
+      0.0,
+      1.0,
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      75.0,
+      90.0,
+      95.0,
+      99.0,
+      100.0
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "dataCount": 1
+  },
+  "run": {
+    "status": "completed",
+    "completedTrials": 1000,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true
+  },
+  "assumptionPercentiles": {
+    "Model!D4": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.01652695748081682",
+        "5": "-0.0028970725390294605",
+        "10": "0.00436896868910799",
+        "25": "0.016510204996078366",
+        "50": "0.03",
+        "75": "0.04348979500392163",
+        "90": "0.055631031310892004",
+        "95": "0.06289707253902944",
+        "99": "0.07652695748081681",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D4",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionStatistics": {
+    "Model!D4": {
+      "values": {
+        "1": "1000",
+        "2": "0.029533851727226765",
+        "3": "0.029121041862279536",
+        "4": "#NUM!",
+        "5": "0.02085933895294017",
+        "6": "0.00043511202155364714",
+        "7": "-0.039161876543102776",
+        "8": "2.898167268021039",
+        "9": "0.7062857613560203",
+        "10": "-0.037727544419201314",
+        "11": "0.08739027466361435",
+        "12": "0.12511781908281566",
+        "13": "0.0006596302157676276",
+        "14": "0.03",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D4",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionData": {
+    "Model!D4": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D4",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "diagnostics": {
+    "publicPercentile": {
+      "status": "raw-values-available",
+      "message": "GetAssumPercent 为公开 DevKit 宏；返回值可与可见参数表的理论分位独立核对。"
+    },
+    "publicStatistics": {
+      "status": "raw-values-available",
+      "message": "GetAssumStat 返回原始统计索引值；本证据不猜测索引编号含义。"
+    },
+    "publicTrialData": {
+      "status": "unavailable-or-partial",
+      "message": "GetAssumData 返回原始试验序列；只记录公开宏值，不从私有 CB_DATA_ 推断参数。"
+    },
+    "externalBlocker": null
+  },
+  "execution": {
+    "durationMs": 9283
+  }
+}

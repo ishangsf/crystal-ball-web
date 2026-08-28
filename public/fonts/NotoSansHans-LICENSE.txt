@@ -1,0 +1,7 @@
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Noto Sans'.
+Copyright 2014-2021 Google Inc (http://www.google.com/), with Reserved Font Name 'Noto Sans'.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The complete license text is provided by the @embedpdf/fonts-sc package and is
+included in docs/THIRD_PARTY_LICENSES.md. The font is bundled for offline PDF
+generation and is not sold as a standalone asset.

@@ -1,0 +1,910 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "loan-process-oracle-same-sequence-renderer-conformance",
+  "status": "blocked-chart-endpoint-policy-unresolved",
+  "generatedAt": "2026-08-27T22:34:49.3217490Z",
+  "sources": {
+    "replay": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-external-sequence-replay.cbw.json",
+      "runId": "run-76e88a028c012f9c-0002",
+      "modelHash": "fnv1a64:40d98fa5d1774264",
+      "resultVersion": "1.1.0",
+      "forecastSequenceSha256": "5C4141F1FC238D5E010271529D1498BFE4E785D40E94DB74EB12F2418622F0AC",
+      "completedTrials": 1000
+    },
+    "publicInputEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-public-trial-input-evidence.json",
+      "sha256": "C5C2CB06FC50657E16AE7E8548A0EB32C56495F0E511DDF33A9DF4DFF80268B6"
+    },
+    "stableOracleChartGolden": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden.json",
+      "sha256": "64F06B6CF8A39A00631FF14C5B4BF2B82DF67CA76A802BE811227D6B9EFACC6F"
+    },
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-graphical-reference-a.json",
+      "evidenceId": "EX-LOAN-PROCESS-GFX-BASELINE-MODEL-C26-1000-SEED-999-BELOW"
+    },
+    "workbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+    "forecastReference": "Model!C26"
+  },
+  "replayContract": {
+    "executionMode": "external-sequence-renderer-audit",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below",
+    "bins": 50,
+    "selectedStandardDeviations": 2.8,
+    "includeMaximumIdentifiability": "indistinguishable-no-sample-at-upper-boundary",
+    "matchingCandidates": [
+      true,
+      false
+    ],
+    "oracleChartContractReady": false
+  },
+  "oracleDisplayedRange": {
+    "displayedCount": 997,
+    "belowRangeCount": 1,
+    "aboveRangeCount": 2,
+    "totalCount": 1000
+  },
+  "candidates": [
+    {
+      "standardDeviations": 2.8,
+      "includeMaximum": true,
+      "status": "matched",
+      "displayedCount": 997,
+      "belowRangeCount": 1,
+      "aboveRangeCount": 2,
+      "totalCount": 1000,
+      "binCount": 50,
+      "countsExact": true,
+      "boundariesExact": true,
+      "bins": [
+        {
+          "index": 0,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 1,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 2,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 3,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 4,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 5,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 6,
+          "count": 4,
+          "oracleCount": 4,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 7,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 8,
+          "count": 5,
+          "oracleCount": 5,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 9,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 10,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 11,
+          "count": 20,
+          "oracleCount": 20,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 12,
+          "count": 23,
+          "oracleCount": 23,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 13,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 14,
+          "count": 28,
+          "oracleCount": 28,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 15,
+          "count": 26,
+          "oracleCount": 26,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 16,
+          "count": 31,
+          "oracleCount": 31,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 17,
+          "count": 25,
+          "oracleCount": 25,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 18,
+          "count": 46,
+          "oracleCount": 46,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 19,
+          "count": 34,
+          "oracleCount": 34,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 20,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 21,
+          "count": 44,
+          "oracleCount": 44,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 22,
+          "count": 43,
+          "oracleCount": 43,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 23,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 24,
+          "count": 45,
+          "oracleCount": 45,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 25,
+          "count": 46,
+          "oracleCount": 46,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 26,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 27,
+          "count": 47,
+          "oracleCount": 47,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 28,
+          "count": 31,
+          "oracleCount": 31,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 29,
+          "count": 44,
+          "oracleCount": 44,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 30,
+          "count": 32,
+          "oracleCount": 32,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 31,
+          "count": 33,
+          "oracleCount": 33,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 32,
+          "count": 34,
+          "oracleCount": 34,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 33,
+          "count": 24,
+          "oracleCount": 24,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 34,
+          "count": 29,
+          "oracleCount": 29,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 35,
+          "count": 27,
+          "oracleCount": 27,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 36,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 37,
+          "count": 20,
+          "oracleCount": 20,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 38,
+          "count": 13,
+          "oracleCount": 13,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 39,
+          "count": 8,
+          "oracleCount": 8,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 40,
+          "count": 14,
+          "oracleCount": 14,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 41,
+          "count": 8,
+          "oracleCount": 8,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 42,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 43,
+          "count": 7,
+          "oracleCount": 7,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 44,
+          "count": 5,
+          "oracleCount": 5,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 45,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 46,
+          "count": 3,
+          "oracleCount": 3,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 47,
+          "count": 4,
+          "oracleCount": 4,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 48,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 49,
+          "count": 0,
+          "oracleCount": 0,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        }
+      ]
+    },
+    {
+      "standardDeviations": 2.8,
+      "includeMaximum": false,
+      "status": "matched",
+      "displayedCount": 997,
+      "belowRangeCount": 1,
+      "aboveRangeCount": 2,
+      "totalCount": 1000,
+      "binCount": 50,
+      "countsExact": true,
+      "boundariesExact": true,
+      "bins": [
+        {
+          "index": 0,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 1,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 2,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 3,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 4,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 5,
+          "count": 2,
+          "oracleCount": 2,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 6,
+          "count": 4,
+          "oracleCount": 4,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 7,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 8,
+          "count": 5,
+          "oracleCount": 5,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 9,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 10,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 11,
+          "count": 20,
+          "oracleCount": 20,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 12,
+          "count": 23,
+          "oracleCount": 23,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 13,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 14,
+          "count": 28,
+          "oracleCount": 28,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 15,
+          "count": 26,
+          "oracleCount": 26,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 16,
+          "count": 31,
+          "oracleCount": 31,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 17,
+          "count": 25,
+          "oracleCount": 25,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 18,
+          "count": 46,
+          "oracleCount": 46,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 19,
+          "count": 34,
+          "oracleCount": 34,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 20,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 21,
+          "count": 44,
+          "oracleCount": 44,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 22,
+          "count": 43,
+          "oracleCount": 43,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 23,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 24,
+          "count": 45,
+          "oracleCount": 45,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 25,
+          "count": 46,
+          "oracleCount": 46,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 26,
+          "count": 37,
+          "oracleCount": 37,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 27,
+          "count": 47,
+          "oracleCount": 47,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 28,
+          "count": 31,
+          "oracleCount": 31,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 29,
+          "count": 44,
+          "oracleCount": 44,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 30,
+          "count": 32,
+          "oracleCount": 32,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 31,
+          "count": 33,
+          "oracleCount": 33,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 32,
+          "count": 34,
+          "oracleCount": 34,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 33,
+          "count": 24,
+          "oracleCount": 24,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 34,
+          "count": 29,
+          "oracleCount": 29,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 35,
+          "count": 27,
+          "oracleCount": 27,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 36,
+          "count": 15,
+          "oracleCount": 15,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 37,
+          "count": 20,
+          "oracleCount": 20,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 38,
+          "count": 13,
+          "oracleCount": 13,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 39,
+          "count": 8,
+          "oracleCount": 8,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 40,
+          "count": 14,
+          "oracleCount": 14,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 41,
+          "count": 8,
+          "oracleCount": 8,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 42,
+          "count": 9,
+          "oracleCount": 9,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 43,
+          "count": 7,
+          "oracleCount": 7,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 44,
+          "count": 5,
+          "oracleCount": 5,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 45,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 46,
+          "count": 3,
+          "oracleCount": 3,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 47,
+          "count": 4,
+          "oracleCount": 4,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 48,
+          "count": 1,
+          "oracleCount": 1,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        },
+        {
+          "index": 49,
+          "count": 0,
+          "oracleCount": 0,
+          "countExact": true,
+          "minimumWithinTolerance": true,
+          "maximumWithinTolerance": true
+        }
+      ]
+    }
+  ],
+  "goldenViews": {
+    "names": [
+      "frequency-column",
+      "frequency-area",
+      "frequency-outline",
+      "cumulative-outline",
+      "reverse-cumulative-outline"
+    ],
+    "stableContentEqual": true
+  },
+  "acceptance": {
+    "exactExternalSequenceBound": true,
+    "oracleBinsMatched": true,
+    "endpointPolicyResolved": false,
+    "productPixelComparisonStatus": "blocked-chart-endpoint-policy-unresolved",
+    "browserRgbaPixelParityProven": false,
+    "autonomousRngParityProven": false
+  },
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateEvidence": true
+  },
+  "diagnostics": [
+    "Loan A/B 公开序列与稳定内容黄金均已绑定；本 artifact 仅审计 external-sequence 渲染。",
+    "2.8σ includeMaximum=true/false 均复现 displayed=997、below=1、above=2 与 50 箱，因此 indistinguishable-no-sample-at-upper-boundary。",
+    "Oracle chart endpoint policy 尚未由该序列识别；产品像素比较保持 blocked，不宣称 Oracle chart contract 或 parity。"
+  ]
+}

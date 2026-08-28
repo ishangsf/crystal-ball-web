@@ -1,0 +1,1804 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "sales-projection-input-random-contract-investigation",
+  "generatedAt": "2026-08-27T04:25:22.882Z",
+  "status": "blocked",
+  "scope": {
+    "queueId": "Q-002",
+    "recordId": "EX-SALES-PROJECTION-GFX-002",
+    "builderOracleInteraction": false,
+    "builderWorkbookOpened": false,
+    "sourcePublicDevKitProbe": true,
+    "sourceWorkbookReadOnly": true,
+    "sourceWorkbookMacrosDisabled": true,
+    "sourceWorkbookWritten": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "sourceArtifacts": [
+      "artifacts/crystal-ball-reference-sales-projection.json",
+      "artifacts/sales-projection-input-inventory.json",
+      "artifacts/crystal-ball-public-assumption-query-sales-projection.json",
+      "artifacts/crystal-ball-public-correlation-sales-projection.json"
+    ]
+  },
+  "confirmedReferenceContract": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "liveWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "crystalBallVersion": "11.1.4323.0",
+    "forecast": {
+      "reference": "Model!F15",
+      "worksheet": "Model",
+      "cell": "F15",
+      "name": "Ending Sales Year 3 - Q4",
+      "units": "dollars"
+    },
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "publicReadOnlyRun": {
+      "status": "completed",
+      "completedTrials": 1000,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true
+    }
+  },
+  "partialInputContract": {
+    "status": "all-visible-univariate-normal-definitions-crosschecked-not-trial-stream-confirmed",
+    "source": {
+      "visibleInventory": "artifacts/sales-projection-input-inventory.json",
+      "publicPercentiles": "artifacts/crystal-ball-public-assumption-query-sales-projection.json"
+    },
+    "tolerance": {
+      "absolute": 0.000001,
+      "relative": 1e-9
+    },
+    "endpointPolicy": "Oracle 正态分布 P0/P100 的 +/-1.11E+307 是尾部哨兵，不是普通分位数。",
+    "comparisonStatusCounts": {
+      "matched": 108,
+      "oracle-sentinel": 24,
+      "mismatch": 0,
+      "missing": 0
+    },
+    "assumptions": [
+      {
+        "reference": "Model!D4",
+        "label": "Year 1 - Q1",
+        "definition": {
+          "type": "normal",
+          "mean": 0.03,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D4",
+          "standardDeviation": "Model!E4"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C4",
+          "endingSales": "Model!F4",
+          "endingSalesFormula": "=C4+C4*D4"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.13251781315667147,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.01652695748081682,
+            "definitionValue": -0.016526957487760473,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": -0.0028970725390294605,
+            "definitionValue": -0.0028970725026643274,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.00436896868910799,
+            "definitionValue": 0.004368968717198555,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.016510204996078366,
+            "definitionValue": 0.01651020499553161,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.03,
+            "definitionValue": 0.03,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.04348979500392163,
+            "definitionValue": 0.04348979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.055631031310892004,
+            "definitionValue": 0.055631031282801446,
+            "difference": 2.809055765773394e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.06289707253902944,
+            "definitionValue": 0.06289707250266324,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.07652695748081681,
+            "definitionValue": 0.07652695748776048,
+            "difference": -6.9436678629131166e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.19251781315667146,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D5",
+        "label": "Year 1 - Q2",
+        "definition": {
+          "type": "normal",
+          "mean": 0.025,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D5",
+          "standardDeviation": "Model!E5"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C5",
+          "endingSales": "Model!F5",
+          "endingSalesFormula": "=C5+C5*D5"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.13751781315667147,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.021526957480816816,
+            "definitionValue": -0.02152695748776047,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": -0.007897072539029458,
+            "definitionValue": -0.007897072502664325,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": -0.0006310313108920072,
+            "definitionValue": -0.0006310312828014426,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.011510204996078367,
+            "definitionValue": 0.011510204995531612,
+            "difference": 5.46755349328798e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.025,
+            "definitionValue": 0.025,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.038489795003921634,
+            "definitionValue": 0.03848979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.050631031310892013,
+            "definitionValue": 0.05063103128280144,
+            "difference": 2.8090571535521747e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.05789707253902945,
+            "definitionValue": 0.057897072502663245,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.07152695748081682,
+            "definitionValue": 0.07152695748776047,
+            "difference": -6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.18751781315667146,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D6",
+        "label": "Year 1 - Q3",
+        "definition": {
+          "type": "normal",
+          "mean": 0.035,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D6",
+          "standardDeviation": "Model!E6"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C6",
+          "endingSales": "Model!F6",
+          "endingSalesFormula": "=C6+C6*D6"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.12751781315667146,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.011526957480816814,
+            "definitionValue": -0.011526957487760468,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.002102927460970544,
+            "definitionValue": 0.002102927497335677,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.009368968689107995,
+            "definitionValue": 0.00936896871719856,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.02151020499607837,
+            "definitionValue": 0.021510204995531614,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.035,
+            "definitionValue": 0.035,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.048489795003921636,
+            "definitionValue": 0.04848979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.06063103131089201,
+            "definitionValue": 0.06063103128280145,
+            "difference": 2.809055765773394e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.06789707253902945,
+            "definitionValue": 0.06789707250266325,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.08152695748081681,
+            "definitionValue": 0.08152695748776048,
+            "difference": -6.9436678629131166e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.19751781315667147,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D7",
+        "label": "Year 1 - Q4",
+        "definition": {
+          "type": "normal",
+          "mean": 0.035,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D7",
+          "standardDeviation": "Model!E7"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C7",
+          "endingSales": "Model!F7",
+          "endingSalesFormula": "=C7+C7*D7"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.12751781315667146,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.011526957480816814,
+            "definitionValue": -0.011526957487760468,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.002102927460970544,
+            "definitionValue": 0.002102927497335677,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.009368968689107995,
+            "definitionValue": 0.00936896871719856,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.02151020499607837,
+            "definitionValue": 0.021510204995531614,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.035,
+            "definitionValue": 0.035,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.048489795003921636,
+            "definitionValue": 0.04848979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.06063103131089201,
+            "definitionValue": 0.06063103128280145,
+            "difference": 2.809055765773394e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.06789707253902945,
+            "definitionValue": 0.06789707250266325,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.08152695748081681,
+            "definitionValue": 0.08152695748776048,
+            "difference": -6.9436678629131166e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.19751781315667147,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D8",
+        "label": "Year 2 - Q1",
+        "definition": {
+          "type": "normal",
+          "mean": 0.03,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D8",
+          "standardDeviation": "Model!E8"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C8",
+          "endingSales": "Model!F8",
+          "endingSalesFormula": "=C8+C8*D8"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.13251781315667147,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.01652695748081682,
+            "definitionValue": -0.016526957487760473,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": -0.0028970725390294605,
+            "definitionValue": -0.0028970725026643274,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.00436896868910799,
+            "definitionValue": 0.004368968717198555,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.016510204996078366,
+            "definitionValue": 0.01651020499553161,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.03,
+            "definitionValue": 0.03,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.04348979500392163,
+            "definitionValue": 0.04348979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.055631031310892004,
+            "definitionValue": 0.055631031282801446,
+            "difference": 2.809055765773394e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.06289707253902944,
+            "definitionValue": 0.06289707250266324,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.07652695748081681,
+            "definitionValue": 0.07652695748776048,
+            "difference": -6.9436678629131166e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.19251781315667146,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D9",
+        "label": "Year 2 - Q2",
+        "definition": {
+          "type": "normal",
+          "mean": 0.04,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D9",
+          "standardDeviation": "Model!E9"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C9",
+          "endingSales": "Model!F9",
+          "endingSalesFormula": "=C9+C9*D9"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.12251781315667146,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.006526957480816817,
+            "definitionValue": -0.006526957487760471,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.0071029274609705415,
+            "definitionValue": 0.007102927497335675,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.014368968689107992,
+            "definitionValue": 0.014368968717198557,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.026510204996078368,
+            "definitionValue": 0.02651020499553161,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.04,
+            "definitionValue": 0.04,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.053489795003921634,
+            "definitionValue": 0.05348979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.06563103131089201,
+            "definitionValue": 0.06563103128280144,
+            "difference": 2.8090571535521747e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.07289707253902944,
+            "definitionValue": 0.07289707250266325,
+            "difference": 3.636618783886547e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.08652695748081682,
+            "definitionValue": 0.08652695748776047,
+            "difference": -6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.20251781315667147,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D10",
+        "label": "Year 2 - Q3",
+        "definition": {
+          "type": "normal",
+          "mean": 0.045,
+          "standardDeviation": 0.02
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D10",
+          "standardDeviation": "Model!E10"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C10",
+          "endingSales": "Model!F10",
+          "endingSalesFormula": "=C10+C10*D10"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.11751781315667147,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.0015269574808168193,
+            "definitionValue": -0.0015269574877604733,
+            "difference": 6.943653985125309e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.012102927460970539,
+            "definitionValue": 0.012102927497335672,
+            "difference": -3.636513312699208e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.01936896868910799,
+            "definitionValue": 0.019368968717198554,
+            "difference": -2.8090564596627843e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.031510204996078366,
+            "definitionValue": 0.03151020499553161,
+            "difference": 5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.045,
+            "definitionValue": 0.045,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.05848979500392163,
+            "definitionValue": 0.05848979500446839,
+            "difference": -5.46757084052274e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.070631031310892,
+            "definitionValue": 0.07063103128280145,
+            "difference": 2.809055765773394e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.07789707253902944,
+            "definitionValue": 0.07789707250266324,
+            "difference": 3.636620171665328e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.09152695748081682,
+            "definitionValue": 0.09152695748776046,
+            "difference": -6.943640107337501e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.20751781315667145,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D11",
+        "label": "Year 2 - Q4",
+        "definition": {
+          "type": "normal",
+          "mean": 0.055,
+          "standardDeviation": 0.03
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D11",
+          "standardDeviation": "Model!E11"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C11",
+          "endingSales": "Model!F11",
+          "endingSalesFormula": "=C11+C11*D11"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.18877671973500718,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.014790436221225216,
+            "definitionValue": -0.014790436231640704,
+            "difference": 1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.005654391191455818,
+            "definitionValue": 0.005654391246003518,
+            "difference": -5.4547699690488116e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.016553453033661993,
+            "definitionValue": 0.016553453075797836,
+            "difference": -4.213584342549481e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.03476530749411755,
+            "definitionValue": 0.03476530749329741,
+            "difference": 8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.055,
+            "definitionValue": 0.055,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.07523469250588245,
+            "definitionValue": 0.07523469250670259,
+            "difference": -8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.093446546966338,
+            "definitionValue": 0.09344654692420216,
+            "difference": 4.213583648660091e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.10434560880854415,
+            "definitionValue": 0.10434560875399487,
+            "difference": 5.454928175829821e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.12479043622122521,
+            "definitionValue": 0.12479043623164071,
+            "difference": -1.0415501794369675e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.2987767197350072,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D12",
+        "label": "Year 3 - Q1",
+        "definition": {
+          "type": "normal",
+          "mean": 0.045,
+          "standardDeviation": 0.03
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D12",
+          "standardDeviation": "Model!E12"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C12",
+          "endingSales": "Model!F12",
+          "endingSalesFormula": "=C12+C12*D12"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.19877671973500716,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.024790436221225218,
+            "definitionValue": -0.024790436231640706,
+            "difference": 1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": -0.004345608808544184,
+            "definitionValue": -0.004345608753996484,
+            "difference": -5.4547699690488116e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.006553453033661991,
+            "definitionValue": 0.006553453075797834,
+            "difference": -4.213584342549481e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.02476530749411755,
+            "definitionValue": 0.024765307493297414,
+            "difference": 8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.045,
+            "definitionValue": 0.045,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.06523469250588244,
+            "definitionValue": 0.06523469250670258,
+            "difference": -8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.083446546966338,
+            "definitionValue": 0.08344654692420217,
+            "difference": 4.213583648660091e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.09434560880854416,
+            "definitionValue": 0.09434560875399486,
+            "difference": 5.4549295636086015e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.11479043622122521,
+            "definitionValue": 0.1147904362316407,
+            "difference": -1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.2887767197350072,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D13",
+        "label": "Year 3 - Q2",
+        "definition": {
+          "type": "normal",
+          "mean": 0.05,
+          "standardDeviation": 0.03
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D13",
+          "standardDeviation": "Model!E13"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C13",
+          "endingSales": "Model!F13",
+          "endingSalesFormula": "=C13+C13*D13"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.19377671973500715,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.019790436221225213,
+            "definitionValue": -0.0197904362316407,
+            "difference": 1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.0006543911914558206,
+            "definitionValue": 0.0006543912460035203,
+            "difference": -5.4547699690488116e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.011553453033661995,
+            "definitionValue": 0.011553453075797838,
+            "difference": -4.213584342549481e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.029765307494117554,
+            "definitionValue": 0.029765307493297418,
+            "difference": 8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.05,
+            "definitionValue": 0.05,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.07023469250588245,
+            "definitionValue": 0.07023469250670258,
+            "difference": -8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.08844654696633801,
+            "definitionValue": 0.08844654692420217,
+            "difference": 4.213583648660091e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.09934560880854416,
+            "definitionValue": 0.09934560875399487,
+            "difference": 5.4549295636086015e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.11979043622122522,
+            "definitionValue": 0.1197904362316407,
+            "difference": -1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.2937767197350072,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D14",
+        "label": "Year 3 - Q3",
+        "definition": {
+          "type": "normal",
+          "mean": 0.055,
+          "standardDeviation": 0.03
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D14",
+          "standardDeviation": "Model!E14"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C14",
+          "endingSales": "Model!F14",
+          "endingSalesFormula": "=C14+C14*D14"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.18877671973500718,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.014790436221225216,
+            "definitionValue": -0.014790436231640704,
+            "difference": 1.0415487916581867e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": 0.005654391191455818,
+            "definitionValue": 0.005654391246003518,
+            "difference": -5.4547699690488116e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.016553453033661993,
+            "definitionValue": 0.016553453075797836,
+            "difference": -4.213584342549481e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.03476530749411755,
+            "definitionValue": 0.03476530749329741,
+            "difference": 8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.055,
+            "definitionValue": 0.055,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.07523469250588245,
+            "definitionValue": 0.07523469250670259,
+            "difference": -8.20135626078411e-13,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.093446546966338,
+            "definitionValue": 0.09344654692420216,
+            "difference": 4.213583648660091e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.10434560880854415,
+            "definitionValue": 0.10434560875399487,
+            "difference": 5.454928175829821e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.12479043622122521,
+            "definitionValue": 0.12479043623164071,
+            "difference": -1.0415501794369675e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.2987767197350072,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      },
+      {
+        "reference": "Model!D15",
+        "label": "Year 3 - Q4",
+        "definition": {
+          "type": "normal",
+          "mean": 0.055,
+          "standardDeviation": 0.04
+        },
+        "visibleParameterCells": {
+          "mean": "Model!D15",
+          "standardDeviation": "Model!E15"
+        },
+        "formulaDependents": {
+          "startingSales": "Model!C15",
+          "endingSales": "Model!F15",
+          "endingSalesFormula": "=C15+C15*D15"
+        },
+        "publicPercentileMacro": "GetAssumPercent",
+        "comparisons": [
+          {
+            "level": 0,
+            "oracleValue": -1.11e+307,
+            "definitionValue": -0.27003562631334294,
+            "difference": -1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          },
+          {
+            "level": 1,
+            "oracleValue": -0.038053914961633635,
+            "definitionValue": -0.03805391497552094,
+            "difference": 1.3887307970250617e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 5,
+            "oracleValue": -0.010794145078058918,
+            "definitionValue": -0.010794145005328652,
+            "difference": -7.273026625398415e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 10,
+            "oracleValue": 0.003737937378215983,
+            "definitionValue": 0.0037379374343971122,
+            "difference": -5.6181129193255686e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 25,
+            "oracleValue": 0.02802040999215673,
+            "definitionValue": 0.02802040999106322,
+            "difference": 1.093510698657596e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 50,
+            "oracleValue": 0.055,
+            "definitionValue": 0.055,
+            "difference": 0,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 75,
+            "oracleValue": 0.08197959000784327,
+            "definitionValue": 0.08197959000893679,
+            "difference": -1.093514168104548e-12,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 90,
+            "oracleValue": 0.10626206262178402,
+            "definitionValue": 0.10626206256560289,
+            "difference": 5.6181129193255686e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 95,
+            "oracleValue": 0.12079414507805888,
+            "definitionValue": 0.12079414500532648,
+            "difference": 7.273240343330656e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 99,
+            "oracleValue": 0.14805391496163364,
+            "definitionValue": 0.14805391497552095,
+            "difference": -1.3887307970250617e-11,
+            "tolerance": 0.000001,
+            "status": "matched",
+            "matched": true
+          },
+          {
+            "level": 100,
+            "oracleValue": 1.11e+307,
+            "definitionValue": 0.3800356263133429,
+            "difference": 1.11e+307,
+            "tolerance": null,
+            "status": "oracle-sentinel",
+            "matched": true
+          }
+        ],
+        "allMatched": true,
+        "publicTrialData": {
+          "macro": "GetAssumData",
+          "requestedCount": 1,
+          "valueCount": 0,
+          "errorCount": 1,
+          "status": "unavailable",
+          "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+        }
+      }
+    ],
+    "conclusion": "12 个可见 D4:D15 边际正态定义均与公开 GetAssumPercent 值一致；该结论仅确认单变量分布定义。"
+  },
+  "formulaContract": {
+    "target": {
+      "reference": "Model!F15",
+      "formula": "=C15+C15*D15",
+      "cachedBaseCase": 19899925.165339798
+    },
+    "recurrence": [
+      {
+        "quarter": "Year 1 - Q1",
+        "startingSalesCell": "Model!C4",
+        "startingSalesFormula": null,
+        "growthCell": "Model!D4",
+        "endingSalesCell": "Model!F4",
+        "endingSalesFormula": "=C4+C4*D4"
+      },
+      {
+        "quarter": "Year 1 - Q2",
+        "startingSalesCell": "Model!C5",
+        "startingSalesFormula": "=F4",
+        "growthCell": "Model!D5",
+        "endingSalesCell": "Model!F5",
+        "endingSalesFormula": "=C5+C5*D5"
+      },
+      {
+        "quarter": "Year 1 - Q3",
+        "startingSalesCell": "Model!C6",
+        "startingSalesFormula": "=F5",
+        "growthCell": "Model!D6",
+        "endingSalesCell": "Model!F6",
+        "endingSalesFormula": "=C6+C6*D6"
+      },
+      {
+        "quarter": "Year 1 - Q4",
+        "startingSalesCell": "Model!C7",
+        "startingSalesFormula": "=F6",
+        "growthCell": "Model!D7",
+        "endingSalesCell": "Model!F7",
+        "endingSalesFormula": "=C7+C7*D7"
+      },
+      {
+        "quarter": "Year 2 - Q1",
+        "startingSalesCell": "Model!C8",
+        "startingSalesFormula": "=F7",
+        "growthCell": "Model!D8",
+        "endingSalesCell": "Model!F8",
+        "endingSalesFormula": "=C8+C8*D8"
+      },
+      {
+        "quarter": "Year 2 - Q2",
+        "startingSalesCell": "Model!C9",
+        "startingSalesFormula": "=F8",
+        "growthCell": "Model!D9",
+        "endingSalesCell": "Model!F9",
+        "endingSalesFormula": "=C9+C9*D9"
+      },
+      {
+        "quarter": "Year 2 - Q3",
+        "startingSalesCell": "Model!C10",
+        "startingSalesFormula": "=F9",
+        "growthCell": "Model!D10",
+        "endingSalesCell": "Model!F10",
+        "endingSalesFormula": "=C10+C10*D10"
+      },
+      {
+        "quarter": "Year 2 - Q4",
+        "startingSalesCell": "Model!C11",
+        "startingSalesFormula": "=F10",
+        "growthCell": "Model!D11",
+        "endingSalesCell": "Model!F11",
+        "endingSalesFormula": "=C11+C11*D11"
+      },
+      {
+        "quarter": "Year 3 - Q1",
+        "startingSalesCell": "Model!C12",
+        "startingSalesFormula": "=F11",
+        "growthCell": "Model!D12",
+        "endingSalesCell": "Model!F12",
+        "endingSalesFormula": "=C12+C12*D12"
+      },
+      {
+        "quarter": "Year 3 - Q2",
+        "startingSalesCell": "Model!C13",
+        "startingSalesFormula": "=F12",
+        "growthCell": "Model!D13",
+        "endingSalesCell": "Model!F13",
+        "endingSalesFormula": "=C13+C13*D13"
+      },
+      {
+        "quarter": "Year 3 - Q3",
+        "startingSalesCell": "Model!C14",
+        "startingSalesFormula": "=F13",
+        "growthCell": "Model!D14",
+        "endingSalesCell": "Model!F14",
+        "endingSalesFormula": "=C14+C14*D14"
+      },
+      {
+        "quarter": "Year 3 - Q4",
+        "startingSalesCell": "Model!C15",
+        "startingSalesFormula": "=F14",
+        "growthCell": "Model!D15",
+        "endingSalesCell": "Model!F15",
+        "endingSalesFormula": "=C15+C15*D15"
+      }
+    ]
+  },
+  "publicTrialInputAccess": {
+    "requestedReferences": [
+      "Model!D4",
+      "Model!D5",
+      "Model!D6",
+      "Model!D7",
+      "Model!D8",
+      "Model!D9",
+      "Model!D10",
+      "Model!D11",
+      "Model!D12",
+      "Model!D13",
+      "Model!D14",
+      "Model!D15"
+    ],
+    "requestedValuesPerAssumption": 1,
+    "availableReferenceCount": 0,
+    "unavailableReferenceCount": 12,
+    "sharedFailure": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+    "conclusion": "公开查询未取得 Sales Projection 逐试验假设值，因此未提取逐试验输入序列或随机数生成合同。"
+  },
+  "unresolvedSamplingContract": {
+    "correlation": {
+      "status": "unresolved",
+      "structuralReferenceCount": 48,
+      "publicProbe": {
+        "evidence": "artifacts/crystal-ball-public-correlation-sales-projection.json",
+        "status": "unavailable-public-api-returned-noncoefficient-status-values",
+        "successfulPairCount": 78,
+        "repeatMatchedPairCount": 78,
+        "finiteRangePairCount": 0,
+        "validDiagonalPairCount": 0,
+        "matrixProbeCount": 144,
+        "enumerationCount": 2,
+        "interpretation": "公共 GetCorrelationByRef/GetCorrelation 对所有引用和索引只返回重复的状态值 2，EnumCorrelation 返回 0 且未填充输出参数；这些值超出相关系数范围，不得解释为相关矩阵。"
+      },
+      "limit": "公共 GetCorrelationByRef/GetCorrelation 只返回超出 [-1,1] 的状态值 2，EnumCorrelation 返回 0 且未填充输出，因此不得解释为系数；CBCR 私有结构仍只保留计数，不提取或推断系数、分组、顺序或语义。"
+    },
+    "randomNumberGeneration": {
+      "status": "unresolved",
+      "limit": "The same-sequence seed setting establishes repeatability intent but does not disclose generator family, seed expansion, draw order, or inverse-distribution implementation."
+    },
+    "perTrialValues": {
+      "status": "unavailable-through-attempted-public-GetAssumData"
+    }
+  },
+  "productReplayMaterial": {
+    "status": "not-executable",
+    "available": [
+      "12 public marginal normal definitions",
+      "visible formula recurrence",
+      "reference run configuration"
+    ],
+    "missing": [
+      "D4:D15 逐试验数据流",
+      "相关系数/分组/顺序合同",
+      "Oracle 随机数生成器与分布抽样合同"
+    ],
+    "prohibition": "在缺失的输入与抽样合同得到独立确认前，不得创建产品运行、声称一致性或用生成样本替代。"
+  },
+  "blockers": [
+    {
+      "id": "Q002-INPUT-003",
+      "category": "INPUT",
+      "evidence": "GetAssumData returned zero values and one unavailable error for each of the 12 public Sales Projection assumption probes after a completed 1000-trial read-only run."
+    },
+    {
+      "id": "Q002-INPUT-004",
+      "category": "INPUT",
+      "evidence": "公共 GetCorrelationByRef/GetCorrelation 的 78 个重复配对和 144 个矩阵探测均只返回状态值 2，EnumCorrelation 返回 0 且未填充系数；工作簿另保留 48 个 CBCR 结构引用，但未读取或推断其私有语义。"
+    },
+    {
+      "id": "Q002-RNG-001",
+      "category": "ALG/STAT",
+      "evidence": "没有可用于逐试验一致性对标的公开生成器、种子扩展、抽样顺序或变换合同。"
+    }
+  ],
+  "nextVerification": {
+    "requiredExternalEvidence": "Obtain a documented, supported Oracle public export of the D4:D15 trial streams and correlation configuration, or official RNG/distribution-sampling documentation. The audited public correlation methods returned status values rather than coefficients. Do not inspect CB_DATA_ to fill this gap.",
+    "rebuildEvidence": "pnpm exec tsx scripts/build-sales-projection-input-contract-evidence.ts",
+    "publicProbeEvidence": "artifacts/crystal-ball-public-assumption-query-sales-projection.json",
+    "publicCorrelationProbeEvidence": "artifacts/crystal-ball-public-correlation-sales-projection.json"
+  }
+}

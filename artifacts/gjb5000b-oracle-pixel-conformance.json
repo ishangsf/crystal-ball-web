@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-window-pixel-conformance",
+  "status": "oracle-window-pixel-baseline-repeatable",
+  "generatedAt": "2026-08-26T02:42:54.259Z",
+  "sources": {
+    "reference": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-run-b.json",
+      "sha256": "1BBCDBD4C1AB6488623A0CE5D1E6A684861A4DC3B774AD092E982EA4899D7552"
+    },
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "oracleVersion": "11.1.4323.0"
+  },
+  "runConfiguration": {
+    "trials": 1000,
+    "seed": 999,
+    "useSameRandomNumbers": true,
+    "samplingMethod": "monte-carlo",
+    "latinHypercubeSampleSize": null,
+    "percentileDirection": "below",
+    "precisionControl": false,
+    "runUserMacros": false,
+    "skipForecastTrialValues": false
+  },
+  "comparisons": [
+    {
+      "name": "frequency-column",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "EEE8A33F2376341A62CB79009371E432894EDC7E2B7FDBE2096D1D69690C0990",
+        "byteLength": 26994,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "6C4D348E724429A071DED11F50E11E32A629AF06FFE5BF31A32A39DC4782A4FA",
+        "byteLength": 26803,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "frequency-area",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "60D7D77E6D272FA38D1684228D199820D5CBB15448D23B6BAEFE4520C16D08B5",
+        "byteLength": 30506,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "8DB86D28CC3FF33B8C52838636BC3F3EAC0F6594ABC075BB151B963CC860F450",
+        "byteLength": 30323,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "frequency-outline",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "6619BDD231CE0DD0AD6B637FC77A310A6DFCB0CCB73DD3C1D8D3448C17F95F8E",
+        "byteLength": 30277,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "B9C6EA61DB171D19E611D8E8C6135BB1476714710E47B408EFF366735BB8D39C",
+        "byteLength": 30097,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "cumulative-outline",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "AFB93C8D63EED6F4DFC8F8D7E8AF4FEC973D73630F607AA8A4E06BF00FEF8D59",
+        "byteLength": 26152,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "3512D899ABFF29D7F34D39F58A5048635AD4BA7C472C4110AC288FED903213A9",
+        "byteLength": 25961,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "reverse-cumulative-outline",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "45E7370429AF135B4A554CB5738E2E108B4B3C3C340B480AF753DD13E0FAB23F",
+        "byteLength": 26238,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "33353960C14B36AD334033EF5A10639C3C4D7045D2293BF5C530F288EE69C3B2",
+        "byteLength": 26049,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "statistics-table",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "DEC85C8662018B51B526A590E3FC674FE2C6582A33D42A6711BA427C488B0FF4",
+        "byteLength": 15913,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "2F65C5876AA5700E414C2423CED469E6FB426187444E45B836EFDCDC3B2D5569",
+        "byteLength": 15735,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    },
+    {
+      "name": "percentiles-table",
+      "environmentMatched": true,
+      "reference": {
+        "sha256": "7332585461A0BFB286C65946F06CAFC319B715DF5FE2B32FD19A573CEE5B9133",
+        "byteLength": 14054,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 208,
+          "top": 208,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 22304
+      },
+      "repeat": {
+        "sha256": "9786D68218E9EFB6B260671E06A97BE8E4D78D991887E3889EF923BD23AFF7B7",
+        "byteLength": 13849,
+        "windowTitle": "预测: 需求评审缺陷密度",
+        "bounds": {
+          "left": 130,
+          "top": 130,
+          "width": 708,
+          "height": 484
+        },
+        "dpi": 96,
+        "pixelWidth": 708,
+        "pixelHeight": 484,
+        "processId": 39084
+      },
+      "fullWindowPixels": {
+        "status": "different",
+        "width": 708,
+        "height": 484,
+        "pixelCount": 342672,
+        "differingPixels": 21514,
+        "exactPixelRatio": 0.9372169304757902,
+        "meanAbsoluteChannelError": 0.09879053438856983,
+        "rootMeanSquareChannelError": 0.5894683603823547,
+        "maximumChannelError": 6,
+        "diagnostic": "21514 个像素存在 RGBA 差异。"
+      },
+      "contentBounds": {
+        "left": 16,
+        "top": 79,
+        "width": 674,
+        "height": 364
+      },
+      "contentPixels": {
+        "status": "matched",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 0,
+        "exactPixelRatio": 1,
+        "meanAbsoluteChannelError": 0,
+        "rootMeanSquareChannelError": 0,
+        "maximumChannelError": 0,
+        "diagnostic": "RGBA 像素逐值一致。"
+      }
+    }
+  ],
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  },
+  "acceptance": {
+    "oracleWindowCaptureContractValid": true,
+    "oracleWindowEnvironmentStable": true,
+    "oracleFullWindowPixelsRepeatable": false,
+    "oracleChartCanvasPixelsRepeatable": true,
+    "oracleAnalysisTablePixelsRepeatable": true,
+    "oracleChartCanvasPixelGoldenAvailable": true,
+    "oracleAnalysisTablePixelGoldenAvailable": true,
+    "oraclePixelGoldenAvailable": true,
+    "productSameSequencePixelEvidenceAvailable": false,
+    "strictCrossRendererPixelParity": false
+  },
+  "diagnostics": [
+    "两次隔离 Oracle Forecast 运行的五类图形内容区在固定尺寸与 DPI 下 RGBA 像素逐值一致，可作为 Oracle 图形画布像素黄金。",
+    "统计量与百分位表内容区像素可重复。",
+    "Windows 标题栏、菜单或焦点状态导致整窗像素不可重复，因此整窗截图不得作为严格像素黄金。",
+    "Oracle 窗口自身可重复不代表产品与 Oracle 跨渲染器逐像素一致；产品必须使用同一 Oracle external-sequence、固定字体/DPI/画布并单独采集后才能比较。"
+  ]
+}

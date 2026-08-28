@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "critical-path-public-trial-input-evidence",
+  "status": "captured-public-trial-sequences",
+  "generatedAt": "2026-08-27T14:27:47.8812834Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\/artifacts/critical-path-public-trial-values-raw-a.json",
+      "sha256": "CE200FBF5CA0A662FF470E4164FCE75052E6D0276D2FB04813A53CAEEE7CBE6E"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\/artifacts/critical-path-public-trial-values-raw-b.json",
+      "sha256": "41136EA2E9E5EF802312FCD085E052A5762C59978B1D800CAD72F3C8FF549BA4"
+    },
+    "oracleWorkbook": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Critical Path.xlsx",
+      "sha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04"
+    },
+    "forecastReference": "Model!U4"
+  },
+  "request": {
+    "sheetName": "Model",
+    "assumptionReferences": [
+      "Model!N4",
+      "Model!N5",
+      "Model!N6",
+      "Model!N7",
+      "Model!N8",
+      "Model!N9",
+      "Model!N10",
+      "Model!N11",
+      "Model!N12",
+      "Model!N13",
+      "Model!N14",
+      "Model!N15",
+      "Model!N16",
+      "Model!N17",
+      "Model!N18",
+      "Model!N19",
+      "Model!N20",
+      "Model!N21",
+      "Model!N22",
+      "Model!N23"
+    ],
+    "forecastReference": "Model!U4",
+    "expectedReferences": [
+      "Model!N4",
+      "Model!N5",
+      "Model!N6",
+      "Model!N7",
+      "Model!N8",
+      "Model!N9",
+      "Model!N10",
+      "Model!N11",
+      "Model!N12",
+      "Model!N13",
+      "Model!N14",
+      "Model!N15",
+      "Model!N16",
+      "Model!N17",
+      "Model!N18",
+      "Model!N19",
+      "Model!N20",
+      "Model!N21",
+      "Model!N22",
+      "Model!N23",
+      "Model!U4"
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "security": {
+    "sourceReadOnly": true,
+    "macrosDisabled": true,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadRead": false,
+    "processExited": true,
+    "forcedTermination": false
+  },
+  "captures": [
+    {
+      "label": "A",
+      "inputSha256": "CE200FBF5CA0A662FF470E4164FCE75052E6D0276D2FB04813A53CAEEE7CBE6E",
+      "generatedAt": "2026-08-27T14:27:47.8812834Z",
+      "jointSha256": "0033A8A1011536783E82611746B9B0D502E7F97A4F7D90945B71A659E1E2B336"
+    },
+    {
+      "label": "B",
+      "inputSha256": "41136EA2E9E5EF802312FCD085E052A5762C59978B1D800CAD72F3C8FF549BA4",
+      "generatedAt": "2026-08-27T14:30:23.0776553Z",
+      "jointSha256": "0033A8A1011536783E82611746B9B0D502E7F97A4F7D90945B71A659E1E2B336"
+    }
+  ],
+  "repeat": {
+    "exact": true,
+    "objectIs": true,
+    "jointSha256": "0033A8A1011536783E82611746B9B0D502E7F97A4F7D90945B71A659E1E2B336"
+  },
+  "sequences": {
+    "columns": {
+      "Model!N4": {
+        "sha256": "A2F6B666F27A8B4FFCE5D925906D0C8B2B49C7CA6192A9D01F8944F39EFC9119",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 10.05876674546712,
+          "maximum": 19.67445288597704,
+          "mean": 15.048430140877024
+        }
+      },
+      "Model!N5": {
+        "sha256": "AAC92EF53E3DF5C868E8E053C2152F971CE9F7CC12CE786349E15D340427B984",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 15.044302600571527,
+          "maximum": 21.899895026288306,
+          "mean": 19.001164787499256
+        }
+      },
+      "Model!N6": {
+        "sha256": "C3DA48F0368FA005D33C44BDE0F892FCBE25ADC203ABFF690B0956EE17EE908F",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 21.050616533656147,
+          "maximum": 29.82099148241682,
+          "mean": 25.614166451872194
+        }
+      },
+      "Model!N7": {
+        "sha256": "9E1D8FF88D1644B14414784723F0187F2F83C578EDABBCCA34AAD757A8EC1F94",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 15.05329910528537,
+          "maximum": 22.97646859226011,
+          "mean": 18.71239345345359
+        }
+      },
+      "Model!N8": {
+        "sha256": "DFC63CEB0DD95DA16918AB413715767C412BEC7A82B15BA2AAD79095BB51594E",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 13.094216082258193,
+          "maximum": 16.913421636217713,
+          "mean": 14.982095927326707
+        }
+      },
+      "Model!N9": {
+        "sha256": "55827112C3271D805319330CF331519DE45C95C4E1B93D939958F846F8935061",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 30.336244249098222,
+          "maximum": 44.834479846903214,
+          "mean": 37.647974132731136
+        }
+      },
+      "Model!N10": {
+        "sha256": "909C16ABB4B29F2C8B537A29D7B009A50837D833B4554E95C271385EBCB1D777",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 20.07478955020333,
+          "maximum": 29.765587799665216,
+          "mean": 25.05431895967768
+        }
+      },
+      "Model!N11": {
+        "sha256": "99291191649DA10D242DD1491761BDEDA40615535BF3718881C13F5083CE7060",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 10.137423080532852,
+          "maximum": 19.696703939606035,
+          "mean": 15.038551689482507
+        }
+      },
+      "Model!N12": {
+        "sha256": "048B23081DA11E687376A3D5889F89EF768B481C4087F20011B8DF3D4D957185",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 11.246274391796028,
+          "maximum": 21.794505106797136,
+          "mean": 16.922861108374743
+        }
+      },
+      "Model!N13": {
+        "sha256": "421A8A52F337159E5AC5F3767CBB3E58AA3B9E7F31930D92E8ECAF2D452105B4",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 23.19896287478567,
+          "maximum": 44.46703180299053,
+          "mean": 32.81300146833225
+        }
+      },
+      "Model!N14": {
+        "sha256": "0962B02BEB624E3891815315EE3B40D114A2194EAEC342443D8CF0CBC14DF425",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 22.344443905147582,
+          "maximum": 38.50744257447717,
+          "mean": 29.820006289282425
+        }
+      },
+      "Model!N15": {
+        "sha256": "227C78DB446D855CEC023AA5E2C36CAC3B8A30CFAC417C0A35B1CFCC317C2F76",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 120.61520712670222,
+          "maximum": 178.87747486431923,
+          "mean": 146.91389843309582
+        }
+      },
+      "Model!N16": {
+        "sha256": "40427CB0B801F79A71E810CA8CCA20700F56EE2F792EAAC0E57B84884B1A60EB",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 13.079873005509787,
+          "maximum": 21.924616121171212,
+          "mean": 17.715114665916346
+        }
+      },
+      "Model!N17": {
+        "sha256": "24B515DD82A6A76F31E111FD9C6B2A2885D90905E0A738FBA8132EAE5EEA6A7D",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 15.108929800935872,
+          "maximum": 24.824990203677896,
+          "mean": 19.952544237950285
+        }
+      },
+      "Model!N18": {
+        "sha256": "B557EE5BBF7CED21948C1DB4172F7E7F3897451F3261B765BE63208DB6852CE2",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 10.3361441274205,
+          "maximum": 19.627973323701035,
+          "mean": 15.06127334124801
+        }
+      },
+      "Model!N19": {
+        "sha256": "0FA4CCAF0D2B917AF77EE0D3D755DF567601F5AF65F3F651644C7CD3C0601FF2",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 30.53933808302451,
+          "maximum": 59.04563071930443,
+          "mean": 40.89921217303462
+        }
+      },
+      "Model!N20": {
+        "sha256": "06CDBD8F48FB0B2A5CD9060C3BB3231D8AD2A12592049066F688FA88746460A4",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 5.150905625318116,
+          "maximum": 10.915864631058916,
+          "mean": 8.060490136174474
+        }
+      },
+      "Model!N21": {
+        "sha256": "D8EC11CEBBFE509162C9857E7BE77EB3BFD45DBDBC986F93DD21D8A81D30DD10",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 10.139097777020519,
+          "maximum": 24.509616157322565,
+          "mean": 16.769265751278812
+        }
+      },
+      "Model!N22": {
+        "sha256": "8D4B4CDB8B2B2D8110FCAA751B5B5668AA146E5F6EACCEF3CDF6A4179CB4249C",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 13.154661484213877,
+          "maximum": 18.91771077799601,
+          "mean": 16.2750157719186
+        }
+      },
+      "Model!N23": {
+        "sha256": "2F954B20ED5F88AF6B15315C4FDD0E41016846CD0A595AB59AF80C890D7CAD8A",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 20.041149958255414,
+          "maximum": 44.01291684897335,
+          "mean": 30.19833405833465
+        }
+      },
+      "Model!U4": {
+        "sha256": "186B4FDE22278CED39918E5AEDF587FB2F7FC72ADCB4347B2D8C40E4F959249A",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 0,
+          "maximum": 1,
+          "mean": 0.379
+        }
+      }
+    },
+    "jointSha256": "0033A8A1011536783E82611746B9B0D502E7F97A4F7D90945B71A659E1E2B336",
+    "trialCount": 1000
+  },
+  "formulaReplay": {
+    "status": "ready",
+    "visibleFormulaConfirmed": true,
+    "target": {
+      "reference": "Model!U4",
+      "formula": "=IF(T4<0.0001,1,0)"
+    },
+    "replayedTrialCount": 1000,
+    "exactMatchCount": 1000,
+    "sequenceSha256": "186B4FDE22278CED39918E5AEDF587FB2F7FC72ADCB4347B2D8C40E4F959249A",
+    "firstDifference": null,
+    "maxAbsoluteDifference": 0,
+    "diagnostics": [
+      "标准可见 Model!N4:N23、P/Q/R/T 公式链逐项计算 U4；1000/1000 条与公开 Trial Values Object.is 一致。"
+    ]
+  },
+  "correlationContract": {
+    "status": "unresolved",
+    "diagnostics": [
+      "本轮仅有边际 Trial Values；未取得公开且可验证的联合相关性/抽样顺序合同。"
+    ]
+  },
+  "lineage": {
+    "executionMode": "public-trial-values-capture",
+    "oracleProductionDependency": false,
+    "autonomousProductRunCreated": false,
+    "productRunId": null,
+    "oracleParityClaimed": false
+  },
+  "diagnostics": [
+    "两次固定 1000/999/Monte Carlo/same/below 提取的 21 列逐值一致。",
+    "公式回放为公开可见 U4 语义的 external-sequence 证据，不代表自主 RNG 或完整 Oracle parity。"
+  ]
+}

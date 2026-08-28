@@ -1,0 +1,7424 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-public-correlation-query",
+  "capturedAt": "2026-08-27T04:36:55.0686745Z",
+  "status": "unavailable-public-api-returned-noncoefficient-status-values",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+    "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false,
+    "devKitAssemblyPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\DevKit.dll",
+    "publicType": "Decisioneering.CB.CBDevKit.CBDevKit",
+    "publicMethod": "System.Object GetCorrelationByRef(System.Object, System.Object)",
+    "publicEnumerationMethod": "System.Object EnumCorrelation(System.Object ByRef, System.Object ByRef, System.Object ByRef)"
+  },
+  "request": {
+    "assumptionReferences": [
+      "ROI Model!D21",
+      "ROI Model!E21",
+      "ROI Model!F21",
+      "ROI Model!G21",
+      "ROI Model!H21",
+      "ROI Model!D25",
+      "ROI Model!E25",
+      "ROI Model!F25",
+      "ROI Model!G25",
+      "ROI Model!H25",
+      "ROI Model!D30",
+      "ROI Model!E30",
+      "ROI Model!F30",
+      "ROI Model!G30",
+      "ROI Model!H30",
+      "ROI Model!D34",
+      "ROI Model!E34",
+      "ROI Model!F34",
+      "ROI Model!G34",
+      "ROI Model!H34",
+      "ROI Model!D38",
+      "ROI Model!E38",
+      "ROI Model!F38",
+      "ROI Model!G38",
+      "ROI Model!H38"
+    ],
+    "pairCount": 325,
+    "repeatedCallsPerPair": 2
+  },
+  "result": {
+    "successfulPairCount": 325,
+    "repeatMatchedPairCount": 325,
+    "finiteRangePairCount": 0,
+    "validDiagonalPairCount": 0,
+    "pairs": [
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!D21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!F21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!G21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!H21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D21",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!E21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!F21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!G21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!H21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E21",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!F21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!G21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!H21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F21",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!G21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!H21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G21",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!H21",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H21",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!D25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D25",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!E25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E25",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!F25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F25",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!G25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G25",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!H25",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H25",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!D30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D30",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!E30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E30",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!F30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F30",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!G30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G30",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!H30",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H30",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!D34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D34",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!E34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E34",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!F34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F34",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!G34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G34",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!H34",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H34",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D38",
+        "right": "ROI Model!D38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D38",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D38",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D38",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!D38",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E38",
+        "right": "ROI Model!E38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E38",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E38",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!E38",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F38",
+        "right": "ROI Model!F38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F38",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!F38",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G38",
+        "right": "ROI Model!G38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!G38",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      },
+      {
+        "left": "ROI Model!H38",
+        "right": "ROI Model!H38",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "firstError": null,
+        "secondError": null
+      }
+    ],
+    "referenceVariantProbe": [
+      {
+        "name": "sheet-qualified",
+        "left": "ROI Model!D21",
+        "right": "ROI Model!E21",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "active-sheet-local",
+        "left": "D21",
+        "right": "E21",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "quoted-sheet-qualified",
+        "left": "'ROI Model'!D21",
+        "right": "'ROI Model'!E21",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "workbook-sheet-qualified",
+        "left": "[Return on Investment.xlsx]ROI Model!D21",
+        "right": "[Return on Investment.xlsx]ROI Model!E21",
+        "value": 2,
+        "error": null
+      }
+    ],
+    "matrixProbe": [
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 13,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 14,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 15,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 16,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 17,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 18,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 19,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 20,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 21,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 22,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 23,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 24,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 1,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 2,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 3,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 4,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 5,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 6,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 7,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 8,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 9,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 10,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 11,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 12,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 13,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 14,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 15,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 16,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 17,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 18,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 19,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 20,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 21,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 22,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 23,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 24,
+        "row": 25,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "ROI Model!D21",
+        "column": 25,
+        "row": 25,
+        "value": 2,
+        "error": null
+      }
+    ],
+    "enumeration": [
+      {
+        "index": 0,
+        "assumption1": null,
+        "assumption2": null,
+        "correlation": null,
+        "result": {
+          "type": "System.Int32",
+          "raw": 0
+        },
+        "error": null
+      },
+      {
+        "index": 1,
+        "assumption1": null,
+        "assumption2": null,
+        "correlation": null,
+        "result": {
+          "type": "System.Int32",
+          "raw": 0
+        },
+        "error": null
+      }
+    ]
+  },
+  "interpretation": {
+    "rawValuesOnly": true,
+    "correlationSemanticsClaimed": false,
+    "message": "公共 GetCorrelationByRef/GetCorrelation 对所有引用和索引只返回重复的状态值 2，EnumCorrelation 返回 0 且未填充输出参数；这些值超出相关系数范围，不得解释为相关矩阵。"
+  },
+  "execution": {
+    "durationMs": 27432
+  }
+}

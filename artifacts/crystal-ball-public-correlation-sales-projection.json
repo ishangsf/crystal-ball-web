@@ -1,0 +1,2317 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-public-correlation-query",
+  "capturedAt": "2026-08-27T13:30:20.7900708Z",
+  "status": "unavailable-public-api-returned-noncoefficient-status-values",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "crystalBallVersion": "11.1.4323.0",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "workbookSha256After": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "sourceWorkbookModified": false,
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false,
+    "devKitAssemblyPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\DevKit.dll",
+    "publicType": "Decisioneering.CB.CBDevKit.CBDevKit",
+    "publicMethod": "System.Object GetCorrelationByRef(System.Object, System.Object)",
+    "publicEnumerationMethod": "System.Object EnumCorrelation(System.Object ByRef, System.Object ByRef, System.Object ByRef)",
+    "excelProcessId": 85440,
+    "excelProcessStartTime": "2026-08-27T13:30:07.1128262Z"
+  },
+  "request": {
+    "assumptionReferences": [
+      "Model!D4",
+      "Model!D5",
+      "Model!D6",
+      "Model!D7",
+      "Model!D8",
+      "Model!D9",
+      "Model!D10",
+      "Model!D11",
+      "Model!D12",
+      "Model!D13",
+      "Model!D14",
+      "Model!D15"
+    ],
+    "pairCount": 78,
+    "repeatedCallsPerPair": 2,
+    "reverseRepeatedCallsPerPair": 2
+  },
+  "result": {
+    "successfulPairCount": 78,
+    "repeatMatchedPairCount": 78,
+    "finiteRangePairCount": 0,
+    "validDiagonalPairCount": 0,
+    "symmetricPairCount": 0,
+    "pairs": [
+      {
+        "left": "Model!D4",
+        "right": "Model!D4",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D5",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D6",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D7",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D8",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D4",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D5",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D6",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D7",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D8",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D5",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D6",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D7",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D8",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D6",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D7",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D8",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D7",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D8",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D8",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D9",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D9",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D10",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D10",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D11",
+        "right": "Model!D11",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D11",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D11",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D11",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D11",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D12",
+        "right": "Model!D12",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D12",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D12",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D12",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D13",
+        "right": "Model!D13",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D13",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D13",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D14",
+        "right": "Model!D14",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D14",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": 2,
+        "reverseSecond": 2,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      },
+      {
+        "left": "Model!D15",
+        "right": "Model!D15",
+        "first": 2,
+        "second": 2,
+        "repeatMatched": true,
+        "reverseFirst": null,
+        "reverseSecond": null,
+        "reverseRepeatMatched": true,
+        "symmetric": true,
+        "firstError": null,
+        "secondError": null,
+        "reverseFirstError": null,
+        "reverseSecondError": null
+      }
+    ],
+    "referenceVariantProbe": [
+      {
+        "name": "sheet-qualified",
+        "left": "Model!D4",
+        "right": "Model!D5",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "active-sheet-local",
+        "left": "D4",
+        "right": "D5",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "quoted-sheet-qualified",
+        "left": "'Model'!D4",
+        "right": "'Model'!D5",
+        "value": 2,
+        "error": null
+      },
+      {
+        "name": "workbook-sheet-qualified",
+        "left": "[Sales Projection.xlsx]Model!D4",
+        "right": "[Sales Projection.xlsx]Model!D5",
+        "value": 2,
+        "error": null
+      }
+    ],
+    "matrixProbe": [
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 1,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 2,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 3,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 4,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 5,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 6,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 7,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 8,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 9,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 10,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 11,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 1,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 2,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 3,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 4,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 5,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 6,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 7,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 8,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 9,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 10,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 11,
+        "row": 12,
+        "value": 2,
+        "error": null
+      },
+      {
+        "assumptionReference": "Model!D4",
+        "column": 12,
+        "row": 12,
+        "value": 2,
+        "error": null
+      }
+    ],
+    "enumeration": [
+      {
+        "index": 0,
+        "assumption1": null,
+        "assumption2": null,
+        "correlation": null,
+        "result": {
+          "type": "System.Int32",
+          "raw": 0
+        },
+        "error": null
+      },
+      {
+        "index": 1,
+        "assumption1": null,
+        "assumption2": null,
+        "correlation": null,
+        "result": {
+          "type": "System.Int32",
+          "raw": 0
+        },
+        "error": null
+      }
+    ]
+  },
+  "interpretation": {
+    "rawValuesOnly": true,
+    "correlationSemanticsClaimed": false,
+    "message": "公共 GetCorrelationByRef/GetCorrelation 返回值未通过有限相关系数、对角线或对称性合同（当前观测到状态值 2）；EnumCorrelation 返回状态值且未填充输出参数，不得解释为相关矩阵。"
+  },
+  "execution": {
+    "durationMs": 17021,
+    "cbLoadedObservations": [
+      {
+        "utc": "2026-08-27T13:30:13.7729387Z",
+        "loaded": true,
+        "diagnostic": null
+      }
+    ],
+    "commands": [
+      "CBLoaded",
+      "GetCorrelationByRef",
+      "GetCorrelation",
+      "EnumCorrelation"
+    ]
+  },
+  "cleanup": {
+    "isolatedExcelProcessId": 85440,
+    "isolatedExcelProcessStartTime": "2026-08-27T13:30:07.1128262Z",
+    "quitRequested": true,
+    "forcedTermination": false,
+    "processExited": true,
+    "diagnostics": []
+  }
+}

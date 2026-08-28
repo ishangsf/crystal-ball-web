@@ -1,0 +1,6081 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "excel-roi-visible-workbook-replay-probe",
+  "status": "completed",
+  "generatedAt": "2026-08-27T16:56:10.4968325Z",
+  "source": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+    "workbookSha256Before": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "workbookSha256After": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "sourceWorkbookModified": false,
+    "inputPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\roi-public-trial-values-raw-a.json",
+    "inputSha256": "2DD0821E35A31000A2728A50574355EA31ACCA2D7BE3A8B1919DD76800867F13",
+    "sheetName": "ROI Model",
+    "assumptionReferences": [
+      "H21",
+      "D21",
+      "G21",
+      "E21",
+      "F21",
+      "E25",
+      "G25",
+      "F25",
+      "H25",
+      "D25",
+      "E30",
+      "H30",
+      "F30",
+      "D30",
+      "G30",
+      "E34",
+      "F34",
+      "G34",
+      "D34",
+      "H34",
+      "D38",
+      "E38",
+      "H38",
+      "G38",
+      "F38"
+    ],
+    "forecastReference": "D15",
+    "oraclePrivatePayloadRead": false,
+    "sourceVbaExecuted": false,
+    "workbookOpenedReadOnly": true,
+    "workbookSaved": false,
+    "externalLinksUpdated": false,
+    "macrosDisabled": true
+  },
+  "execution": {
+    "engine": "Microsoft Excel visible workbook calculation",
+    "excelVersion": "16.0",
+    "calculationMode": "manual",
+    "completed": 1000,
+    "durationMs": 387321
+  },
+  "comparison": {
+    "exactMatchCount": 98,
+    "differentCount": 902,
+    "maximumAbsoluteDifference": 1.3770429241333204E-11,
+    "firstDifference": {
+      "trialIndex": 0,
+      "excel": 0.49610601283719635,
+      "oracle": 0.49610601283719713,
+      "absoluteDifference": 7.771561172376096E-16
+    }
+  },
+  "results": [
+    {
+      "trialIndex": 0,
+      "excel": 0.49610601283719635,
+      "oracle": 0.49610601283719713,
+      "exact": false
+    },
+    {
+      "trialIndex": 1,
+      "excel": 0.4404045694381582,
+      "oracle": 0.4404045694381582,
+      "exact": true
+    },
+    {
+      "trialIndex": 2,
+      "excel": 0.48913144332426817,
+      "oracle": 0.4891314433242683,
+      "exact": false
+    },
+    {
+      "trialIndex": 3,
+      "excel": 0.5457238527642467,
+      "oracle": 0.5457238527642596,
+      "exact": false
+    },
+    {
+      "trialIndex": 4,
+      "excel": 0.5636827825962321,
+      "oracle": 0.5636827825962321,
+      "exact": true
+    },
+    {
+      "trialIndex": 5,
+      "excel": 0.45792584739988085,
+      "oracle": 0.4579258473998811,
+      "exact": false
+    },
+    {
+      "trialIndex": 6,
+      "excel": 0.5400858744727373,
+      "oracle": 0.5400858744727379,
+      "exact": false
+    },
+    {
+      "trialIndex": 7,
+      "excel": 0.570609234568594,
+      "oracle": 0.5706092345685954,
+      "exact": false
+    },
+    {
+      "trialIndex": 8,
+      "excel": 0.5749142475343765,
+      "oracle": 0.5749142475343765,
+      "exact": true
+    },
+    {
+      "trialIndex": 9,
+      "excel": 0.6145821246068028,
+      "oracle": 0.6145821246068051,
+      "exact": false
+    },
+    {
+      "trialIndex": 10,
+      "excel": 0.5073448003158263,
+      "oracle": 0.5073448003158272,
+      "exact": false
+    },
+    {
+      "trialIndex": 11,
+      "excel": 0.5922245718156482,
+      "oracle": 0.5922245718156567,
+      "exact": false
+    },
+    {
+      "trialIndex": 12,
+      "excel": 0.44780633045397966,
+      "oracle": 0.4478063304539799,
+      "exact": false
+    },
+    {
+      "trialIndex": 13,
+      "excel": 0.5510274741576968,
+      "oracle": 0.5510274741576968,
+      "exact": true
+    },
+    {
+      "trialIndex": 14,
+      "excel": 0.36532571890031407,
+      "oracle": 0.36532571890190974,
+      "exact": false
+    },
+    {
+      "trialIndex": 15,
+      "excel": 0.38556674598995344,
+      "oracle": 0.38556674599282875,
+      "exact": false
+    },
+    {
+      "trialIndex": 16,
+      "excel": 0.5700549537613575,
+      "oracle": 0.5700549537613588,
+      "exact": false
+    },
+    {
+      "trialIndex": 17,
+      "excel": 0.4662926176837656,
+      "oracle": 0.46629261768376573,
+      "exact": false
+    },
+    {
+      "trialIndex": 18,
+      "excel": 0.4052079689706931,
+      "oracle": 0.40520796897906475,
+      "exact": false
+    },
+    {
+      "trialIndex": 19,
+      "excel": 0.5695015949566697,
+      "oracle": 0.5695015949566713,
+      "exact": false
+    },
+    {
+      "trialIndex": 20,
+      "excel": 0.5968827215912786,
+      "oracle": 0.5968827215912851,
+      "exact": false
+    },
+    {
+      "trialIndex": 21,
+      "excel": 0.44749213400346854,
+      "oracle": 0.44749213400346843,
+      "exact": false
+    },
+    {
+      "trialIndex": 22,
+      "excel": 0.5207950816629272,
+      "oracle": 0.5207950816629294,
+      "exact": false
+    },
+    {
+      "trialIndex": 23,
+      "excel": 0.44006648164663464,
+      "oracle": 0.4400664816466343,
+      "exact": false
+    },
+    {
+      "trialIndex": 24,
+      "excel": 0.42909529990702344,
+      "oracle": 0.42909529990702366,
+      "exact": false
+    },
+    {
+      "trialIndex": 25,
+      "excel": 0.6789266979827759,
+      "oracle": 0.6789266979828721,
+      "exact": false
+    },
+    {
+      "trialIndex": 26,
+      "excel": 0.58799920664081,
+      "oracle": 0.5879992066408211,
+      "exact": false
+    },
+    {
+      "trialIndex": 27,
+      "excel": 0.6374364536964534,
+      "oracle": 0.6374364536964583,
+      "exact": false
+    },
+    {
+      "trialIndex": 28,
+      "excel": 0.5810962926443748,
+      "oracle": 0.5810962926443757,
+      "exact": false
+    },
+    {
+      "trialIndex": 29,
+      "excel": 0.44755128246879017,
+      "oracle": 0.4475512824687904,
+      "exact": false
+    },
+    {
+      "trialIndex": 30,
+      "excel": 0.4302457937337396,
+      "oracle": 0.4302457937337397,
+      "exact": false
+    },
+    {
+      "trialIndex": 31,
+      "excel": 0.43929683937860986,
+      "oracle": 0.43929683937860997,
+      "exact": false
+    },
+    {
+      "trialIndex": 32,
+      "excel": 0.5407726456765958,
+      "oracle": 0.5407726456765996,
+      "exact": false
+    },
+    {
+      "trialIndex": 33,
+      "excel": 0.549934099471169,
+      "oracle": 0.5499340994711706,
+      "exact": false
+    },
+    {
+      "trialIndex": 34,
+      "excel": 0.5576357835534169,
+      "oracle": 0.5576357835534187,
+      "exact": false
+    },
+    {
+      "trialIndex": 35,
+      "excel": 0.4949920986195946,
+      "oracle": 0.4949920986195946,
+      "exact": true
+    },
+    {
+      "trialIndex": 36,
+      "excel": 0.5049151476140041,
+      "oracle": 0.5049151476140039,
+      "exact": false
+    },
+    {
+      "trialIndex": 37,
+      "excel": 0.5634281318917513,
+      "oracle": 0.5634281318917627,
+      "exact": false
+    },
+    {
+      "trialIndex": 38,
+      "excel": 0.5989981191710965,
+      "oracle": 0.5989981191710978,
+      "exact": false
+    },
+    {
+      "trialIndex": 39,
+      "excel": 0.5434473400100517,
+      "oracle": 0.5434473400100519,
+      "exact": false
+    },
+    {
+      "trialIndex": 40,
+      "excel": 0.6193954762498539,
+      "oracle": 0.6193954762498797,
+      "exact": false
+    },
+    {
+      "trialIndex": 41,
+      "excel": 0.6162467175929229,
+      "oracle": 0.6162467175930137,
+      "exact": false
+    },
+    {
+      "trialIndex": 42,
+      "excel": 0.4009857884861032,
+      "oracle": 0.4009857884879937,
+      "exact": false
+    },
+    {
+      "trialIndex": 43,
+      "excel": 0.536355576650007,
+      "oracle": 0.5363555766500074,
+      "exact": false
+    },
+    {
+      "trialIndex": 44,
+      "excel": 0.4050550372613537,
+      "oracle": 0.4050550372623485,
+      "exact": false
+    },
+    {
+      "trialIndex": 45,
+      "excel": 0.5486289251097745,
+      "oracle": 0.5486289251097782,
+      "exact": false
+    },
+    {
+      "trialIndex": 46,
+      "excel": 0.3976346606177963,
+      "oracle": 0.3976346606177962,
+      "exact": false
+    },
+    {
+      "trialIndex": 47,
+      "excel": 0.5821711189142169,
+      "oracle": 0.5821711189142305,
+      "exact": false
+    },
+    {
+      "trialIndex": 48,
+      "excel": 0.5033731614792227,
+      "oracle": 0.5033731614792234,
+      "exact": false
+    },
+    {
+      "trialIndex": 49,
+      "excel": 0.5350443660371267,
+      "oracle": 0.5350443660371271,
+      "exact": false
+    },
+    {
+      "trialIndex": 50,
+      "excel": 0.537147785030788,
+      "oracle": 0.5371477850307884,
+      "exact": false
+    },
+    {
+      "trialIndex": 51,
+      "excel": 0.4958525125020472,
+      "oracle": 0.4958525125020471,
+      "exact": false
+    },
+    {
+      "trialIndex": 52,
+      "excel": 0.5280969252582688,
+      "oracle": 0.5280969252582739,
+      "exact": false
+    },
+    {
+      "trialIndex": 53,
+      "excel": 0.4782890119818801,
+      "oracle": 0.47828901198188023,
+      "exact": false
+    },
+    {
+      "trialIndex": 54,
+      "excel": 0.6057185648217129,
+      "oracle": 0.6057185648217158,
+      "exact": false
+    },
+    {
+      "trialIndex": 55,
+      "excel": 0.5161162060598172,
+      "oracle": 0.5161162060598177,
+      "exact": false
+    },
+    {
+      "trialIndex": 56,
+      "excel": 0.5127997923936884,
+      "oracle": 0.5127997923936884,
+      "exact": true
+    },
+    {
+      "trialIndex": 57,
+      "excel": 0.5578385184105223,
+      "oracle": 0.5578385184105232,
+      "exact": false
+    },
+    {
+      "trialIndex": 58,
+      "excel": 0.6254878398258883,
+      "oracle": 0.6254878398259253,
+      "exact": false
+    },
+    {
+      "trialIndex": 59,
+      "excel": 0.6654282467054662,
+      "oracle": 0.665428246705646,
+      "exact": false
+    },
+    {
+      "trialIndex": 60,
+      "excel": 0.6281445539350954,
+      "oracle": 0.6281445539351344,
+      "exact": false
+    },
+    {
+      "trialIndex": 61,
+      "excel": 0.4882593386909808,
+      "oracle": 0.4882593386909809,
+      "exact": false
+    },
+    {
+      "trialIndex": 62,
+      "excel": 0.4642106571095004,
+      "oracle": 0.4642106571095005,
+      "exact": false
+    },
+    {
+      "trialIndex": 63,
+      "excel": 0.6272566018172032,
+      "oracle": 0.6272566018172047,
+      "exact": false
+    },
+    {
+      "trialIndex": 64,
+      "excel": 0.4315104770552929,
+      "oracle": 0.4315104770665762,
+      "exact": false
+    },
+    {
+      "trialIndex": 65,
+      "excel": 0.36299114262676935,
+      "oracle": 0.36299114262689275,
+      "exact": false
+    },
+    {
+      "trialIndex": 66,
+      "excel": 0.5665914119026365,
+      "oracle": 0.5665914119026381,
+      "exact": false
+    },
+    {
+      "trialIndex": 67,
+      "excel": 0.43321980619879685,
+      "oracle": 0.4332198062118462,
+      "exact": false
+    },
+    {
+      "trialIndex": 68,
+      "excel": 0.422830951063931,
+      "oracle": 0.42283095106786583,
+      "exact": false
+    },
+    {
+      "trialIndex": 69,
+      "excel": 0.43316291650359773,
+      "oracle": 0.4331629165098203,
+      "exact": false
+    },
+    {
+      "trialIndex": 70,
+      "excel": 0.5510392941620492,
+      "oracle": 0.5510392941620494,
+      "exact": false
+    },
+    {
+      "trialIndex": 71,
+      "excel": 0.5783957365754508,
+      "oracle": 0.5783957365754588,
+      "exact": false
+    },
+    {
+      "trialIndex": 72,
+      "excel": 0.5529649688619298,
+      "oracle": 0.552964968861932,
+      "exact": false
+    },
+    {
+      "trialIndex": 73,
+      "excel": 0.5065430057776776,
+      "oracle": 0.5065430057776781,
+      "exact": false
+    },
+    {
+      "trialIndex": 74,
+      "excel": 0.5576572297778968,
+      "oracle": 0.5576572297778978,
+      "exact": false
+    },
+    {
+      "trialIndex": 75,
+      "excel": 0.5833952387025225,
+      "oracle": 0.5833952387025263,
+      "exact": false
+    },
+    {
+      "trialIndex": 76,
+      "excel": 0.5325925352745899,
+      "oracle": 0.5325925352745906,
+      "exact": false
+    },
+    {
+      "trialIndex": 77,
+      "excel": 0.532670161563559,
+      "oracle": 0.5326701615635596,
+      "exact": false
+    },
+    {
+      "trialIndex": 78,
+      "excel": 0.48368410989507793,
+      "oracle": 0.48368410989507804,
+      "exact": false
+    },
+    {
+      "trialIndex": 79,
+      "excel": 0.43795839327973574,
+      "oracle": 0.43795839327973585,
+      "exact": false
+    },
+    {
+      "trialIndex": 80,
+      "excel": 0.5680405980660446,
+      "oracle": 0.5680405980660461,
+      "exact": false
+    },
+    {
+      "trialIndex": 81,
+      "excel": 0.4435303515416067,
+      "oracle": 0.4435303515416068,
+      "exact": false
+    },
+    {
+      "trialIndex": 82,
+      "excel": 0.4587121580998317,
+      "oracle": 0.45871215809983157,
+      "exact": false
+    },
+    {
+      "trialIndex": 83,
+      "excel": 0.6280567895876019,
+      "oracle": 0.6280567895876025,
+      "exact": false
+    },
+    {
+      "trialIndex": 84,
+      "excel": 0.5081792602220556,
+      "oracle": 0.5081792602220567,
+      "exact": false
+    },
+    {
+      "trialIndex": 85,
+      "excel": 0.47797156360730386,
+      "oracle": 0.47797156360730386,
+      "exact": true
+    },
+    {
+      "trialIndex": 86,
+      "excel": 0.6001694102130024,
+      "oracle": 0.6001694102130071,
+      "exact": false
+    },
+    {
+      "trialIndex": 87,
+      "excel": 0.48940567032171445,
+      "oracle": 0.48940567032171445,
+      "exact": true
+    },
+    {
+      "trialIndex": 88,
+      "excel": 0.4982610961428364,
+      "oracle": 0.49826109614283803,
+      "exact": false
+    },
+    {
+      "trialIndex": 89,
+      "excel": 0.6004711823703317,
+      "oracle": 0.6004711823703315,
+      "exact": false
+    },
+    {
+      "trialIndex": 90,
+      "excel": 0.5487619696532349,
+      "oracle": 0.5487619696532351,
+      "exact": false
+    },
+    {
+      "trialIndex": 91,
+      "excel": 0.630650395878328,
+      "oracle": 0.6306503958783333,
+      "exact": false
+    },
+    {
+      "trialIndex": 92,
+      "excel": 0.5011643266991501,
+      "oracle": 0.5011643266991503,
+      "exact": false
+    },
+    {
+      "trialIndex": 93,
+      "excel": 0.6677259250378453,
+      "oracle": 0.6677259250378746,
+      "exact": false
+    },
+    {
+      "trialIndex": 94,
+      "excel": 0.6309995160940858,
+      "oracle": 0.6309995160943186,
+      "exact": false
+    },
+    {
+      "trialIndex": 95,
+      "excel": 0.43898278391606915,
+      "oracle": 0.4389827839160695,
+      "exact": false
+    },
+    {
+      "trialIndex": 96,
+      "excel": 0.4499566052400592,
+      "oracle": 0.4499566052427275,
+      "exact": false
+    },
+    {
+      "trialIndex": 97,
+      "excel": 0.42084862508534115,
+      "oracle": 0.4208486250913225,
+      "exact": false
+    },
+    {
+      "trialIndex": 98,
+      "excel": 0.4551160090549433,
+      "oracle": 0.4551160090549431,
+      "exact": false
+    },
+    {
+      "trialIndex": 99,
+      "excel": 0.5359835768283283,
+      "oracle": 0.535983576828333,
+      "exact": false
+    },
+    {
+      "trialIndex": 100,
+      "excel": 0.4855861824172709,
+      "oracle": 0.4855861824172706,
+      "exact": false
+    },
+    {
+      "trialIndex": 101,
+      "excel": 0.5201499810527643,
+      "oracle": 0.5201499810527646,
+      "exact": false
+    },
+    {
+      "trialIndex": 102,
+      "excel": 0.5731671297050751,
+      "oracle": 0.5731671297050769,
+      "exact": false
+    },
+    {
+      "trialIndex": 103,
+      "excel": 0.546542154820556,
+      "oracle": 0.5465421548205658,
+      "exact": false
+    },
+    {
+      "trialIndex": 104,
+      "excel": 0.42450204992752694,
+      "oracle": 0.4245020499346094,
+      "exact": false
+    },
+    {
+      "trialIndex": 105,
+      "excel": 0.4791533625127209,
+      "oracle": 0.47915336251272067,
+      "exact": false
+    },
+    {
+      "trialIndex": 106,
+      "excel": 0.4352241188880521,
+      "oracle": 0.4352241188979358,
+      "exact": false
+    },
+    {
+      "trialIndex": 107,
+      "excel": 0.5331132964639087,
+      "oracle": 0.5331132964639091,
+      "exact": false
+    },
+    {
+      "trialIndex": 108,
+      "excel": 0.5415633824897161,
+      "oracle": 0.5415633824897166,
+      "exact": false
+    },
+    {
+      "trialIndex": 109,
+      "excel": 0.6174966769670609,
+      "oracle": 0.6174966769670804,
+      "exact": false
+    },
+    {
+      "trialIndex": 110,
+      "excel": 0.5294805482772087,
+      "oracle": 0.5294805482772096,
+      "exact": false
+    },
+    {
+      "trialIndex": 111,
+      "excel": 0.6013357858280985,
+      "oracle": 0.6013357858281025,
+      "exact": false
+    },
+    {
+      "trialIndex": 112,
+      "excel": 0.584711516588911,
+      "oracle": 0.5847115165889202,
+      "exact": false
+    },
+    {
+      "trialIndex": 113,
+      "excel": 0.5756054452634471,
+      "oracle": 0.5756054452634471,
+      "exact": true
+    },
+    {
+      "trialIndex": 114,
+      "excel": 0.38370771083106736,
+      "oracle": 0.3837077108319724,
+      "exact": false
+    },
+    {
+      "trialIndex": 115,
+      "excel": 0.6147183322427738,
+      "oracle": 0.6147183322427747,
+      "exact": false
+    },
+    {
+      "trialIndex": 116,
+      "excel": 0.6439056075720686,
+      "oracle": 0.6439056075720756,
+      "exact": false
+    },
+    {
+      "trialIndex": 117,
+      "excel": 0.39106937618831616,
+      "oracle": 0.3910693761895942,
+      "exact": false
+    },
+    {
+      "trialIndex": 118,
+      "excel": 0.5955757497848411,
+      "oracle": 0.5955757497848551,
+      "exact": false
+    },
+    {
+      "trialIndex": 119,
+      "excel": 0.6801044276054595,
+      "oracle": 0.6801044276062016,
+      "exact": false
+    },
+    {
+      "trialIndex": 120,
+      "excel": 0.4196338953277299,
+      "oracle": 0.4196338953394918,
+      "exact": false
+    },
+    {
+      "trialIndex": 121,
+      "excel": 0.49097275152795117,
+      "oracle": 0.4909727515279516,
+      "exact": false
+    },
+    {
+      "trialIndex": 122,
+      "excel": 0.4681972089748292,
+      "oracle": 0.46819720897482897,
+      "exact": false
+    },
+    {
+      "trialIndex": 123,
+      "excel": 0.5843628781596304,
+      "oracle": 0.5843628781596317,
+      "exact": false
+    },
+    {
+      "trialIndex": 124,
+      "excel": 0.4797167318137674,
+      "oracle": 0.4797167318137674,
+      "exact": true
+    },
+    {
+      "trialIndex": 125,
+      "excel": 0.48757373305930307,
+      "oracle": 0.4875737330593032,
+      "exact": false
+    },
+    {
+      "trialIndex": 126,
+      "excel": 0.45825608059760925,
+      "oracle": 0.45825608059760925,
+      "exact": true
+    },
+    {
+      "trialIndex": 127,
+      "excel": 0.41226246695784075,
+      "oracle": 0.4122624669595111,
+      "exact": false
+    },
+    {
+      "trialIndex": 128,
+      "excel": 0.46246954376547067,
+      "oracle": 0.46246954377396343,
+      "exact": false
+    },
+    {
+      "trialIndex": 129,
+      "excel": 0.5787099621893563,
+      "oracle": 0.5787099621893661,
+      "exact": false
+    },
+    {
+      "trialIndex": 130,
+      "excel": 0.42427162362644855,
+      "oracle": 0.42427162362729587,
+      "exact": false
+    },
+    {
+      "trialIndex": 131,
+      "excel": 0.6519806728618858,
+      "oracle": 0.6519806728619066,
+      "exact": false
+    },
+    {
+      "trialIndex": 132,
+      "excel": 0.5365489391569518,
+      "oracle": 0.5365489391569516,
+      "exact": false
+    },
+    {
+      "trialIndex": 133,
+      "excel": 0.5366503381980852,
+      "oracle": 0.536650338198086,
+      "exact": false
+    },
+    {
+      "trialIndex": 134,
+      "excel": 0.47244740049021083,
+      "oracle": 0.47244740049021083,
+      "exact": true
+    },
+    {
+      "trialIndex": 135,
+      "excel": 0.42821229756988877,
+      "oracle": 0.42821229757200174,
+      "exact": false
+    },
+    {
+      "trialIndex": 136,
+      "excel": 0.4964794651827118,
+      "oracle": 0.4964794651827116,
+      "exact": false
+    },
+    {
+      "trialIndex": 137,
+      "excel": 0.5362007040998482,
+      "oracle": 0.53620070409985,
+      "exact": false
+    },
+    {
+      "trialIndex": 138,
+      "excel": 0.41970938278100123,
+      "oracle": 0.41970938278109016,
+      "exact": false
+    },
+    {
+      "trialIndex": 139,
+      "excel": 0.5093868848117518,
+      "oracle": 0.5093868848151761,
+      "exact": false
+    },
+    {
+      "trialIndex": 140,
+      "excel": 0.5272079153351497,
+      "oracle": 0.5272079153351501,
+      "exact": false
+    },
+    {
+      "trialIndex": 141,
+      "excel": 0.5728048864013213,
+      "oracle": 0.5728048864013233,
+      "exact": false
+    },
+    {
+      "trialIndex": 142,
+      "excel": 0.45761425505160447,
+      "oracle": 0.4576142550649933,
+      "exact": false
+    },
+    {
+      "trialIndex": 143,
+      "excel": 0.5578095622929986,
+      "oracle": 0.5578095622929984,
+      "exact": false
+    },
+    {
+      "trialIndex": 144,
+      "excel": 0.5181528820274106,
+      "oracle": 0.518152882027411,
+      "exact": false
+    },
+    {
+      "trialIndex": 145,
+      "excel": 0.5740718330873411,
+      "oracle": 0.5740718330873427,
+      "exact": false
+    },
+    {
+      "trialIndex": 146,
+      "excel": 0.48663321324864794,
+      "oracle": 0.4866332132486486,
+      "exact": false
+    },
+    {
+      "trialIndex": 147,
+      "excel": 0.4306937660865098,
+      "oracle": 0.4306937660993595,
+      "exact": false
+    },
+    {
+      "trialIndex": 148,
+      "excel": 0.46496142551282005,
+      "oracle": 0.46496142551282016,
+      "exact": false
+    },
+    {
+      "trialIndex": 149,
+      "excel": 0.41177498661521494,
+      "oracle": 0.4117749866219038,
+      "exact": false
+    },
+    {
+      "trialIndex": 150,
+      "excel": 0.5095646738917308,
+      "oracle": 0.5095646738917312,
+      "exact": false
+    },
+    {
+      "trialIndex": 151,
+      "excel": 0.4017013845787196,
+      "oracle": 0.4017013845805654,
+      "exact": false
+    },
+    {
+      "trialIndex": 152,
+      "excel": 0.6007044179659338,
+      "oracle": 0.6007044179659358,
+      "exact": false
+    },
+    {
+      "trialIndex": 153,
+      "excel": 0.3401962389400328,
+      "oracle": 0.34019623894022744,
+      "exact": false
+    },
+    {
+      "trialIndex": 154,
+      "excel": 0.30627758244342296,
+      "oracle": 0.30627758244342507,
+      "exact": false
+    },
+    {
+      "trialIndex": 155,
+      "excel": 0.5427789468311135,
+      "oracle": 0.5427789468311135,
+      "exact": true
+    },
+    {
+      "trialIndex": 156,
+      "excel": 0.6112400232929203,
+      "oracle": 0.6112400232929727,
+      "exact": false
+    },
+    {
+      "trialIndex": 157,
+      "excel": 0.437800374994465,
+      "oracle": 0.4378003749944648,
+      "exact": false
+    },
+    {
+      "trialIndex": 158,
+      "excel": 0.5021021965558623,
+      "oracle": 0.5021021965558623,
+      "exact": true
+    },
+    {
+      "trialIndex": 159,
+      "excel": 0.46069348618152106,
+      "oracle": 0.4606934861815214,
+      "exact": false
+    },
+    {
+      "trialIndex": 160,
+      "excel": 0.4501785620416663,
+      "oracle": 0.4501785620461669,
+      "exact": false
+    },
+    {
+      "trialIndex": 161,
+      "excel": 0.5586861892674406,
+      "oracle": 0.5586861892674813,
+      "exact": false
+    },
+    {
+      "trialIndex": 162,
+      "excel": 0.4902085550965152,
+      "oracle": 0.4902085550965153,
+      "exact": false
+    },
+    {
+      "trialIndex": 163,
+      "excel": 0.5552338235274985,
+      "oracle": 0.5552338235274992,
+      "exact": false
+    },
+    {
+      "trialIndex": 164,
+      "excel": 0.540175317508298,
+      "oracle": 0.540175317508298,
+      "exact": true
+    },
+    {
+      "trialIndex": 165,
+      "excel": 0.42060737428229356,
+      "oracle": 0.42060737428229367,
+      "exact": false
+    },
+    {
+      "trialIndex": 166,
+      "excel": 0.2643215526203264,
+      "oracle": 0.26432155262032675,
+      "exact": false
+    },
+    {
+      "trialIndex": 167,
+      "excel": 0.5942523780273998,
+      "oracle": 0.5942523780274234,
+      "exact": false
+    },
+    {
+      "trialIndex": 168,
+      "excel": 0.5703063441114438,
+      "oracle": 0.5703063441114467,
+      "exact": false
+    },
+    {
+      "trialIndex": 169,
+      "excel": 0.4396497469152645,
+      "oracle": 0.43964974691526437,
+      "exact": false
+    },
+    {
+      "trialIndex": 170,
+      "excel": 0.40327342854504633,
+      "oracle": 0.40327342854519144,
+      "exact": false
+    },
+    {
+      "trialIndex": 171,
+      "excel": 0.502212641082608,
+      "oracle": 0.5022126410826082,
+      "exact": false
+    },
+    {
+      "trialIndex": 172,
+      "excel": 0.5894763597609622,
+      "oracle": 0.5894763597609629,
+      "exact": false
+    },
+    {
+      "trialIndex": 173,
+      "excel": 0.39821855588902166,
+      "oracle": 0.3982185558903973,
+      "exact": false
+    },
+    {
+      "trialIndex": 174,
+      "excel": 0.5489080334661474,
+      "oracle": 0.548908033466148,
+      "exact": false
+    },
+    {
+      "trialIndex": 175,
+      "excel": 0.49259209499220535,
+      "oracle": 0.49259209499220497,
+      "exact": false
+    },
+    {
+      "trialIndex": 176,
+      "excel": 0.5204918108540213,
+      "oracle": 0.5204918108540215,
+      "exact": false
+    },
+    {
+      "trialIndex": 177,
+      "excel": 0.46163035891871296,
+      "oracle": 0.4616303589223998,
+      "exact": false
+    },
+    {
+      "trialIndex": 178,
+      "excel": 0.5218351884984824,
+      "oracle": 0.5218351884984829,
+      "exact": false
+    },
+    {
+      "trialIndex": 179,
+      "excel": 0.5246091166444244,
+      "oracle": 0.5246091166444244,
+      "exact": true
+    },
+    {
+      "trialIndex": 180,
+      "excel": 0.4882007040642218,
+      "oracle": 0.4882007040642218,
+      "exact": true
+    },
+    {
+      "trialIndex": 181,
+      "excel": 0.3362285691803879,
+      "oracle": 0.3362285691804453,
+      "exact": false
+    },
+    {
+      "trialIndex": 182,
+      "excel": 0.505744930104788,
+      "oracle": 0.5057449301047885,
+      "exact": false
+    },
+    {
+      "trialIndex": 183,
+      "excel": 0.4746815973928513,
+      "oracle": 0.4746815973928513,
+      "exact": true
+    },
+    {
+      "trialIndex": 184,
+      "excel": 0.5044616059849276,
+      "oracle": 0.5044616059849276,
+      "exact": true
+    },
+    {
+      "trialIndex": 185,
+      "excel": 0.4526068913461092,
+      "oracle": 0.45260689135329435,
+      "exact": false
+    },
+    {
+      "trialIndex": 186,
+      "excel": 0.5552005114485552,
+      "oracle": 0.5552005114485554,
+      "exact": false
+    },
+    {
+      "trialIndex": 187,
+      "excel": 0.6046482965908506,
+      "oracle": 0.6046482965908584,
+      "exact": false
+    },
+    {
+      "trialIndex": 188,
+      "excel": 0.5445695767280923,
+      "oracle": 0.5445695767280923,
+      "exact": true
+    },
+    {
+      "trialIndex": 189,
+      "excel": 0.4005918007688529,
+      "oracle": 0.4005918007695585,
+      "exact": false
+    },
+    {
+      "trialIndex": 190,
+      "excel": 0.5757047601858081,
+      "oracle": 0.575704760185819,
+      "exact": false
+    },
+    {
+      "trialIndex": 191,
+      "excel": 0.492806490015562,
+      "oracle": 0.49280649001556204,
+      "exact": false
+    },
+    {
+      "trialIndex": 192,
+      "excel": 0.5508272562746628,
+      "oracle": 0.5508272562746634,
+      "exact": false
+    },
+    {
+      "trialIndex": 193,
+      "excel": 0.37954395436558386,
+      "oracle": 0.3795439543660156,
+      "exact": false
+    },
+    {
+      "trialIndex": 194,
+      "excel": 0.5960307382583152,
+      "oracle": 0.5960307382583168,
+      "exact": false
+    },
+    {
+      "trialIndex": 195,
+      "excel": 0.5151422767649934,
+      "oracle": 0.5151422767649938,
+      "exact": false
+    },
+    {
+      "trialIndex": 196,
+      "excel": 0.48065578164409284,
+      "oracle": 0.48065578164409317,
+      "exact": false
+    },
+    {
+      "trialIndex": 197,
+      "excel": 0.517833420085553,
+      "oracle": 0.5178334200855534,
+      "exact": false
+    },
+    {
+      "trialIndex": 198,
+      "excel": 0.47653439923501595,
+      "oracle": 0.47653439923501584,
+      "exact": false
+    },
+    {
+      "trialIndex": 199,
+      "excel": 0.49808693790186,
+      "oracle": 0.49808693790185954,
+      "exact": false
+    },
+    {
+      "trialIndex": 200,
+      "excel": 0.5943185499800849,
+      "oracle": 0.5943185499800876,
+      "exact": false
+    },
+    {
+      "trialIndex": 201,
+      "excel": 0.5712434001067157,
+      "oracle": 0.5712434001067159,
+      "exact": false
+    },
+    {
+      "trialIndex": 202,
+      "excel": 0.5542814501922289,
+      "oracle": 0.5542814501922335,
+      "exact": false
+    },
+    {
+      "trialIndex": 203,
+      "excel": 0.5725649419378112,
+      "oracle": 0.5725649419378169,
+      "exact": false
+    },
+    {
+      "trialIndex": 204,
+      "excel": 0.4629345930886457,
+      "oracle": 0.4629345930886458,
+      "exact": false
+    },
+    {
+      "trialIndex": 205,
+      "excel": 0.40088855640072785,
+      "oracle": 0.4008885564032095,
+      "exact": false
+    },
+    {
+      "trialIndex": 206,
+      "excel": 0.3419042310265741,
+      "oracle": 0.34190423102684697,
+      "exact": false
+    },
+    {
+      "trialIndex": 207,
+      "excel": 0.3620804126880879,
+      "oracle": 0.36208041268834373,
+      "exact": false
+    },
+    {
+      "trialIndex": 208,
+      "excel": 0.5058755101146741,
+      "oracle": 0.5058755101146746,
+      "exact": false
+    },
+    {
+      "trialIndex": 209,
+      "excel": 0.5653574318250532,
+      "oracle": 0.5653574318250787,
+      "exact": false
+    },
+    {
+      "trialIndex": 210,
+      "excel": 0.5643773546887139,
+      "oracle": 0.5643773546887265,
+      "exact": false
+    },
+    {
+      "trialIndex": 211,
+      "excel": 0.5180153490441028,
+      "oracle": 0.5180153490441033,
+      "exact": false
+    },
+    {
+      "trialIndex": 212,
+      "excel": 0.4338070700609389,
+      "oracle": 0.43380707006093877,
+      "exact": false
+    },
+    {
+      "trialIndex": 213,
+      "excel": 0.4924427185881337,
+      "oracle": 0.4924427185881346,
+      "exact": false
+    },
+    {
+      "trialIndex": 214,
+      "excel": 0.4153696617940039,
+      "oracle": 0.41536966179400425,
+      "exact": false
+    },
+    {
+      "trialIndex": 215,
+      "excel": 0.4340907658665467,
+      "oracle": 0.4340907658665467,
+      "exact": true
+    },
+    {
+      "trialIndex": 216,
+      "excel": 0.5767505375494382,
+      "oracle": 0.5767505375494426,
+      "exact": false
+    },
+    {
+      "trialIndex": 217,
+      "excel": 0.4188878289818465,
+      "oracle": 0.41888782898239596,
+      "exact": false
+    },
+    {
+      "trialIndex": 218,
+      "excel": 0.4266708925422795,
+      "oracle": 0.4266708925453335,
+      "exact": false
+    },
+    {
+      "trialIndex": 219,
+      "excel": 0.6286959798077489,
+      "oracle": 0.628695979807754,
+      "exact": false
+    },
+    {
+      "trialIndex": 220,
+      "excel": 0.5124200789968247,
+      "oracle": 0.512420078996825,
+      "exact": false
+    },
+    {
+      "trialIndex": 221,
+      "excel": 0.4946301254403962,
+      "oracle": 0.49463012544039603,
+      "exact": false
+    },
+    {
+      "trialIndex": 222,
+      "excel": 0.473731138517107,
+      "oracle": 0.47373113851710724,
+      "exact": false
+    },
+    {
+      "trialIndex": 223,
+      "excel": 0.5087605172914593,
+      "oracle": 0.5087605172914595,
+      "exact": false
+    },
+    {
+      "trialIndex": 224,
+      "excel": 0.5712947021794035,
+      "oracle": 0.5712947021794064,
+      "exact": false
+    },
+    {
+      "trialIndex": 225,
+      "excel": 0.46841407842443417,
+      "oracle": 0.4684140784244343,
+      "exact": false
+    },
+    {
+      "trialIndex": 226,
+      "excel": 0.5343565548660498,
+      "oracle": 0.53435655486605,
+      "exact": false
+    },
+    {
+      "trialIndex": 227,
+      "excel": 0.49209457967752424,
+      "oracle": 0.4920945796775251,
+      "exact": false
+    },
+    {
+      "trialIndex": 228,
+      "excel": 0.45773836826871306,
+      "oracle": 0.45773836826871295,
+      "exact": false
+    },
+    {
+      "trialIndex": 229,
+      "excel": 0.4063174149177451,
+      "oracle": 0.40631741492578677,
+      "exact": false
+    },
+    {
+      "trialIndex": 230,
+      "excel": 0.5308628255858632,
+      "oracle": 0.5308628255858658,
+      "exact": false
+    },
+    {
+      "trialIndex": 231,
+      "excel": 0.42827792855044255,
+      "oracle": 0.4282779285560828,
+      "exact": false
+    },
+    {
+      "trialIndex": 232,
+      "excel": 0.44452550067605423,
+      "oracle": 0.4445255006868323,
+      "exact": false
+    },
+    {
+      "trialIndex": 233,
+      "excel": 0.6026917359365331,
+      "oracle": 0.6026917359365345,
+      "exact": false
+    },
+    {
+      "trialIndex": 234,
+      "excel": 0.599973160991121,
+      "oracle": 0.5999731609911225,
+      "exact": false
+    },
+    {
+      "trialIndex": 235,
+      "excel": 0.44439983658526483,
+      "oracle": 0.444399836594344,
+      "exact": false
+    },
+    {
+      "trialIndex": 236,
+      "excel": 0.598045457320858,
+      "oracle": 0.5980454573208662,
+      "exact": false
+    },
+    {
+      "trialIndex": 237,
+      "excel": 0.5996905712921876,
+      "oracle": 0.5996905712922074,
+      "exact": false
+    },
+    {
+      "trialIndex": 238,
+      "excel": 0.4910810018941545,
+      "oracle": 0.49108100189415455,
+      "exact": false
+    },
+    {
+      "trialIndex": 239,
+      "excel": 0.46808354352158044,
+      "oracle": 0.4680835435215803,
+      "exact": false
+    },
+    {
+      "trialIndex": 240,
+      "excel": 0.5728178116758,
+      "oracle": 0.5728178116758003,
+      "exact": false
+    },
+    {
+      "trialIndex": 241,
+      "excel": 0.47954593171939575,
+      "oracle": 0.47954593171939586,
+      "exact": false
+    },
+    {
+      "trialIndex": 242,
+      "excel": 0.6034523724117102,
+      "oracle": 0.6034523724117358,
+      "exact": false
+    },
+    {
+      "trialIndex": 243,
+      "excel": 0.44078806377236135,
+      "oracle": 0.44078806377236135,
+      "exact": true
+    },
+    {
+      "trialIndex": 244,
+      "excel": 0.5363473157427487,
+      "oracle": 0.5363473157427492,
+      "exact": false
+    },
+    {
+      "trialIndex": 245,
+      "excel": 0.5525790221483786,
+      "oracle": 0.5525790221483793,
+      "exact": false
+    },
+    {
+      "trialIndex": 246,
+      "excel": 0.5208883809346223,
+      "oracle": 0.5208883809346234,
+      "exact": false
+    },
+    {
+      "trialIndex": 247,
+      "excel": 0.528063428092562,
+      "oracle": 0.5280634280925625,
+      "exact": false
+    },
+    {
+      "trialIndex": 248,
+      "excel": 0.6423149085190827,
+      "oracle": 0.64231490851911,
+      "exact": false
+    },
+    {
+      "trialIndex": 249,
+      "excel": 0.527076455608257,
+      "oracle": 0.5270764556082568,
+      "exact": false
+    },
+    {
+      "trialIndex": 250,
+      "excel": 0.5710788324129392,
+      "oracle": 0.5710788324129408,
+      "exact": false
+    },
+    {
+      "trialIndex": 251,
+      "excel": 0.43058796270778665,
+      "oracle": 0.43058796270778654,
+      "exact": false
+    },
+    {
+      "trialIndex": 252,
+      "excel": 0.34877532992931815,
+      "oracle": 0.34877532992935517,
+      "exact": false
+    },
+    {
+      "trialIndex": 253,
+      "excel": 0.4901768116237968,
+      "oracle": 0.4901768116237971,
+      "exact": false
+    },
+    {
+      "trialIndex": 254,
+      "excel": 0.5331899402486331,
+      "oracle": 0.5331899402486362,
+      "exact": false
+    },
+    {
+      "trialIndex": 255,
+      "excel": 0.49004930403037794,
+      "oracle": 0.4900493040303796,
+      "exact": false
+    },
+    {
+      "trialIndex": 256,
+      "excel": 0.4949710881732834,
+      "oracle": 0.49497108817328334,
+      "exact": false
+    },
+    {
+      "trialIndex": 257,
+      "excel": 0.46712492633779434,
+      "oracle": 0.4671249263377949,
+      "exact": false
+    },
+    {
+      "trialIndex": 258,
+      "excel": 0.46821170810835944,
+      "oracle": 0.4682117081142838,
+      "exact": false
+    },
+    {
+      "trialIndex": 259,
+      "excel": 0.4939118643910334,
+      "oracle": 0.4939118643910343,
+      "exact": false
+    },
+    {
+      "trialIndex": 260,
+      "excel": 0.4126226628483718,
+      "oracle": 0.41262266285514926,
+      "exact": false
+    },
+    {
+      "trialIndex": 261,
+      "excel": 0.4129350136079659,
+      "oracle": 0.4129350136136859,
+      "exact": false
+    },
+    {
+      "trialIndex": 262,
+      "excel": 0.6539622391913482,
+      "oracle": 0.6539622391913568,
+      "exact": false
+    },
+    {
+      "trialIndex": 263,
+      "excel": 0.47927631357725775,
+      "oracle": 0.47927631357725775,
+      "exact": true
+    },
+    {
+      "trialIndex": 264,
+      "excel": 0.6409984731502592,
+      "oracle": 0.6409984731502975,
+      "exact": false
+    },
+    {
+      "trialIndex": 265,
+      "excel": 0.34148508390657284,
+      "oracle": 0.3414850839066668,
+      "exact": false
+    },
+    {
+      "trialIndex": 266,
+      "excel": 0.544854844505076,
+      "oracle": 0.5448548445050785,
+      "exact": false
+    },
+    {
+      "trialIndex": 267,
+      "excel": 0.3629517656036636,
+      "oracle": 0.36295176560386405,
+      "exact": false
+    },
+    {
+      "trialIndex": 268,
+      "excel": 0.4620644866698538,
+      "oracle": 0.4620644866779984,
+      "exact": false
+    },
+    {
+      "trialIndex": 269,
+      "excel": 0.48480764267467635,
+      "oracle": 0.48480764267467635,
+      "exact": true
+    },
+    {
+      "trialIndex": 270,
+      "excel": 0.6267432515164426,
+      "oracle": 0.6267432515164743,
+      "exact": false
+    },
+    {
+      "trialIndex": 271,
+      "excel": 0.37966860565116933,
+      "oracle": 0.3796686056514862,
+      "exact": false
+    },
+    {
+      "trialIndex": 272,
+      "excel": 0.420716761386547,
+      "oracle": 0.42071676138833536,
+      "exact": false
+    },
+    {
+      "trialIndex": 273,
+      "excel": 0.47105712417271284,
+      "oracle": 0.47105712417271295,
+      "exact": false
+    },
+    {
+      "trialIndex": 274,
+      "excel": 0.510428327641872,
+      "oracle": 0.5104283276418722,
+      "exact": false
+    },
+    {
+      "trialIndex": 275,
+      "excel": 0.46641589185027743,
+      "oracle": 0.4664158918502774,
+      "exact": false
+    },
+    {
+      "trialIndex": 276,
+      "excel": 0.5450456967648483,
+      "oracle": 0.5450456967648556,
+      "exact": false
+    },
+    {
+      "trialIndex": 277,
+      "excel": 0.6131698395496508,
+      "oracle": 0.6131698395497083,
+      "exact": false
+    },
+    {
+      "trialIndex": 278,
+      "excel": 0.446592445059002,
+      "oracle": 0.4465924450649257,
+      "exact": false
+    },
+    {
+      "trialIndex": 279,
+      "excel": 0.3985313967680584,
+      "oracle": 0.3985313967741748,
+      "exact": false
+    },
+    {
+      "trialIndex": 280,
+      "excel": 0.5275404668091754,
+      "oracle": 0.5275404668091757,
+      "exact": false
+    },
+    {
+      "trialIndex": 281,
+      "excel": 0.3819969296799133,
+      "oracle": 0.3819969296819693,
+      "exact": false
+    },
+    {
+      "trialIndex": 282,
+      "excel": 0.4852372071691198,
+      "oracle": 0.48523720716912,
+      "exact": false
+    },
+    {
+      "trialIndex": 283,
+      "excel": 0.5575165627831631,
+      "oracle": 0.5575165627831649,
+      "exact": false
+    },
+    {
+      "trialIndex": 284,
+      "excel": 0.43613418247103675,
+      "oracle": 0.436134182481428,
+      "exact": false
+    },
+    {
+      "trialIndex": 285,
+      "excel": 0.4679194219565519,
+      "oracle": 0.4679194219565517,
+      "exact": false
+    },
+    {
+      "trialIndex": 286,
+      "excel": 0.4066356827710127,
+      "oracle": 0.4066356827769194,
+      "exact": false
+    },
+    {
+      "trialIndex": 287,
+      "excel": 0.46090264932774994,
+      "oracle": 0.46090264934013825,
+      "exact": false
+    },
+    {
+      "trialIndex": 288,
+      "excel": 0.47191685746056944,
+      "oracle": 0.47191685746056955,
+      "exact": false
+    },
+    {
+      "trialIndex": 289,
+      "excel": 0.5763609491763777,
+      "oracle": 0.576360949176383,
+      "exact": false
+    },
+    {
+      "trialIndex": 290,
+      "excel": 0.5017808672111019,
+      "oracle": 0.5017808672111022,
+      "exact": false
+    },
+    {
+      "trialIndex": 291,
+      "excel": 0.6025112787417575,
+      "oracle": 0.602511278741807,
+      "exact": false
+    },
+    {
+      "trialIndex": 292,
+      "excel": 0.3827009751368391,
+      "oracle": 0.38270097513748946,
+      "exact": false
+    },
+    {
+      "trialIndex": 293,
+      "excel": 0.498927574995613,
+      "oracle": 0.498927574995616,
+      "exact": false
+    },
+    {
+      "trialIndex": 294,
+      "excel": 0.5387965089096576,
+      "oracle": 0.5387965089096582,
+      "exact": false
+    },
+    {
+      "trialIndex": 295,
+      "excel": 0.5584621693516862,
+      "oracle": 0.5584621693516869,
+      "exact": false
+    },
+    {
+      "trialIndex": 296,
+      "excel": 0.6188566262314974,
+      "oracle": 0.6188566262316613,
+      "exact": false
+    },
+    {
+      "trialIndex": 297,
+      "excel": 0.5657842382479552,
+      "oracle": 0.5657842382479557,
+      "exact": false
+    },
+    {
+      "trialIndex": 298,
+      "excel": 0.5419821461753471,
+      "oracle": 0.5419821461753478,
+      "exact": false
+    },
+    {
+      "trialIndex": 299,
+      "excel": 0.558497469819857,
+      "oracle": 0.5584974698198595,
+      "exact": false
+    },
+    {
+      "trialIndex": 300,
+      "excel": 0.6747801613423625,
+      "oracle": 0.6747801613423674,
+      "exact": false
+    },
+    {
+      "trialIndex": 301,
+      "excel": 0.5260528446519885,
+      "oracle": 0.5260528446519885,
+      "exact": true
+    },
+    {
+      "trialIndex": 302,
+      "excel": 0.44104454500891466,
+      "oracle": 0.4410445450114907,
+      "exact": false
+    },
+    {
+      "trialIndex": 303,
+      "excel": 0.6323626742542641,
+      "oracle": 0.6323626742542674,
+      "exact": false
+    },
+    {
+      "trialIndex": 304,
+      "excel": 0.5686676252667708,
+      "oracle": 0.5686676252667711,
+      "exact": false
+    },
+    {
+      "trialIndex": 305,
+      "excel": 0.44678775198519527,
+      "oracle": 0.44678775198519494,
+      "exact": false
+    },
+    {
+      "trialIndex": 306,
+      "excel": 0.5669235577236367,
+      "oracle": 0.5669235577236431,
+      "exact": false
+    },
+    {
+      "trialIndex": 307,
+      "excel": 0.47413032130624,
+      "oracle": 0.4741303213062402,
+      "exact": false
+    },
+    {
+      "trialIndex": 308,
+      "excel": 0.5339421908237814,
+      "oracle": 0.533942190823782,
+      "exact": false
+    },
+    {
+      "trialIndex": 309,
+      "excel": 0.4443420521690047,
+      "oracle": 0.44434205218231704,
+      "exact": false
+    },
+    {
+      "trialIndex": 310,
+      "excel": 0.4159016728946541,
+      "oracle": 0.41590167289868774,
+      "exact": false
+    },
+    {
+      "trialIndex": 311,
+      "excel": 0.476506552080753,
+      "oracle": 0.4765065520807529,
+      "exact": false
+    },
+    {
+      "trialIndex": 312,
+      "excel": 0.4471402366678534,
+      "oracle": 0.4471402366678533,
+      "exact": false
+    },
+    {
+      "trialIndex": 313,
+      "excel": 0.5825452194911753,
+      "oracle": 0.5825452194911811,
+      "exact": false
+    },
+    {
+      "trialIndex": 314,
+      "excel": 0.4333467288566817,
+      "oracle": 0.4333467288623053,
+      "exact": false
+    },
+    {
+      "trialIndex": 315,
+      "excel": 0.4853900078038038,
+      "oracle": 0.4853900078038038,
+      "exact": true
+    },
+    {
+      "trialIndex": 316,
+      "excel": 0.5210247338161393,
+      "oracle": 0.5210247338161393,
+      "exact": true
+    },
+    {
+      "trialIndex": 317,
+      "excel": 0.6571981760939507,
+      "oracle": 0.6571981760939709,
+      "exact": false
+    },
+    {
+      "trialIndex": 318,
+      "excel": 0.6260830138618294,
+      "oracle": 0.6260830138618462,
+      "exact": false
+    },
+    {
+      "trialIndex": 319,
+      "excel": 0.43611180655266724,
+      "oracle": 0.4361118065569689,
+      "exact": false
+    },
+    {
+      "trialIndex": 320,
+      "excel": 0.4011580078858503,
+      "oracle": 0.4011580078865993,
+      "exact": false
+    },
+    {
+      "trialIndex": 321,
+      "excel": 0.5088754859405415,
+      "oracle": 0.508875485940542,
+      "exact": false
+    },
+    {
+      "trialIndex": 322,
+      "excel": 0.3751672944038553,
+      "oracle": 0.3751672944040997,
+      "exact": false
+    },
+    {
+      "trialIndex": 323,
+      "excel": 0.4769423068548375,
+      "oracle": 0.47694230685483824,
+      "exact": false
+    },
+    {
+      "trialIndex": 324,
+      "excel": 0.5985975038792009,
+      "oracle": 0.5985975038793006,
+      "exact": false
+    },
+    {
+      "trialIndex": 325,
+      "excel": 0.42901504932249757,
+      "oracle": 0.4290150493242887,
+      "exact": false
+    },
+    {
+      "trialIndex": 326,
+      "excel": 0.5895491447830257,
+      "oracle": 0.5895491447830301,
+      "exact": false
+    },
+    {
+      "trialIndex": 327,
+      "excel": 0.5427835788141238,
+      "oracle": 0.542783578814126,
+      "exact": false
+    },
+    {
+      "trialIndex": 328,
+      "excel": 0.5178393855517249,
+      "oracle": 0.5178393855517247,
+      "exact": false
+    },
+    {
+      "trialIndex": 329,
+      "excel": 0.6198841827756041,
+      "oracle": 0.6198841827756183,
+      "exact": false
+    },
+    {
+      "trialIndex": 330,
+      "excel": 0.5141163964072641,
+      "oracle": 0.5141163964072644,
+      "exact": false
+    },
+    {
+      "trialIndex": 331,
+      "excel": 0.6137432093180057,
+      "oracle": 0.6137432093180142,
+      "exact": false
+    },
+    {
+      "trialIndex": 332,
+      "excel": 0.4858028103498706,
+      "oracle": 0.4858028103498706,
+      "exact": true
+    },
+    {
+      "trialIndex": 333,
+      "excel": 0.6312619024228607,
+      "oracle": 0.6312619024228667,
+      "exact": false
+    },
+    {
+      "trialIndex": 334,
+      "excel": 0.42418346941311236,
+      "oracle": 0.4241834694268828,
+      "exact": false
+    },
+    {
+      "trialIndex": 335,
+      "excel": 0.45034184270452804,
+      "oracle": 0.4503418427136282,
+      "exact": false
+    },
+    {
+      "trialIndex": 336,
+      "excel": 0.48925842580930956,
+      "oracle": 0.48925842580930945,
+      "exact": false
+    },
+    {
+      "trialIndex": 337,
+      "excel": 0.6440791097976049,
+      "oracle": 0.6440791097977315,
+      "exact": false
+    },
+    {
+      "trialIndex": 338,
+      "excel": 0.45794152020946166,
+      "oracle": 0.45794152020946144,
+      "exact": false
+    },
+    {
+      "trialIndex": 339,
+      "excel": 0.42895455247256864,
+      "oracle": 0.42895455247256853,
+      "exact": false
+    },
+    {
+      "trialIndex": 340,
+      "excel": 0.43405043497411144,
+      "oracle": 0.4340504349741112,
+      "exact": false
+    },
+    {
+      "trialIndex": 341,
+      "excel": 0.394399310294991,
+      "oracle": 0.3943993102952306,
+      "exact": false
+    },
+    {
+      "trialIndex": 342,
+      "excel": 0.5215302203500343,
+      "oracle": 0.5215302203500343,
+      "exact": true
+    },
+    {
+      "trialIndex": 343,
+      "excel": 0.29362037557533505,
+      "oracle": 0.29362037557534004,
+      "exact": false
+    },
+    {
+      "trialIndex": 344,
+      "excel": 0.4776452475887347,
+      "oracle": 0.47764524758873494,
+      "exact": false
+    },
+    {
+      "trialIndex": 345,
+      "excel": 0.35245361148885257,
+      "oracle": 0.352453611489362,
+      "exact": false
+    },
+    {
+      "trialIndex": 346,
+      "excel": 0.3303912863014884,
+      "oracle": 0.330391286301517,
+      "exact": false
+    },
+    {
+      "trialIndex": 347,
+      "excel": 0.6346091117143973,
+      "oracle": 0.6346091117143987,
+      "exact": false
+    },
+    {
+      "trialIndex": 348,
+      "excel": 0.5556880263370929,
+      "oracle": 0.5556880263370958,
+      "exact": false
+    },
+    {
+      "trialIndex": 349,
+      "excel": 0.4109172445590523,
+      "oracle": 0.4109172445611289,
+      "exact": false
+    },
+    {
+      "trialIndex": 350,
+      "excel": 0.5089393435687095,
+      "oracle": 0.5089393435687095,
+      "exact": true
+    },
+    {
+      "trialIndex": 351,
+      "excel": 0.4833275730510176,
+      "oracle": 0.4833275730510176,
+      "exact": true
+    },
+    {
+      "trialIndex": 352,
+      "excel": 0.6104364159650468,
+      "oracle": 0.6104364159650679,
+      "exact": false
+    },
+    {
+      "trialIndex": 353,
+      "excel": 0.4214806556189774,
+      "oracle": 0.42148065561897763,
+      "exact": false
+    },
+    {
+      "trialIndex": 354,
+      "excel": 0.4940563390023469,
+      "oracle": 0.49405633900234713,
+      "exact": false
+    },
+    {
+      "trialIndex": 355,
+      "excel": 0.4775092498183535,
+      "oracle": 0.4775092498300181,
+      "exact": false
+    },
+    {
+      "trialIndex": 356,
+      "excel": 0.4573324053640637,
+      "oracle": 0.45733240536406394,
+      "exact": false
+    },
+    {
+      "trialIndex": 357,
+      "excel": 0.533071076134155,
+      "oracle": 0.5330710761341553,
+      "exact": false
+    },
+    {
+      "trialIndex": 358,
+      "excel": 0.5368847911665668,
+      "oracle": 0.5368847911665682,
+      "exact": false
+    },
+    {
+      "trialIndex": 359,
+      "excel": 0.48362135095833647,
+      "oracle": 0.4836213509583367,
+      "exact": false
+    },
+    {
+      "trialIndex": 360,
+      "excel": 0.4845214800337274,
+      "oracle": 0.48452148003372764,
+      "exact": false
+    },
+    {
+      "trialIndex": 361,
+      "excel": 0.5228293298917386,
+      "oracle": 0.5228293298917397,
+      "exact": false
+    },
+    {
+      "trialIndex": 362,
+      "excel": 0.38353831480746936,
+      "oracle": 0.3835383148091639,
+      "exact": false
+    },
+    {
+      "trialIndex": 363,
+      "excel": 0.47044340094828985,
+      "oracle": 0.47044340094828974,
+      "exact": false
+    },
+    {
+      "trialIndex": 364,
+      "excel": 0.41313813940138644,
+      "oracle": 0.41313813941163013,
+      "exact": false
+    },
+    {
+      "trialIndex": 365,
+      "excel": 0.5047680550768483,
+      "oracle": 0.5047680550768485,
+      "exact": false
+    },
+    {
+      "trialIndex": 366,
+      "excel": 0.5523957882982502,
+      "oracle": 0.5523957882982511,
+      "exact": false
+    },
+    {
+      "trialIndex": 367,
+      "excel": 0.5580018488735454,
+      "oracle": 0.5580018488735454,
+      "exact": true
+    },
+    {
+      "trialIndex": 368,
+      "excel": 0.3765926576851424,
+      "oracle": 0.37659265768676936,
+      "exact": false
+    },
+    {
+      "trialIndex": 369,
+      "excel": 0.4877538122977134,
+      "oracle": 0.4877538122977132,
+      "exact": false
+    },
+    {
+      "trialIndex": 370,
+      "excel": 0.3929375384650604,
+      "oracle": 0.3929375384657067,
+      "exact": false
+    },
+    {
+      "trialIndex": 371,
+      "excel": 0.5308322773551069,
+      "oracle": 0.5308322773551084,
+      "exact": false
+    },
+    {
+      "trialIndex": 372,
+      "excel": 0.47948697396287243,
+      "oracle": 0.47948697396287243,
+      "exact": true
+    },
+    {
+      "trialIndex": 373,
+      "excel": 0.5393421307710555,
+      "oracle": 0.5393421307710706,
+      "exact": false
+    },
+    {
+      "trialIndex": 374,
+      "excel": 0.4776666645834309,
+      "oracle": 0.477666664583431,
+      "exact": false
+    },
+    {
+      "trialIndex": 375,
+      "excel": 0.49865343955401364,
+      "oracle": 0.4986534395540139,
+      "exact": false
+    },
+    {
+      "trialIndex": 376,
+      "excel": 0.5612114361164375,
+      "oracle": 0.5612114361164382,
+      "exact": false
+    },
+    {
+      "trialIndex": 377,
+      "excel": 0.3875529633395405,
+      "oracle": 0.3875529633401705,
+      "exact": false
+    },
+    {
+      "trialIndex": 378,
+      "excel": 0.5805274550923765,
+      "oracle": 0.5805274550923802,
+      "exact": false
+    },
+    {
+      "trialIndex": 379,
+      "excel": 0.3916566956050842,
+      "oracle": 0.39165669560540706,
+      "exact": false
+    },
+    {
+      "trialIndex": 380,
+      "excel": 0.5421750596170742,
+      "oracle": 0.5421750596170782,
+      "exact": false
+    },
+    {
+      "trialIndex": 381,
+      "excel": 0.5218067197559273,
+      "oracle": 0.5218067197559273,
+      "exact": true
+    },
+    {
+      "trialIndex": 382,
+      "excel": 0.5632017360736452,
+      "oracle": 0.5632017360736465,
+      "exact": false
+    },
+    {
+      "trialIndex": 383,
+      "excel": 0.5082313907365779,
+      "oracle": 0.5082313907365783,
+      "exact": false
+    },
+    {
+      "trialIndex": 384,
+      "excel": 0.40668908284885585,
+      "oracle": 0.40668908284885597,
+      "exact": false
+    },
+    {
+      "trialIndex": 385,
+      "excel": 0.447487190830238,
+      "oracle": 0.4474871908408994,
+      "exact": false
+    },
+    {
+      "trialIndex": 386,
+      "excel": 0.5187648372651106,
+      "oracle": 0.5187648372651157,
+      "exact": false
+    },
+    {
+      "trialIndex": 387,
+      "excel": 0.40564603748067896,
+      "oracle": 0.40564603748131733,
+      "exact": false
+    },
+    {
+      "trialIndex": 388,
+      "excel": 0.6536809521924236,
+      "oracle": 0.6536809521924997,
+      "exact": false
+    },
+    {
+      "trialIndex": 389,
+      "excel": 0.3578104624861247,
+      "oracle": 0.3578104624864189,
+      "exact": false
+    },
+    {
+      "trialIndex": 390,
+      "excel": 0.5655034746237904,
+      "oracle": 0.5655034746238075,
+      "exact": false
+    },
+    {
+      "trialIndex": 391,
+      "excel": 0.4480686149145914,
+      "oracle": 0.44806861491459127,
+      "exact": false
+    },
+    {
+      "trialIndex": 392,
+      "excel": 0.4488735308217924,
+      "oracle": 0.4488735308217925,
+      "exact": false
+    },
+    {
+      "trialIndex": 393,
+      "excel": 0.46162018295357155,
+      "oracle": 0.46162018295357143,
+      "exact": false
+    },
+    {
+      "trialIndex": 394,
+      "excel": 0.5113790402059228,
+      "oracle": 0.5113790402059231,
+      "exact": false
+    },
+    {
+      "trialIndex": 395,
+      "excel": 0.46044318539930074,
+      "oracle": 0.46044318539930096,
+      "exact": false
+    },
+    {
+      "trialIndex": 396,
+      "excel": 0.617546164193737,
+      "oracle": 0.6175461641937419,
+      "exact": false
+    },
+    {
+      "trialIndex": 397,
+      "excel": 0.5739835979425241,
+      "oracle": 0.5739835979425463,
+      "exact": false
+    },
+    {
+      "trialIndex": 398,
+      "excel": 0.42463865980035953,
+      "oracle": 0.4246386598003598,
+      "exact": false
+    },
+    {
+      "trialIndex": 399,
+      "excel": 0.6366723758241006,
+      "oracle": 0.6366723758241222,
+      "exact": false
+    },
+    {
+      "trialIndex": 400,
+      "excel": 0.4555907192902804,
+      "oracle": 0.4555907192902805,
+      "exact": false
+    },
+    {
+      "trialIndex": 401,
+      "excel": 0.45225378420962126,
+      "oracle": 0.4522537842096215,
+      "exact": false
+    },
+    {
+      "trialIndex": 402,
+      "excel": 0.5671189989205117,
+      "oracle": 0.567118998920513,
+      "exact": false
+    },
+    {
+      "trialIndex": 403,
+      "excel": 0.4945447091444233,
+      "oracle": 0.49454470914442417,
+      "exact": false
+    },
+    {
+      "trialIndex": 404,
+      "excel": 0.5724334427635087,
+      "oracle": 0.572433442763512,
+      "exact": false
+    },
+    {
+      "trialIndex": 405,
+      "excel": 0.40363063982199554,
+      "oracle": 0.40363063983233627,
+      "exact": false
+    },
+    {
+      "trialIndex": 406,
+      "excel": 0.3954359476955416,
+      "oracle": 0.39543594769774076,
+      "exact": false
+    },
+    {
+      "trialIndex": 407,
+      "excel": 0.4951285734613018,
+      "oracle": 0.4951285734613022,
+      "exact": false
+    },
+    {
+      "trialIndex": 408,
+      "excel": 0.5203488730442205,
+      "oracle": 0.5203488730442207,
+      "exact": false
+    },
+    {
+      "trialIndex": 409,
+      "excel": 0.5935655561142725,
+      "oracle": 0.5935655561142918,
+      "exact": false
+    },
+    {
+      "trialIndex": 410,
+      "excel": 0.41270531139680555,
+      "oracle": 0.41270531139680533,
+      "exact": false
+    },
+    {
+      "trialIndex": 411,
+      "excel": 0.48568666949704187,
+      "oracle": 0.4856866694970423,
+      "exact": false
+    },
+    {
+      "trialIndex": 412,
+      "excel": 0.44818695064681524,
+      "oracle": 0.4481869506598375,
+      "exact": false
+    },
+    {
+      "trialIndex": 413,
+      "excel": 0.39258530936243363,
+      "oracle": 0.3925853093671097,
+      "exact": false
+    },
+    {
+      "trialIndex": 414,
+      "excel": 0.4774519478399335,
+      "oracle": 0.4774519478399336,
+      "exact": false
+    },
+    {
+      "trialIndex": 415,
+      "excel": 0.4817855728605682,
+      "oracle": 0.4817855728605681,
+      "exact": false
+    },
+    {
+      "trialIndex": 416,
+      "excel": 0.5119453866207386,
+      "oracle": 0.5119453866207391,
+      "exact": false
+    },
+    {
+      "trialIndex": 417,
+      "excel": 0.5754313878364639,
+      "oracle": 0.5754313878364745,
+      "exact": false
+    },
+    {
+      "trialIndex": 418,
+      "excel": 0.61982661744669,
+      "oracle": 0.6198266174467313,
+      "exact": false
+    },
+    {
+      "trialIndex": 419,
+      "excel": 0.44701725165206274,
+      "oracle": 0.44701725165787765,
+      "exact": false
+    },
+    {
+      "trialIndex": 420,
+      "excel": 0.5052740239210414,
+      "oracle": 0.5052740239210423,
+      "exact": false
+    },
+    {
+      "trialIndex": 421,
+      "excel": 0.5926708533850549,
+      "oracle": 0.5926708533850562,
+      "exact": false
+    },
+    {
+      "trialIndex": 422,
+      "excel": 0.6137770610628692,
+      "oracle": 0.6137770610628859,
+      "exact": false
+    },
+    {
+      "trialIndex": 423,
+      "excel": 0.4057424747283922,
+      "oracle": 0.4057424747288876,
+      "exact": false
+    },
+    {
+      "trialIndex": 424,
+      "excel": 0.5096729616661404,
+      "oracle": 0.5096729616661408,
+      "exact": false
+    },
+    {
+      "trialIndex": 425,
+      "excel": 0.4697232401863687,
+      "oracle": 0.4697232401863688,
+      "exact": false
+    },
+    {
+      "trialIndex": 426,
+      "excel": 0.5986131647380633,
+      "oracle": 0.5986131647380784,
+      "exact": false
+    },
+    {
+      "trialIndex": 427,
+      "excel": 0.3073296073806491,
+      "oracle": 0.30732960738067083,
+      "exact": false
+    },
+    {
+      "trialIndex": 428,
+      "excel": 0.44986696454095454,
+      "oracle": 0.44986696454095465,
+      "exact": false
+    },
+    {
+      "trialIndex": 429,
+      "excel": 0.3785794358132748,
+      "oracle": 0.37857943581780934,
+      "exact": false
+    },
+    {
+      "trialIndex": 430,
+      "excel": 0.5950344053399725,
+      "oracle": 0.5950344053399876,
+      "exact": false
+    },
+    {
+      "trialIndex": 431,
+      "excel": 0.5559803524509177,
+      "oracle": 0.5559803524509188,
+      "exact": false
+    },
+    {
+      "trialIndex": 432,
+      "excel": 0.462396436376618,
+      "oracle": 0.4623964363871661,
+      "exact": false
+    },
+    {
+      "trialIndex": 433,
+      "excel": 0.5751045866726949,
+      "oracle": 0.5751045866727156,
+      "exact": false
+    },
+    {
+      "trialIndex": 434,
+      "excel": 0.48909487006705143,
+      "oracle": 0.48909487006705166,
+      "exact": false
+    },
+    {
+      "trialIndex": 435,
+      "excel": 0.473529416736002,
+      "oracle": 0.473529416736002,
+      "exact": true
+    },
+    {
+      "trialIndex": 436,
+      "excel": 0.5125902636525956,
+      "oracle": 0.5125902636525956,
+      "exact": true
+    },
+    {
+      "trialIndex": 437,
+      "excel": 0.46553151756585964,
+      "oracle": 0.46553151756733924,
+      "exact": false
+    },
+    {
+      "trialIndex": 438,
+      "excel": 0.5264061713214565,
+      "oracle": 0.526406171321457,
+      "exact": false
+    },
+    {
+      "trialIndex": 439,
+      "excel": 0.5595673592536279,
+      "oracle": 0.5595673592536314,
+      "exact": false
+    },
+    {
+      "trialIndex": 440,
+      "excel": 0.4295265523266749,
+      "oracle": 0.42952655233616344,
+      "exact": false
+    },
+    {
+      "trialIndex": 441,
+      "excel": 0.577375856414829,
+      "oracle": 0.5773758564148321,
+      "exact": false
+    },
+    {
+      "trialIndex": 442,
+      "excel": 0.5366237915457326,
+      "oracle": 0.536623791545733,
+      "exact": false
+    },
+    {
+      "trialIndex": 443,
+      "excel": 0.4711183057046946,
+      "oracle": 0.4711183057046945,
+      "exact": false
+    },
+    {
+      "trialIndex": 444,
+      "excel": 0.504819618074974,
+      "oracle": 0.5048196180749744,
+      "exact": false
+    },
+    {
+      "trialIndex": 445,
+      "excel": 0.5194808051075093,
+      "oracle": 0.5194808051075095,
+      "exact": false
+    },
+    {
+      "trialIndex": 446,
+      "excel": 0.4025179622071169,
+      "oracle": 0.40251796220847724,
+      "exact": false
+    },
+    {
+      "trialIndex": 447,
+      "excel": 0.4860504058780939,
+      "oracle": 0.4860504058780941,
+      "exact": false
+    },
+    {
+      "trialIndex": 448,
+      "excel": 0.5355789952365453,
+      "oracle": 0.5355789952365471,
+      "exact": false
+    },
+    {
+      "trialIndex": 449,
+      "excel": 0.607125069120277,
+      "oracle": 0.6071250691202799,
+      "exact": false
+    },
+    {
+      "trialIndex": 450,
+      "excel": 0.4653340814384648,
+      "oracle": 0.465334081438465,
+      "exact": false
+    },
+    {
+      "trialIndex": 451,
+      "excel": 0.5626750003803882,
+      "oracle": 0.5626750003804033,
+      "exact": false
+    },
+    {
+      "trialIndex": 452,
+      "excel": 0.5851428979420568,
+      "oracle": 0.5851428979420719,
+      "exact": false
+    },
+    {
+      "trialIndex": 453,
+      "excel": 0.5854994979399484,
+      "oracle": 0.585499497939957,
+      "exact": false
+    },
+    {
+      "trialIndex": 454,
+      "excel": 0.5040163081374602,
+      "oracle": 0.5040163081374631,
+      "exact": false
+    },
+    {
+      "trialIndex": 455,
+      "excel": 0.4054356163885062,
+      "oracle": 0.40543561638904635,
+      "exact": false
+    },
+    {
+      "trialIndex": 456,
+      "excel": 0.48757309095353807,
+      "oracle": 0.4875730909535383,
+      "exact": false
+    },
+    {
+      "trialIndex": 457,
+      "excel": 0.4431713585570878,
+      "oracle": 0.4431713585570878,
+      "exact": true
+    },
+    {
+      "trialIndex": 458,
+      "excel": 0.6413140988430399,
+      "oracle": 0.6413140988430464,
+      "exact": false
+    },
+    {
+      "trialIndex": 459,
+      "excel": 0.48375415158316715,
+      "oracle": 0.4837541515831675,
+      "exact": false
+    },
+    {
+      "trialIndex": 460,
+      "excel": 0.507040033931798,
+      "oracle": 0.507040033931798,
+      "exact": true
+    },
+    {
+      "trialIndex": 461,
+      "excel": 0.44353138813984794,
+      "oracle": 0.44353138813984794,
+      "exact": true
+    },
+    {
+      "trialIndex": 462,
+      "excel": 0.5929377903615234,
+      "oracle": 0.5929377903615569,
+      "exact": false
+    },
+    {
+      "trialIndex": 463,
+      "excel": 0.501540277220909,
+      "oracle": 0.501540277220909,
+      "exact": true
+    },
+    {
+      "trialIndex": 464,
+      "excel": 0.5486608990714223,
+      "oracle": 0.5486608990714277,
+      "exact": false
+    },
+    {
+      "trialIndex": 465,
+      "excel": 0.42381497920877553,
+      "oracle": 0.42381497922115763,
+      "exact": false
+    },
+    {
+      "trialIndex": 466,
+      "excel": 0.6237994442813901,
+      "oracle": 0.6237994442814228,
+      "exact": false
+    },
+    {
+      "trialIndex": 467,
+      "excel": 0.6019848618003318,
+      "oracle": 0.6019848618003678,
+      "exact": false
+    },
+    {
+      "trialIndex": 468,
+      "excel": 0.40773980180309977,
+      "oracle": 0.40773980181065916,
+      "exact": false
+    },
+    {
+      "trialIndex": 469,
+      "excel": 0.6149310606424712,
+      "oracle": 0.6149310606424734,
+      "exact": false
+    },
+    {
+      "trialIndex": 470,
+      "excel": 0.47642306481779007,
+      "oracle": 0.47642306481779007,
+      "exact": true
+    },
+    {
+      "trialIndex": 471,
+      "excel": 0.4838923491222935,
+      "oracle": 0.48389234912229373,
+      "exact": false
+    },
+    {
+      "trialIndex": 472,
+      "excel": 0.34515391521723093,
+      "oracle": 0.34515391521723576,
+      "exact": false
+    },
+    {
+      "trialIndex": 473,
+      "excel": 0.6086920104921023,
+      "oracle": 0.6086920104921065,
+      "exact": false
+    },
+    {
+      "trialIndex": 474,
+      "excel": 0.651044828618492,
+      "oracle": 0.6510448286186182,
+      "exact": false
+    },
+    {
+      "trialIndex": 475,
+      "excel": 0.5282290429652696,
+      "oracle": 0.5282290429652712,
+      "exact": false
+    },
+    {
+      "trialIndex": 476,
+      "excel": 0.5823436462976004,
+      "oracle": 0.5823436462977141,
+      "exact": false
+    },
+    {
+      "trialIndex": 477,
+      "excel": 0.5522768974107239,
+      "oracle": 0.5522768974107242,
+      "exact": false
+    },
+    {
+      "trialIndex": 478,
+      "excel": 0.5549729804492611,
+      "oracle": 0.5549729804492618,
+      "exact": false
+    },
+    {
+      "trialIndex": 479,
+      "excel": 0.44163604528895095,
+      "oracle": 0.44163604528895106,
+      "exact": false
+    },
+    {
+      "trialIndex": 480,
+      "excel": 0.4844556852841213,
+      "oracle": 0.4844556852841211,
+      "exact": false
+    },
+    {
+      "trialIndex": 481,
+      "excel": 0.5824865029646693,
+      "oracle": 0.5824865029646693,
+      "exact": true
+    },
+    {
+      "trialIndex": 482,
+      "excel": 0.5399817327759135,
+      "oracle": 0.5399817327759135,
+      "exact": true
+    },
+    {
+      "trialIndex": 483,
+      "excel": 0.5009391938610923,
+      "oracle": 0.5009391938610934,
+      "exact": false
+    },
+    {
+      "trialIndex": 484,
+      "excel": 0.5708391576860303,
+      "oracle": 0.5708391576860314,
+      "exact": false
+    },
+    {
+      "trialIndex": 485,
+      "excel": 0.5253310383328145,
+      "oracle": 0.5253310383328149,
+      "exact": false
+    },
+    {
+      "trialIndex": 486,
+      "excel": 0.4488138400991313,
+      "oracle": 0.4488138400991316,
+      "exact": false
+    },
+    {
+      "trialIndex": 487,
+      "excel": 0.588674775991505,
+      "oracle": 0.5886747759915056,
+      "exact": false
+    },
+    {
+      "trialIndex": 488,
+      "excel": 0.5196531592728375,
+      "oracle": 0.5196531592728377,
+      "exact": false
+    },
+    {
+      "trialIndex": 489,
+      "excel": 0.49125832876388054,
+      "oracle": 0.4912583287638805,
+      "exact": false
+    },
+    {
+      "trialIndex": 490,
+      "excel": 0.6133183842492842,
+      "oracle": 0.6133183842493157,
+      "exact": false
+    },
+    {
+      "trialIndex": 491,
+      "excel": 0.5855583045973471,
+      "oracle": 0.5855583045973614,
+      "exact": false
+    },
+    {
+      "trialIndex": 492,
+      "excel": 0.6153039888491985,
+      "oracle": 0.6153039888492462,
+      "exact": false
+    },
+    {
+      "trialIndex": 493,
+      "excel": 0.5957727198429679,
+      "oracle": 0.5957727198429723,
+      "exact": false
+    },
+    {
+      "trialIndex": 494,
+      "excel": 0.5496261895140608,
+      "oracle": 0.5496261895140613,
+      "exact": false
+    },
+    {
+      "trialIndex": 495,
+      "excel": 0.5364941439892299,
+      "oracle": 0.5364941439892312,
+      "exact": false
+    },
+    {
+      "trialIndex": 496,
+      "excel": 0.4940665336129728,
+      "oracle": 0.4940665336129729,
+      "exact": false
+    },
+    {
+      "trialIndex": 497,
+      "excel": 0.5078846443449441,
+      "oracle": 0.5078846443449441,
+      "exact": true
+    },
+    {
+      "trialIndex": 498,
+      "excel": 0.5958336457896467,
+      "oracle": 0.5958336457897253,
+      "exact": false
+    },
+    {
+      "trialIndex": 499,
+      "excel": 0.5134374047042349,
+      "oracle": 0.5134374047042354,
+      "exact": false
+    },
+    {
+      "trialIndex": 500,
+      "excel": 0.5752457068063712,
+      "oracle": 0.5752457068063772,
+      "exact": false
+    },
+    {
+      "trialIndex": 501,
+      "excel": 0.5278995439531922,
+      "oracle": 0.5278995439531926,
+      "exact": false
+    },
+    {
+      "trialIndex": 502,
+      "excel": 0.41419418283580933,
+      "oracle": 0.41419418284345566,
+      "exact": false
+    },
+    {
+      "trialIndex": 503,
+      "excel": 0.5283779229540084,
+      "oracle": 0.5283779229540086,
+      "exact": false
+    },
+    {
+      "trialIndex": 504,
+      "excel": 0.43704760851876157,
+      "oracle": 0.4370476085187617,
+      "exact": false
+    },
+    {
+      "trialIndex": 505,
+      "excel": 0.4433148563842033,
+      "oracle": 0.4433148563842033,
+      "exact": true
+    },
+    {
+      "trialIndex": 506,
+      "excel": 0.4905768846306,
+      "oracle": 0.4905768846306,
+      "exact": true
+    },
+    {
+      "trialIndex": 507,
+      "excel": 0.48391803535721944,
+      "oracle": 0.4839180353572199,
+      "exact": false
+    },
+    {
+      "trialIndex": 508,
+      "excel": 0.37505778727248074,
+      "oracle": 0.3750577872727707,
+      "exact": false
+    },
+    {
+      "trialIndex": 509,
+      "excel": 0.4989481414404813,
+      "oracle": 0.49894814144048116,
+      "exact": false
+    },
+    {
+      "trialIndex": 510,
+      "excel": 0.48858800704459204,
+      "oracle": 0.48858800704459193,
+      "exact": false
+    },
+    {
+      "trialIndex": 511,
+      "excel": 0.5449009607255424,
+      "oracle": 0.5449009607255444,
+      "exact": false
+    },
+    {
+      "trialIndex": 512,
+      "excel": 0.448253117373383,
+      "oracle": 0.448253117373383,
+      "exact": true
+    },
+    {
+      "trialIndex": 513,
+      "excel": 0.4677787768684225,
+      "oracle": 0.4677787768684226,
+      "exact": false
+    },
+    {
+      "trialIndex": 514,
+      "excel": 0.48264507726631733,
+      "oracle": 0.48264507726631767,
+      "exact": false
+    },
+    {
+      "trialIndex": 515,
+      "excel": 0.5164763535276622,
+      "oracle": 0.516476353527662,
+      "exact": false
+    },
+    {
+      "trialIndex": 516,
+      "excel": 0.5386217579511496,
+      "oracle": 0.5386217579511499,
+      "exact": false
+    },
+    {
+      "trialIndex": 517,
+      "excel": 0.5428495170867524,
+      "oracle": 0.5428495170867569,
+      "exact": false
+    },
+    {
+      "trialIndex": 518,
+      "excel": 0.5618423993786594,
+      "oracle": 0.5618423993786639,
+      "exact": false
+    },
+    {
+      "trialIndex": 519,
+      "excel": 0.4186295973300247,
+      "oracle": 0.41862959733161353,
+      "exact": false
+    },
+    {
+      "trialIndex": 520,
+      "excel": 0.4710737942048637,
+      "oracle": 0.4710737942048635,
+      "exact": false
+    },
+    {
+      "trialIndex": 521,
+      "excel": 0.5981893351157797,
+      "oracle": 0.5981893351158241,
+      "exact": false
+    },
+    {
+      "trialIndex": 522,
+      "excel": 0.4820803024745137,
+      "oracle": 0.48208030247451394,
+      "exact": false
+    },
+    {
+      "trialIndex": 523,
+      "excel": 0.6253707291439148,
+      "oracle": 0.6253707291439167,
+      "exact": false
+    },
+    {
+      "trialIndex": 524,
+      "excel": 0.5524153673839785,
+      "oracle": 0.5524153673839785,
+      "exact": true
+    },
+    {
+      "trialIndex": 525,
+      "excel": 0.5930691070994809,
+      "oracle": 0.5930691070994989,
+      "exact": false
+    },
+    {
+      "trialIndex": 526,
+      "excel": 0.46382825289711027,
+      "oracle": 0.46382825289711,
+      "exact": false
+    },
+    {
+      "trialIndex": 527,
+      "excel": 0.47168629932251016,
+      "oracle": 0.4716862993225098,
+      "exact": false
+    },
+    {
+      "trialIndex": 528,
+      "excel": 0.49590268186900777,
+      "oracle": 0.49590268186900777,
+      "exact": true
+    },
+    {
+      "trialIndex": 529,
+      "excel": 0.5530954186336459,
+      "oracle": 0.5530954186336463,
+      "exact": false
+    },
+    {
+      "trialIndex": 530,
+      "excel": 0.5976294003281055,
+      "oracle": 0.5976294003281066,
+      "exact": false
+    },
+    {
+      "trialIndex": 531,
+      "excel": 0.5340698529801957,
+      "oracle": 0.5340698529801959,
+      "exact": false
+    },
+    {
+      "trialIndex": 532,
+      "excel": 0.4161778067667743,
+      "oracle": 0.4161778067667744,
+      "exact": false
+    },
+    {
+      "trialIndex": 533,
+      "excel": 0.6371283424078968,
+      "oracle": 0.6371283424078978,
+      "exact": false
+    },
+    {
+      "trialIndex": 534,
+      "excel": 0.5446495175396371,
+      "oracle": 0.5446495175396373,
+      "exact": false
+    },
+    {
+      "trialIndex": 535,
+      "excel": 0.5624167957972004,
+      "oracle": 0.5624167957972128,
+      "exact": false
+    },
+    {
+      "trialIndex": 536,
+      "excel": 0.461956944427649,
+      "oracle": 0.461956944427649,
+      "exact": true
+    },
+    {
+      "trialIndex": 537,
+      "excel": 0.4263005308416208,
+      "oracle": 0.4263005308457273,
+      "exact": false
+    },
+    {
+      "trialIndex": 538,
+      "excel": 0.5354987436740861,
+      "oracle": 0.5354987436740866,
+      "exact": false
+    },
+    {
+      "trialIndex": 539,
+      "excel": 0.32689371140516643,
+      "oracle": 0.3268937114051844,
+      "exact": false
+    },
+    {
+      "trialIndex": 540,
+      "excel": 0.67125516076435,
+      "oracle": 0.6712551607647586,
+      "exact": false
+    },
+    {
+      "trialIndex": 541,
+      "excel": 0.5885484064526507,
+      "oracle": 0.5885484064526554,
+      "exact": false
+    },
+    {
+      "trialIndex": 542,
+      "excel": 0.5568506417469739,
+      "oracle": 0.5568506417469801,
+      "exact": false
+    },
+    {
+      "trialIndex": 543,
+      "excel": 0.6168662734386037,
+      "oracle": 0.6168662734386159,
+      "exact": false
+    },
+    {
+      "trialIndex": 544,
+      "excel": 0.4644563761659375,
+      "oracle": 0.46445637616593793,
+      "exact": false
+    },
+    {
+      "trialIndex": 545,
+      "excel": 0.6108647511326786,
+      "oracle": 0.6108647511326888,
+      "exact": false
+    },
+    {
+      "trialIndex": 546,
+      "excel": 0.4296447158059653,
+      "oracle": 0.4296447158059654,
+      "exact": false
+    },
+    {
+      "trialIndex": 547,
+      "excel": 0.41531351598201316,
+      "oracle": 0.4153135159851473,
+      "exact": false
+    },
+    {
+      "trialIndex": 548,
+      "excel": 0.4725929888130074,
+      "oracle": 0.4725929888130074,
+      "exact": true
+    },
+    {
+      "trialIndex": 549,
+      "excel": 0.4066154867755116,
+      "oracle": 0.4066154867859155,
+      "exact": false
+    },
+    {
+      "trialIndex": 550,
+      "excel": 0.3272805513428414,
+      "oracle": 0.3272805513429017,
+      "exact": false
+    },
+    {
+      "trialIndex": 551,
+      "excel": 0.6074658991315649,
+      "oracle": 0.6074658991315853,
+      "exact": false
+    },
+    {
+      "trialIndex": 552,
+      "excel": 0.5252846852399082,
+      "oracle": 0.5252846852399089,
+      "exact": false
+    },
+    {
+      "trialIndex": 553,
+      "excel": 0.501223941145106,
+      "oracle": 0.5012239411451058,
+      "exact": false
+    },
+    {
+      "trialIndex": 554,
+      "excel": 0.4671346765922342,
+      "oracle": 0.46713467659223407,
+      "exact": false
+    },
+    {
+      "trialIndex": 555,
+      "excel": 0.49485986872443366,
+      "oracle": 0.49485986872443366,
+      "exact": true
+    },
+    {
+      "trialIndex": 556,
+      "excel": 0.45062621872256026,
+      "oracle": 0.450626218731374,
+      "exact": false
+    },
+    {
+      "trialIndex": 557,
+      "excel": 0.515600928695954,
+      "oracle": 0.515600928695956,
+      "exact": false
+    },
+    {
+      "trialIndex": 558,
+      "excel": 0.4130061563224774,
+      "oracle": 0.4130061563279862,
+      "exact": false
+    },
+    {
+      "trialIndex": 559,
+      "excel": 0.46639635596012363,
+      "oracle": 0.46639635597169726,
+      "exact": false
+    },
+    {
+      "trialIndex": 560,
+      "excel": 0.5215125157885667,
+      "oracle": 0.5215125157885665,
+      "exact": false
+    },
+    {
+      "trialIndex": 561,
+      "excel": 0.6574447250432367,
+      "oracle": 0.657444725043249,
+      "exact": false
+    },
+    {
+      "trialIndex": 562,
+      "excel": 0.6095233850611153,
+      "oracle": 0.609523385061125,
+      "exact": false
+    },
+    {
+      "trialIndex": 563,
+      "excel": 0.5109724305754637,
+      "oracle": 0.5109724305754637,
+      "exact": true
+    },
+    {
+      "trialIndex": 564,
+      "excel": 0.5297957713212889,
+      "oracle": 0.5297957713212911,
+      "exact": false
+    },
+    {
+      "trialIndex": 565,
+      "excel": 0.47095143252266847,
+      "oracle": 0.47095143252266847,
+      "exact": true
+    },
+    {
+      "trialIndex": 566,
+      "excel": 0.46364657157332756,
+      "oracle": 0.4636465715733278,
+      "exact": false
+    },
+    {
+      "trialIndex": 567,
+      "excel": 0.5612334113298996,
+      "oracle": 0.5612334113299005,
+      "exact": false
+    },
+    {
+      "trialIndex": 568,
+      "excel": 0.6141318067512571,
+      "oracle": 0.6141318067512656,
+      "exact": false
+    },
+    {
+      "trialIndex": 569,
+      "excel": 0.5820247523896007,
+      "oracle": 0.5820247523896014,
+      "exact": false
+    },
+    {
+      "trialIndex": 570,
+      "excel": 0.5115115845471476,
+      "oracle": 0.5115115845471487,
+      "exact": false
+    },
+    {
+      "trialIndex": 571,
+      "excel": 0.49498760725172786,
+      "oracle": 0.49498760725172763,
+      "exact": false
+    },
+    {
+      "trialIndex": 572,
+      "excel": 0.5677158060276988,
+      "oracle": 0.567715806027699,
+      "exact": false
+    },
+    {
+      "trialIndex": 573,
+      "excel": 0.4872319620870862,
+      "oracle": 0.4872319620870861,
+      "exact": false
+    },
+    {
+      "trialIndex": 574,
+      "excel": 0.5063419265301055,
+      "oracle": 0.5063419265301052,
+      "exact": false
+    },
+    {
+      "trialIndex": 575,
+      "excel": 0.5186498875036976,
+      "oracle": 0.5186498875036973,
+      "exact": false
+    },
+    {
+      "trialIndex": 576,
+      "excel": 0.571179632013207,
+      "oracle": 0.5711796320132156,
+      "exact": false
+    },
+    {
+      "trialIndex": 577,
+      "excel": 0.5415659743591772,
+      "oracle": 0.5415659743676995,
+      "exact": false
+    },
+    {
+      "trialIndex": 578,
+      "excel": 0.3881929916531164,
+      "oracle": 0.38819299165495547,
+      "exact": false
+    },
+    {
+      "trialIndex": 579,
+      "excel": 0.6528275099120553,
+      "oracle": 0.6528275099120645,
+      "exact": false
+    },
+    {
+      "trialIndex": 580,
+      "excel": 0.5176347297923474,
+      "oracle": 0.5176347297923558,
+      "exact": false
+    },
+    {
+      "trialIndex": 581,
+      "excel": 0.5337271091886542,
+      "oracle": 0.533727109188654,
+      "exact": false
+    },
+    {
+      "trialIndex": 582,
+      "excel": 0.49127199390584764,
+      "oracle": 0.4912719939058487,
+      "exact": false
+    },
+    {
+      "trialIndex": 583,
+      "excel": 0.48151784585920865,
+      "oracle": 0.4815178458669004,
+      "exact": false
+    },
+    {
+      "trialIndex": 584,
+      "excel": 0.5321775616479851,
+      "oracle": 0.5321775616479851,
+      "exact": true
+    },
+    {
+      "trialIndex": 585,
+      "excel": 0.4414376623287317,
+      "oracle": 0.44143766233940807,
+      "exact": false
+    },
+    {
+      "trialIndex": 586,
+      "excel": 0.5877639318686638,
+      "oracle": 0.587763931868664,
+      "exact": false
+    },
+    {
+      "trialIndex": 587,
+      "excel": 0.5907598759651258,
+      "oracle": 0.5907598759651314,
+      "exact": false
+    },
+    {
+      "trialIndex": 588,
+      "excel": 0.313120577780603,
+      "oracle": 0.3131205777806073,
+      "exact": false
+    },
+    {
+      "trialIndex": 589,
+      "excel": 0.3801533846909346,
+      "oracle": 0.3801533846915161,
+      "exact": false
+    },
+    {
+      "trialIndex": 590,
+      "excel": 0.5055739513032182,
+      "oracle": 0.5055739513128632,
+      "exact": false
+    },
+    {
+      "trialIndex": 591,
+      "excel": 0.44632373257254865,
+      "oracle": 0.4463237325747378,
+      "exact": false
+    },
+    {
+      "trialIndex": 592,
+      "excel": 0.4250076196564696,
+      "oracle": 0.4250076196564697,
+      "exact": false
+    },
+    {
+      "trialIndex": 593,
+      "excel": 0.38020719862178987,
+      "oracle": 0.3802071986226699,
+      "exact": false
+    },
+    {
+      "trialIndex": 594,
+      "excel": 0.5269120947197787,
+      "oracle": 0.5269120947197792,
+      "exact": false
+    },
+    {
+      "trialIndex": 595,
+      "excel": 0.41652776352041565,
+      "oracle": 0.41652776353187115,
+      "exact": false
+    },
+    {
+      "trialIndex": 596,
+      "excel": 0.6080119151983985,
+      "oracle": 0.608011915198438,
+      "exact": false
+    },
+    {
+      "trialIndex": 597,
+      "excel": 0.5304476639822147,
+      "oracle": 0.5304476639822162,
+      "exact": false
+    },
+    {
+      "trialIndex": 598,
+      "excel": 0.4766434348577404,
+      "oracle": 0.4766434348698986,
+      "exact": false
+    },
+    {
+      "trialIndex": 599,
+      "excel": 0.4841251389006429,
+      "oracle": 0.48412513890064324,
+      "exact": false
+    },
+    {
+      "trialIndex": 600,
+      "excel": 0.5588675848704303,
+      "oracle": 0.5588675848704328,
+      "exact": false
+    },
+    {
+      "trialIndex": 601,
+      "excel": 0.5069760476233449,
+      "oracle": 0.5069760476233456,
+      "exact": false
+    },
+    {
+      "trialIndex": 602,
+      "excel": 0.5332308648440747,
+      "oracle": 0.5332308648440747,
+      "exact": true
+    },
+    {
+      "trialIndex": 603,
+      "excel": 0.6061929994073159,
+      "oracle": 0.6061929994073316,
+      "exact": false
+    },
+    {
+      "trialIndex": 604,
+      "excel": 0.5695330535259098,
+      "oracle": 0.5695330535259104,
+      "exact": false
+    },
+    {
+      "trialIndex": 605,
+      "excel": 0.5197559996862311,
+      "oracle": 0.5197559996862318,
+      "exact": false
+    },
+    {
+      "trialIndex": 606,
+      "excel": 0.5151469380044735,
+      "oracle": 0.5151469380044742,
+      "exact": false
+    },
+    {
+      "trialIndex": 607,
+      "excel": 0.6066917506670755,
+      "oracle": 0.6066917506670828,
+      "exact": false
+    },
+    {
+      "trialIndex": 608,
+      "excel": 0.5622895243593309,
+      "oracle": 0.5622895243593364,
+      "exact": false
+    },
+    {
+      "trialIndex": 609,
+      "excel": 0.4204008003690771,
+      "oracle": 0.42040080037512007,
+      "exact": false
+    },
+    {
+      "trialIndex": 610,
+      "excel": 0.523967808984654,
+      "oracle": 0.5239678089846558,
+      "exact": false
+    },
+    {
+      "trialIndex": 611,
+      "excel": 0.5465685445444544,
+      "oracle": 0.5465685445444548,
+      "exact": false
+    },
+    {
+      "trialIndex": 612,
+      "excel": 0.48341184559988637,
+      "oracle": 0.48341184559988615,
+      "exact": false
+    },
+    {
+      "trialIndex": 613,
+      "excel": 0.4952520723087548,
+      "oracle": 0.4952520723087552,
+      "exact": false
+    },
+    {
+      "trialIndex": 614,
+      "excel": 0.549608563741568,
+      "oracle": 0.549608563741568,
+      "exact": true
+    },
+    {
+      "trialIndex": 615,
+      "excel": 0.5736470936083038,
+      "oracle": 0.5736470936083042,
+      "exact": false
+    },
+    {
+      "trialIndex": 616,
+      "excel": 0.5459540121522013,
+      "oracle": 0.5459540121522017,
+      "exact": false
+    },
+    {
+      "trialIndex": 617,
+      "excel": 0.3972015957265569,
+      "oracle": 0.39720159572910985,
+      "exact": false
+    },
+    {
+      "trialIndex": 618,
+      "excel": 0.6226726526658952,
+      "oracle": 0.6226726526660384,
+      "exact": false
+    },
+    {
+      "trialIndex": 619,
+      "excel": 0.5551286515824803,
+      "oracle": 0.5551286515824818,
+      "exact": false
+    },
+    {
+      "trialIndex": 620,
+      "excel": 0.4981089295297967,
+      "oracle": 0.49810892952979774,
+      "exact": false
+    },
+    {
+      "trialIndex": 621,
+      "excel": 0.5943757058476011,
+      "oracle": 0.5943757058476051,
+      "exact": false
+    },
+    {
+      "trialIndex": 622,
+      "excel": 0.505160957103546,
+      "oracle": 0.505160957103546,
+      "exact": true
+    },
+    {
+      "trialIndex": 623,
+      "excel": 0.5004540011015843,
+      "oracle": 0.5004540011015841,
+      "exact": false
+    },
+    {
+      "trialIndex": 624,
+      "excel": 0.6386688145107131,
+      "oracle": 0.6386688145107756,
+      "exact": false
+    },
+    {
+      "trialIndex": 625,
+      "excel": 0.5425469293764333,
+      "oracle": 0.5425469293764349,
+      "exact": false
+    },
+    {
+      "trialIndex": 626,
+      "excel": 0.568169762447098,
+      "oracle": 0.5681697624470987,
+      "exact": false
+    },
+    {
+      "trialIndex": 627,
+      "excel": 0.3451481289206293,
+      "oracle": 0.3451481289209064,
+      "exact": false
+    },
+    {
+      "trialIndex": 628,
+      "excel": 0.42430484460904694,
+      "oracle": 0.4243048446128974,
+      "exact": false
+    },
+    {
+      "trialIndex": 629,
+      "excel": 0.6129679335286746,
+      "oracle": 0.6129679335286937,
+      "exact": false
+    },
+    {
+      "trialIndex": 630,
+      "excel": 0.5798790647952625,
+      "oracle": 0.5798790647952645,
+      "exact": false
+    },
+    {
+      "trialIndex": 631,
+      "excel": 0.4806278214340498,
+      "oracle": 0.48062782143405003,
+      "exact": false
+    },
+    {
+      "trialIndex": 632,
+      "excel": 0.5008927597172164,
+      "oracle": 0.500892759717217,
+      "exact": false
+    },
+    {
+      "trialIndex": 633,
+      "excel": 0.6371721651510447,
+      "oracle": 0.6371721651510529,
+      "exact": false
+    },
+    {
+      "trialIndex": 634,
+      "excel": 0.5059103961622184,
+      "oracle": 0.5059103961622182,
+      "exact": false
+    },
+    {
+      "trialIndex": 635,
+      "excel": 0.38482471167911614,
+      "oracle": 0.3848247116803439,
+      "exact": false
+    },
+    {
+      "trialIndex": 636,
+      "excel": 0.491581834935793,
+      "oracle": 0.49158183493579316,
+      "exact": false
+    },
+    {
+      "trialIndex": 637,
+      "excel": 0.34686719914357256,
+      "oracle": 0.34686719914381486,
+      "exact": false
+    },
+    {
+      "trialIndex": 638,
+      "excel": 0.4384345876683917,
+      "oracle": 0.4384345876683917,
+      "exact": true
+    },
+    {
+      "trialIndex": 639,
+      "excel": 0.6073214251325507,
+      "oracle": 0.6073214251325563,
+      "exact": false
+    },
+    {
+      "trialIndex": 640,
+      "excel": 0.5139524872085166,
+      "oracle": 0.5139524872085166,
+      "exact": true
+    },
+    {
+      "trialIndex": 641,
+      "excel": 0.5683666754017569,
+      "oracle": 0.5683666754017596,
+      "exact": false
+    },
+    {
+      "trialIndex": 642,
+      "excel": 0.42288041797355436,
+      "oracle": 0.4228804179745037,
+      "exact": false
+    },
+    {
+      "trialIndex": 643,
+      "excel": 0.4656770589753043,
+      "oracle": 0.4656770589753042,
+      "exact": false
+    },
+    {
+      "trialIndex": 644,
+      "excel": 0.5624566916704004,
+      "oracle": 0.5624566916704026,
+      "exact": false
+    },
+    {
+      "trialIndex": 645,
+      "excel": 0.5700010475922364,
+      "oracle": 0.5700010475922412,
+      "exact": false
+    },
+    {
+      "trialIndex": 646,
+      "excel": 0.4457291438892246,
+      "oracle": 0.4457291438992751,
+      "exact": false
+    },
+    {
+      "trialIndex": 647,
+      "excel": 0.37507035772844755,
+      "oracle": 0.3750703577299514,
+      "exact": false
+    },
+    {
+      "trialIndex": 648,
+      "excel": 0.5732656883797127,
+      "oracle": 0.5732656883797267,
+      "exact": false
+    },
+    {
+      "trialIndex": 649,
+      "excel": 0.6312861184799783,
+      "oracle": 0.631286118480005,
+      "exact": false
+    },
+    {
+      "trialIndex": 650,
+      "excel": 0.5380242259470451,
+      "oracle": 0.538024225947048,
+      "exact": false
+    },
+    {
+      "trialIndex": 651,
+      "excel": 0.5748108290579668,
+      "oracle": 0.5748108290579714,
+      "exact": false
+    },
+    {
+      "trialIndex": 652,
+      "excel": 0.5740056390491768,
+      "oracle": 0.5740056390491772,
+      "exact": false
+    },
+    {
+      "trialIndex": 653,
+      "excel": 0.5068552676363005,
+      "oracle": 0.5068552676363005,
+      "exact": true
+    },
+    {
+      "trialIndex": 654,
+      "excel": 0.48229372417982597,
+      "oracle": 0.4822937241798262,
+      "exact": false
+    },
+    {
+      "trialIndex": 655,
+      "excel": 0.5272059867945142,
+      "oracle": 0.5272059867945142,
+      "exact": true
+    },
+    {
+      "trialIndex": 656,
+      "excel": 0.45245687091870224,
+      "oracle": 0.4524568709187018,
+      "exact": false
+    },
+    {
+      "trialIndex": 657,
+      "excel": 0.4553425888510676,
+      "oracle": 0.4553425888566085,
+      "exact": false
+    },
+    {
+      "trialIndex": 658,
+      "excel": 0.5343382083721786,
+      "oracle": 0.5343382083721802,
+      "exact": false
+    },
+    {
+      "trialIndex": 659,
+      "excel": 0.5522829478760551,
+      "oracle": 0.5522829478760549,
+      "exact": false
+    },
+    {
+      "trialIndex": 660,
+      "excel": 0.4239874113815032,
+      "oracle": 0.4239874113815032,
+      "exact": true
+    },
+    {
+      "trialIndex": 661,
+      "excel": 0.46654869911334274,
+      "oracle": 0.4665486991178628,
+      "exact": false
+    },
+    {
+      "trialIndex": 662,
+      "excel": 0.5952130997070995,
+      "oracle": 0.5952130997070997,
+      "exact": false
+    },
+    {
+      "trialIndex": 663,
+      "excel": 0.4843605314271171,
+      "oracle": 0.4843605314271171,
+      "exact": true
+    },
+    {
+      "trialIndex": 664,
+      "excel": 0.5842123484430624,
+      "oracle": 0.5842123484430639,
+      "exact": false
+    },
+    {
+      "trialIndex": 665,
+      "excel": 0.5783477146784586,
+      "oracle": 0.578347714678459,
+      "exact": false
+    },
+    {
+      "trialIndex": 666,
+      "excel": 0.4304924551843774,
+      "oracle": 0.4304924551843774,
+      "exact": true
+    },
+    {
+      "trialIndex": 667,
+      "excel": 0.5578018018923352,
+      "oracle": 0.5578018018923365,
+      "exact": false
+    },
+    {
+      "trialIndex": 668,
+      "excel": 0.6003829128384321,
+      "oracle": 0.6003829128384826,
+      "exact": false
+    },
+    {
+      "trialIndex": 669,
+      "excel": 0.47158737126332073,
+      "oracle": 0.47158737126332084,
+      "exact": false
+    },
+    {
+      "trialIndex": 670,
+      "excel": 0.5693090146253783,
+      "oracle": 0.5693090146253803,
+      "exact": false
+    },
+    {
+      "trialIndex": 671,
+      "excel": 0.5927033607826169,
+      "oracle": 0.5927033607826311,
+      "exact": false
+    },
+    {
+      "trialIndex": 672,
+      "excel": 0.3322043261654861,
+      "oracle": 0.33220432616558154,
+      "exact": false
+    },
+    {
+      "trialIndex": 673,
+      "excel": 0.5094668089069581,
+      "oracle": 0.5094668089069583,
+      "exact": false
+    },
+    {
+      "trialIndex": 674,
+      "excel": 0.44891975472733203,
+      "oracle": 0.44891975472733225,
+      "exact": false
+    },
+    {
+      "trialIndex": 675,
+      "excel": 0.6321260395800408,
+      "oracle": 0.6321260395800565,
+      "exact": false
+    },
+    {
+      "trialIndex": 676,
+      "excel": 0.40543085346546914,
+      "oracle": 0.4054308534662152,
+      "exact": false
+    },
+    {
+      "trialIndex": 677,
+      "excel": 0.5753042848412471,
+      "oracle": 0.57530428484125,
+      "exact": false
+    },
+    {
+      "trialIndex": 678,
+      "excel": 0.5719304215284369,
+      "oracle": 0.5719304215284668,
+      "exact": false
+    },
+    {
+      "trialIndex": 679,
+      "excel": 0.6244095595489436,
+      "oracle": 0.6244095595490144,
+      "exact": false
+    },
+    {
+      "trialIndex": 680,
+      "excel": 0.45278726746825937,
+      "oracle": 0.4527872674818817,
+      "exact": false
+    },
+    {
+      "trialIndex": 681,
+      "excel": 0.5811069624147969,
+      "oracle": 0.5811069624148024,
+      "exact": false
+    },
+    {
+      "trialIndex": 682,
+      "excel": 0.3927023223098052,
+      "oracle": 0.39270232231463426,
+      "exact": false
+    },
+    {
+      "trialIndex": 683,
+      "excel": 0.6025037925106771,
+      "oracle": 0.6025037925106909,
+      "exact": false
+    },
+    {
+      "trialIndex": 684,
+      "excel": 0.5699191261614032,
+      "oracle": 0.5699191261614038,
+      "exact": false
+    },
+    {
+      "trialIndex": 685,
+      "excel": 0.5392436056199488,
+      "oracle": 0.539243605619949,
+      "exact": false
+    },
+    {
+      "trialIndex": 686,
+      "excel": 0.5898774592159839,
+      "oracle": 0.5898774592159908,
+      "exact": false
+    },
+    {
+      "trialIndex": 687,
+      "excel": 0.5134284006302015,
+      "oracle": 0.5134284006302023,
+      "exact": false
+    },
+    {
+      "trialIndex": 688,
+      "excel": 0.5738057322582903,
+      "oracle": 0.5738057322582908,
+      "exact": false
+    },
+    {
+      "trialIndex": 689,
+      "excel": 0.525330175991727,
+      "oracle": 0.5253301759917275,
+      "exact": false
+    },
+    {
+      "trialIndex": 690,
+      "excel": 0.5683469625605508,
+      "oracle": 0.5683469625605542,
+      "exact": false
+    },
+    {
+      "trialIndex": 691,
+      "excel": 0.5538751265896977,
+      "oracle": 0.5538751265896995,
+      "exact": false
+    },
+    {
+      "trialIndex": 692,
+      "excel": 0.5879008609220824,
+      "oracle": 0.5879008609221219,
+      "exact": false
+    },
+    {
+      "trialIndex": 693,
+      "excel": 0.4550696834582424,
+      "oracle": 0.4550696834647614,
+      "exact": false
+    },
+    {
+      "trialIndex": 694,
+      "excel": 0.4108737503486981,
+      "oracle": 0.4108737503533504,
+      "exact": false
+    },
+    {
+      "trialIndex": 695,
+      "excel": 0.5461063839469247,
+      "oracle": 0.5461063839469273,
+      "exact": false
+    },
+    {
+      "trialIndex": 696,
+      "excel": 0.5932109284529006,
+      "oracle": 0.5932109284529024,
+      "exact": false
+    },
+    {
+      "trialIndex": 697,
+      "excel": 0.4433761126593412,
+      "oracle": 0.44337611265934096,
+      "exact": false
+    },
+    {
+      "trialIndex": 698,
+      "excel": 0.5476509951058581,
+      "oracle": 0.5476509951058592,
+      "exact": false
+    },
+    {
+      "trialIndex": 699,
+      "excel": 0.6240519570172103,
+      "oracle": 0.6240519570172547,
+      "exact": false
+    },
+    {
+      "trialIndex": 700,
+      "excel": 0.5613425086349757,
+      "oracle": 0.5613425086349781,
+      "exact": false
+    },
+    {
+      "trialIndex": 701,
+      "excel": 0.5432773012531729,
+      "oracle": 0.5432773012531729,
+      "exact": true
+    },
+    {
+      "trialIndex": 702,
+      "excel": 0.47220352527953,
+      "oracle": 0.4722035252795298,
+      "exact": false
+    },
+    {
+      "trialIndex": 703,
+      "excel": 0.3863451590157281,
+      "oracle": 0.3863451590158205,
+      "exact": false
+    },
+    {
+      "trialIndex": 704,
+      "excel": 0.5125706097395246,
+      "oracle": 0.5125706097395268,
+      "exact": false
+    },
+    {
+      "trialIndex": 705,
+      "excel": 0.545371461724103,
+      "oracle": 0.5453714617241034,
+      "exact": false
+    },
+    {
+      "trialIndex": 706,
+      "excel": 0.5528500462360666,
+      "oracle": 0.552850046236067,
+      "exact": false
+    },
+    {
+      "trialIndex": 707,
+      "excel": 0.6201376481862308,
+      "oracle": 0.6201376481862395,
+      "exact": false
+    },
+    {
+      "trialIndex": 708,
+      "excel": 0.5080265979915684,
+      "oracle": 0.5080265979915686,
+      "exact": false
+    },
+    {
+      "trialIndex": 709,
+      "excel": 0.40205779261570207,
+      "oracle": 0.40205779261610675,
+      "exact": false
+    },
+    {
+      "trialIndex": 710,
+      "excel": 0.6899619653532438,
+      "oracle": 0.689961965353324,
+      "exact": false
+    },
+    {
+      "trialIndex": 711,
+      "excel": 0.5062731145002908,
+      "oracle": 0.506273114500291,
+      "exact": false
+    },
+    {
+      "trialIndex": 712,
+      "excel": 0.6157006967027172,
+      "oracle": 0.6157006967028724,
+      "exact": false
+    },
+    {
+      "trialIndex": 713,
+      "excel": 0.5297571101435665,
+      "oracle": 0.5297571101435681,
+      "exact": false
+    },
+    {
+      "trialIndex": 714,
+      "excel": 0.5351987688040565,
+      "oracle": 0.5351987688040565,
+      "exact": true
+    },
+    {
+      "trialIndex": 715,
+      "excel": 0.4507090139120167,
+      "oracle": 0.45070901391201634,
+      "exact": false
+    },
+    {
+      "trialIndex": 716,
+      "excel": 0.45407121274658024,
+      "oracle": 0.4540712127579779,
+      "exact": false
+    },
+    {
+      "trialIndex": 717,
+      "excel": 0.3973611123979719,
+      "oracle": 0.3973611123980703,
+      "exact": false
+    },
+    {
+      "trialIndex": 718,
+      "excel": 0.4371288073212871,
+      "oracle": 0.43712880733243287,
+      "exact": false
+    },
+    {
+      "trialIndex": 719,
+      "excel": 0.5262796181408513,
+      "oracle": 0.5262796181408518,
+      "exact": false
+    },
+    {
+      "trialIndex": 720,
+      "excel": 0.5528812451879688,
+      "oracle": 0.5528812451879721,
+      "exact": false
+    },
+    {
+      "trialIndex": 721,
+      "excel": 0.4480187033531504,
+      "oracle": 0.4480187033624865,
+      "exact": false
+    },
+    {
+      "trialIndex": 722,
+      "excel": 0.39648549272349753,
+      "oracle": 0.3964854927246365,
+      "exact": false
+    },
+    {
+      "trialIndex": 723,
+      "excel": 0.5260345779865998,
+      "oracle": 0.5260345779865998,
+      "exact": true
+    },
+    {
+      "trialIndex": 724,
+      "excel": 0.45775353206773284,
+      "oracle": 0.45775353207417324,
+      "exact": false
+    },
+    {
+      "trialIndex": 725,
+      "excel": 0.59912861185064,
+      "oracle": 0.5991286118506471,
+      "exact": false
+    },
+    {
+      "trialIndex": 726,
+      "excel": 0.4114946413301859,
+      "oracle": 0.4114946413313475,
+      "exact": false
+    },
+    {
+      "trialIndex": 727,
+      "excel": 0.47683045480444597,
+      "oracle": 0.47683045480444664,
+      "exact": false
+    },
+    {
+      "trialIndex": 728,
+      "excel": 0.5535865099643051,
+      "oracle": 0.5535865099643067,
+      "exact": false
+    },
+    {
+      "trialIndex": 729,
+      "excel": 0.44300764125211933,
+      "oracle": 0.44300764125937,
+      "exact": false
+    },
+    {
+      "trialIndex": 730,
+      "excel": 0.511851353125633,
+      "oracle": 0.5118513531256339,
+      "exact": false
+    },
+    {
+      "trialIndex": 731,
+      "excel": 0.5474364591192942,
+      "oracle": 0.5474364591192951,
+      "exact": false
+    },
+    {
+      "trialIndex": 732,
+      "excel": 0.5302378527091585,
+      "oracle": 0.5302378527091589,
+      "exact": false
+    },
+    {
+      "trialIndex": 733,
+      "excel": 0.5642279681761935,
+      "oracle": 0.5642279681761941,
+      "exact": false
+    },
+    {
+      "trialIndex": 734,
+      "excel": 0.5035071571919998,
+      "oracle": 0.5035071571919996,
+      "exact": false
+    },
+    {
+      "trialIndex": 735,
+      "excel": 0.6091941229474245,
+      "oracle": 0.6091941229474254,
+      "exact": false
+    },
+    {
+      "trialIndex": 736,
+      "excel": 0.43435092359667515,
+      "oracle": 0.43435092359667493,
+      "exact": false
+    },
+    {
+      "trialIndex": 737,
+      "excel": 0.47231914365633676,
+      "oracle": 0.472319143656337,
+      "exact": false
+    },
+    {
+      "trialIndex": 738,
+      "excel": 0.42930407990299835,
+      "oracle": 0.42930407990299835,
+      "exact": true
+    },
+    {
+      "trialIndex": 739,
+      "excel": 0.4927231484291179,
+      "oracle": 0.4927231484291183,
+      "exact": false
+    },
+    {
+      "trialIndex": 740,
+      "excel": 0.5521452546577894,
+      "oracle": 0.5521452546577896,
+      "exact": false
+    },
+    {
+      "trialIndex": 741,
+      "excel": 0.5237651088683661,
+      "oracle": 0.5237651088683677,
+      "exact": false
+    },
+    {
+      "trialIndex": 742,
+      "excel": 0.532065290164303,
+      "oracle": 0.5320652901643035,
+      "exact": false
+    },
+    {
+      "trialIndex": 743,
+      "excel": 0.5038008714322038,
+      "oracle": 0.5038008714322038,
+      "exact": true
+    },
+    {
+      "trialIndex": 744,
+      "excel": 0.5619212847462571,
+      "oracle": 0.5619212847462587,
+      "exact": false
+    },
+    {
+      "trialIndex": 745,
+      "excel": 0.47433310179233135,
+      "oracle": 0.47433310179233146,
+      "exact": false
+    },
+    {
+      "trialIndex": 746,
+      "excel": 0.4002567979521554,
+      "oracle": 0.40025679795562585,
+      "exact": false
+    },
+    {
+      "trialIndex": 747,
+      "excel": 0.5528659424508413,
+      "oracle": 0.5528659424508453,
+      "exact": false
+    },
+    {
+      "trialIndex": 748,
+      "excel": 0.6197009269688267,
+      "oracle": 0.6197009269688565,
+      "exact": false
+    },
+    {
+      "trialIndex": 749,
+      "excel": 0.5879848746120264,
+      "oracle": 0.5879848746120315,
+      "exact": false
+    },
+    {
+      "trialIndex": 750,
+      "excel": 0.5489337949301554,
+      "oracle": 0.548933794930168,
+      "exact": false
+    },
+    {
+      "trialIndex": 751,
+      "excel": 0.5954889739175979,
+      "oracle": 0.5954889739176223,
+      "exact": false
+    },
+    {
+      "trialIndex": 752,
+      "excel": 0.4984800968171639,
+      "oracle": 0.49848009681716404,
+      "exact": false
+    },
+    {
+      "trialIndex": 753,
+      "excel": 0.5391257845607009,
+      "oracle": 0.5391257845607011,
+      "exact": false
+    },
+    {
+      "trialIndex": 754,
+      "excel": 0.5897173179753354,
+      "oracle": 0.5897173179753419,
+      "exact": false
+    },
+    {
+      "trialIndex": 755,
+      "excel": 0.49701837230782253,
+      "oracle": 0.49701837230782225,
+      "exact": false
+    },
+    {
+      "trialIndex": 756,
+      "excel": 0.38070802603241494,
+      "oracle": 0.3807080260333701,
+      "exact": false
+    },
+    {
+      "trialIndex": 757,
+      "excel": 0.6188528202911829,
+      "oracle": 0.6188528202911847,
+      "exact": false
+    },
+    {
+      "trialIndex": 758,
+      "excel": 0.5552356730638501,
+      "oracle": 0.5552356730638539,
+      "exact": false
+    },
+    {
+      "trialIndex": 759,
+      "excel": 0.4408668714882047,
+      "oracle": 0.44086687148820447,
+      "exact": false
+    },
+    {
+      "trialIndex": 760,
+      "excel": 0.5187176079047509,
+      "oracle": 0.5187176079047515,
+      "exact": false
+    },
+    {
+      "trialIndex": 761,
+      "excel": 0.576186872457179,
+      "oracle": 0.5761868724571868,
+      "exact": false
+    },
+    {
+      "trialIndex": 762,
+      "excel": 0.3975575599292438,
+      "oracle": 0.39755755993609976,
+      "exact": false
+    },
+    {
+      "trialIndex": 763,
+      "excel": 0.5264749035492351,
+      "oracle": 0.5264749035492353,
+      "exact": false
+    },
+    {
+      "trialIndex": 764,
+      "excel": 0.5253143075833895,
+      "oracle": 0.5253143075833899,
+      "exact": false
+    },
+    {
+      "trialIndex": 765,
+      "excel": 0.4510001413682103,
+      "oracle": 0.4510001413682104,
+      "exact": false
+    },
+    {
+      "trialIndex": 766,
+      "excel": 0.4277168886950413,
+      "oracle": 0.42771688870501123,
+      "exact": false
+    },
+    {
+      "trialIndex": 767,
+      "excel": 0.2915688334199409,
+      "oracle": 0.29156883341994244,
+      "exact": false
+    },
+    {
+      "trialIndex": 768,
+      "excel": 0.46624927003394,
+      "oracle": 0.4662492700339401,
+      "exact": false
+    },
+    {
+      "trialIndex": 769,
+      "excel": 0.5437821246237033,
+      "oracle": 0.5437821246237033,
+      "exact": true
+    },
+    {
+      "trialIndex": 770,
+      "excel": 0.6096321390567596,
+      "oracle": 0.6096321390567667,
+      "exact": false
+    },
+    {
+      "trialIndex": 771,
+      "excel": 0.4084734061795048,
+      "oracle": 0.4084734061840426,
+      "exact": false
+    },
+    {
+      "trialIndex": 772,
+      "excel": 0.5479671412270986,
+      "oracle": 0.5479671412271021,
+      "exact": false
+    },
+    {
+      "trialIndex": 773,
+      "excel": 0.4792994432115125,
+      "oracle": 0.47929944321151274,
+      "exact": false
+    },
+    {
+      "trialIndex": 774,
+      "excel": 0.5802522825670389,
+      "oracle": 0.5802522825670666,
+      "exact": false
+    },
+    {
+      "trialIndex": 775,
+      "excel": 0.4919807880866296,
+      "oracle": 0.49198078808662943,
+      "exact": false
+    },
+    {
+      "trialIndex": 776,
+      "excel": 0.5497918759747664,
+      "oracle": 0.5497918759747693,
+      "exact": false
+    },
+    {
+      "trialIndex": 777,
+      "excel": 0.49474337907383603,
+      "oracle": 0.4947433790738365,
+      "exact": false
+    },
+    {
+      "trialIndex": 778,
+      "excel": 0.43310390983878233,
+      "oracle": 0.4331039098387821,
+      "exact": false
+    },
+    {
+      "trialIndex": 779,
+      "excel": 0.44797954359358694,
+      "oracle": 0.44797954359358694,
+      "exact": true
+    },
+    {
+      "trialIndex": 780,
+      "excel": 0.48780545322089797,
+      "oracle": 0.48780545322089774,
+      "exact": false
+    },
+    {
+      "trialIndex": 781,
+      "excel": 0.5275256170313969,
+      "oracle": 0.5275256170313971,
+      "exact": false
+    },
+    {
+      "trialIndex": 782,
+      "excel": 0.6268263394763218,
+      "oracle": 0.62682633947634,
+      "exact": false
+    },
+    {
+      "trialIndex": 783,
+      "excel": 0.5600532818196797,
+      "oracle": 0.5600532818196802,
+      "exact": false
+    },
+    {
+      "trialIndex": 784,
+      "excel": 0.582210139002205,
+      "oracle": 0.5822101390022063,
+      "exact": false
+    },
+    {
+      "trialIndex": 785,
+      "excel": 0.5166728555765483,
+      "oracle": 0.5166728555765483,
+      "exact": true
+    },
+    {
+      "trialIndex": 786,
+      "excel": 0.4554804837051525,
+      "oracle": 0.4554804837051526,
+      "exact": false
+    },
+    {
+      "trialIndex": 787,
+      "excel": 0.5455375137830798,
+      "oracle": 0.5455375137830802,
+      "exact": false
+    },
+    {
+      "trialIndex": 788,
+      "excel": 0.4393658012246495,
+      "oracle": 0.4393658012246495,
+      "exact": true
+    },
+    {
+      "trialIndex": 789,
+      "excel": 0.48710003214799147,
+      "oracle": 0.48710003214799147,
+      "exact": true
+    },
+    {
+      "trialIndex": 790,
+      "excel": 0.46591056067397485,
+      "oracle": 0.4659105606810636,
+      "exact": false
+    },
+    {
+      "trialIndex": 791,
+      "excel": 0.5485130117242063,
+      "oracle": 0.5485130117242076,
+      "exact": false
+    },
+    {
+      "trialIndex": 792,
+      "excel": 0.5542748751160094,
+      "oracle": 0.5542748751160171,
+      "exact": false
+    },
+    {
+      "trialIndex": 793,
+      "excel": 0.5963534568864273,
+      "oracle": 0.5963534568864612,
+      "exact": false
+    },
+    {
+      "trialIndex": 794,
+      "excel": 0.45569862248374426,
+      "oracle": 0.45569862248374415,
+      "exact": false
+    },
+    {
+      "trialIndex": 795,
+      "excel": 0.5280348811992492,
+      "oracle": 0.5280348811992492,
+      "exact": true
+    },
+    {
+      "trialIndex": 796,
+      "excel": 0.6082789403045512,
+      "oracle": 0.6082789403045605,
+      "exact": false
+    },
+    {
+      "trialIndex": 797,
+      "excel": 0.6433082723321266,
+      "oracle": 0.6433082723321364,
+      "exact": false
+    },
+    {
+      "trialIndex": 798,
+      "excel": 0.47316734603732424,
+      "oracle": 0.4731673460373238,
+      "exact": false
+    },
+    {
+      "trialIndex": 799,
+      "excel": 0.4905790280287179,
+      "oracle": 0.4905790280287181,
+      "exact": false
+    },
+    {
+      "trialIndex": 800,
+      "excel": 0.5092466673837857,
+      "oracle": 0.5092466673837859,
+      "exact": false
+    },
+    {
+      "trialIndex": 801,
+      "excel": 0.4086331052700636,
+      "oracle": 0.40863310527679275,
+      "exact": false
+    },
+    {
+      "trialIndex": 802,
+      "excel": 0.5578249217072171,
+      "oracle": 0.557824921707218,
+      "exact": false
+    },
+    {
+      "trialIndex": 803,
+      "excel": 0.5198106378236205,
+      "oracle": 0.5198106378236205,
+      "exact": true
+    },
+    {
+      "trialIndex": 804,
+      "excel": 0.5351227208838221,
+      "oracle": 0.5351227208838292,
+      "exact": false
+    },
+    {
+      "trialIndex": 805,
+      "excel": 0.5092037853374973,
+      "oracle": 0.5092037853374973,
+      "exact": true
+    },
+    {
+      "trialIndex": 806,
+      "excel": 0.37520089574546156,
+      "oracle": 0.37520089574697557,
+      "exact": false
+    },
+    {
+      "trialIndex": 807,
+      "excel": 0.5190804478338782,
+      "oracle": 0.5190804478338793,
+      "exact": false
+    },
+    {
+      "trialIndex": 808,
+      "excel": 0.5004525381889322,
+      "oracle": 0.5004525381889329,
+      "exact": false
+    },
+    {
+      "trialIndex": 809,
+      "excel": 0.5336780576012998,
+      "oracle": 0.5336780576012998,
+      "exact": true
+    },
+    {
+      "trialIndex": 810,
+      "excel": 0.5412867599833082,
+      "oracle": 0.5412867599833093,
+      "exact": false
+    },
+    {
+      "trialIndex": 811,
+      "excel": 0.3482817988667002,
+      "oracle": 0.3482817988668036,
+      "exact": false
+    },
+    {
+      "trialIndex": 812,
+      "excel": 0.5505004588939046,
+      "oracle": 0.5505004588939066,
+      "exact": false
+    },
+    {
+      "trialIndex": 813,
+      "excel": 0.5463033209783505,
+      "oracle": 0.5463033209783537,
+      "exact": false
+    },
+    {
+      "trialIndex": 814,
+      "excel": 0.5727903753774031,
+      "oracle": 0.5727903753774064,
+      "exact": false
+    },
+    {
+      "trialIndex": 815,
+      "excel": 0.38543687508394475,
+      "oracle": 0.3854368750855134,
+      "exact": false
+    },
+    {
+      "trialIndex": 816,
+      "excel": 0.39905409366734124,
+      "oracle": 0.3990540936694027,
+      "exact": false
+    },
+    {
+      "trialIndex": 817,
+      "excel": 0.4574466293318644,
+      "oracle": 0.4574466293318644,
+      "exact": true
+    },
+    {
+      "trialIndex": 818,
+      "excel": 0.5540628991241308,
+      "oracle": 0.554062899124131,
+      "exact": false
+    },
+    {
+      "trialIndex": 819,
+      "excel": 0.5841157849177279,
+      "oracle": 0.5841157849177281,
+      "exact": false
+    },
+    {
+      "trialIndex": 820,
+      "excel": 0.646562378493384,
+      "oracle": 0.6465623784934361,
+      "exact": false
+    },
+    {
+      "trialIndex": 821,
+      "excel": 0.475459694556742,
+      "oracle": 0.4754596945567422,
+      "exact": false
+    },
+    {
+      "trialIndex": 822,
+      "excel": 0.49688105325985643,
+      "oracle": 0.4968810532598567,
+      "exact": false
+    },
+    {
+      "trialIndex": 823,
+      "excel": 0.5915939108968662,
+      "oracle": 0.5915939108968771,
+      "exact": false
+    },
+    {
+      "trialIndex": 824,
+      "excel": 0.41721900406665013,
+      "oracle": 0.4172190040670527,
+      "exact": false
+    },
+    {
+      "trialIndex": 825,
+      "excel": 0.5461177916334108,
+      "oracle": 0.5461177916334108,
+      "exact": true
+    },
+    {
+      "trialIndex": 826,
+      "excel": 0.4218186426740955,
+      "oracle": 0.42181864268475566,
+      "exact": false
+    },
+    {
+      "trialIndex": 827,
+      "excel": 0.4425349270277359,
+      "oracle": 0.44253492703694963,
+      "exact": false
+    },
+    {
+      "trialIndex": 828,
+      "excel": 0.4549266225118478,
+      "oracle": 0.4549266225118481,
+      "exact": false
+    },
+    {
+      "trialIndex": 829,
+      "excel": 0.5367316185947333,
+      "oracle": 0.5367316185947333,
+      "exact": true
+    },
+    {
+      "trialIndex": 830,
+      "excel": 0.5564937362504896,
+      "oracle": 0.5564937362504905,
+      "exact": false
+    },
+    {
+      "trialIndex": 831,
+      "excel": 0.5007620725374649,
+      "oracle": 0.5007620725374649,
+      "exact": true
+    },
+    {
+      "trialIndex": 832,
+      "excel": 0.4609243237706788,
+      "oracle": 0.4609243237706788,
+      "exact": true
+    },
+    {
+      "trialIndex": 833,
+      "excel": 0.3931682385121369,
+      "oracle": 0.3931682385133486,
+      "exact": false
+    },
+    {
+      "trialIndex": 834,
+      "excel": 0.39549090481883176,
+      "oracle": 0.39549090481960064,
+      "exact": false
+    },
+    {
+      "trialIndex": 835,
+      "excel": 0.5236464268837784,
+      "oracle": 0.5236464268837793,
+      "exact": false
+    },
+    {
+      "trialIndex": 836,
+      "excel": 0.6131336712843374,
+      "oracle": 0.6131336712843496,
+      "exact": false
+    },
+    {
+      "trialIndex": 837,
+      "excel": 0.489635144462532,
+      "oracle": 0.4896351444625321,
+      "exact": false
+    },
+    {
+      "trialIndex": 838,
+      "excel": 0.49175887646296346,
+      "oracle": 0.4917588764629639,
+      "exact": false
+    },
+    {
+      "trialIndex": 839,
+      "excel": 0.45303950199156495,
+      "oracle": 0.4530395019915652,
+      "exact": false
+    },
+    {
+      "trialIndex": 840,
+      "excel": 0.4872774463895413,
+      "oracle": 0.48727744638954107,
+      "exact": false
+    },
+    {
+      "trialIndex": 841,
+      "excel": 0.47551665831297685,
+      "oracle": 0.47551665831297696,
+      "exact": false
+    },
+    {
+      "trialIndex": 842,
+      "excel": 0.5249501467091384,
+      "oracle": 0.5249501467091398,
+      "exact": false
+    },
+    {
+      "trialIndex": 843,
+      "excel": 0.5589024437205277,
+      "oracle": 0.558902443720531,
+      "exact": false
+    },
+    {
+      "trialIndex": 844,
+      "excel": 0.5402603327698141,
+      "oracle": 0.5402603327698141,
+      "exact": true
+    },
+    {
+      "trialIndex": 845,
+      "excel": 0.4395400551054123,
+      "oracle": 0.43954005510541216,
+      "exact": false
+    },
+    {
+      "trialIndex": 846,
+      "excel": 0.5042975765964803,
+      "oracle": 0.5042975765964808,
+      "exact": false
+    },
+    {
+      "trialIndex": 847,
+      "excel": 0.5808416270962595,
+      "oracle": 0.5808416270962622,
+      "exact": false
+    },
+    {
+      "trialIndex": 848,
+      "excel": 0.4921815207010818,
+      "oracle": 0.49218152070108245,
+      "exact": false
+    },
+    {
+      "trialIndex": 849,
+      "excel": 0.4663429352198065,
+      "oracle": 0.4663429352278341,
+      "exact": false
+    },
+    {
+      "trialIndex": 850,
+      "excel": 0.5415227064274672,
+      "oracle": 0.5415227064274761,
+      "exact": false
+    },
+    {
+      "trialIndex": 851,
+      "excel": 0.6161923155334856,
+      "oracle": 0.6161923155335145,
+      "exact": false
+    },
+    {
+      "trialIndex": 852,
+      "excel": 0.4498951560866862,
+      "oracle": 0.44989515608811037,
+      "exact": false
+    },
+    {
+      "trialIndex": 853,
+      "excel": 0.38588010605103085,
+      "oracle": 0.3858801060523532,
+      "exact": false
+    },
+    {
+      "trialIndex": 854,
+      "excel": 0.43571156087832175,
+      "oracle": 0.43571156087832164,
+      "exact": false
+    },
+    {
+      "trialIndex": 855,
+      "excel": 0.528821920505377,
+      "oracle": 0.5288219205053774,
+      "exact": false
+    },
+    {
+      "trialIndex": 856,
+      "excel": 0.5743055757341438,
+      "oracle": 0.5743055757341453,
+      "exact": false
+    },
+    {
+      "trialIndex": 857,
+      "excel": 0.5405629900042532,
+      "oracle": 0.5405629900042532,
+      "exact": true
+    },
+    {
+      "trialIndex": 858,
+      "excel": 0.4538482586646886,
+      "oracle": 0.4538482586646888,
+      "exact": false
+    },
+    {
+      "trialIndex": 859,
+      "excel": 0.4068957705362506,
+      "oracle": 0.4068957705362507,
+      "exact": false
+    },
+    {
+      "trialIndex": 860,
+      "excel": 0.41059510709288105,
+      "oracle": 0.41059510709833347,
+      "exact": false
+    },
+    {
+      "trialIndex": 861,
+      "excel": 0.5337663489982531,
+      "oracle": 0.5337663489982536,
+      "exact": false
+    },
+    {
+      "trialIndex": 862,
+      "excel": 0.49119335365992445,
+      "oracle": 0.4911933536599247,
+      "exact": false
+    },
+    {
+      "trialIndex": 863,
+      "excel": 0.5439550565046589,
+      "oracle": 0.5439550565046629,
+      "exact": false
+    },
+    {
+      "trialIndex": 864,
+      "excel": 0.5722980699957014,
+      "oracle": 0.5722980699957023,
+      "exact": false
+    },
+    {
+      "trialIndex": 865,
+      "excel": 0.5824331944234085,
+      "oracle": 0.5824331944234091,
+      "exact": false
+    },
+    {
+      "trialIndex": 866,
+      "excel": 0.4759072048053423,
+      "oracle": 0.47590720480534254,
+      "exact": false
+    },
+    {
+      "trialIndex": 867,
+      "excel": 0.49006183467236974,
+      "oracle": 0.49006183467236997,
+      "exact": false
+    },
+    {
+      "trialIndex": 868,
+      "excel": 0.5026353418189515,
+      "oracle": 0.5026353418189518,
+      "exact": false
+    },
+    {
+      "trialIndex": 869,
+      "excel": 0.5890893966409483,
+      "oracle": 0.5890893966409798,
+      "exact": false
+    },
+    {
+      "trialIndex": 870,
+      "excel": 0.35916221803580806,
+      "oracle": 0.3591622180358262,
+      "exact": false
+    },
+    {
+      "trialIndex": 871,
+      "excel": 0.5207733354730031,
+      "oracle": 0.5207733354730033,
+      "exact": false
+    },
+    {
+      "trialIndex": 872,
+      "excel": 0.5815279946395486,
+      "oracle": 0.5815279946395537,
+      "exact": false
+    },
+    {
+      "trialIndex": 873,
+      "excel": 0.4463838951555059,
+      "oracle": 0.4463838951555058,
+      "exact": false
+    },
+    {
+      "trialIndex": 874,
+      "excel": 0.7088793304792971,
+      "oracle": 0.7088793304805084,
+      "exact": false
+    },
+    {
+      "trialIndex": 875,
+      "excel": 0.5512130264556969,
+      "oracle": 0.5512130264556971,
+      "exact": false
+    },
+    {
+      "trialIndex": 876,
+      "excel": 0.5618734219746304,
+      "oracle": 0.5618734219746322,
+      "exact": false
+    },
+    {
+      "trialIndex": 877,
+      "excel": 0.52423751108209,
+      "oracle": 0.5242375110820914,
+      "exact": false
+    },
+    {
+      "trialIndex": 878,
+      "excel": 0.525673953888474,
+      "oracle": 0.5256739538884754,
+      "exact": false
+    },
+    {
+      "trialIndex": 879,
+      "excel": 0.5288583546579932,
+      "oracle": 0.5288583546579939,
+      "exact": false
+    },
+    {
+      "trialIndex": 880,
+      "excel": 0.5831152659943097,
+      "oracle": 0.5831152659943466,
+      "exact": false
+    },
+    {
+      "trialIndex": 881,
+      "excel": 0.5188161633700372,
+      "oracle": 0.5188161633700379,
+      "exact": false
+    },
+    {
+      "trialIndex": 882,
+      "excel": 0.5257933145263429,
+      "oracle": 0.5257933145263438,
+      "exact": false
+    },
+    {
+      "trialIndex": 883,
+      "excel": 0.6619407988031127,
+      "oracle": 0.6619407988031337,
+      "exact": false
+    },
+    {
+      "trialIndex": 884,
+      "excel": 0.617785429046563,
+      "oracle": 0.6177854290466025,
+      "exact": false
+    },
+    {
+      "trialIndex": 885,
+      "excel": 0.543844374885113,
+      "oracle": 0.5438443748851143,
+      "exact": false
+    },
+    {
+      "trialIndex": 886,
+      "excel": 0.4339791864934266,
+      "oracle": 0.4339791864934267,
+      "exact": false
+    },
+    {
+      "trialIndex": 887,
+      "excel": 0.6119776136121513,
+      "oracle": 0.6119776136122461,
+      "exact": false
+    },
+    {
+      "trialIndex": 888,
+      "excel": 0.5524626702458264,
+      "oracle": 0.5524626702458295,
+      "exact": false
+    },
+    {
+      "trialIndex": 889,
+      "excel": 0.4881193390295433,
+      "oracle": 0.48811933902954374,
+      "exact": false
+    },
+    {
+      "trialIndex": 890,
+      "excel": 0.4187049785804897,
+      "oracle": 0.4187049785875332,
+      "exact": false
+    },
+    {
+      "trialIndex": 891,
+      "excel": 0.3479961914283489,
+      "oracle": 0.34799619142872107,
+      "exact": false
+    },
+    {
+      "trialIndex": 892,
+      "excel": 0.5726444670179442,
+      "oracle": 0.5726444670179458,
+      "exact": false
+    },
+    {
+      "trialIndex": 893,
+      "excel": 0.5539953454183191,
+      "oracle": 0.5539953454183237,
+      "exact": false
+    },
+    {
+      "trialIndex": 894,
+      "excel": 0.4252494319528699,
+      "oracle": 0.4252494319535607,
+      "exact": false
+    },
+    {
+      "trialIndex": 895,
+      "excel": 0.6116775984713547,
+      "oracle": 0.6116775984714211,
+      "exact": false
+    },
+    {
+      "trialIndex": 896,
+      "excel": 0.5244499661729312,
+      "oracle": 0.5244499661729325,
+      "exact": false
+    },
+    {
+      "trialIndex": 897,
+      "excel": 0.47655192585250683,
+      "oracle": 0.47655192586321504,
+      "exact": false
+    },
+    {
+      "trialIndex": 898,
+      "excel": 0.5242545150797604,
+      "oracle": 0.524254515079762,
+      "exact": false
+    },
+    {
+      "trialIndex": 899,
+      "excel": 0.42152630839526983,
+      "oracle": 0.42152630840158534,
+      "exact": false
+    },
+    {
+      "trialIndex": 900,
+      "excel": 0.44520630677991013,
+      "oracle": 0.44520630677990997,
+      "exact": false
+    },
+    {
+      "trialIndex": 901,
+      "excel": 0.592207469676896,
+      "oracle": 0.5922074696769066,
+      "exact": false
+    },
+    {
+      "trialIndex": 902,
+      "excel": 0.536104293042672,
+      "oracle": 0.5361042930426725,
+      "exact": false
+    },
+    {
+      "trialIndex": 903,
+      "excel": 0.6006268609394496,
+      "oracle": 0.6006268609394521,
+      "exact": false
+    },
+    {
+      "trialIndex": 904,
+      "excel": 0.41195947133091626,
+      "oracle": 0.41195947133091615,
+      "exact": false
+    },
+    {
+      "trialIndex": 905,
+      "excel": 0.48149145265114557,
+      "oracle": 0.48149145265114557,
+      "exact": true
+    },
+    {
+      "trialIndex": 906,
+      "excel": 0.39025280929547357,
+      "oracle": 0.39025280930008743,
+      "exact": false
+    },
+    {
+      "trialIndex": 907,
+      "excel": 0.578860125431685,
+      "oracle": 0.5788601254316859,
+      "exact": false
+    },
+    {
+      "trialIndex": 908,
+      "excel": 0.6807487407957571,
+      "oracle": 0.6807487407957944,
+      "exact": false
+    },
+    {
+      "trialIndex": 909,
+      "excel": 0.4945690998909802,
+      "oracle": 0.4945690998909806,
+      "exact": false
+    },
+    {
+      "trialIndex": 910,
+      "excel": 0.592125181640919,
+      "oracle": 0.5921251816409219,
+      "exact": false
+    },
+    {
+      "trialIndex": 911,
+      "excel": 0.49040351436020724,
+      "oracle": 0.49040351436020724,
+      "exact": true
+    },
+    {
+      "trialIndex": 912,
+      "excel": 0.49114148499651344,
+      "oracle": 0.49114148499651317,
+      "exact": false
+    },
+    {
+      "trialIndex": 913,
+      "excel": 0.5646152183065434,
+      "oracle": 0.5646152183065454,
+      "exact": false
+    },
+    {
+      "trialIndex": 914,
+      "excel": 0.5859181057620928,
+      "oracle": 0.5859181057621077,
+      "exact": false
+    },
+    {
+      "trialIndex": 915,
+      "excel": 0.527512899785586,
+      "oracle": 0.527512899785586,
+      "exact": true
+    },
+    {
+      "trialIndex": 916,
+      "excel": 0.5946774099650631,
+      "oracle": 0.5946774099650685,
+      "exact": false
+    },
+    {
+      "trialIndex": 917,
+      "excel": 0.4814279414274356,
+      "oracle": 0.48142794142743583,
+      "exact": false
+    },
+    {
+      "trialIndex": 918,
+      "excel": 0.510081595248369,
+      "oracle": 0.5100815952483695,
+      "exact": false
+    },
+    {
+      "trialIndex": 919,
+      "excel": 0.5521126228051818,
+      "oracle": 0.552112622805182,
+      "exact": false
+    },
+    {
+      "trialIndex": 920,
+      "excel": 0.486867722999214,
+      "oracle": 0.48686772299921355,
+      "exact": false
+    },
+    {
+      "trialIndex": 921,
+      "excel": 0.42506240221182967,
+      "oracle": 0.42506240221998337,
+      "exact": false
+    },
+    {
+      "trialIndex": 922,
+      "excel": 0.4462856471732015,
+      "oracle": 0.44628564717663066,
+      "exact": false
+    },
+    {
+      "trialIndex": 923,
+      "excel": 0.5322899185705829,
+      "oracle": 0.532289918570586,
+      "exact": false
+    },
+    {
+      "trialIndex": 924,
+      "excel": 0.583259072621866,
+      "oracle": 0.5832590726218705,
+      "exact": false
+    },
+    {
+      "trialIndex": 925,
+      "excel": 0.38480731129580614,
+      "oracle": 0.3848073112958551,
+      "exact": false
+    },
+    {
+      "trialIndex": 926,
+      "excel": 0.5050452172017426,
+      "oracle": 0.5050452172017428,
+      "exact": false
+    },
+    {
+      "trialIndex": 927,
+      "excel": 0.5271157966362152,
+      "oracle": 0.5271157966362159,
+      "exact": false
+    },
+    {
+      "trialIndex": 928,
+      "excel": 0.5045279639420526,
+      "oracle": 0.5045279639420526,
+      "exact": true
+    },
+    {
+      "trialIndex": 929,
+      "excel": 0.5261696255902766,
+      "oracle": 0.5261696255902766,
+      "exact": true
+    },
+    {
+      "trialIndex": 930,
+      "excel": 0.48509949562601284,
+      "oracle": 0.48509949562601284,
+      "exact": true
+    },
+    {
+      "trialIndex": 931,
+      "excel": 0.5676689597278399,
+      "oracle": 0.5676689597278413,
+      "exact": false
+    },
+    {
+      "trialIndex": 932,
+      "excel": 0.626123212525171,
+      "oracle": 0.6261232125252956,
+      "exact": false
+    },
+    {
+      "trialIndex": 933,
+      "excel": 0.617748804426012,
+      "oracle": 0.6177488044260195,
+      "exact": false
+    },
+    {
+      "trialIndex": 934,
+      "excel": 0.5397607996511689,
+      "oracle": 0.5397607996511733,
+      "exact": false
+    },
+    {
+      "trialIndex": 935,
+      "excel": 0.5775057561923449,
+      "oracle": 0.5775057561923491,
+      "exact": false
+    },
+    {
+      "trialIndex": 936,
+      "excel": 0.44010479550294757,
+      "oracle": 0.4401047955029478,
+      "exact": false
+    },
+    {
+      "trialIndex": 937,
+      "excel": 0.3953559129563766,
+      "oracle": 0.3953559129571082,
+      "exact": false
+    },
+    {
+      "trialIndex": 938,
+      "excel": 0.5742504326983555,
+      "oracle": 0.5742504326983588,
+      "exact": false
+    },
+    {
+      "trialIndex": 939,
+      "excel": 0.3763967322017481,
+      "oracle": 0.3763967322027895,
+      "exact": false
+    },
+    {
+      "trialIndex": 940,
+      "excel": 0.3615722221422035,
+      "oracle": 0.361572222142426,
+      "exact": false
+    },
+    {
+      "trialIndex": 941,
+      "excel": 0.5296207203804029,
+      "oracle": 0.5296207203804031,
+      "exact": false
+    },
+    {
+      "trialIndex": 942,
+      "excel": 0.547187873058194,
+      "oracle": 0.5471878730581956,
+      "exact": false
+    },
+    {
+      "trialIndex": 943,
+      "excel": 0.5242244367528801,
+      "oracle": 0.5242244367528801,
+      "exact": true
+    },
+    {
+      "trialIndex": 944,
+      "excel": 0.4337073989793079,
+      "oracle": 0.4337073989793081,
+      "exact": false
+    },
+    {
+      "trialIndex": 945,
+      "excel": 0.5382238015658776,
+      "oracle": 0.538223801565878,
+      "exact": false
+    },
+    {
+      "trialIndex": 946,
+      "excel": 0.6121053049010192,
+      "oracle": 0.6121053049010283,
+      "exact": false
+    },
+    {
+      "trialIndex": 947,
+      "excel": 0.5076996065360102,
+      "oracle": 0.5076996065360107,
+      "exact": false
+    },
+    {
+      "trialIndex": 948,
+      "excel": 0.4542760143700577,
+      "oracle": 0.4542760143700575,
+      "exact": false
+    },
+    {
+      "trialIndex": 949,
+      "excel": 0.45679700966986125,
+      "oracle": 0.4567970096698609,
+      "exact": false
+    },
+    {
+      "trialIndex": 950,
+      "excel": 0.5931141233966892,
+      "oracle": 0.5931141233966917,
+      "exact": false
+    },
+    {
+      "trialIndex": 951,
+      "excel": 0.622056132361553,
+      "oracle": 0.622056132361555,
+      "exact": false
+    },
+    {
+      "trialIndex": 952,
+      "excel": 0.3194780753173052,
+      "oracle": 0.31947807531731887,
+      "exact": false
+    },
+    {
+      "trialIndex": 953,
+      "excel": 0.4894825577457904,
+      "oracle": 0.4894825577457902,
+      "exact": false
+    },
+    {
+      "trialIndex": 954,
+      "excel": 0.5472344382618055,
+      "oracle": 0.5472344382618097,
+      "exact": false
+    },
+    {
+      "trialIndex": 955,
+      "excel": 0.44719675782752244,
+      "oracle": 0.44719675782752233,
+      "exact": false
+    },
+    {
+      "trialIndex": 956,
+      "excel": 0.6219044525445503,
+      "oracle": 0.6219044525447055,
+      "exact": false
+    },
+    {
+      "trialIndex": 957,
+      "excel": 0.5303715327738949,
+      "oracle": 0.5303715327738951,
+      "exact": false
+    },
+    {
+      "trialIndex": 958,
+      "excel": 0.45390150238413307,
+      "oracle": 0.4539015023841334,
+      "exact": false
+    },
+    {
+      "trialIndex": 959,
+      "excel": 0.49128646875566706,
+      "oracle": 0.49128646875566734,
+      "exact": false
+    },
+    {
+      "trialIndex": 960,
+      "excel": 0.5939498111923873,
+      "oracle": 0.5939498111924,
+      "exact": false
+    },
+    {
+      "trialIndex": 961,
+      "excel": 0.5506907735294209,
+      "oracle": 0.5506907735294218,
+      "exact": false
+    },
+    {
+      "trialIndex": 962,
+      "excel": 0.5128814512500652,
+      "oracle": 0.5128814512500666,
+      "exact": false
+    },
+    {
+      "trialIndex": 963,
+      "excel": 0.4939847477058392,
+      "oracle": 0.49398474770584033,
+      "exact": false
+    },
+    {
+      "trialIndex": 964,
+      "excel": 0.5032323811520163,
+      "oracle": 0.5032323811520161,
+      "exact": false
+    },
+    {
+      "trialIndex": 965,
+      "excel": 0.6243397527842491,
+      "oracle": 0.6243397527842707,
+      "exact": false
+    },
+    {
+      "trialIndex": 966,
+      "excel": 0.5515499824652708,
+      "oracle": 0.5515499824652712,
+      "exact": false
+    },
+    {
+      "trialIndex": 967,
+      "excel": 0.6116886269869632,
+      "oracle": 0.6116886269869644,
+      "exact": false
+    },
+    {
+      "trialIndex": 968,
+      "excel": 0.4846569190406087,
+      "oracle": 0.4846569190406086,
+      "exact": false
+    },
+    {
+      "trialIndex": 969,
+      "excel": 0.4586707631659446,
+      "oracle": 0.4586707631781811,
+      "exact": false
+    },
+    {
+      "trialIndex": 970,
+      "excel": 0.4614224877695696,
+      "oracle": 0.4614224877695696,
+      "exact": true
+    },
+    {
+      "trialIndex": 971,
+      "excel": 0.38921687326237175,
+      "oracle": 0.3892168732648113,
+      "exact": false
+    },
+    {
+      "trialIndex": 972,
+      "excel": 0.4696940169960393,
+      "oracle": 0.4696940169960393,
+      "exact": true
+    },
+    {
+      "trialIndex": 973,
+      "excel": 0.5908431529275906,
+      "oracle": 0.5908431529275913,
+      "exact": false
+    },
+    {
+      "trialIndex": 974,
+      "excel": 0.5293969050830651,
+      "oracle": 0.5293969050830658,
+      "exact": false
+    },
+    {
+      "trialIndex": 975,
+      "excel": 0.2993227861418326,
+      "oracle": 0.2993227861418385,
+      "exact": false
+    },
+    {
+      "trialIndex": 976,
+      "excel": 0.5591383529580627,
+      "oracle": 0.5591383529580651,
+      "exact": false
+    },
+    {
+      "trialIndex": 977,
+      "excel": 0.5329126544041796,
+      "oracle": 0.5329126544041871,
+      "exact": false
+    },
+    {
+      "trialIndex": 978,
+      "excel": 0.5841212610636259,
+      "oracle": 0.5841212610636399,
+      "exact": false
+    },
+    {
+      "trialIndex": 979,
+      "excel": 0.522232733586887,
+      "oracle": 0.5222327335868879,
+      "exact": false
+    },
+    {
+      "trialIndex": 980,
+      "excel": 0.4830863671228527,
+      "oracle": 0.4830863671228529,
+      "exact": false
+    },
+    {
+      "trialIndex": 981,
+      "excel": 0.5574108037032035,
+      "oracle": 0.5574108037032046,
+      "exact": false
+    },
+    {
+      "trialIndex": 982,
+      "excel": 0.46433520210172374,
+      "oracle": 0.46433520210172374,
+      "exact": true
+    },
+    {
+      "trialIndex": 983,
+      "excel": 0.5265500941371117,
+      "oracle": 0.5265500941371166,
+      "exact": false
+    },
+    {
+      "trialIndex": 984,
+      "excel": 0.6438340582130659,
+      "oracle": 0.6438340582132481,
+      "exact": false
+    },
+    {
+      "trialIndex": 985,
+      "excel": 0.5613262011974378,
+      "oracle": 0.5613262011974449,
+      "exact": false
+    },
+    {
+      "trialIndex": 986,
+      "excel": 0.42197063509645893,
+      "oracle": 0.42197063509645916,
+      "exact": false
+    },
+    {
+      "trialIndex": 987,
+      "excel": 0.3999889847585605,
+      "oracle": 0.3999889847601645,
+      "exact": false
+    },
+    {
+      "trialIndex": 988,
+      "excel": 0.5259740033652172,
+      "oracle": 0.5259740033652169,
+      "exact": false
+    },
+    {
+      "trialIndex": 989,
+      "excel": 0.5974879063218332,
+      "oracle": 0.5974879063218643,
+      "exact": false
+    },
+    {
+      "trialIndex": 990,
+      "excel": 0.42629724295406546,
+      "oracle": 0.42629724295406546,
+      "exact": true
+    },
+    {
+      "trialIndex": 991,
+      "excel": 0.4483684931529597,
+      "oracle": 0.4483684931529599,
+      "exact": false
+    },
+    {
+      "trialIndex": 992,
+      "excel": 0.4230906647797894,
+      "oracle": 0.4230906647879301,
+      "exact": false
+    },
+    {
+      "trialIndex": 993,
+      "excel": 0.5085715841003351,
+      "oracle": 0.5085715841003348,
+      "exact": false
+    },
+    {
+      "trialIndex": 994,
+      "excel": 0.3488798209439501,
+      "oracle": 0.3488798209439982,
+      "exact": false
+    },
+    {
+      "trialIndex": 995,
+      "excel": 0.5012708617519694,
+      "oracle": 0.5012708617519699,
+      "exact": false
+    },
+    {
+      "trialIndex": 996,
+      "excel": 0.6659634413413098,
+      "oracle": 0.6659634413413726,
+      "exact": false
+    },
+    {
+      "trialIndex": 997,
+      "excel": 0.5473284260714151,
+      "oracle": 0.5473284260714151,
+      "exact": true
+    },
+    {
+      "trialIndex": 998,
+      "excel": 0.45043895295963776,
+      "oracle": 0.45043895295963743,
+      "exact": false
+    },
+    {
+      "trialIndex": 999,
+      "excel": 0.3298660736643282,
+      "oracle": 0.3298660736643981,
+      "exact": false
+    }
+  ],
+  "cleanup": {
+    "isolatedExcelProcessId": 111816,
+    "isolatedExcelProcessStartTime": "2026-08-27T16:56:10.5021213Z",
+    "isolatedExcelProcessStartTimeTicks": 639234465705021213,
+    "closeWithoutSaveRequested": true,
+    "quitRequested": true,
+    "forcedTermination": false,
+    "processExited": true
+  },
+  "diagnostics": [
+    "仅向只读工作簿的公开假设单元格写入内存值并读取公开预测单元格；关闭时不保存，未读取 Oracle 私有载荷。"
+  ]
+}

@@ -1,9 +1,30 @@
 export type CellKind = 'normal' | 'assumption' | 'decision' | 'forecast';
 
-export type DemoCell = {
+export type CellData = {
   value: string | number;
   formula?: string;
+  formulaType?: 'array';
+  formulaRef?: string;
+  styleIndex?: number;
   kind?: CellKind;
+};
+
+export type SheetCellMap = Record<string, Record<string, CellData>>;
+
+export type WorkbookDefinedName = {
+  name: string;
+  formula: string;
+  scopeSheet?: string;
+  hidden?: boolean;
+};
+
+export type SheetMergedRangeMap = Record<string, string[]>;
+
+export type XlsxPreservation = {
+  stylesXml?: string;
+  contentTypesXml?: string;
+  parts: Record<string, string>;
+  drawingRelationships: Record<string, string>;
 };
 
 export type ModelObject = {
@@ -14,15 +35,23 @@ export type ModelObject = {
   sheet: string;
 };
 
-export type DemoWorkbook = {
+export type WorkbookModel = {
   id: string;
   name: string;
   file: string;
   category: string;
   description: string;
+  /** Optional provenance shown in the project picker for reference workbooks. */
+  source?: string;
+  sourceFile?: string;
+  sourceFocus?: string;
   sheets: string[];
   activeSheet: string;
-  cells: Record<string, DemoCell>;
+  cells: Record<string, CellData>;
+  sheetCells?: SheetCellMap;
+  definedNames?: WorkbookDefinedName[];
+  mergedRanges?: SheetMergedRangeMap;
+  xlsxPreservation?: XlsxPreservation;
   objects: ModelObject[];
 };
 
@@ -32,6 +61,9 @@ export type DialogId =
   | 'welcome'
   | 'gallery'
   | 'distribution-fit'
+  | 'scenario-analysis'
+  | 'tornado-analysis'
+  | 'oracle-import'
   | 'assumption'
   | 'decision'
   | 'forecast'
@@ -43,6 +75,7 @@ export type DialogId =
   | 'extract-data'
   | 'cell-preferences'
   | 'more-tools'
+  | 'decision-table'
   | 'optquest'
   | 'predictor'
   | 'help'

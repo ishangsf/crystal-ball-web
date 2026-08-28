@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-visible-semantic-mappings",
+  "generatedAt": "2026-08-27T04:47:32.504Z",
+  "status": "blocked",
+  "records": [
+    {
+      "recordId": "EX-INVENTORY-GFX-004",
+      "workbookPath": "C:/Program Files/Oracle/Crystal Ball/Examples/Inventory System.xlsx",
+      "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+      "forecastReference": "Model!P6",
+      "sheets": [
+        "Description",
+        "Model"
+      ],
+      "activeSheet": "Model",
+      "visibleSemanticMappings": [
+        {
+          "sheet": "Model",
+          "address": "G14",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G40",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G46",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G37",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G31",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G18",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G60",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G42",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G34",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G12",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G23",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G27",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G29",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G54",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G45",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G30",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G17",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G49",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G58",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G22",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G52",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G38",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G19",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G62",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "P6",
+          "label": "weeks",
+          "kind": "forecast",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G43",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G25",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "F4",
+          "label": "Reorder Point",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G48",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G21",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G36",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G28",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G35",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G33",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G39",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G20",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G59",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G51",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G16",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G41",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G47",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G15",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G26",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G61",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G53",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G24",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G57",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G50",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G32",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G11",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G44",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G56",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G13",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "F3",
+          "label": "Order Quantity",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "G55",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        }
+      ],
+      "candidateAssumptionReferences": [
+        "Model!G14",
+        "Model!G40",
+        "Model!G46",
+        "Model!G37",
+        "Model!G31",
+        "Model!G18",
+        "Model!G60",
+        "Model!G42",
+        "Model!G34",
+        "Model!G12",
+        "Model!G23",
+        "Model!G27",
+        "Model!G29",
+        "Model!G54",
+        "Model!G45",
+        "Model!G30",
+        "Model!G17",
+        "Model!G49",
+        "Model!G58",
+        "Model!G22",
+        "Model!G52",
+        "Model!G38",
+        "Model!G19",
+        "Model!G62",
+        "Model!G43",
+        "Model!G25",
+        "Model!G48",
+        "Model!G21",
+        "Model!G36",
+        "Model!G28",
+        "Model!G35",
+        "Model!G33",
+        "Model!G39",
+        "Model!G20",
+        "Model!G59",
+        "Model!G51",
+        "Model!G16",
+        "Model!G41",
+        "Model!G47",
+        "Model!G15",
+        "Model!G26",
+        "Model!G61",
+        "Model!G53",
+        "Model!G24",
+        "Model!G57",
+        "Model!G50",
+        "Model!G32",
+        "Model!G11",
+        "Model!G44",
+        "Model!G56",
+        "Model!G13",
+        "Model!G55"
+      ],
+      "counts": {
+        "visibleMappings": 55,
+        "candidateAssumptions": 52,
+        "recognizedCorrelationReferences": 1
+      },
+      "safety": {
+        "sourceWorkbookReadOnly": true,
+        "sourceWorkbookWritten": false,
+        "sourceWorkbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "privatePayloadRead": false,
+        "privatePayloadInterpreted": false
+      }
+    },
+    {
+      "recordId": "EX-CRITICAL-PATH-GFX-004",
+      "workbookPath": "C:/Program Files/Oracle/Crystal Ball/Examples/Critical Path.xlsx",
+      "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+      "forecastReference": "Model!U4",
+      "sheets": [
+        "Description",
+        "Model"
+      ],
+      "activeSheet": "Model",
+      "visibleSemanticMappings": [
+        {
+          "sheet": "Model",
+          "address": "U19",
+          "label": "11, 15 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U14",
+          "label": "10 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N21",
+          "label": "17 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N9",
+          "label": "3,5 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N20",
+          "label": "16 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N16",
+          "label": "12 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U4",
+          "label": "Start FS",
+          "kind": "forecast",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U6",
+          "label": "2 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N4",
+          "label": "Start FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N8",
+          "label": "4 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N10",
+          "label": "6 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U11",
+          "label": "6 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N17",
+          "label": "13 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U20",
+          "label": "16 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U16",
+          "label": "12 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N18",
+          "label": "14 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N5",
+          "label": "1 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U15",
+          "label": "Start FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U5",
+          "label": "1 FS",
+          "kind": "forecast",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U21",
+          "label": "17 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U7",
+          "label": "2 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N22",
+          "label": "17 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N15",
+          "label": "Start FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U12",
+          "label": "6 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U8",
+          "label": "4 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U13",
+          "label": "7,8,9 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N19",
+          "label": "11, 15 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N12",
+          "label": "6 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U23",
+          "label": "18, 19 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U9",
+          "label": "3,5 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N6",
+          "label": "2 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N11",
+          "label": "6 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "S24",
+          "label": null,
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N13",
+          "label": "7,8,9 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N14",
+          "label": "10 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U18",
+          "label": "14 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U22",
+          "label": "17 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N7",
+          "label": "2 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U10",
+          "label": "6 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "N23",
+          "label": "18, 19 FS",
+          "kind": "unknown",
+          "confidence": "medium"
+        },
+        {
+          "sheet": "Model",
+          "address": "U17",
+          "label": "13 SS",
+          "kind": "unknown",
+          "confidence": "medium"
+        }
+      ],
+      "candidateAssumptionReferences": [
+        "Model!N4",
+        "Model!N5",
+        "Model!N6",
+        "Model!N7",
+        "Model!N8",
+        "Model!N9",
+        "Model!N21",
+        "Model!N20",
+        "Model!N16",
+        "Model!N10",
+        "Model!N17",
+        "Model!N18",
+        "Model!N22",
+        "Model!N15",
+        "Model!N19",
+        "Model!N12",
+        "Model!N11",
+        "Model!N13",
+        "Model!N14",
+        "Model!N23"
+      ],
+      "counts": {
+        "visibleMappings": 41,
+        "candidateAssumptions": 20,
+        "recognizedCorrelationReferences": 100
+      },
+      "safety": {
+        "sourceWorkbookReadOnly": true,
+        "sourceWorkbookWritten": false,
+        "sourceWorkbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "privatePayloadRead": false,
+        "privatePayloadInterpreted": false
+      }
+    }
+  ],
+  "diagnostics": {
+    "message": "仅保留可见工作表目标的 sheet/address/label/kind/confidence；候选假设仅用于公开 GetAssumPercent 查询，未从私有结构推断分布或相关性。",
+    "distributionContract": "unresolved",
+    "correlationContract": "unresolved",
+    "trialInputContract": "unavailable-until-public-trial-stream"
+  },
+  "nextVerification": "取得受支持的公开逐试验输入及相关性系数/分组/顺序合同后，才可进行真实产品重放。"
+}

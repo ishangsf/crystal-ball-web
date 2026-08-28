@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-devkit-public-assumption-query",
+  "capturedAt": "2026-08-26T07:03:41.7185269Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\oracle-private-workbook-backups\\GJB5000B_质量目标与缺陷密度量化.oracle-persisted-20260826T070251350Z.xlsx",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "devKitPath": "C:\\Program Files\\Oracle\\Crystal Ball\\CBDevKit.xla",
+    "crystalBallBinaryPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBAddIn.dll"
+  },
+  "request": {
+    "assumptionReferences": [
+      "项目策划模拟!C5",
+      "项目策划模拟!C6",
+      "项目策划模拟!C7"
+    ],
+    "forecastReference": "项目策划模拟!C13",
+    "percentiles": [
+      0.0,
+      1.0,
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      75.0,
+      90.0,
+      95.0,
+      99.0,
+      100.0
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "dataCount": 10
+  },
+  "run": {
+    "status": "completed",
+    "completedTrials": 1000,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true
+  },
+  "assumptionPercentiles": {
+    "项目策划模拟!C5": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "11.020956377877479",
+        "5": "13.065439119145582",
+        "10": "14.155345303366198",
+        "25": "15.976530749411754",
+        "50": "18",
+        "75": "20.023469250588246",
+        "90": "21.8446546966338",
+        "95": "22.934560880854416",
+        "99": "24.97904362212252",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "项目策划模拟!C5",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C6": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "12.833530204603965",
+        "5": "16.104702590632932",
+        "10": "17.84855248538592",
+        "25": "20.762449199058807",
+        "50": "24",
+        "75": "27.237550800941193",
+        "90": "30.15144751461408",
+        "95": "31.895297409367068",
+        "99": "35.16646979539603",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "项目策划模拟!C6",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C7": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "6.416765102301983",
+        "5": "8.052351295316466",
+        "10": "8.92427624269296",
+        "25": "10.381224599529403",
+        "50": "12",
+        "75": "13.618775400470597",
+        "90": "15.07572375730704",
+        "95": "15.947648704683534",
+        "99": "17.583234897698016",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "项目策划模拟!C7",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionStatistics": {
+    "项目策划模拟!C5": {
+      "values": {
+        "1": "1000",
+        "2": "18.22120491818595",
+        "3": "18.335963904158433",
+        "4": "#NUM!",
+        "5": "3.0792308490162417",
+        "6": "9.481662621533284",
+        "7": "-0.1264359321587933",
+        "8": "2.772079937454381",
+        "9": "0.16899161514521843",
+        "10": "8.940909659077244",
+        "11": "26.41308406998737",
+        "12": "17.472174410910128",
+        "13": "0.09737382924345372",
+        "14": "18",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "项目策划模拟!C5",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C6": {
+      "values": {
+        "1": "1000",
+        "2": "23.994315870205597",
+        "3": "23.780511546641996",
+        "4": "#NUM!",
+        "5": "4.700897511934352",
+        "6": "22.09843741771058",
+        "7": "-0.032481842225514826",
+        "8": "3.176642005291319",
+        "9": "0.19591713043052777",
+        "10": "3.8562364830618883",
+        "11": "40.115963746183596",
+        "12": "36.259727263121704",
+        "13": "0.14865543184731117",
+        "14": "24",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "项目策划模拟!C6",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C7": {
+      "values": {
+        "1": "1000",
+        "2": "12.04937959555866",
+        "3": "12.135578144472284",
+        "4": "#NUM!",
+        "5": "2.300337331991045",
+        "6": "5.291551840951681",
+        "7": "-0.024187814252292533",
+        "8": "2.9505114417692084",
+        "9": "0.19090919277196125",
+        "10": "5.077767103802167",
+        "11": "19.75910959941273",
+        "12": "14.681342495610565",
+        "13": "0.07274305355806614",
+        "14": "12",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "项目策划模拟!C7",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionData": {
+    "项目策划模拟!C5": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "2": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "3": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "4": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "5": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "6": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "7": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "8": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "9": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "10": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "项目策划模拟!C5",
+        "requestedCount": 10,
+        "valueCount": 0,
+        "errorCount": 10,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C6": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "2": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "3": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "4": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "5": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "6": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "7": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "8": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "9": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "10": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "项目策划模拟!C6",
+        "requestedCount": 10,
+        "valueCount": 0,
+        "errorCount": 10,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "项目策划模拟!C7": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "2": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "3": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "4": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "5": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "6": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "7": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "8": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "9": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。",
+        "10": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "项目策划模拟!C7",
+        "requestedCount": 10,
+        "valueCount": 0,
+        "errorCount": 10,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "diagnostics": {
+    "publicPercentile": {
+      "status": "raw-values-available",
+      "message": "GetAssumPercent 为公开 DevKit 宏；返回值可与可见参数表的理论分位独立核对。"
+    },
+    "publicStatistics": {
+      "status": "raw-values-available",
+      "message": "GetAssumStat 返回原始统计索引值；本证据不猜测索引编号含义。"
+    },
+    "publicTrialData": {
+      "status": "unavailable-or-partial",
+      "message": "GetAssumData 返回原始试验序列；只记录公开宏值，不从私有 CB_DATA_ 推断参数。"
+    },
+    "externalBlocker": null
+  },
+  "execution": {
+    "durationMs": 8999
+  }
+}

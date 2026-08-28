@@ -1,0 +1,5138 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-oracle-same-sequence-renderer-conformance",
+  "status": "renderer-bin-parity-matched",
+  "generatedAt": "2026-08-27T05:56:46.363Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-a.json",
+      "sha256": "4922456816C5ADA4232FC3865C45E0D07D1664DA61DBE79BADF1735BD99B752D",
+      "evidenceId": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-b.json",
+      "sha256": "F036513943235DB7DE901078A5194482964FAD0E3B807FC49BC73F97D9489A87",
+      "evidenceId": "EX-CELL-PHONE-GFX-REPEAT-MODEL-D15-1000-SEED-999-BELOW",
+      "repeatOf": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "stableOracleChartGolden": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-chart-golden.json",
+      "sha256": "1648759E6391FF807919422D101C6FB7D977C4B72CAB9366F296A1ABFDBAA2C9"
+    },
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15"
+  },
+  "replayContract": {
+    "executionMode": "external-sequence-renderer-audit",
+    "productAutonomousRngClaim": false,
+    "sameOracleSequenceAAndB": true,
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below",
+    "automaticDisplayStandardDeviations": 2.8,
+    "bins": 50,
+    "automaticRangeBoundary": "[minimum, maximum)",
+    "certaintyRangeBoundary": "[minimum, maximum]"
+  },
+  "oracleDisplayedRange": {
+    "displayedCount": 980,
+    "belowRangeCount": 19,
+    "aboveRangeCount": 1,
+    "totalCount": 1000
+  },
+  "viewComparisons": [
+    {
+      "view": "frequency",
+      "status": "matched",
+      "displayedCount": 980,
+      "belowRangeCount": 19,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": true,
+      "boundariesWithinOracleExtractionPrecision": true,
+      "boundariesBinary64Exact": false,
+      "denominatorExact": true,
+      "renderedValueExact": true,
+      "binComparisons": [
+        {
+          "index": 0,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 5.329070518200751e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 0,
+            "minimum": -11.80215654021462,
+            "maximum": -11.41778998594789,
+            "count": 3
+          },
+          "product": {
+            "minimum": -11.802156540214614,
+            "maximum": -11.417789985947886,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.022,
+            "reverseCumulativeProbability": 0.981,
+            "renderedValue": 3
+          }
+        },
+        {
+          "index": 1,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 1,
+            "minimum": -11.41778998594789,
+            "maximum": -11.03342343168116,
+            "count": 4
+          },
+          "product": {
+            "minimum": -11.417789985947886,
+            "maximum": -11.033423431681156,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.026,
+            "reverseCumulativeProbability": 0.978,
+            "renderedValue": 4
+          }
+        },
+        {
+          "index": 2,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 2,
+            "minimum": -11.03342343168116,
+            "maximum": -10.649056877414429,
+            "count": 5
+          },
+          "product": {
+            "minimum": -11.033423431681156,
+            "maximum": -10.649056877414427,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.031,
+            "reverseCumulativeProbability": 0.974,
+            "renderedValue": 5
+          }
+        },
+        {
+          "index": 3,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 3,
+            "minimum": -10.649056877414429,
+            "maximum": -10.264690323147699,
+            "count": 3
+          },
+          "product": {
+            "minimum": -10.649056877414427,
+            "maximum": -10.264690323147697,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.034,
+            "reverseCumulativeProbability": 0.969,
+            "renderedValue": 3
+          }
+        },
+        {
+          "index": 4,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 4,
+            "minimum": -10.264690323147699,
+            "maximum": -9.880323768880968,
+            "count": 5
+          },
+          "product": {
+            "minimum": -10.264690323147697,
+            "maximum": -9.880323768880968,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeProbability": 0.966,
+            "renderedValue": 5
+          }
+        },
+        {
+          "index": 5,
+          "boundaryBinary64Exact": true,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 5,
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1
+          },
+          "product": {
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.04,
+            "reverseCumulativeProbability": 0.961,
+            "renderedValue": 1
+          }
+        },
+        {
+          "index": 6,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 6,
+            "minimum": -9.495957214614238,
+            "maximum": -9.111590660347508,
+            "count": 4
+          },
+          "product": {
+            "minimum": -9.495957214614238,
+            "maximum": -9.11159066034751,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.044,
+            "reverseCumulativeProbability": 0.96,
+            "renderedValue": 4
+          }
+        },
+        {
+          "index": 7,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 7,
+            "minimum": -9.111590660347508,
+            "maximum": -8.727224106080778,
+            "count": 6
+          },
+          "product": {
+            "minimum": -9.11159066034751,
+            "maximum": -8.72722410608078,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.05,
+            "reverseCumulativeProbability": 0.956,
+            "renderedValue": 6
+          }
+        },
+        {
+          "index": 8,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 8,
+            "minimum": -8.727224106080778,
+            "maximum": -8.342857551814047,
+            "count": 2
+          },
+          "product": {
+            "minimum": -8.72722410608078,
+            "maximum": -8.34285755181405,
+            "count": 2,
+            "probability": 0.002,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeProbability": 0.95,
+            "renderedValue": 2
+          }
+        },
+        {
+          "index": 9,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -2.6645352591003757e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 9,
+            "minimum": -8.342857551814047,
+            "maximum": -7.958490997547318,
+            "count": 1
+          },
+          "product": {
+            "minimum": -8.34285755181405,
+            "maximum": -7.958490997547321,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.053,
+            "reverseCumulativeProbability": 0.948,
+            "renderedValue": 1
+          }
+        },
+        {
+          "index": 10,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -2.6645352591003757e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 10,
+            "minimum": -7.958490997547318,
+            "maximum": -7.5741244432805885,
+            "count": 4
+          },
+          "product": {
+            "minimum": -7.958490997547321,
+            "maximum": -7.574124443280592,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.057,
+            "reverseCumulativeProbability": 0.947,
+            "renderedValue": 4
+          }
+        },
+        {
+          "index": 11,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 11,
+            "minimum": -7.5741244432805885,
+            "maximum": -7.189757889013859,
+            "count": 7
+          },
+          "product": {
+            "minimum": -7.574124443280592,
+            "maximum": -7.189757889013863,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.064,
+            "reverseCumulativeProbability": 0.943,
+            "renderedValue": 7
+          }
+        },
+        {
+          "index": 12,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 12,
+            "minimum": -7.189757889013859,
+            "maximum": -6.80539133474713,
+            "count": 10
+          },
+          "product": {
+            "minimum": -7.189757889013863,
+            "maximum": -6.805391334747133,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.074,
+            "reverseCumulativeProbability": 0.936,
+            "renderedValue": 10
+          }
+        },
+        {
+          "index": 13,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 13,
+            "minimum": -6.80539133474713,
+            "maximum": -6.4210247804804,
+            "count": 11
+          },
+          "product": {
+            "minimum": -6.805391334747133,
+            "maximum": -6.421024780480404,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.085,
+            "reverseCumulativeProbability": 0.926,
+            "renderedValue": 11
+          }
+        },
+        {
+          "index": 14,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 14,
+            "minimum": -6.4210247804804,
+            "maximum": -6.036658226213671,
+            "count": 7
+          },
+          "product": {
+            "minimum": -6.421024780480404,
+            "maximum": -6.0366582262136745,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.092,
+            "reverseCumulativeProbability": 0.915,
+            "renderedValue": 7
+          }
+        },
+        {
+          "index": 15,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 15,
+            "minimum": -6.036658226213671,
+            "maximum": -5.652291671946942,
+            "count": 10
+          },
+          "product": {
+            "minimum": -6.0366582262136745,
+            "maximum": -5.652291671946945,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.102,
+            "reverseCumulativeProbability": 0.908,
+            "renderedValue": 10
+          }
+        },
+        {
+          "index": 16,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 16,
+            "minimum": -5.652291671946942,
+            "maximum": -5.267925117680212,
+            "count": 10
+          },
+          "product": {
+            "minimum": -5.652291671946945,
+            "maximum": -5.267925117680216,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.112,
+            "reverseCumulativeProbability": 0.898,
+            "renderedValue": 10
+          }
+        },
+        {
+          "index": 17,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 17,
+            "minimum": -5.267925117680212,
+            "maximum": -4.883558563413483,
+            "count": 8
+          },
+          "product": {
+            "minimum": -5.267925117680216,
+            "maximum": -4.883558563413486,
+            "count": 8,
+            "probability": 0.008,
+            "cumulativeProbability": 0.12,
+            "reverseCumulativeProbability": 0.888,
+            "renderedValue": 8
+          }
+        },
+        {
+          "index": 18,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 18,
+            "minimum": -4.883558563413483,
+            "maximum": -4.499192009146753,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.883558563413486,
+            "maximum": -4.499192009146757,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.133,
+            "reverseCumulativeProbability": 0.88,
+            "renderedValue": 13
+          }
+        },
+        {
+          "index": 19,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 19,
+            "minimum": -4.499192009146753,
+            "maximum": -4.114825454880024,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.499192009146757,
+            "maximum": -4.114825454880028,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.146,
+            "reverseCumulativeProbability": 0.867,
+            "renderedValue": 13
+          }
+        },
+        {
+          "index": 20,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 20,
+            "minimum": -4.114825454880024,
+            "maximum": -3.7304589006132947,
+            "count": 6
+          },
+          "product": {
+            "minimum": -4.114825454880028,
+            "maximum": -3.730458900613298,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.152,
+            "reverseCumulativeProbability": 0.854,
+            "renderedValue": 6
+          }
+        },
+        {
+          "index": 21,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 21,
+            "minimum": -3.7304589006132947,
+            "maximum": -3.3460923463465653,
+            "count": 18
+          },
+          "product": {
+            "minimum": -3.730458900613298,
+            "maximum": -3.3460923463465697,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.17,
+            "reverseCumulativeProbability": 0.848,
+            "renderedValue": 18
+          }
+        },
+        {
+          "index": 22,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 22,
+            "minimum": -3.3460923463465653,
+            "maximum": -2.961725792079836,
+            "count": 14
+          },
+          "product": {
+            "minimum": -3.3460923463465697,
+            "maximum": -2.9617257920798394,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeProbability": 0.83,
+            "renderedValue": 14
+          }
+        },
+        {
+          "index": 23,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 23,
+            "minimum": -2.961725792079836,
+            "maximum": -2.5773592378131065,
+            "count": 11
+          },
+          "product": {
+            "minimum": -2.9617257920798394,
+            "maximum": -2.577359237813111,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.195,
+            "reverseCumulativeProbability": 0.816,
+            "renderedValue": 11
+          }
+        },
+        {
+          "index": 24,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 24,
+            "minimum": -2.5773592378131065,
+            "maximum": -2.192992683546377,
+            "count": 25
+          },
+          "product": {
+            "minimum": -2.577359237813111,
+            "maximum": -2.1929926835463807,
+            "count": 25,
+            "probability": 0.025,
+            "cumulativeProbability": 0.22,
+            "reverseCumulativeProbability": 0.805,
+            "renderedValue": 25
+          }
+        },
+        {
+          "index": 25,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 25,
+            "minimum": -2.192992683546377,
+            "maximum": -1.8086261292796477,
+            "count": 14
+          },
+          "product": {
+            "minimum": -2.1929926835463807,
+            "maximum": -1.8086261292796522,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.234,
+            "reverseCumulativeProbability": 0.78,
+            "renderedValue": 14
+          }
+        },
+        {
+          "index": 26,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 26,
+            "minimum": -1.8086261292796477,
+            "maximum": -1.4242595750129183,
+            "count": 19
+          },
+          "product": {
+            "minimum": -1.8086261292796522,
+            "maximum": -1.4242595750129219,
+            "count": 19,
+            "probability": 0.019,
+            "cumulativeProbability": 0.253,
+            "reverseCumulativeProbability": 0.766,
+            "renderedValue": 19
+          }
+        },
+        {
+          "index": 27,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 27,
+            "minimum": -1.4242595750129183,
+            "maximum": -1.039893020746189,
+            "count": 18
+          },
+          "product": {
+            "minimum": -1.4242595750129219,
+            "maximum": -1.0398930207461934,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.271,
+            "reverseCumulativeProbability": 0.747,
+            "renderedValue": 18
+          }
+        },
+        {
+          "index": 28,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 28,
+            "minimum": -1.039893020746189,
+            "maximum": -0.6555264664794596,
+            "count": 31
+          },
+          "product": {
+            "minimum": -1.0398930207461934,
+            "maximum": -0.6555264664794631,
+            "count": 31,
+            "probability": 0.031,
+            "cumulativeProbability": 0.302,
+            "reverseCumulativeProbability": 0.729,
+            "renderedValue": 31
+          }
+        },
+        {
+          "index": 29,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.496403249731884e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 29,
+            "minimum": -0.6555264664794596,
+            "maximum": -0.2711599122127301,
+            "count": 23
+          },
+          "product": {
+            "minimum": -0.6555264664794631,
+            "maximum": -0.2711599122127346,
+            "count": 23,
+            "probability": 0.023,
+            "cumulativeProbability": 0.325,
+            "reverseCumulativeProbability": 0.698,
+            "renderedValue": 23
+          }
+        },
+        {
+          "index": 30,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.496403249731884e-15,
+            "maximum": -3.6637359812630166e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 30,
+            "minimum": -0.2711599122127301,
+            "maximum": 0.11320664205399933,
+            "count": 29
+          },
+          "product": {
+            "minimum": -0.2711599122127346,
+            "maximum": 0.11320664205399567,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.354,
+            "reverseCumulativeProbability": 0.675,
+            "renderedValue": 29
+          }
+        },
+        {
+          "index": 31,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.6637359812630166e-15,
+            "maximum": -4.6074255521944e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 31,
+            "minimum": 0.11320664205399933,
+            "maximum": 0.4975731963207288,
+            "count": 32
+          },
+          "product": {
+            "minimum": 0.11320664205399567,
+            "maximum": 0.49757319632072416,
+            "count": 32,
+            "probability": 0.032,
+            "cumulativeProbability": 0.386,
+            "reverseCumulativeProbability": 0.646,
+            "renderedValue": 32
+          }
+        },
+        {
+          "index": 32,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6074255521944e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 32,
+            "minimum": 0.4975731963207288,
+            "maximum": 0.8819397505874582,
+            "count": 29
+          },
+          "product": {
+            "minimum": 0.49757319632072416,
+            "maximum": 0.8819397505874527,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.415,
+            "reverseCumulativeProbability": 0.614,
+            "renderedValue": 29
+          }
+        },
+        {
+          "index": 33,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.6629367034256575e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 33,
+            "minimum": 0.8819397505874582,
+            "maximum": 1.2663063048541876,
+            "count": 39
+          },
+          "product": {
+            "minimum": 0.8819397505874527,
+            "maximum": 1.266306304854183,
+            "count": 39,
+            "probability": 0.039,
+            "cumulativeProbability": 0.454,
+            "reverseCumulativeProbability": 0.585,
+            "renderedValue": 39
+          }
+        },
+        {
+          "index": 34,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6629367034256575e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 34,
+            "minimum": 1.2663063048541876,
+            "maximum": 1.650672859120917,
+            "count": 47
+          },
+          "product": {
+            "minimum": 1.266306304854183,
+            "maximum": 1.6506728591209114,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.501,
+            "reverseCumulativeProbability": 0.546,
+            "renderedValue": 47
+          }
+        },
+        {
+          "index": 35,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 35,
+            "minimum": 1.650672859120917,
+            "maximum": 2.0350394133876466,
+            "count": 49
+          },
+          "product": {
+            "minimum": 1.6506728591209114,
+            "maximum": 2.0350394133876417,
+            "count": 49,
+            "probability": 0.049,
+            "cumulativeProbability": 0.55,
+            "reverseCumulativeProbability": 0.499,
+            "renderedValue": 49
+          }
+        },
+        {
+          "index": 36,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 36,
+            "minimum": 2.0350394133876466,
+            "maximum": 2.419405967654376,
+            "count": 47
+          },
+          "product": {
+            "minimum": 2.0350394133876417,
+            "maximum": 2.41940596765437,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.597,
+            "reverseCumulativeProbability": 0.45,
+            "renderedValue": 47
+          }
+        },
+        {
+          "index": 37,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 37,
+            "minimum": 2.419405967654376,
+            "maximum": 2.8037725219211054,
+            "count": 63
+          },
+          "product": {
+            "minimum": 2.41940596765437,
+            "maximum": 2.8037725219211005,
+            "count": 63,
+            "probability": 0.063,
+            "cumulativeProbability": 0.66,
+            "reverseCumulativeProbability": 0.403,
+            "renderedValue": 63
+          }
+        },
+        {
+          "index": 38,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 38,
+            "minimum": 2.8037725219211054,
+            "maximum": 3.1881390761878348,
+            "count": 45
+          },
+          "product": {
+            "minimum": 2.8037725219211005,
+            "maximum": 3.188139076187829,
+            "count": 45,
+            "probability": 0.045,
+            "cumulativeProbability": 0.705,
+            "reverseCumulativeProbability": 0.34,
+            "renderedValue": 45
+          }
+        },
+        {
+          "index": 39,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 39,
+            "minimum": 3.1881390761878348,
+            "maximum": 3.572505630454564,
+            "count": 53
+          },
+          "product": {
+            "minimum": 3.188139076187829,
+            "maximum": 3.5725056304545593,
+            "count": 53,
+            "probability": 0.053,
+            "cumulativeProbability": 0.758,
+            "reverseCumulativeProbability": 0.295,
+            "renderedValue": 53
+          }
+        },
+        {
+          "index": 40,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 40,
+            "minimum": 3.572505630454564,
+            "maximum": 3.9568721847212935,
+            "count": 43
+          },
+          "product": {
+            "minimum": 3.5725056304545593,
+            "maximum": 3.9568721847212878,
+            "count": 43,
+            "probability": 0.043,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeProbability": 0.242,
+            "renderedValue": 43
+          }
+        },
+        {
+          "index": 41,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 41,
+            "minimum": 3.9568721847212935,
+            "maximum": 4.341238738988023,
+            "count": 34
+          },
+          "product": {
+            "minimum": 3.9568721847212878,
+            "maximum": 4.341238738988018,
+            "count": 34,
+            "probability": 0.034,
+            "cumulativeProbability": 0.835,
+            "reverseCumulativeProbability": 0.199,
+            "renderedValue": 34
+          }
+        },
+        {
+          "index": 42,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 42,
+            "minimum": 4.341238738988023,
+            "maximum": 4.725605293254753,
+            "count": 37
+          },
+          "product": {
+            "minimum": 4.341238738988018,
+            "maximum": 4.725605293254748,
+            "count": 37,
+            "probability": 0.037,
+            "cumulativeProbability": 0.872,
+            "reverseCumulativeProbability": 0.165,
+            "renderedValue": 37
+          }
+        },
+        {
+          "index": 43,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 43,
+            "minimum": 4.725605293254753,
+            "maximum": 5.109971847521482,
+            "count": 38
+          },
+          "product": {
+            "minimum": 4.725605293254748,
+            "maximum": 5.109971847521475,
+            "count": 38,
+            "probability": 0.038,
+            "cumulativeProbability": 0.91,
+            "reverseCumulativeProbability": 0.128,
+            "renderedValue": 38
+          }
+        },
+        {
+          "index": 44,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 44,
+            "minimum": 5.109971847521482,
+            "maximum": 5.4943384017882115,
+            "count": 30
+          },
+          "product": {
+            "minimum": 5.109971847521475,
+            "maximum": 5.494338401788205,
+            "count": 30,
+            "probability": 0.03,
+            "cumulativeProbability": 0.94,
+            "reverseCumulativeProbability": 0.09,
+            "renderedValue": 30
+          }
+        },
+        {
+          "index": 45,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 45,
+            "minimum": 5.4943384017882115,
+            "maximum": 5.878704956054941,
+            "count": 26
+          },
+          "product": {
+            "minimum": 5.494338401788205,
+            "maximum": 5.878704956054936,
+            "count": 26,
+            "probability": 0.026,
+            "cumulativeProbability": 0.966,
+            "reverseCumulativeProbability": 0.06,
+            "renderedValue": 26
+          }
+        },
+        {
+          "index": 46,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 46,
+            "minimum": 5.878704956054941,
+            "maximum": 6.26307151032167,
+            "count": 13
+          },
+          "product": {
+            "minimum": 5.878704956054936,
+            "maximum": 6.263071510321666,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.979,
+            "reverseCumulativeProbability": 0.034,
+            "renderedValue": 13
+          }
+        },
+        {
+          "index": 47,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 47,
+            "minimum": 6.26307151032167,
+            "maximum": 6.6474380645884,
+            "count": 10
+          },
+          "product": {
+            "minimum": 6.263071510321666,
+            "maximum": 6.647438064588393,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.989,
+            "reverseCumulativeProbability": 0.021,
+            "renderedValue": 10
+          }
+        },
+        {
+          "index": 48,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 48,
+            "minimum": 6.6474380645884,
+            "maximum": 7.031804618855129,
+            "count": 9
+          },
+          "product": {
+            "minimum": 6.647438064588393,
+            "maximum": 7.031804618855123,
+            "count": 9,
+            "probability": 0.009,
+            "cumulativeProbability": 0.998,
+            "reverseCumulativeProbability": 0.011,
+            "renderedValue": 9
+          }
+        },
+        {
+          "index": 49,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 49,
+            "minimum": 7.031804618855129,
+            "maximum": 7.4161711731218585,
+            "count": 1
+          },
+          "product": {
+            "minimum": 7.031804618855123,
+            "maximum": 7.416171173121853,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.999,
+            "reverseCumulativeProbability": 0.002,
+            "renderedValue": 1
+          }
+        }
+      ]
+    },
+    {
+      "view": "probability",
+      "status": "matched",
+      "displayedCount": 980,
+      "belowRangeCount": 19,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": true,
+      "boundariesWithinOracleExtractionPrecision": true,
+      "boundariesBinary64Exact": false,
+      "denominatorExact": true,
+      "renderedValueExact": true,
+      "binComparisons": [
+        {
+          "index": 0,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 5.329070518200751e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 0,
+            "minimum": -11.80215654021462,
+            "maximum": -11.41778998594789,
+            "count": 3
+          },
+          "product": {
+            "minimum": -11.802156540214614,
+            "maximum": -11.417789985947886,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.022,
+            "reverseCumulativeProbability": 0.981,
+            "renderedValue": 0.003
+          }
+        },
+        {
+          "index": 1,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 1,
+            "minimum": -11.41778998594789,
+            "maximum": -11.03342343168116,
+            "count": 4
+          },
+          "product": {
+            "minimum": -11.417789985947886,
+            "maximum": -11.033423431681156,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.026,
+            "reverseCumulativeProbability": 0.978,
+            "renderedValue": 0.004
+          }
+        },
+        {
+          "index": 2,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 2,
+            "minimum": -11.03342343168116,
+            "maximum": -10.649056877414429,
+            "count": 5
+          },
+          "product": {
+            "minimum": -11.033423431681156,
+            "maximum": -10.649056877414427,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.031,
+            "reverseCumulativeProbability": 0.974,
+            "renderedValue": 0.005
+          }
+        },
+        {
+          "index": 3,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 3,
+            "minimum": -10.649056877414429,
+            "maximum": -10.264690323147699,
+            "count": 3
+          },
+          "product": {
+            "minimum": -10.649056877414427,
+            "maximum": -10.264690323147697,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.034,
+            "reverseCumulativeProbability": 0.969,
+            "renderedValue": 0.003
+          }
+        },
+        {
+          "index": 4,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 4,
+            "minimum": -10.264690323147699,
+            "maximum": -9.880323768880968,
+            "count": 5
+          },
+          "product": {
+            "minimum": -10.264690323147697,
+            "maximum": -9.880323768880968,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeProbability": 0.966,
+            "renderedValue": 0.005
+          }
+        },
+        {
+          "index": 5,
+          "boundaryBinary64Exact": true,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 5,
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1
+          },
+          "product": {
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.04,
+            "reverseCumulativeProbability": 0.961,
+            "renderedValue": 0.001
+          }
+        },
+        {
+          "index": 6,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 6,
+            "minimum": -9.495957214614238,
+            "maximum": -9.111590660347508,
+            "count": 4
+          },
+          "product": {
+            "minimum": -9.495957214614238,
+            "maximum": -9.11159066034751,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.044,
+            "reverseCumulativeProbability": 0.96,
+            "renderedValue": 0.004
+          }
+        },
+        {
+          "index": 7,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 7,
+            "minimum": -9.111590660347508,
+            "maximum": -8.727224106080778,
+            "count": 6
+          },
+          "product": {
+            "minimum": -9.11159066034751,
+            "maximum": -8.72722410608078,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.05,
+            "reverseCumulativeProbability": 0.956,
+            "renderedValue": 0.006
+          }
+        },
+        {
+          "index": 8,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 8,
+            "minimum": -8.727224106080778,
+            "maximum": -8.342857551814047,
+            "count": 2
+          },
+          "product": {
+            "minimum": -8.72722410608078,
+            "maximum": -8.34285755181405,
+            "count": 2,
+            "probability": 0.002,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeProbability": 0.95,
+            "renderedValue": 0.002
+          }
+        },
+        {
+          "index": 9,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -2.6645352591003757e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 9,
+            "minimum": -8.342857551814047,
+            "maximum": -7.958490997547318,
+            "count": 1
+          },
+          "product": {
+            "minimum": -8.34285755181405,
+            "maximum": -7.958490997547321,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.053,
+            "reverseCumulativeProbability": 0.948,
+            "renderedValue": 0.001
+          }
+        },
+        {
+          "index": 10,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -2.6645352591003757e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 10,
+            "minimum": -7.958490997547318,
+            "maximum": -7.5741244432805885,
+            "count": 4
+          },
+          "product": {
+            "minimum": -7.958490997547321,
+            "maximum": -7.574124443280592,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.057,
+            "reverseCumulativeProbability": 0.947,
+            "renderedValue": 0.004
+          }
+        },
+        {
+          "index": 11,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 11,
+            "minimum": -7.5741244432805885,
+            "maximum": -7.189757889013859,
+            "count": 7
+          },
+          "product": {
+            "minimum": -7.574124443280592,
+            "maximum": -7.189757889013863,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.064,
+            "reverseCumulativeProbability": 0.943,
+            "renderedValue": 0.007
+          }
+        },
+        {
+          "index": 12,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 12,
+            "minimum": -7.189757889013859,
+            "maximum": -6.80539133474713,
+            "count": 10
+          },
+          "product": {
+            "minimum": -7.189757889013863,
+            "maximum": -6.805391334747133,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.074,
+            "reverseCumulativeProbability": 0.936,
+            "renderedValue": 0.01
+          }
+        },
+        {
+          "index": 13,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 13,
+            "minimum": -6.80539133474713,
+            "maximum": -6.4210247804804,
+            "count": 11
+          },
+          "product": {
+            "minimum": -6.805391334747133,
+            "maximum": -6.421024780480404,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.085,
+            "reverseCumulativeProbability": 0.926,
+            "renderedValue": 0.011
+          }
+        },
+        {
+          "index": 14,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 14,
+            "minimum": -6.4210247804804,
+            "maximum": -6.036658226213671,
+            "count": 7
+          },
+          "product": {
+            "minimum": -6.421024780480404,
+            "maximum": -6.0366582262136745,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.092,
+            "reverseCumulativeProbability": 0.915,
+            "renderedValue": 0.007
+          }
+        },
+        {
+          "index": 15,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 15,
+            "minimum": -6.036658226213671,
+            "maximum": -5.652291671946942,
+            "count": 10
+          },
+          "product": {
+            "minimum": -6.0366582262136745,
+            "maximum": -5.652291671946945,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.102,
+            "reverseCumulativeProbability": 0.908,
+            "renderedValue": 0.01
+          }
+        },
+        {
+          "index": 16,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 16,
+            "minimum": -5.652291671946942,
+            "maximum": -5.267925117680212,
+            "count": 10
+          },
+          "product": {
+            "minimum": -5.652291671946945,
+            "maximum": -5.267925117680216,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.112,
+            "reverseCumulativeProbability": 0.898,
+            "renderedValue": 0.01
+          }
+        },
+        {
+          "index": 17,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 17,
+            "minimum": -5.267925117680212,
+            "maximum": -4.883558563413483,
+            "count": 8
+          },
+          "product": {
+            "minimum": -5.267925117680216,
+            "maximum": -4.883558563413486,
+            "count": 8,
+            "probability": 0.008,
+            "cumulativeProbability": 0.12,
+            "reverseCumulativeProbability": 0.888,
+            "renderedValue": 0.008
+          }
+        },
+        {
+          "index": 18,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 18,
+            "minimum": -4.883558563413483,
+            "maximum": -4.499192009146753,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.883558563413486,
+            "maximum": -4.499192009146757,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.133,
+            "reverseCumulativeProbability": 0.88,
+            "renderedValue": 0.013
+          }
+        },
+        {
+          "index": 19,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 19,
+            "minimum": -4.499192009146753,
+            "maximum": -4.114825454880024,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.499192009146757,
+            "maximum": -4.114825454880028,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.146,
+            "reverseCumulativeProbability": 0.867,
+            "renderedValue": 0.013
+          }
+        },
+        {
+          "index": 20,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 20,
+            "minimum": -4.114825454880024,
+            "maximum": -3.7304589006132947,
+            "count": 6
+          },
+          "product": {
+            "minimum": -4.114825454880028,
+            "maximum": -3.730458900613298,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.152,
+            "reverseCumulativeProbability": 0.854,
+            "renderedValue": 0.006
+          }
+        },
+        {
+          "index": 21,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 21,
+            "minimum": -3.7304589006132947,
+            "maximum": -3.3460923463465653,
+            "count": 18
+          },
+          "product": {
+            "minimum": -3.730458900613298,
+            "maximum": -3.3460923463465697,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.17,
+            "reverseCumulativeProbability": 0.848,
+            "renderedValue": 0.018
+          }
+        },
+        {
+          "index": 22,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 22,
+            "minimum": -3.3460923463465653,
+            "maximum": -2.961725792079836,
+            "count": 14
+          },
+          "product": {
+            "minimum": -3.3460923463465697,
+            "maximum": -2.9617257920798394,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeProbability": 0.83,
+            "renderedValue": 0.014
+          }
+        },
+        {
+          "index": 23,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 23,
+            "minimum": -2.961725792079836,
+            "maximum": -2.5773592378131065,
+            "count": 11
+          },
+          "product": {
+            "minimum": -2.9617257920798394,
+            "maximum": -2.577359237813111,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.195,
+            "reverseCumulativeProbability": 0.816,
+            "renderedValue": 0.011
+          }
+        },
+        {
+          "index": 24,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 24,
+            "minimum": -2.5773592378131065,
+            "maximum": -2.192992683546377,
+            "count": 25
+          },
+          "product": {
+            "minimum": -2.577359237813111,
+            "maximum": -2.1929926835463807,
+            "count": 25,
+            "probability": 0.025,
+            "cumulativeProbability": 0.22,
+            "reverseCumulativeProbability": 0.805,
+            "renderedValue": 0.025
+          }
+        },
+        {
+          "index": 25,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 25,
+            "minimum": -2.192992683546377,
+            "maximum": -1.8086261292796477,
+            "count": 14
+          },
+          "product": {
+            "minimum": -2.1929926835463807,
+            "maximum": -1.8086261292796522,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.234,
+            "reverseCumulativeProbability": 0.78,
+            "renderedValue": 0.014
+          }
+        },
+        {
+          "index": 26,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 26,
+            "minimum": -1.8086261292796477,
+            "maximum": -1.4242595750129183,
+            "count": 19
+          },
+          "product": {
+            "minimum": -1.8086261292796522,
+            "maximum": -1.4242595750129219,
+            "count": 19,
+            "probability": 0.019,
+            "cumulativeProbability": 0.253,
+            "reverseCumulativeProbability": 0.766,
+            "renderedValue": 0.019
+          }
+        },
+        {
+          "index": 27,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 27,
+            "minimum": -1.4242595750129183,
+            "maximum": -1.039893020746189,
+            "count": 18
+          },
+          "product": {
+            "minimum": -1.4242595750129219,
+            "maximum": -1.0398930207461934,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.271,
+            "reverseCumulativeProbability": 0.747,
+            "renderedValue": 0.018
+          }
+        },
+        {
+          "index": 28,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 28,
+            "minimum": -1.039893020746189,
+            "maximum": -0.6555264664794596,
+            "count": 31
+          },
+          "product": {
+            "minimum": -1.0398930207461934,
+            "maximum": -0.6555264664794631,
+            "count": 31,
+            "probability": 0.031,
+            "cumulativeProbability": 0.302,
+            "reverseCumulativeProbability": 0.729,
+            "renderedValue": 0.031
+          }
+        },
+        {
+          "index": 29,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.496403249731884e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 29,
+            "minimum": -0.6555264664794596,
+            "maximum": -0.2711599122127301,
+            "count": 23
+          },
+          "product": {
+            "minimum": -0.6555264664794631,
+            "maximum": -0.2711599122127346,
+            "count": 23,
+            "probability": 0.023,
+            "cumulativeProbability": 0.325,
+            "reverseCumulativeProbability": 0.698,
+            "renderedValue": 0.023
+          }
+        },
+        {
+          "index": 30,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.496403249731884e-15,
+            "maximum": -3.6637359812630166e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 30,
+            "minimum": -0.2711599122127301,
+            "maximum": 0.11320664205399933,
+            "count": 29
+          },
+          "product": {
+            "minimum": -0.2711599122127346,
+            "maximum": 0.11320664205399567,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.354,
+            "reverseCumulativeProbability": 0.675,
+            "renderedValue": 0.029
+          }
+        },
+        {
+          "index": 31,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.6637359812630166e-15,
+            "maximum": -4.6074255521944e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 31,
+            "minimum": 0.11320664205399933,
+            "maximum": 0.4975731963207288,
+            "count": 32
+          },
+          "product": {
+            "minimum": 0.11320664205399567,
+            "maximum": 0.49757319632072416,
+            "count": 32,
+            "probability": 0.032,
+            "cumulativeProbability": 0.386,
+            "reverseCumulativeProbability": 0.646,
+            "renderedValue": 0.032
+          }
+        },
+        {
+          "index": 32,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6074255521944e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 32,
+            "minimum": 0.4975731963207288,
+            "maximum": 0.8819397505874582,
+            "count": 29
+          },
+          "product": {
+            "minimum": 0.49757319632072416,
+            "maximum": 0.8819397505874527,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.415,
+            "reverseCumulativeProbability": 0.614,
+            "renderedValue": 0.029
+          }
+        },
+        {
+          "index": 33,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.6629367034256575e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 33,
+            "minimum": 0.8819397505874582,
+            "maximum": 1.2663063048541876,
+            "count": 39
+          },
+          "product": {
+            "minimum": 0.8819397505874527,
+            "maximum": 1.266306304854183,
+            "count": 39,
+            "probability": 0.039,
+            "cumulativeProbability": 0.454,
+            "reverseCumulativeProbability": 0.585,
+            "renderedValue": 0.039
+          }
+        },
+        {
+          "index": 34,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6629367034256575e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 34,
+            "minimum": 1.2663063048541876,
+            "maximum": 1.650672859120917,
+            "count": 47
+          },
+          "product": {
+            "minimum": 1.266306304854183,
+            "maximum": 1.6506728591209114,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.501,
+            "reverseCumulativeProbability": 0.546,
+            "renderedValue": 0.047
+          }
+        },
+        {
+          "index": 35,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 35,
+            "minimum": 1.650672859120917,
+            "maximum": 2.0350394133876466,
+            "count": 49
+          },
+          "product": {
+            "minimum": 1.6506728591209114,
+            "maximum": 2.0350394133876417,
+            "count": 49,
+            "probability": 0.049,
+            "cumulativeProbability": 0.55,
+            "reverseCumulativeProbability": 0.499,
+            "renderedValue": 0.049
+          }
+        },
+        {
+          "index": 36,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 36,
+            "minimum": 2.0350394133876466,
+            "maximum": 2.419405967654376,
+            "count": 47
+          },
+          "product": {
+            "minimum": 2.0350394133876417,
+            "maximum": 2.41940596765437,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.597,
+            "reverseCumulativeProbability": 0.45,
+            "renderedValue": 0.047
+          }
+        },
+        {
+          "index": 37,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 37,
+            "minimum": 2.419405967654376,
+            "maximum": 2.8037725219211054,
+            "count": 63
+          },
+          "product": {
+            "minimum": 2.41940596765437,
+            "maximum": 2.8037725219211005,
+            "count": 63,
+            "probability": 0.063,
+            "cumulativeProbability": 0.66,
+            "reverseCumulativeProbability": 0.403,
+            "renderedValue": 0.063
+          }
+        },
+        {
+          "index": 38,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 38,
+            "minimum": 2.8037725219211054,
+            "maximum": 3.1881390761878348,
+            "count": 45
+          },
+          "product": {
+            "minimum": 2.8037725219211005,
+            "maximum": 3.188139076187829,
+            "count": 45,
+            "probability": 0.045,
+            "cumulativeProbability": 0.705,
+            "reverseCumulativeProbability": 0.34,
+            "renderedValue": 0.045
+          }
+        },
+        {
+          "index": 39,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 39,
+            "minimum": 3.1881390761878348,
+            "maximum": 3.572505630454564,
+            "count": 53
+          },
+          "product": {
+            "minimum": 3.188139076187829,
+            "maximum": 3.5725056304545593,
+            "count": 53,
+            "probability": 0.053,
+            "cumulativeProbability": 0.758,
+            "reverseCumulativeProbability": 0.295,
+            "renderedValue": 0.053
+          }
+        },
+        {
+          "index": 40,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 40,
+            "minimum": 3.572505630454564,
+            "maximum": 3.9568721847212935,
+            "count": 43
+          },
+          "product": {
+            "minimum": 3.5725056304545593,
+            "maximum": 3.9568721847212878,
+            "count": 43,
+            "probability": 0.043,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeProbability": 0.242,
+            "renderedValue": 0.043
+          }
+        },
+        {
+          "index": 41,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 41,
+            "minimum": 3.9568721847212935,
+            "maximum": 4.341238738988023,
+            "count": 34
+          },
+          "product": {
+            "minimum": 3.9568721847212878,
+            "maximum": 4.341238738988018,
+            "count": 34,
+            "probability": 0.034,
+            "cumulativeProbability": 0.835,
+            "reverseCumulativeProbability": 0.199,
+            "renderedValue": 0.034
+          }
+        },
+        {
+          "index": 42,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 42,
+            "minimum": 4.341238738988023,
+            "maximum": 4.725605293254753,
+            "count": 37
+          },
+          "product": {
+            "minimum": 4.341238738988018,
+            "maximum": 4.725605293254748,
+            "count": 37,
+            "probability": 0.037,
+            "cumulativeProbability": 0.872,
+            "reverseCumulativeProbability": 0.165,
+            "renderedValue": 0.037
+          }
+        },
+        {
+          "index": 43,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 43,
+            "minimum": 4.725605293254753,
+            "maximum": 5.109971847521482,
+            "count": 38
+          },
+          "product": {
+            "minimum": 4.725605293254748,
+            "maximum": 5.109971847521475,
+            "count": 38,
+            "probability": 0.038,
+            "cumulativeProbability": 0.91,
+            "reverseCumulativeProbability": 0.128,
+            "renderedValue": 0.038
+          }
+        },
+        {
+          "index": 44,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 44,
+            "minimum": 5.109971847521482,
+            "maximum": 5.4943384017882115,
+            "count": 30
+          },
+          "product": {
+            "minimum": 5.109971847521475,
+            "maximum": 5.494338401788205,
+            "count": 30,
+            "probability": 0.03,
+            "cumulativeProbability": 0.94,
+            "reverseCumulativeProbability": 0.09,
+            "renderedValue": 0.03
+          }
+        },
+        {
+          "index": 45,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 45,
+            "minimum": 5.4943384017882115,
+            "maximum": 5.878704956054941,
+            "count": 26
+          },
+          "product": {
+            "minimum": 5.494338401788205,
+            "maximum": 5.878704956054936,
+            "count": 26,
+            "probability": 0.026,
+            "cumulativeProbability": 0.966,
+            "reverseCumulativeProbability": 0.06,
+            "renderedValue": 0.026
+          }
+        },
+        {
+          "index": 46,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 46,
+            "minimum": 5.878704956054941,
+            "maximum": 6.26307151032167,
+            "count": 13
+          },
+          "product": {
+            "minimum": 5.878704956054936,
+            "maximum": 6.263071510321666,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.979,
+            "reverseCumulativeProbability": 0.034,
+            "renderedValue": 0.013
+          }
+        },
+        {
+          "index": 47,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 47,
+            "minimum": 6.26307151032167,
+            "maximum": 6.6474380645884,
+            "count": 10
+          },
+          "product": {
+            "minimum": 6.263071510321666,
+            "maximum": 6.647438064588393,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.989,
+            "reverseCumulativeProbability": 0.021,
+            "renderedValue": 0.01
+          }
+        },
+        {
+          "index": 48,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 48,
+            "minimum": 6.6474380645884,
+            "maximum": 7.031804618855129,
+            "count": 9
+          },
+          "product": {
+            "minimum": 6.647438064588393,
+            "maximum": 7.031804618855123,
+            "count": 9,
+            "probability": 0.009,
+            "cumulativeProbability": 0.998,
+            "reverseCumulativeProbability": 0.011,
+            "renderedValue": 0.009
+          }
+        },
+        {
+          "index": 49,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 49,
+            "minimum": 7.031804618855129,
+            "maximum": 7.4161711731218585,
+            "count": 1
+          },
+          "product": {
+            "minimum": 7.031804618855123,
+            "maximum": 7.416171173121853,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.999,
+            "reverseCumulativeProbability": 0.002,
+            "renderedValue": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "view": "cumulative",
+      "status": "matched",
+      "displayedCount": 980,
+      "belowRangeCount": 19,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": true,
+      "boundariesWithinOracleExtractionPrecision": true,
+      "boundariesBinary64Exact": false,
+      "denominatorExact": true,
+      "renderedValueExact": true,
+      "binComparisons": [
+        {
+          "index": 0,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 5.329070518200751e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 0,
+            "minimum": -11.80215654021462,
+            "maximum": -11.41778998594789,
+            "count": 3
+          },
+          "product": {
+            "minimum": -11.802156540214614,
+            "maximum": -11.417789985947886,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.022,
+            "reverseCumulativeProbability": 0.981,
+            "renderedValue": 0.022
+          }
+        },
+        {
+          "index": 1,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 1,
+            "minimum": -11.41778998594789,
+            "maximum": -11.03342343168116,
+            "count": 4
+          },
+          "product": {
+            "minimum": -11.417789985947886,
+            "maximum": -11.033423431681156,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.026,
+            "reverseCumulativeProbability": 0.978,
+            "renderedValue": 0.026
+          }
+        },
+        {
+          "index": 2,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 2,
+            "minimum": -11.03342343168116,
+            "maximum": -10.649056877414429,
+            "count": 5
+          },
+          "product": {
+            "minimum": -11.033423431681156,
+            "maximum": -10.649056877414427,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.031,
+            "reverseCumulativeProbability": 0.974,
+            "renderedValue": 0.031
+          }
+        },
+        {
+          "index": 3,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 3,
+            "minimum": -10.649056877414429,
+            "maximum": -10.264690323147699,
+            "count": 3
+          },
+          "product": {
+            "minimum": -10.649056877414427,
+            "maximum": -10.264690323147697,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.034,
+            "reverseCumulativeProbability": 0.969,
+            "renderedValue": 0.034
+          }
+        },
+        {
+          "index": 4,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 4,
+            "minimum": -10.264690323147699,
+            "maximum": -9.880323768880968,
+            "count": 5
+          },
+          "product": {
+            "minimum": -10.264690323147697,
+            "maximum": -9.880323768880968,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeProbability": 0.966,
+            "renderedValue": 0.039
+          }
+        },
+        {
+          "index": 5,
+          "boundaryBinary64Exact": true,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 5,
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1
+          },
+          "product": {
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.04,
+            "reverseCumulativeProbability": 0.961,
+            "renderedValue": 0.04
+          }
+        },
+        {
+          "index": 6,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 6,
+            "minimum": -9.495957214614238,
+            "maximum": -9.111590660347508,
+            "count": 4
+          },
+          "product": {
+            "minimum": -9.495957214614238,
+            "maximum": -9.11159066034751,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.044,
+            "reverseCumulativeProbability": 0.96,
+            "renderedValue": 0.044
+          }
+        },
+        {
+          "index": 7,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 7,
+            "minimum": -9.111590660347508,
+            "maximum": -8.727224106080778,
+            "count": 6
+          },
+          "product": {
+            "minimum": -9.11159066034751,
+            "maximum": -8.72722410608078,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.05,
+            "reverseCumulativeProbability": 0.956,
+            "renderedValue": 0.05
+          }
+        },
+        {
+          "index": 8,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 8,
+            "minimum": -8.727224106080778,
+            "maximum": -8.342857551814047,
+            "count": 2
+          },
+          "product": {
+            "minimum": -8.72722410608078,
+            "maximum": -8.34285755181405,
+            "count": 2,
+            "probability": 0.002,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeProbability": 0.95,
+            "renderedValue": 0.052
+          }
+        },
+        {
+          "index": 9,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -2.6645352591003757e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 9,
+            "minimum": -8.342857551814047,
+            "maximum": -7.958490997547318,
+            "count": 1
+          },
+          "product": {
+            "minimum": -8.34285755181405,
+            "maximum": -7.958490997547321,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.053,
+            "reverseCumulativeProbability": 0.948,
+            "renderedValue": 0.053
+          }
+        },
+        {
+          "index": 10,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -2.6645352591003757e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 10,
+            "minimum": -7.958490997547318,
+            "maximum": -7.5741244432805885,
+            "count": 4
+          },
+          "product": {
+            "minimum": -7.958490997547321,
+            "maximum": -7.574124443280592,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.057,
+            "reverseCumulativeProbability": 0.947,
+            "renderedValue": 0.057
+          }
+        },
+        {
+          "index": 11,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 11,
+            "minimum": -7.5741244432805885,
+            "maximum": -7.189757889013859,
+            "count": 7
+          },
+          "product": {
+            "minimum": -7.574124443280592,
+            "maximum": -7.189757889013863,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.064,
+            "reverseCumulativeProbability": 0.943,
+            "renderedValue": 0.064
+          }
+        },
+        {
+          "index": 12,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 12,
+            "minimum": -7.189757889013859,
+            "maximum": -6.80539133474713,
+            "count": 10
+          },
+          "product": {
+            "minimum": -7.189757889013863,
+            "maximum": -6.805391334747133,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.074,
+            "reverseCumulativeProbability": 0.936,
+            "renderedValue": 0.074
+          }
+        },
+        {
+          "index": 13,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 13,
+            "minimum": -6.80539133474713,
+            "maximum": -6.4210247804804,
+            "count": 11
+          },
+          "product": {
+            "minimum": -6.805391334747133,
+            "maximum": -6.421024780480404,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.085,
+            "reverseCumulativeProbability": 0.926,
+            "renderedValue": 0.085
+          }
+        },
+        {
+          "index": 14,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 14,
+            "minimum": -6.4210247804804,
+            "maximum": -6.036658226213671,
+            "count": 7
+          },
+          "product": {
+            "minimum": -6.421024780480404,
+            "maximum": -6.0366582262136745,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.092,
+            "reverseCumulativeProbability": 0.915,
+            "renderedValue": 0.092
+          }
+        },
+        {
+          "index": 15,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 15,
+            "minimum": -6.036658226213671,
+            "maximum": -5.652291671946942,
+            "count": 10
+          },
+          "product": {
+            "minimum": -6.0366582262136745,
+            "maximum": -5.652291671946945,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.102,
+            "reverseCumulativeProbability": 0.908,
+            "renderedValue": 0.102
+          }
+        },
+        {
+          "index": 16,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 16,
+            "minimum": -5.652291671946942,
+            "maximum": -5.267925117680212,
+            "count": 10
+          },
+          "product": {
+            "minimum": -5.652291671946945,
+            "maximum": -5.267925117680216,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.112,
+            "reverseCumulativeProbability": 0.898,
+            "renderedValue": 0.112
+          }
+        },
+        {
+          "index": 17,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 17,
+            "minimum": -5.267925117680212,
+            "maximum": -4.883558563413483,
+            "count": 8
+          },
+          "product": {
+            "minimum": -5.267925117680216,
+            "maximum": -4.883558563413486,
+            "count": 8,
+            "probability": 0.008,
+            "cumulativeProbability": 0.12,
+            "reverseCumulativeProbability": 0.888,
+            "renderedValue": 0.12
+          }
+        },
+        {
+          "index": 18,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 18,
+            "minimum": -4.883558563413483,
+            "maximum": -4.499192009146753,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.883558563413486,
+            "maximum": -4.499192009146757,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.133,
+            "reverseCumulativeProbability": 0.88,
+            "renderedValue": 0.133
+          }
+        },
+        {
+          "index": 19,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 19,
+            "minimum": -4.499192009146753,
+            "maximum": -4.114825454880024,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.499192009146757,
+            "maximum": -4.114825454880028,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.146,
+            "reverseCumulativeProbability": 0.867,
+            "renderedValue": 0.146
+          }
+        },
+        {
+          "index": 20,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 20,
+            "minimum": -4.114825454880024,
+            "maximum": -3.7304589006132947,
+            "count": 6
+          },
+          "product": {
+            "minimum": -4.114825454880028,
+            "maximum": -3.730458900613298,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.152,
+            "reverseCumulativeProbability": 0.854,
+            "renderedValue": 0.152
+          }
+        },
+        {
+          "index": 21,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 21,
+            "minimum": -3.7304589006132947,
+            "maximum": -3.3460923463465653,
+            "count": 18
+          },
+          "product": {
+            "minimum": -3.730458900613298,
+            "maximum": -3.3460923463465697,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.17,
+            "reverseCumulativeProbability": 0.848,
+            "renderedValue": 0.17
+          }
+        },
+        {
+          "index": 22,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 22,
+            "minimum": -3.3460923463465653,
+            "maximum": -2.961725792079836,
+            "count": 14
+          },
+          "product": {
+            "minimum": -3.3460923463465697,
+            "maximum": -2.9617257920798394,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeProbability": 0.83,
+            "renderedValue": 0.184
+          }
+        },
+        {
+          "index": 23,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 23,
+            "minimum": -2.961725792079836,
+            "maximum": -2.5773592378131065,
+            "count": 11
+          },
+          "product": {
+            "minimum": -2.9617257920798394,
+            "maximum": -2.577359237813111,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.195,
+            "reverseCumulativeProbability": 0.816,
+            "renderedValue": 0.195
+          }
+        },
+        {
+          "index": 24,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 24,
+            "minimum": -2.5773592378131065,
+            "maximum": -2.192992683546377,
+            "count": 25
+          },
+          "product": {
+            "minimum": -2.577359237813111,
+            "maximum": -2.1929926835463807,
+            "count": 25,
+            "probability": 0.025,
+            "cumulativeProbability": 0.22,
+            "reverseCumulativeProbability": 0.805,
+            "renderedValue": 0.22
+          }
+        },
+        {
+          "index": 25,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 25,
+            "minimum": -2.192992683546377,
+            "maximum": -1.8086261292796477,
+            "count": 14
+          },
+          "product": {
+            "minimum": -2.1929926835463807,
+            "maximum": -1.8086261292796522,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.234,
+            "reverseCumulativeProbability": 0.78,
+            "renderedValue": 0.234
+          }
+        },
+        {
+          "index": 26,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 26,
+            "minimum": -1.8086261292796477,
+            "maximum": -1.4242595750129183,
+            "count": 19
+          },
+          "product": {
+            "minimum": -1.8086261292796522,
+            "maximum": -1.4242595750129219,
+            "count": 19,
+            "probability": 0.019,
+            "cumulativeProbability": 0.253,
+            "reverseCumulativeProbability": 0.766,
+            "renderedValue": 0.253
+          }
+        },
+        {
+          "index": 27,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 27,
+            "minimum": -1.4242595750129183,
+            "maximum": -1.039893020746189,
+            "count": 18
+          },
+          "product": {
+            "minimum": -1.4242595750129219,
+            "maximum": -1.0398930207461934,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.271,
+            "reverseCumulativeProbability": 0.747,
+            "renderedValue": 0.271
+          }
+        },
+        {
+          "index": 28,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 28,
+            "minimum": -1.039893020746189,
+            "maximum": -0.6555264664794596,
+            "count": 31
+          },
+          "product": {
+            "minimum": -1.0398930207461934,
+            "maximum": -0.6555264664794631,
+            "count": 31,
+            "probability": 0.031,
+            "cumulativeProbability": 0.302,
+            "reverseCumulativeProbability": 0.729,
+            "renderedValue": 0.302
+          }
+        },
+        {
+          "index": 29,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.496403249731884e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 29,
+            "minimum": -0.6555264664794596,
+            "maximum": -0.2711599122127301,
+            "count": 23
+          },
+          "product": {
+            "minimum": -0.6555264664794631,
+            "maximum": -0.2711599122127346,
+            "count": 23,
+            "probability": 0.023,
+            "cumulativeProbability": 0.325,
+            "reverseCumulativeProbability": 0.698,
+            "renderedValue": 0.325
+          }
+        },
+        {
+          "index": 30,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.496403249731884e-15,
+            "maximum": -3.6637359812630166e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 30,
+            "minimum": -0.2711599122127301,
+            "maximum": 0.11320664205399933,
+            "count": 29
+          },
+          "product": {
+            "minimum": -0.2711599122127346,
+            "maximum": 0.11320664205399567,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.354,
+            "reverseCumulativeProbability": 0.675,
+            "renderedValue": 0.354
+          }
+        },
+        {
+          "index": 31,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.6637359812630166e-15,
+            "maximum": -4.6074255521944e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 31,
+            "minimum": 0.11320664205399933,
+            "maximum": 0.4975731963207288,
+            "count": 32
+          },
+          "product": {
+            "minimum": 0.11320664205399567,
+            "maximum": 0.49757319632072416,
+            "count": 32,
+            "probability": 0.032,
+            "cumulativeProbability": 0.386,
+            "reverseCumulativeProbability": 0.646,
+            "renderedValue": 0.386
+          }
+        },
+        {
+          "index": 32,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6074255521944e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 32,
+            "minimum": 0.4975731963207288,
+            "maximum": 0.8819397505874582,
+            "count": 29
+          },
+          "product": {
+            "minimum": 0.49757319632072416,
+            "maximum": 0.8819397505874527,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.415,
+            "reverseCumulativeProbability": 0.614,
+            "renderedValue": 0.415
+          }
+        },
+        {
+          "index": 33,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.6629367034256575e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 33,
+            "minimum": 0.8819397505874582,
+            "maximum": 1.2663063048541876,
+            "count": 39
+          },
+          "product": {
+            "minimum": 0.8819397505874527,
+            "maximum": 1.266306304854183,
+            "count": 39,
+            "probability": 0.039,
+            "cumulativeProbability": 0.454,
+            "reverseCumulativeProbability": 0.585,
+            "renderedValue": 0.454
+          }
+        },
+        {
+          "index": 34,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6629367034256575e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 34,
+            "minimum": 1.2663063048541876,
+            "maximum": 1.650672859120917,
+            "count": 47
+          },
+          "product": {
+            "minimum": 1.266306304854183,
+            "maximum": 1.6506728591209114,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.501,
+            "reverseCumulativeProbability": 0.546,
+            "renderedValue": 0.501
+          }
+        },
+        {
+          "index": 35,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 35,
+            "minimum": 1.650672859120917,
+            "maximum": 2.0350394133876466,
+            "count": 49
+          },
+          "product": {
+            "minimum": 1.6506728591209114,
+            "maximum": 2.0350394133876417,
+            "count": 49,
+            "probability": 0.049,
+            "cumulativeProbability": 0.55,
+            "reverseCumulativeProbability": 0.499,
+            "renderedValue": 0.55
+          }
+        },
+        {
+          "index": 36,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 36,
+            "minimum": 2.0350394133876466,
+            "maximum": 2.419405967654376,
+            "count": 47
+          },
+          "product": {
+            "minimum": 2.0350394133876417,
+            "maximum": 2.41940596765437,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.597,
+            "reverseCumulativeProbability": 0.45,
+            "renderedValue": 0.597
+          }
+        },
+        {
+          "index": 37,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 37,
+            "minimum": 2.419405967654376,
+            "maximum": 2.8037725219211054,
+            "count": 63
+          },
+          "product": {
+            "minimum": 2.41940596765437,
+            "maximum": 2.8037725219211005,
+            "count": 63,
+            "probability": 0.063,
+            "cumulativeProbability": 0.66,
+            "reverseCumulativeProbability": 0.403,
+            "renderedValue": 0.66
+          }
+        },
+        {
+          "index": 38,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 38,
+            "minimum": 2.8037725219211054,
+            "maximum": 3.1881390761878348,
+            "count": 45
+          },
+          "product": {
+            "minimum": 2.8037725219211005,
+            "maximum": 3.188139076187829,
+            "count": 45,
+            "probability": 0.045,
+            "cumulativeProbability": 0.705,
+            "reverseCumulativeProbability": 0.34,
+            "renderedValue": 0.705
+          }
+        },
+        {
+          "index": 39,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 39,
+            "minimum": 3.1881390761878348,
+            "maximum": 3.572505630454564,
+            "count": 53
+          },
+          "product": {
+            "minimum": 3.188139076187829,
+            "maximum": 3.5725056304545593,
+            "count": 53,
+            "probability": 0.053,
+            "cumulativeProbability": 0.758,
+            "reverseCumulativeProbability": 0.295,
+            "renderedValue": 0.758
+          }
+        },
+        {
+          "index": 40,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 40,
+            "minimum": 3.572505630454564,
+            "maximum": 3.9568721847212935,
+            "count": 43
+          },
+          "product": {
+            "minimum": 3.5725056304545593,
+            "maximum": 3.9568721847212878,
+            "count": 43,
+            "probability": 0.043,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeProbability": 0.242,
+            "renderedValue": 0.801
+          }
+        },
+        {
+          "index": 41,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 41,
+            "minimum": 3.9568721847212935,
+            "maximum": 4.341238738988023,
+            "count": 34
+          },
+          "product": {
+            "minimum": 3.9568721847212878,
+            "maximum": 4.341238738988018,
+            "count": 34,
+            "probability": 0.034,
+            "cumulativeProbability": 0.835,
+            "reverseCumulativeProbability": 0.199,
+            "renderedValue": 0.835
+          }
+        },
+        {
+          "index": 42,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 42,
+            "minimum": 4.341238738988023,
+            "maximum": 4.725605293254753,
+            "count": 37
+          },
+          "product": {
+            "minimum": 4.341238738988018,
+            "maximum": 4.725605293254748,
+            "count": 37,
+            "probability": 0.037,
+            "cumulativeProbability": 0.872,
+            "reverseCumulativeProbability": 0.165,
+            "renderedValue": 0.872
+          }
+        },
+        {
+          "index": 43,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 43,
+            "minimum": 4.725605293254753,
+            "maximum": 5.109971847521482,
+            "count": 38
+          },
+          "product": {
+            "minimum": 4.725605293254748,
+            "maximum": 5.109971847521475,
+            "count": 38,
+            "probability": 0.038,
+            "cumulativeProbability": 0.91,
+            "reverseCumulativeProbability": 0.128,
+            "renderedValue": 0.91
+          }
+        },
+        {
+          "index": 44,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 44,
+            "minimum": 5.109971847521482,
+            "maximum": 5.4943384017882115,
+            "count": 30
+          },
+          "product": {
+            "minimum": 5.109971847521475,
+            "maximum": 5.494338401788205,
+            "count": 30,
+            "probability": 0.03,
+            "cumulativeProbability": 0.94,
+            "reverseCumulativeProbability": 0.09,
+            "renderedValue": 0.94
+          }
+        },
+        {
+          "index": 45,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 45,
+            "minimum": 5.4943384017882115,
+            "maximum": 5.878704956054941,
+            "count": 26
+          },
+          "product": {
+            "minimum": 5.494338401788205,
+            "maximum": 5.878704956054936,
+            "count": 26,
+            "probability": 0.026,
+            "cumulativeProbability": 0.966,
+            "reverseCumulativeProbability": 0.06,
+            "renderedValue": 0.966
+          }
+        },
+        {
+          "index": 46,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 46,
+            "minimum": 5.878704956054941,
+            "maximum": 6.26307151032167,
+            "count": 13
+          },
+          "product": {
+            "minimum": 5.878704956054936,
+            "maximum": 6.263071510321666,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.979,
+            "reverseCumulativeProbability": 0.034,
+            "renderedValue": 0.979
+          }
+        },
+        {
+          "index": 47,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 47,
+            "minimum": 6.26307151032167,
+            "maximum": 6.6474380645884,
+            "count": 10
+          },
+          "product": {
+            "minimum": 6.263071510321666,
+            "maximum": 6.647438064588393,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.989,
+            "reverseCumulativeProbability": 0.021,
+            "renderedValue": 0.989
+          }
+        },
+        {
+          "index": 48,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 48,
+            "minimum": 6.6474380645884,
+            "maximum": 7.031804618855129,
+            "count": 9
+          },
+          "product": {
+            "minimum": 6.647438064588393,
+            "maximum": 7.031804618855123,
+            "count": 9,
+            "probability": 0.009,
+            "cumulativeProbability": 0.998,
+            "reverseCumulativeProbability": 0.011,
+            "renderedValue": 0.998
+          }
+        },
+        {
+          "index": 49,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 49,
+            "minimum": 7.031804618855129,
+            "maximum": 7.4161711731218585,
+            "count": 1
+          },
+          "product": {
+            "minimum": 7.031804618855123,
+            "maximum": 7.416171173121853,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.999,
+            "reverseCumulativeProbability": 0.002,
+            "renderedValue": 0.999
+          }
+        }
+      ]
+    },
+    {
+      "view": "reverse-cumulative",
+      "status": "matched",
+      "displayedCount": 980,
+      "belowRangeCount": 19,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": true,
+      "boundariesWithinOracleExtractionPrecision": true,
+      "boundariesBinary64Exact": false,
+      "denominatorExact": true,
+      "renderedValueExact": true,
+      "binComparisons": [
+        {
+          "index": 0,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 5.329070518200751e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 0,
+            "minimum": -11.80215654021462,
+            "maximum": -11.41778998594789,
+            "count": 3
+          },
+          "product": {
+            "minimum": -11.802156540214614,
+            "maximum": -11.417789985947886,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.022,
+            "reverseCumulativeProbability": 0.981,
+            "renderedValue": 0.981
+          }
+        },
+        {
+          "index": 1,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 1,
+            "minimum": -11.41778998594789,
+            "maximum": -11.03342343168116,
+            "count": 4
+          },
+          "product": {
+            "minimum": -11.417789985947886,
+            "maximum": -11.033423431681156,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.026,
+            "reverseCumulativeProbability": 0.978,
+            "renderedValue": 0.978
+          }
+        },
+        {
+          "index": 2,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 3.552713678800501e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 2,
+            "minimum": -11.03342343168116,
+            "maximum": -10.649056877414429,
+            "count": 5
+          },
+          "product": {
+            "minimum": -11.033423431681156,
+            "maximum": -10.649056877414427,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.031,
+            "reverseCumulativeProbability": 0.974,
+            "renderedValue": 0.974
+          }
+        },
+        {
+          "index": 3,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 3,
+            "minimum": -10.649056877414429,
+            "maximum": -10.264690323147699,
+            "count": 3
+          },
+          "product": {
+            "minimum": -10.649056877414427,
+            "maximum": -10.264690323147697,
+            "count": 3,
+            "probability": 0.003,
+            "cumulativeProbability": 0.034,
+            "reverseCumulativeProbability": 0.969,
+            "renderedValue": 0.969
+          }
+        },
+        {
+          "index": 4,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 1.7763568394002505e-15,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 4,
+            "minimum": -10.264690323147699,
+            "maximum": -9.880323768880968,
+            "count": 5
+          },
+          "product": {
+            "minimum": -10.264690323147697,
+            "maximum": -9.880323768880968,
+            "count": 5,
+            "probability": 0.005,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeProbability": 0.966,
+            "renderedValue": 0.966
+          }
+        },
+        {
+          "index": 5,
+          "boundaryBinary64Exact": true,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 5,
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1
+          },
+          "product": {
+            "minimum": -9.880323768880968,
+            "maximum": -9.495957214614238,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.04,
+            "reverseCumulativeProbability": 0.961,
+            "renderedValue": 0.961
+          }
+        },
+        {
+          "index": 6,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": 0,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 6,
+            "minimum": -9.495957214614238,
+            "maximum": -9.111590660347508,
+            "count": 4
+          },
+          "product": {
+            "minimum": -9.495957214614238,
+            "maximum": -9.11159066034751,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.044,
+            "reverseCumulativeProbability": 0.96,
+            "renderedValue": 0.96
+          }
+        },
+        {
+          "index": 7,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -1.7763568394002505e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 7,
+            "minimum": -9.111590660347508,
+            "maximum": -8.727224106080778,
+            "count": 6
+          },
+          "product": {
+            "minimum": -9.11159066034751,
+            "maximum": -8.72722410608078,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.05,
+            "reverseCumulativeProbability": 0.956,
+            "renderedValue": 0.956
+          }
+        },
+        {
+          "index": 8,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -1.7763568394002505e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 8,
+            "minimum": -8.727224106080778,
+            "maximum": -8.342857551814047,
+            "count": 2
+          },
+          "product": {
+            "minimum": -8.72722410608078,
+            "maximum": -8.34285755181405,
+            "count": 2,
+            "probability": 0.002,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeProbability": 0.95,
+            "renderedValue": 0.95
+          }
+        },
+        {
+          "index": 9,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -2.6645352591003757e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 9,
+            "minimum": -8.342857551814047,
+            "maximum": -7.958490997547318,
+            "count": 1
+          },
+          "product": {
+            "minimum": -8.34285755181405,
+            "maximum": -7.958490997547321,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.053,
+            "reverseCumulativeProbability": 0.948,
+            "renderedValue": 0.948
+          }
+        },
+        {
+          "index": 10,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -2.6645352591003757e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 10,
+            "minimum": -7.958490997547318,
+            "maximum": -7.5741244432805885,
+            "count": 4
+          },
+          "product": {
+            "minimum": -7.958490997547321,
+            "maximum": -7.574124443280592,
+            "count": 4,
+            "probability": 0.004,
+            "cumulativeProbability": 0.057,
+            "reverseCumulativeProbability": 0.947,
+            "renderedValue": 0.947
+          }
+        },
+        {
+          "index": 11,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 11,
+            "minimum": -7.5741244432805885,
+            "maximum": -7.189757889013859,
+            "count": 7
+          },
+          "product": {
+            "minimum": -7.574124443280592,
+            "maximum": -7.189757889013863,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.064,
+            "reverseCumulativeProbability": 0.943,
+            "renderedValue": 0.943
+          }
+        },
+        {
+          "index": 12,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 12,
+            "minimum": -7.189757889013859,
+            "maximum": -6.80539133474713,
+            "count": 10
+          },
+          "product": {
+            "minimum": -7.189757889013863,
+            "maximum": -6.805391334747133,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.074,
+            "reverseCumulativeProbability": 0.936,
+            "renderedValue": 0.936
+          }
+        },
+        {
+          "index": 13,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 13,
+            "minimum": -6.80539133474713,
+            "maximum": -6.4210247804804,
+            "count": 11
+          },
+          "product": {
+            "minimum": -6.805391334747133,
+            "maximum": -6.421024780480404,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.085,
+            "reverseCumulativeProbability": 0.926,
+            "renderedValue": 0.926
+          }
+        },
+        {
+          "index": 14,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 14,
+            "minimum": -6.4210247804804,
+            "maximum": -6.036658226213671,
+            "count": 7
+          },
+          "product": {
+            "minimum": -6.421024780480404,
+            "maximum": -6.0366582262136745,
+            "count": 7,
+            "probability": 0.007,
+            "cumulativeProbability": 0.092,
+            "reverseCumulativeProbability": 0.915,
+            "renderedValue": 0.915
+          }
+        },
+        {
+          "index": 15,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 15,
+            "minimum": -6.036658226213671,
+            "maximum": -5.652291671946942,
+            "count": 10
+          },
+          "product": {
+            "minimum": -6.0366582262136745,
+            "maximum": -5.652291671946945,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.102,
+            "reverseCumulativeProbability": 0.908,
+            "renderedValue": 0.908
+          }
+        },
+        {
+          "index": 16,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 16,
+            "minimum": -5.652291671946942,
+            "maximum": -5.267925117680212,
+            "count": 10
+          },
+          "product": {
+            "minimum": -5.652291671946945,
+            "maximum": -5.267925117680216,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.112,
+            "reverseCumulativeProbability": 0.898,
+            "renderedValue": 0.898
+          }
+        },
+        {
+          "index": 17,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 17,
+            "minimum": -5.267925117680212,
+            "maximum": -4.883558563413483,
+            "count": 8
+          },
+          "product": {
+            "minimum": -5.267925117680216,
+            "maximum": -4.883558563413486,
+            "count": 8,
+            "probability": 0.008,
+            "cumulativeProbability": 0.12,
+            "reverseCumulativeProbability": 0.888,
+            "renderedValue": 0.888
+          }
+        },
+        {
+          "index": 18,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 18,
+            "minimum": -4.883558563413483,
+            "maximum": -4.499192009146753,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.883558563413486,
+            "maximum": -4.499192009146757,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.133,
+            "reverseCumulativeProbability": 0.88,
+            "renderedValue": 0.88
+          }
+        },
+        {
+          "index": 19,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 19,
+            "minimum": -4.499192009146753,
+            "maximum": -4.114825454880024,
+            "count": 13
+          },
+          "product": {
+            "minimum": -4.499192009146757,
+            "maximum": -4.114825454880028,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.146,
+            "reverseCumulativeProbability": 0.867,
+            "renderedValue": 0.867
+          }
+        },
+        {
+          "index": 20,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 20,
+            "minimum": -4.114825454880024,
+            "maximum": -3.7304589006132947,
+            "count": 6
+          },
+          "product": {
+            "minimum": -4.114825454880028,
+            "maximum": -3.730458900613298,
+            "count": 6,
+            "probability": 0.006,
+            "cumulativeProbability": 0.152,
+            "reverseCumulativeProbability": 0.854,
+            "renderedValue": 0.854
+          }
+        },
+        {
+          "index": 21,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 21,
+            "minimum": -3.7304589006132947,
+            "maximum": -3.3460923463465653,
+            "count": 18
+          },
+          "product": {
+            "minimum": -3.730458900613298,
+            "maximum": -3.3460923463465697,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.17,
+            "reverseCumulativeProbability": 0.848,
+            "renderedValue": 0.848
+          }
+        },
+        {
+          "index": 22,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 22,
+            "minimum": -3.3460923463465653,
+            "maximum": -2.961725792079836,
+            "count": 14
+          },
+          "product": {
+            "minimum": -3.3460923463465697,
+            "maximum": -2.9617257920798394,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeProbability": 0.83,
+            "renderedValue": 0.83
+          }
+        },
+        {
+          "index": 23,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 23,
+            "minimum": -2.961725792079836,
+            "maximum": -2.5773592378131065,
+            "count": 11
+          },
+          "product": {
+            "minimum": -2.9617257920798394,
+            "maximum": -2.577359237813111,
+            "count": 11,
+            "probability": 0.011,
+            "cumulativeProbability": 0.195,
+            "reverseCumulativeProbability": 0.816,
+            "renderedValue": 0.816
+          }
+        },
+        {
+          "index": 24,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 24,
+            "minimum": -2.5773592378131065,
+            "maximum": -2.192992683546377,
+            "count": 25
+          },
+          "product": {
+            "minimum": -2.577359237813111,
+            "maximum": -2.1929926835463807,
+            "count": 25,
+            "probability": 0.025,
+            "cumulativeProbability": 0.22,
+            "reverseCumulativeProbability": 0.805,
+            "renderedValue": 0.805
+          }
+        },
+        {
+          "index": 25,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 25,
+            "minimum": -2.192992683546377,
+            "maximum": -1.8086261292796477,
+            "count": 14
+          },
+          "product": {
+            "minimum": -2.1929926835463807,
+            "maximum": -1.8086261292796522,
+            "count": 14,
+            "probability": 0.014,
+            "cumulativeProbability": 0.234,
+            "reverseCumulativeProbability": 0.78,
+            "renderedValue": 0.78
+          }
+        },
+        {
+          "index": 26,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 26,
+            "minimum": -1.8086261292796477,
+            "maximum": -1.4242595750129183,
+            "count": 19
+          },
+          "product": {
+            "minimum": -1.8086261292796522,
+            "maximum": -1.4242595750129219,
+            "count": 19,
+            "probability": 0.019,
+            "cumulativeProbability": 0.253,
+            "reverseCumulativeProbability": 0.766,
+            "renderedValue": 0.766
+          }
+        },
+        {
+          "index": 27,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 27,
+            "minimum": -1.4242595750129183,
+            "maximum": -1.039893020746189,
+            "count": 18
+          },
+          "product": {
+            "minimum": -1.4242595750129219,
+            "maximum": -1.0398930207461934,
+            "count": 18,
+            "probability": 0.018,
+            "cumulativeProbability": 0.271,
+            "reverseCumulativeProbability": 0.747,
+            "renderedValue": 0.747
+          }
+        },
+        {
+          "index": 28,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -3.552713678800501e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 28,
+            "minimum": -1.039893020746189,
+            "maximum": -0.6555264664794596,
+            "count": 31
+          },
+          "product": {
+            "minimum": -1.0398930207461934,
+            "maximum": -0.6555264664794631,
+            "count": 31,
+            "probability": 0.031,
+            "cumulativeProbability": 0.302,
+            "reverseCumulativeProbability": 0.729,
+            "renderedValue": 0.729
+          }
+        },
+        {
+          "index": 29,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.552713678800501e-15,
+            "maximum": -4.496403249731884e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 29,
+            "minimum": -0.6555264664794596,
+            "maximum": -0.2711599122127301,
+            "count": 23
+          },
+          "product": {
+            "minimum": -0.6555264664794631,
+            "maximum": -0.2711599122127346,
+            "count": 23,
+            "probability": 0.023,
+            "cumulativeProbability": 0.325,
+            "reverseCumulativeProbability": 0.698,
+            "renderedValue": 0.698
+          }
+        },
+        {
+          "index": 30,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.496403249731884e-15,
+            "maximum": -3.6637359812630166e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 30,
+            "minimum": -0.2711599122127301,
+            "maximum": 0.11320664205399933,
+            "count": 29
+          },
+          "product": {
+            "minimum": -0.2711599122127346,
+            "maximum": 0.11320664205399567,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.354,
+            "reverseCumulativeProbability": 0.675,
+            "renderedValue": 0.675
+          }
+        },
+        {
+          "index": 31,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -3.6637359812630166e-15,
+            "maximum": -4.6074255521944e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 31,
+            "minimum": 0.11320664205399933,
+            "maximum": 0.4975731963207288,
+            "count": 32
+          },
+          "product": {
+            "minimum": 0.11320664205399567,
+            "maximum": 0.49757319632072416,
+            "count": 32,
+            "probability": 0.032,
+            "cumulativeProbability": 0.386,
+            "reverseCumulativeProbability": 0.646,
+            "renderedValue": 0.646
+          }
+        },
+        {
+          "index": 32,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6074255521944e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 32,
+            "minimum": 0.4975731963207288,
+            "maximum": 0.8819397505874582,
+            "count": 29
+          },
+          "product": {
+            "minimum": 0.49757319632072416,
+            "maximum": 0.8819397505874527,
+            "count": 29,
+            "probability": 0.029,
+            "cumulativeProbability": 0.415,
+            "reverseCumulativeProbability": 0.614,
+            "renderedValue": 0.614
+          }
+        },
+        {
+          "index": 33,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.6629367034256575e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 33,
+            "minimum": 0.8819397505874582,
+            "maximum": 1.2663063048541876,
+            "count": 39
+          },
+          "product": {
+            "minimum": 0.8819397505874527,
+            "maximum": 1.266306304854183,
+            "count": 39,
+            "probability": 0.039,
+            "cumulativeProbability": 0.454,
+            "reverseCumulativeProbability": 0.585,
+            "renderedValue": 0.585
+          }
+        },
+        {
+          "index": 34,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.6629367034256575e-15,
+            "maximum": -5.551115123125783e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 34,
+            "minimum": 1.2663063048541876,
+            "maximum": 1.650672859120917,
+            "count": 47
+          },
+          "product": {
+            "minimum": 1.266306304854183,
+            "maximum": 1.6506728591209114,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.501,
+            "reverseCumulativeProbability": 0.546,
+            "renderedValue": 0.546
+          }
+        },
+        {
+          "index": 35,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.551115123125783e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 35,
+            "minimum": 1.650672859120917,
+            "maximum": 2.0350394133876466,
+            "count": 49
+          },
+          "product": {
+            "minimum": 1.6506728591209114,
+            "maximum": 2.0350394133876417,
+            "count": 49,
+            "probability": 0.049,
+            "cumulativeProbability": 0.55,
+            "reverseCumulativeProbability": 0.499,
+            "renderedValue": 0.499
+          }
+        },
+        {
+          "index": 36,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 36,
+            "minimum": 2.0350394133876466,
+            "maximum": 2.419405967654376,
+            "count": 47
+          },
+          "product": {
+            "minimum": 2.0350394133876417,
+            "maximum": 2.41940596765437,
+            "count": 47,
+            "probability": 0.047,
+            "cumulativeProbability": 0.597,
+            "reverseCumulativeProbability": 0.45,
+            "renderedValue": 0.45
+          }
+        },
+        {
+          "index": 37,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 37,
+            "minimum": 2.419405967654376,
+            "maximum": 2.8037725219211054,
+            "count": 63
+          },
+          "product": {
+            "minimum": 2.41940596765437,
+            "maximum": 2.8037725219211005,
+            "count": 63,
+            "probability": 0.063,
+            "cumulativeProbability": 0.66,
+            "reverseCumulativeProbability": 0.403,
+            "renderedValue": 0.403
+          }
+        },
+        {
+          "index": 38,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 38,
+            "minimum": 2.8037725219211054,
+            "maximum": 3.1881390761878348,
+            "count": 45
+          },
+          "product": {
+            "minimum": 2.8037725219211005,
+            "maximum": 3.188139076187829,
+            "count": 45,
+            "probability": 0.045,
+            "cumulativeProbability": 0.705,
+            "reverseCumulativeProbability": 0.34,
+            "renderedValue": 0.34
+          }
+        },
+        {
+          "index": 39,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -4.884981308350689e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 39,
+            "minimum": 3.1881390761878348,
+            "maximum": 3.572505630454564,
+            "count": 53
+          },
+          "product": {
+            "minimum": 3.188139076187829,
+            "maximum": 3.5725056304545593,
+            "count": 53,
+            "probability": 0.053,
+            "cumulativeProbability": 0.758,
+            "reverseCumulativeProbability": 0.295,
+            "renderedValue": 0.295
+          }
+        },
+        {
+          "index": 40,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.884981308350689e-15,
+            "maximum": -5.773159728050814e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 40,
+            "minimum": 3.572505630454564,
+            "maximum": 3.9568721847212935,
+            "count": 43
+          },
+          "product": {
+            "minimum": 3.5725056304545593,
+            "maximum": 3.9568721847212878,
+            "count": 43,
+            "probability": 0.043,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeProbability": 0.242,
+            "renderedValue": 0.242
+          }
+        },
+        {
+          "index": 41,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.773159728050814e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 41,
+            "minimum": 3.9568721847212935,
+            "maximum": 4.341238738988023,
+            "count": 34
+          },
+          "product": {
+            "minimum": 3.9568721847212878,
+            "maximum": 4.341238738988018,
+            "count": 34,
+            "probability": 0.034,
+            "cumulativeProbability": 0.835,
+            "reverseCumulativeProbability": 0.199,
+            "renderedValue": 0.199
+          }
+        },
+        {
+          "index": 42,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 42,
+            "minimum": 4.341238738988023,
+            "maximum": 4.725605293254753,
+            "count": 37
+          },
+          "product": {
+            "minimum": 4.341238738988018,
+            "maximum": 4.725605293254748,
+            "count": 37,
+            "probability": 0.037,
+            "cumulativeProbability": 0.872,
+            "reverseCumulativeProbability": 0.165,
+            "renderedValue": 0.165
+          }
+        },
+        {
+          "index": 43,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 43,
+            "minimum": 4.725605293254753,
+            "maximum": 5.109971847521482,
+            "count": 38
+          },
+          "product": {
+            "minimum": 4.725605293254748,
+            "maximum": 5.109971847521475,
+            "count": 38,
+            "probability": 0.038,
+            "cumulativeProbability": 0.91,
+            "reverseCumulativeProbability": 0.128,
+            "renderedValue": 0.128
+          }
+        },
+        {
+          "index": 44,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 44,
+            "minimum": 5.109971847521482,
+            "maximum": 5.4943384017882115,
+            "count": 30
+          },
+          "product": {
+            "minimum": 5.109971847521475,
+            "maximum": 5.494338401788205,
+            "count": 30,
+            "probability": 0.03,
+            "cumulativeProbability": 0.94,
+            "reverseCumulativeProbability": 0.09,
+            "renderedValue": 0.09
+          }
+        },
+        {
+          "index": 45,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 45,
+            "minimum": 5.4943384017882115,
+            "maximum": 5.878704956054941,
+            "count": 26
+          },
+          "product": {
+            "minimum": 5.494338401788205,
+            "maximum": 5.878704956054936,
+            "count": 26,
+            "probability": 0.026,
+            "cumulativeProbability": 0.966,
+            "reverseCumulativeProbability": 0.06,
+            "renderedValue": 0.06
+          }
+        },
+        {
+          "index": 46,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -5.329070518200751e-15,
+            "maximum": -4.440892098500626e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 46,
+            "minimum": 5.878704956054941,
+            "maximum": 6.26307151032167,
+            "count": 13
+          },
+          "product": {
+            "minimum": 5.878704956054936,
+            "maximum": 6.263071510321666,
+            "count": 13,
+            "probability": 0.013,
+            "cumulativeProbability": 0.979,
+            "reverseCumulativeProbability": 0.034,
+            "renderedValue": 0.034
+          }
+        },
+        {
+          "index": 47,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -4.440892098500626e-15,
+            "maximum": -7.105427357601002e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 47,
+            "minimum": 6.26307151032167,
+            "maximum": 6.6474380645884,
+            "count": 10
+          },
+          "product": {
+            "minimum": 6.263071510321666,
+            "maximum": 6.647438064588393,
+            "count": 10,
+            "probability": 0.01,
+            "cumulativeProbability": 0.989,
+            "reverseCumulativeProbability": 0.021,
+            "renderedValue": 0.021
+          }
+        },
+        {
+          "index": 48,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -7.105427357601002e-15,
+            "maximum": -6.217248937900877e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 48,
+            "minimum": 6.6474380645884,
+            "maximum": 7.031804618855129,
+            "count": 9
+          },
+          "product": {
+            "minimum": 6.647438064588393,
+            "maximum": 7.031804618855123,
+            "count": 9,
+            "probability": 0.009,
+            "cumulativeProbability": 0.998,
+            "reverseCumulativeProbability": 0.011,
+            "renderedValue": 0.011
+          }
+        },
+        {
+          "index": 49,
+          "boundaryBinary64Exact": false,
+          "boundaryWithinOracleExtractionPrecision": true,
+          "boundaryDelta": {
+            "minimum": -6.217248937900877e-15,
+            "maximum": -5.329070518200751e-15
+          },
+          "countExact": true,
+          "oracle": {
+            "index": 49,
+            "minimum": 7.031804618855129,
+            "maximum": 7.4161711731218585,
+            "count": 1
+          },
+          "product": {
+            "minimum": 7.031804618855123,
+            "maximum": 7.416171173121853,
+            "count": 1,
+            "probability": 0.001,
+            "cumulativeProbability": 0.999,
+            "reverseCumulativeProbability": 0.002,
+            "renderedValue": 0.002
+          }
+        }
+      ]
+    }
+  ],
+  "fullRange": {
+    "minimum": -23.585453297568698,
+    "maximum": 7.416171173121853,
+    "binCount": 50,
+    "frequencyTotal": 1000,
+    "certaintyBetweenObservedExtrema": 1,
+    "closedBoundaryMatched": true
+  },
+  "acceptance": {
+    "exactOracleSequenceBound": true,
+    "oracleABRepeatable": true,
+    "fiftyBinBoundariesWithinOracleExtractionPrecision": true,
+    "fiftyBinBoundariesBinary64Exact": false,
+    "fiftyBinCountsExact": true,
+    "frequencyProbabilityCumulativeReverseValuesExact": true,
+    "completeTrialDenominatorPreserved": true,
+    "fullRangeAndCertaintyClosedBoundaryPreserved": true,
+    "browserRgbaPixelParityProven": false,
+    "autonomousRngParityProven": false
+  },
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  },
+  "diagnostics": [
+    "已修复自动 sigma 显示区间把右端点最大样本误计入最后柱箱的问题；Oracle 将其计入 above tail。",
+    "同一 Oracle 逐试验序列下，50 个柱箱频数以及四类渲染值逐项一致；边界与 ExtractDataND 的十进制输出误差不超过 1e-12。",
+    "Oracle ExtractDataND 的十进制边界与产品 binary64 边界存在约 1e-15 的表示差，不能据此声称边界 binary64 逐位相同。",
+    "完整范围直方图与确定性区间仍为闭区间，不受自动图表右端点排除语义影响。",
+    "该证据只证明同序列渲染内核一致性，不证明自主随机数序列一致，也不证明浏览器字体与整窗装饰逐像素一致。"
+  ]
+}

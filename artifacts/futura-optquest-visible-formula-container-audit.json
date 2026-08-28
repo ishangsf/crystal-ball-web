@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "futura-optquest-visible-formula-container-audit",
+  "generatedAt": "2026-08-21T04:49:31.056Z",
+  "status": "blocked",
+  "scope": {
+    "oracleProgramInvoked": false,
+    "workbookReadOnly": true,
+    "workbookWritten": false,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "privateDataPolicy": "仅读取 xl/workbook.xml 的元数据以统计和定位可见目标。脚本从不打开、解码、导出或解释 CB_DATA_ 工作表载荷。"
+  },
+  "source": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Futura with OptQuest.xlsx",
+    "workbookSha256": "A07AC9F5F4C7DD6817065E2B05129F46148B1AFE47EA14CF86F91174F64B4481",
+    "workbookBytes": 55691
+  },
+  "privateContainer": {
+    "privateDataSheetDeclared": false,
+    "privateDataBlockCount": 8,
+    "objectReferenceCount": 5,
+    "correlationReferenceCount": 1,
+    "payloadRead": false,
+    "payloadInterpreted": false
+  },
+  "semanticCandidates": {
+    "count": 5,
+    "visibleTargetCount": 5,
+    "candidates": [
+      {
+        "visibleTarget": "Model!C12",
+        "hasVisibleTarget": true,
+        "cachedValue": 85,
+        "formula": null
+      },
+      {
+        "visibleTarget": "Model!C4",
+        "hasVisibleTarget": true,
+        "cachedValue": 500,
+        "formula": null
+      },
+      {
+        "visibleTarget": "Model!C11",
+        "hasVisibleTarget": true,
+        "cachedValue": -0.1,
+        "formula": null
+      },
+      {
+        "visibleTarget": "Model!C5",
+        "hasVisibleTarget": true,
+        "cachedValue": 15000,
+        "formula": null
+      },
+      {
+        "visibleTarget": "Model!C7",
+        "hasVisibleTarget": true,
+        "cachedValue": 2500,
+        "formula": "=C3*C4-C5"
+      }
+    ],
+    "limitation": "候选仅为结构引用，不推断对象类型、决策变量范围、目标、约束、分布或相关性语义。"
+  },
+  "visibleFormulaAudit": {
+    "visibleStandardFormulaCount": 26,
+    "excludedNonStandardFormulaCount": 0,
+    "statusCounts": {
+      "matched": 26,
+      "mismatch": 0,
+      "not-comparable": 0
+    },
+    "recalculationDiagnostics": [],
+    "formulas": [
+      {
+        "reference": "Model!C3",
+        "formula": "=C11*C4+C12",
+        "cachedValue": 35,
+        "recalculatedValue": 35,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!C7",
+        "formula": "=C3*C4-C5",
+        "cachedValue": 2500,
+        "recalculatedValue": 2500,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J15",
+        "formula": "=$C$11*I15+$C$12",
+        "cachedValue": 45,
+        "recalculatedValue": 45,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J16",
+        "formula": "=$C$11*I16+$C$12",
+        "cachedValue": 44,
+        "recalculatedValue": 44,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J17",
+        "formula": "=$C$11*I17+$C$12",
+        "cachedValue": 43,
+        "recalculatedValue": 43,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J18",
+        "formula": "=$C$11*I18+$C$12",
+        "cachedValue": 42,
+        "recalculatedValue": 42,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J19",
+        "formula": "=$C$11*I19+$C$12",
+        "cachedValue": 41,
+        "recalculatedValue": 41,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J20",
+        "formula": "=$C$11*I20+$C$12",
+        "cachedValue": 40,
+        "recalculatedValue": 40,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J21",
+        "formula": "=$C$11*I21+$C$12",
+        "cachedValue": 39,
+        "recalculatedValue": 39,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J22",
+        "formula": "=$C$11*I22+$C$12",
+        "cachedValue": 38,
+        "recalculatedValue": 38,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J23",
+        "formula": "=$C$11*I23+$C$12",
+        "cachedValue": 37,
+        "recalculatedValue": 37,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J24",
+        "formula": "=$C$11*I24+$C$12",
+        "cachedValue": 36,
+        "recalculatedValue": 36,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J25",
+        "formula": "=$C$11*I25+$C$12",
+        "cachedValue": 35,
+        "recalculatedValue": 35,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J26",
+        "formula": "=$C$11*I26+$C$12",
+        "cachedValue": 34,
+        "recalculatedValue": 34,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J27",
+        "formula": "=$C$11*I27+$C$12",
+        "cachedValue": 33,
+        "recalculatedValue": 33,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J28",
+        "formula": "=$C$11*I28+$C$12",
+        "cachedValue": 32,
+        "recalculatedValue": 32,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J29",
+        "formula": "=$C$11*I29+$C$12",
+        "cachedValue": 31,
+        "recalculatedValue": 31,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J30",
+        "formula": "=$C$11*I30+$C$12",
+        "cachedValue": 30,
+        "recalculatedValue": 30,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J31",
+        "formula": "=$C$11*I31+$C$12",
+        "cachedValue": 29,
+        "recalculatedValue": 29,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J32",
+        "formula": "=$C$11*I32+$C$12",
+        "cachedValue": 28,
+        "recalculatedValue": 28,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J33",
+        "formula": "=$C$11*I33+$C$12",
+        "cachedValue": 27,
+        "recalculatedValue": 27,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J34",
+        "formula": "=$C$11*I34+$C$12",
+        "cachedValue": 26,
+        "recalculatedValue": 26,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!J35",
+        "formula": "=$C$11*I35+$C$12",
+        "cachedValue": 25,
+        "recalculatedValue": 25,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!M15",
+        "formula": "=C4",
+        "cachedValue": 500,
+        "recalculatedValue": 500,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!N15",
+        "formula": "=C3",
+        "cachedValue": 35,
+        "recalculatedValue": 35,
+        "consistency": "matched",
+        "difference": 0
+      },
+      {
+        "reference": "Model!O15",
+        "formula": "=C7",
+        "cachedValue": 2500,
+        "recalculatedValue": 2500,
+        "consistency": "matched",
+        "difference": 0
+      }
+    ],
+    "conclusion": "可比较的可见标准公式缓存值与自主重算一致；该结论仅限自主公式引擎。"
+  },
+  "missingOracleOptQuestEvidence": [
+    "Oracle OptQuest 搜索算法和候选生成行为。",
+    "Oracle OptQuest 停止条件、预算、收敛准则和随机化控制。",
+    "Oracle OptQuest 对目标、约束和可行性的解释。",
+    "Oracle OptQuest 最优解数值黄金结果。",
+    "Oracle OptQuest Pareto 前沿数值黄金结果和并列决策规则。"
+  ],
+  "prohibition": "不得用此证据生成可执行模型、推断私有 CB_DATA_ 或 CBCR 语义、运行 VBA、调用 Oracle 软件或声明 OptQuest 一致性。"
+}

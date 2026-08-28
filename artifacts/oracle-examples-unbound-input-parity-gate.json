@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-examples-unbound-input-and-parity-gate",
+  "generatedAt": "2026-08-23T04:54:34.847Z",
+  "status": "blocked",
+  "scope": {
+    "sourceRoot": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples",
+    "workbooksReadOnly": true,
+    "sourceWorkbooksWritten": false,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "productReplayAvailable": false,
+    "productRunId": null,
+    "productModelHash": null,
+    "productResultsAreOracleGoldenResults": false,
+    "oracleParityAllowed": false
+  },
+  "records": [
+    {
+      "recordId": "EX-SALES-PROJECTION-GFX-002",
+      "workbook": {
+        "fileName": "Sales Projection.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+        "sha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E"
+      },
+      "publicInputContract": {
+        "worksheet": "Model",
+        "forecastReference": "Model!F15",
+        "visibleRanges": [
+          "Model!D4:E15",
+          "Model!C4:F15",
+          "Model!F15"
+        ],
+        "formula": "=C15+C15*D15",
+        "publicFields": [
+          "12 visible univariate normal mean/standard-deviation definitions",
+          "public GetAssumPercent values at 0/1/5/10/25/50/75/90/95/99/100 percent",
+          "visible formula and cached base-case value",
+          "Oracle Forecast trialValues",
+          "Statistics fields",
+          "Percentiles and percentile direction",
+          "1000 trials / seed 999 / Monte Carlo / same random numbers"
+        ],
+        "referenceEvidence": "artifacts/crystal-ball-reference-sales-projection.json",
+        "inputInvestigation": "artifacts/sales-projection-input-contract-investigation.json",
+        "outputSequenceEvidence": "artifacts/sales-projection-output-sequence-gfx-evidence.json"
+      },
+      "oracleParity": {
+        "status": "blocked",
+        "missing": [
+          "D4:D15 per-trial assumption streams",
+          "CBCR correlation coefficient/group/order contract",
+          "Oracle RNG, seed expansion, draw-order and inverse-distribution contract",
+          "Oracle Chart Bins and Chart configuration",
+          "Oracle SVG or chart snapshot"
+        ],
+        "differenceRootCauses": [
+          { "category": "INPUT", "cause": "The public GetAssumPercent probe confirms 12 visible univariate normal definitions, but GetAssumData returned zero trial values and an unavailable error for every assumption." },
+          { "category": "ALG/STAT", "cause": "The same-sequence setting proves repeatability intent only; 48 CBCR references are structural counts and do not disclose correlation or sampling semantics." },
+          { "category": "LINEAGE", "cause": "The output-sequence artifact explicitly records productModelReplay=false and productRunId=null; no product run was created from the missing input contract." },
+          { "category": "RENDER", "cause": "The four SVG files are product-derived interpretations of the public Forecast sequence; Oracle Chart Bins and SVG/snapshot goldens are absent." }
+        ],
+        "nextSteps": [
+          "Obtain a supported public export of the D4:D15 trial streams and correlation configuration without reading CB_DATA_.",
+          "Replay Model!F15 with the exact file hash, 1000 trials, seed 999 and Monte Carlo settings; record product runId, modelHash, engine/result versions and createdAt.",
+          "Compare public Statistics/Percentiles, then obtain Oracle Chart Bins/SVG before considering GFX-002/GFX-003/GFX-005 parity."
+        ]
+      },
+      "productReplay": {
+        "status": "not-executable",
+        "productRunId": null,
+        "oracleGolden": false,
+        "prohibition": "不得从 CB_DATA_、CBCR 私有结构或可见 Forecast 序列猜测逐试验输入、相关性、随机数或 Oracle 黄金。"
+      }
+    },
+    {
+      "recordId": "EX-ROI-GFX-003",
+      "workbook": {
+        "fileName": "Return on Investment.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+        "sha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398"
+      },
+      "publicInputContract": {
+        "worksheet": "ROI Model",
+        "forecastReference": "ROI Model!D15",
+        "visibleRanges": [
+          "ROI Model!G2",
+          "ROI Model!D6:D9",
+          "ROI Model!H6",
+          "ROI Model!D20:H39",
+          "ROI Model!D44:H46",
+          "ROI Model!D49:H49",
+          "ROI Model!C53:H53"
+        ],
+        "formula": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+        "publicFields": [
+          "visible formula and cached value",
+          "visible formula dependency closure and recalculated value",
+          "Oracle Forecast trialValues",
+          "Statistics fields",
+          "Percentiles and percentile direction",
+          "1000 trials / seed 999 / Monte Carlo / same random numbers"
+        ],
+        "referenceEvidence": "artifacts/crystal-ball-reference-roi-irr.json",
+        "inputInvestigation": "artifacts/roi-input-contract-investigation.json"
+      },
+      "oracleParity": {
+        "status": "blocked",
+        "missing": [
+          "25 assumption distribution/parameter contracts",
+          "25 assumption per-trial input streams",
+          "100 CBCR correlation references with coefficient/group/order semantics",
+          "Oracle RNG, distribution transform and draw-order contract",
+          "Oracle Chart Bins and Chart configuration",
+          "Oracle SVG or chart snapshot"
+        ],
+        "differenceRootCauses": [
+          { "category": "INPUT", "cause": "Visible minimum/most-likely/maximum rows do not establish Oracle distribution semantics or per-trial input values." },
+          { "category": "ALG/STAT", "cause": "Correlation references and random draw semantics are not supported by the read-only public contract, so no product replay can be compared." },
+          { "category": "LINEAGE", "cause": "No product model replay was executed; product runId/modelHash/engine-result version/createdAt are intentionally null." },
+          { "category": "RENDER", "cause": "Oracle Chart configuration, Chart Bins and SVG/snapshot evidence are absent." }
+        ],
+        "nextSteps": [
+          "Obtain a supported read-only export of the 25 assumption streams and correlation semantics without reading CB_DATA_.",
+          "Replay the visible workbook with the exact hash, ROI Model!D15 target, 1000 trials, seed 999 and Monte Carlo settings; record product runId, modelHash, engine/result versions and createdAt.",
+          "Compare public Statistics/Percentiles and then obtain Oracle Chart Bins/SVG before changing status."
+        ]
+      },
+      "productReplay": {
+        "status": "not-executable",
+        "productRunId": null,
+        "oracleGolden": false,
+        "prohibition": "不得从 CB_DATA_、CB_* 私有载荷或可见基准值猜测输入、分布、相关性、随机数或 Oracle 黄金。"
+      }
+    },
+    {
+      "recordId": "EX-INVENTORY-GFX-004",
+      "workbook": {
+        "fileName": "Inventory System.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+        "sha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83"
+      },
+      "publicInputContract": {
+        "worksheet": "Model",
+        "forecastReference": "Model!P6",
+        "visibleRanges": ["Model!P6", "Model!P11:P62"],
+        "formula": "=SUM(P11:P62)",
+        "publicFields": [
+          "visible formula and cached value",
+          "visible formula recalculated value",
+          "Oracle Forecast trialValues",
+          "Statistics fields",
+          "Percentiles and percentile direction",
+          "1000 trials / seed 999 / Monte Carlo / same random numbers"
+        ],
+        "referenceEvidence": "artifacts/crystal-ball-reference-inventory-weeks.json",
+        "inputInvestigation": "artifacts/inventory-critical-path-input-contract-investigation.json"
+      },
+      "oracleParity": {
+        "status": "blocked",
+        "missing": [
+          "assumption distribution and parameter contracts",
+          "per-trial input streams",
+          "correlation coefficient/group/order contract",
+          "Oracle RNG and sampling-order contract",
+          "Oracle Chart Bins and Chart configuration",
+          "Oracle SVG or trend snapshot"
+        ],
+        "differenceRootCauses": [
+          { "category": "INPUT", "cause": "The visible P6 formula and cached/recalculated value do not reveal the 55 Crystal Ball object distributions or per-trial assumptions." },
+          { "category": "ALG/STAT", "cause": "One correlation reference and Oracle sampling semantics remain unconfirmed; a product replay would require guessed inputs." },
+          { "category": "LINEAGE", "cause": "No product run was executed or bound; product runId/modelHash/engine-result version/createdAt remain null." },
+          { "category": "RENDER", "cause": "Oracle Chart Bins and trend SVG/snapshot evidence are missing." }
+        ],
+        "nextSteps": [
+          "Obtain supported public distribution, per-trial, correlation and sampling contracts without reading CB_DATA_.",
+          "Replay Model!P6 using the exact file hash, 1000 trials, seed 999 and Monte Carlo settings; record product lineage before comparing outputs.",
+          "Compare Statistics/Percentiles and obtain Oracle Chart Bins/SVG for GFX-001/GFX-004."
+        ]
+      },
+      "productReplay": {
+        "status": "not-executable",
+        "productRunId": null,
+        "oracleGolden": false,
+        "prohibition": "不得从 CB_DATA_、CB_* 私有载荷或可见 P6 基准值猜测输入、分布、相关性、随机数或 Oracle 黄金。"
+      }
+    },
+    {
+      "recordId": "EX-CRITICAL-PATH-GFX-004",
+      "workbook": {
+        "fileName": "Critical Path.xlsx",
+        "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Critical Path.xlsx",
+        "sha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04"
+      },
+      "publicInputContract": {
+        "worksheet": "Model",
+        "forecastReference": "Model!U4",
+        "visibleRanges": ["Model!U4", "Model!T4"],
+        "formula": "=IF(T4<0.0001,1,0)",
+        "publicFields": [
+          "visible formula and cached value",
+          "visible formula recalculated value",
+          "Oracle Forecast trialValues",
+          "Statistics fields",
+          "Percentiles and percentile direction",
+          "1000 trials / seed 999 / Monte Carlo / same random numbers"
+        ],
+        "referenceEvidence": "artifacts/crystal-ball-reference-critical-path-start-fs.json",
+        "inputInvestigation": "artifacts/inventory-critical-path-input-contract-investigation.json"
+      },
+      "oracleParity": {
+        "status": "blocked",
+        "missing": [
+          "project-network and task-duration distribution contracts",
+          "per-trial task input streams",
+          "100 correlation references with coefficient/group/order semantics",
+          "Oracle RNG and sampling-order contract",
+          "Oracle Chart Bins and Chart configuration",
+          "Oracle SVG or period-level trend snapshot"
+        ],
+        "differenceRootCauses": [
+          { "category": "INPUT", "cause": "The visible binary U4 formula and T4 dependency do not establish project-network sampling or task-duration distributions." },
+          { "category": "ALG/STAT", "cause": "Correlation references and project-path aggregation semantics are not publicly confirmed; the binary Forecast sequence cannot be assumed to be a period trend." },
+          { "category": "LINEAGE", "cause": "No product critical-path replay was executed or bound; product runId/modelHash/engine-result version/createdAt remain null." },
+          { "category": "RENDER", "cause": "Oracle Chart Bins and period-level trend SVG/snapshot evidence are missing." }
+        ],
+        "nextSteps": [
+          "Obtain supported public task-network, distribution, per-trial, correlation and sampling contracts without reading CB_DATA_.",
+          "Replay the project with the exact file hash, Model!U4 target, 1000 trials, seed 999 and Monte Carlo settings; record product lineage.",
+          "Do not draw the binary trial sequence as a period trend; obtain Oracle period-level Chart/SVG evidence before GFX-004 comparison."
+        ]
+      },
+      "productReplay": {
+        "status": "not-executable",
+        "productRunId": null,
+        "oracleGolden": false,
+        "prohibition": "不得从 CB_DATA_、CB_* 私有载荷或可见 U4/T4 基准值猜测项目网络、分布、相关性、随机数或 Oracle 黄金。"
+      }
+    }
+  ],
+  "blockers": [
+    { "id": "EXAMPLES-INPUT-001", "category": "INPUT", "message": "三份案例缺少受支持的分布、逐试验输入、相关性和抽样顺序合同；可见公式/统计参考不能替代产品 replay 输入。" },
+    { "id": "EXAMPLES-LINEAGE-001", "category": "LINEAGE", "message": "三份案例均未形成产品真实运行绑定；不得伪造 runId、模型哈希、引擎/结果版本或 createdAt。" },
+    { "id": "EXAMPLES-RENDER-001", "category": "TREND/BIN", "message": "Oracle Chart 配置、Chart Bins 和 SVG/快照黄金均缺失；产品派生图形不能升级为 Oracle 黄金。" },
+    { "id": "EXAMPLES-PARITY-001", "category": "PARITY", "message": "Oracle parity 保持 blocked，直到公开输入、产品 replay 谱系、统计字段和图形结构均可重复逐项对照。" }
+  ],
+  "reproduce": [
+    "pnpm exec tsx scripts/build-sales-projection-input-contract-evidence.ts --output <temp>/sales-projection-input-contract-investigation.json",
+    "pnpm exec tsx scripts/build-roi-input-contract-evidence.ts --output <temp>/roi-input-contract-investigation.json",
+    "pnpm exec tsx scripts/build-inventory-critical-path-contract-evidence.ts --output <temp>/inventory-critical-path-input-contract-investigation.json",
+    "pnpm exec vitest run --run --reporter=dot tests/oracle-examples-unbound-input-parity-gate.test.ts tests/ana-010-gfx-004-oracle-trend-isolation-gate.test.ts"
+  ]
+}

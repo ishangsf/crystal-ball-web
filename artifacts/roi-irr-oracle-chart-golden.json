@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "roi-irr-oracle-chart-content-golden",
+  "status": "completed",
+  "generatedAt": "2026-08-27T06:50:11.327Z",
+  "sourceRuns": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-graphical-reference-a.json",
+      "evidenceId": "EX-ROI-IRR-GFX-BASELINE-ROI MODEL-D15-1000-SEED-999-BELOW",
+      "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-graphical-reference-b.json",
+      "evidenceId": "EX-ROI-IRR-GFX-REPEAT-ROI MODEL-D15-1000-SEED-999-BELOW",
+      "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+      "repeatOf": "EX-ROI-IRR-GFX-BASELINE-ROI MODEL-D15-1000-SEED-999-BELOW"
+    }
+  },
+  "source": {
+    "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "forecastReference": "ROI Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "window": {
+    "captureMode": "oracle-forecast-window-print-window",
+    "captureApi": "PrintWindow/PW_RENDERFULLCONTENT",
+    "measuredPixelWidth": 708,
+    "measuredPixelHeight": 483,
+    "wholeWindowEqual": true
+  },
+  "cropDerivation": {
+    "method": "full-window-preserved-after-A-B-byte-equality",
+    "noFixedContentCropRequired": true,
+    "preservesMeasuredStableContent": true
+  },
+  "views": {
+    "frequency-column": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\frequency-column.png",
+        "sha256": "06BA51B2D50F68F7BC02279384D9C690153CB7AA857BDA0D5C7919297764F138"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\frequency-column.png",
+        "sha256": "06BA51B2D50F68F7BC02279384D9C690153CB7AA857BDA0D5C7919297764F138"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\frequency-column.png",
+      "croppedSha256A": "06BA51B2D50F68F7BC02279384D9C690153CB7AA857BDA0D5C7919297764F138",
+      "croppedSha256B": "06BA51B2D50F68F7BC02279384D9C690153CB7AA857BDA0D5C7919297764F138",
+      "croppedByteLengthA": 24769,
+      "croppedByteLengthB": 24769,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "frequency-area": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\frequency-area.png",
+        "sha256": "2822259FA9C4395812C0AD81DB269ECBB4C403029BA2DFE11C027FC0BFE7573C"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\frequency-area.png",
+        "sha256": "2822259FA9C4395812C0AD81DB269ECBB4C403029BA2DFE11C027FC0BFE7573C"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\frequency-area.png",
+      "croppedSha256A": "2822259FA9C4395812C0AD81DB269ECBB4C403029BA2DFE11C027FC0BFE7573C",
+      "croppedSha256B": "2822259FA9C4395812C0AD81DB269ECBB4C403029BA2DFE11C027FC0BFE7573C",
+      "croppedByteLengthA": 28623,
+      "croppedByteLengthB": 28623,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "frequency-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\frequency-outline.png",
+        "sha256": "37E44B3B7D6895EB33A2546CCCBD97C74E6EDB25A658A728BA17FE7C3EF6634F"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\frequency-outline.png",
+        "sha256": "37E44B3B7D6895EB33A2546CCCBD97C74E6EDB25A658A728BA17FE7C3EF6634F"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\frequency-outline.png",
+      "croppedSha256A": "37E44B3B7D6895EB33A2546CCCBD97C74E6EDB25A658A728BA17FE7C3EF6634F",
+      "croppedSha256B": "37E44B3B7D6895EB33A2546CCCBD97C74E6EDB25A658A728BA17FE7C3EF6634F",
+      "croppedByteLengthA": 28850,
+      "croppedByteLengthB": 28850,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\cumulative-outline.png",
+        "sha256": "9C12E7E0BB4227014D99C1D05D37300CCC4E4D23B17AF29253346C77F5C1AF6D"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\cumulative-outline.png",
+        "sha256": "9C12E7E0BB4227014D99C1D05D37300CCC4E4D23B17AF29253346C77F5C1AF6D"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\cumulative-outline.png",
+      "croppedSha256A": "9C12E7E0BB4227014D99C1D05D37300CCC4E4D23B17AF29253346C77F5C1AF6D",
+      "croppedSha256B": "9C12E7E0BB4227014D99C1D05D37300CCC4E4D23B17AF29253346C77F5C1AF6D",
+      "croppedByteLengthA": 24738,
+      "croppedByteLengthB": 24738,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "reverse-cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\reverse-cumulative-outline.png",
+        "sha256": "DEE42A9E2829C434D9D479F8F55554EA685089500A26B778CE106CAF9174832F"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\reverse-cumulative-outline.png",
+        "sha256": "DEE42A9E2829C434D9D479F8F55554EA685089500A26B778CE106CAF9174832F"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\reverse-cumulative-outline.png",
+      "croppedSha256A": "DEE42A9E2829C434D9D479F8F55554EA685089500A26B778CE106CAF9174832F",
+      "croppedSha256B": "DEE42A9E2829C434D9D479F8F55554EA685089500A26B778CE106CAF9174832F",
+      "croppedByteLengthA": 24572,
+      "croppedByteLengthB": 24572,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "statistics-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\statistics-table.png",
+        "sha256": "4982CF6B564A245BB8D87E6A1C8338EDF5E51A0984D7A95570DA46FC828E0644"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\statistics-table.png",
+        "sha256": "4982CF6B564A245BB8D87E6A1C8338EDF5E51A0984D7A95570DA46FC828E0644"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\statistics-table.png",
+      "croppedSha256A": "4982CF6B564A245BB8D87E6A1C8338EDF5E51A0984D7A95570DA46FC828E0644",
+      "croppedSha256B": "4982CF6B564A245BB8D87E6A1C8338EDF5E51A0984D7A95570DA46FC828E0644",
+      "croppedByteLengthA": 14230,
+      "croppedByteLengthB": 14230,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "percentiles-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-a\\percentiles-table.png",
+        "sha256": "EFB9215A0FB15664D1AD25927AC8FE145210EB80197DADE4E951D890FBAAB7F2"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\run-b\\percentiles-table.png",
+        "sha256": "EFB9215A0FB15664D1AD25927AC8FE145210EB80197DADE4E951D890FBAAB7F2"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-native-charts\\golden\\percentiles-table.png",
+      "croppedSha256A": "EFB9215A0FB15664D1AD25927AC8FE145210EB80197DADE4E951D890FBAAB7F2",
+      "croppedSha256B": "EFB9215A0FB15664D1AD25927AC8FE145210EB80197DADE4E951D890FBAAB7F2",
+      "croppedByteLengthA": 12477,
+      "croppedByteLengthB": 12477,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    }
+  },
+  "stableContentEqual": true,
+  "semantics": {
+    "preserved": "完整 Oracle Forecast 图表/Statistics/Percentiles 窗口（A/B 逐字节相同）",
+    "productModelReplay": false,
+    "productRunId": null,
+    "noOracleParityClaim": true
+  }
+}

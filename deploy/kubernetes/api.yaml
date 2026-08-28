@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cbw-api-config
+  namespace: cbw
+type: Opaque
+stringData:
+  CBW_AUTH_ISSUER: replace-in-cluster
+  CBW_AUTH_AUDIENCE: replace-in-cluster
+  CBW_DATABASE_URL: replace-in-cluster
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cbw-api-jwks
+  namespace: cbw
+data:
+  jwks.json: '{}'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cbw-api
+  namespace: cbw
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: cbw-api }
+  template:
+    metadata:
+      labels: { app: cbw-api }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: api
+          image: cbw-risk-platform:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8787 }]
+          env:
+            - { name: CBW_API_HOST, value: '0.0.0.0' }
+            - { name: CBW_API_PORT, value: '8787' }
+            - { name: CBW_AUTH_MODE, value: jwt }
+            - { name: CBW_AUTH_JWKS_FILE, value: /run/secrets/jwks.json }
+            - { name: CBW_REQUIRE_DURABLE_PERSISTENCE, value: 'true' }
+            - { name: CBW_AUTH_ISSUER, valueFrom: { secretKeyRef: { name: cbw-api-config, key: CBW_AUTH_ISSUER } } }
+            - { name: CBW_AUTH_AUDIENCE, valueFrom: { secretKeyRef: { name: cbw-api-config, key: CBW_AUTH_AUDIENCE } } }
+            - { name: CBW_DATABASE_URL, valueFrom: { secretKeyRef: { name: cbw-api-config, key: CBW_DATABASE_URL } } }
+          volumeMounts: [{ name: jwks, mountPath: /run/secrets, readOnly: true }]
+          readinessProbe: { httpGet: { path: /ready, port: http }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 15 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true }
+      volumes: [{ name: jwks, configMap: { name: cbw-api-jwks } }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cbw-api
+  namespace: cbw
+spec:
+  selector: { app: cbw-api }
+  ports: [{ name: http, port: 8787, targetPort: http }]

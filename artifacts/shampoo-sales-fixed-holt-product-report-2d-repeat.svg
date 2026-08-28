@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="326" class="result-chart predictor-report-chart" viewBox="0 0 546 326" role="img" aria-label="趋势计算结果" data-result-origin="predictor" data-evidence-provenance="product-derived" data-chart-contract="predictor-trend" data-render-contract="oracle-predictor-report-compatible-1.1.0" data-render-profile="oracle-predictor-report-autonomous" data-presentation="report-2d" data-run-id="predictor-a8886396e4467619-fixed1" data-model-hash="fnv1a64:a8886396e4467619" data-result-version="1.0.0" data-created-at="2026-08-26T23:54:00+08:00" data-engine-version="0.2.0" data-series-id="Unit Sales" data-source-workbook-id="shampoo-sales-visible-input-only" data-source-sheet="Model" data-source-range="Model!C4:C42" data-source-series-id="Unit Sales" data-history-count="39" data-fitted-count="39" data-forecast-count="12" data-history-period-labels="[&quot;42005&quot;,&quot;42012&quot;,&quot;42019&quot;,&quot;42026&quot;,&quot;42033&quot;,&quot;42040&quot;,&quot;42047&quot;,&quot;42054&quot;,&quot;42061&quot;,&quot;42068&quot;,&quot;42075&quot;,&quot;42082&quot;,&quot;42089&quot;,&quot;42096&quot;,&quot;42103&quot;,&quot;42110&quot;,&quot;42117&quot;,&quot;42124&quot;,&quot;42131&quot;,&quot;42138&quot;,&quot;42145&quot;,&quot;42152&quot;,&quot;42159&quot;,&quot;42166&quot;,&quot;42173&quot;,&quot;42180&quot;,&quot;42187&quot;,&quot;42194&quot;,&quot;42201&quot;,&quot;42208&quot;,&quot;42215&quot;,&quot;42222&quot;,&quot;42229&quot;,&quot;42236&quot;,&quot;42243&quot;,&quot;42250&quot;,&quot;42257&quot;,&quot;42264&quot;,&quot;42271&quot;]" data-forecast-period-labels="[&quot;42278&quot;,&quot;42285&quot;,&quot;42292&quot;,&quot;42299&quot;,&quot;42306&quot;,&quot;42313&quot;,&quot;42320&quot;,&quot;42327&quot;,&quot;42334&quot;,&quot;42341&quot;,&quot;42348&quot;,&quot;42355&quot;]" data-period-labels="[&quot;42005&quot;,&quot;42012&quot;,&quot;42019&quot;,&quot;42026&quot;,&quot;42033&quot;,&quot;42040&quot;,&quot;42047&quot;,&quot;42054&quot;,&quot;42061&quot;,&quot;42068&quot;,&quot;42075&quot;,&quot;42082&quot;,&quot;42089&quot;,&quot;42096&quot;,&quot;42103&quot;,&quot;42110&quot;,&quot;42117&quot;,&quot;42124&quot;,&quot;42131&quot;,&quot;42138&quot;,&quot;42145&quot;,&quot;42152&quot;,&quot;42159&quot;,&quot;42166&quot;,&quot;42173&quot;,&quot;42180&quot;,&quot;42187&quot;,&quot;42194&quot;,&quot;42201&quot;,&quot;42208&quot;,&quot;42215&quot;,&quot;42222&quot;,&quot;42229&quot;,&quot;42236&quot;,&quot;42243&quot;,&quot;42250&quot;,&quot;42257&quot;,&quot;42264&quot;,&quot;42271&quot;,&quot;42278&quot;,&quot;42285&quot;,&quot;42292&quot;,&quot;42299&quot;,&quot;42306&quot;,&quot;42313&quot;,&quot;42320&quot;,&quot;42327&quot;,&quot;42334&quot;,&quot;42341&quot;,&quot;42348&quot;,&quot;42355&quot;]" data-forecast-period-start="40" data-forecast-boundary-x="406.03999999999996" data-confidence-level="0.95" data-interval-label="95% 置信区间" data-unit="units" data-forecast-orders="[1,2,3,4,5,6,7,8,9,10,11,12]" data-forecast-medians="[48608.2975404962,48976.95226683651,49345.60699317683,49714.26171951714,50082.91644585746,50451.57117219778,50820.22589853809,51188.88062487841,51557.53535121873,51926.19007755904,52294.84480389936,52663.49953023967]" data-forecast-lower-bounds="[31480.584868437712,29506.90865572464,28316.71405128658,27622.544348186057,26513.154275626817,26511.56041476632,25521.42277038592,24567.314281449064,21994.972673958047,20631.360234915603,19592.36512139915,19072.756631960438]" data-forecast-upper-bounds="[65736.01021255468,68446.99587794839,70374.49993506708,71805.97909084822,73652.6786160881,74391.58192962923,76119.02902669026,77810.44696830775,81120.0980284794,83221.01992020248,84997.32448639956,86254.2424285189]" data-forecast-bandwidths="[34255.42534411697,38940.087222223745,42057.7858837805,44183.43474266217,47139.524340461285,47880.02151486291,50597.60625630434,53243.132686858684,59125.125354521355,62589.65968528688,65404.95936500041,67181.48579655847]" data-period-count="51" data-rendered-period-label-count="8" data-plot-x="50" data-plot-y="30" data-plot-width="465" data-plot-height="220" data-history-x-minimum="58" data-history-x-maximum="401.52" data-forecast-x-minimum="410.55999999999995" data-forecast-x-maximum="509.99999999999994" data-y-axis-minimum="10000" data-y-axis-maximum="90000" data-y-axis-tick-step="10000" data-y-axis-tick-count="9"><style><![CDATA[.result-chart{ display: block; width: 100%; height: 306px; margin-top: 4px; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"]{ height: auto; aspect-ratio: 674 / 364; }
+.chart-gridline{ stroke: #e1e8ea; stroke-width: 1; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline{ stroke: #b7b7af; }
+.chart-axis{ stroke: #7d8f98; stroke-width: 1; fill: none; }
+.chart-axis--secondary{ stroke: #9aabb1; }
+.result-chart text{ fill: #687b84; font-size: 10px; }
+.result-chart .axis-title{ fill: #4c646d; font-size: 10px; font-weight: 650; }
+.result-chart .distribution-profile-title{ fill: #202020; font-size: 12px; font-weight: 650; }
+.result-chart .chart-y-axis-title{ fill: #536a73; font-size: 9px; font-weight: 700; }
+.result-chart .chart-y-axis-title--right{ fill: #536a73; }
+.chart-axis-tick line{ stroke: #7d8f98; stroke-width: 1; }
+.chart-axis-tick text{ fill: #6d7e86; font-family: Consolas, monospace; font-size: 9px; }
+.chart-axis-tick--right line{ stroke: #9aabb1; }
+.chart-axis-tick--right text{ fill: #72848c; }
+.chart-axis-tick--x text{ fill: #6d7e86; font-size: 9px; }
+.predictor-layout{ display: grid; grid-template-columns: 194px minmax(0, 1fr); min-height: 465px; margin: -15px -17px; }
+.predictor-result .optimization-evaluations > div{ grid-template-columns: 70px 1fr minmax(160px, 1.5fr); }
+.result-chart{ height: auto; aspect-ratio: 640 / 290; }
+.optimization-layout, .predictor-layout{ grid-template-columns: 1fr; margin: -12px; }
+.trend-band{ fill: #7fbeb5; opacity: .24; }
+.trend-band.series-1{ fill: #e0a15c; }
+.trend-band.series-2{ fill: #a58ac0; }
+.trend-median{ stroke: #1e817c; stroke-width: 3; }
+.predictor-report-chart{ height: auto; background: #efefef; aspect-ratio: 546 / 326; }
+.predictor-presentation-control{ width: max-content; margin: 7px 0; }
+.predictor-native-3d-chart{ background: #e3e3e3; }
+.predictor-native-3d-chart .predictor-chart-background{ fill: #e3e3e3; }
+.predictor-native-3d-chart .predictor-plot-background{ fill: #fff; }
+.predictor-native-seasonal-band{ fill: #cbd1da; stroke: none; }
+.predictor-perspective-wall{ stroke: #a4a4a4; stroke-width: 1; }
+.predictor-perspective-wall--left{ fill: #c0c0c0; }
+.predictor-perspective-wall--top{ fill: #ececec; }
+.predictor-perspective-wall--right{ fill: #e4e7e9; }
+.predictor-native-forecast-gap path{ fill: rgba(255, 255, 255, .72); stroke: #606060; stroke-width: .7; }
+.predictor-native-forecast-gap line{ stroke: #505050; stroke-width: 1; }
+.predictor-native-3d-chart .predictor-actual{ stroke-width: 3; }
+.predictor-native-3d-chart .predictor-fitted,
+.predictor-native-3d-chart .predictor-forecast{ stroke-width: 3; }
+.predictor-native-3d-chart .predictor-fitted{ stroke: #4f81bd; }
+.predictor-native-3d-chart .predictor-actual{ stroke: #7f9a48; }
+.predictor-native-3d-chart .predictor-forecast{ stroke: #40699c; }
+.predictor-native-3d-chart .predictor-bound{ stroke: #f79646; }
+.predictor-native-3d-chart .predictor-native-legend > rect{ fill: #e3e3e3; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--fitted{ fill: #4f81bd; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--history{ fill: #7f9a48; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--forecast{ fill: #40699c; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--lower,
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--upper{ fill: #f79646; stroke: none; }
+.result-chart.predictor-native-3d-chart .predictor-chart-native-title{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.result-chart.predictor-native-3d-chart .predictor-y-axis-tick text{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+}
+.result-chart.predictor-native-3d-chart .trend-period-label{
+  fill: #000 !important;
+  font-family: Arial, "Microsoft YaHei", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+}
+.result-chart.predictor-native-3d-chart .predictor-native-legend text{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+}
+.predictor-report-chart .chart-gridline{ stroke: #c7c7c7; stroke-width: 1; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"]{ background: #e3e3e3; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-chart-background{ fill: #e3e3e3; stroke: #a0a0a0; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-plot-background{ fill: #fff; stroke: #a0a0a0; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .chart-gridline{ stroke: #d3d3d3; stroke-width: 1; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-actual{ stroke: #7f9a48; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-fitted{ stroke: #4f81bd; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-forecast{ stroke: #3f8bc8; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-bound{ stroke: #c88b3f; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-forecast-band{ fill: #fef1e6; opacity: 1; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-interval-bars line{ stroke: #fbdabe; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-native-legend > rect{ fill: #e3e3e3; stroke: #a0a0a0; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-native-legend .predictor-fitted{ stroke: #4f81bd; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-native-legend .predictor-actual{ stroke: #7f9a48; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-native-legend .predictor-forecast{ stroke: #3f8bc8; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-native-legend .predictor-bound{ stroke: #c88b3f; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend{ background: #e3e3e3; border-color: #a0a0a0; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend .legend-color--predictor-actual{ background: #7f9a48; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend .legend-color--predictor-fitted{ background: #4f81bd; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend .legend-color--predictor-forecast{ background: #3f8bc8; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend .legend-color--predictor-lower,
+.result-chart.predictor-report-chart[data-presentation="report-2d"] + .predictor-chart-legend .legend-color--predictor-upper{ background: #c88b3f; }
+.predictor-chart-background{ fill: #efefef; stroke: #8f8f8f; }
+.predictor-plot-background{ fill: #fff; stroke: #9b9b9b; }
+.predictor-chart-native-title{ fill: #101010; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; }
+.predictor-y-axis-tick text{ fill: #202020; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 9px; }
+.predictor-actual{ fill: none; stroke: #78963d; stroke-width: 2; }
+.predictor-fitted{ fill: none; stroke: #3975bb; stroke-width: 2; }
+.predictor-forecast{ fill: none; stroke: #3975bb; stroke-width: 2; }
+.predictor-forecast-band{ fill: none; opacity: 0; }
+.predictor-interval-bars line{ stroke: #f2c9a7; stroke-width: .65; }
+.predictor-chart-legend{ margin: 5px 0 9px; padding: 7px 9px; border: 1px solid #cfd7da; background: #f6f7f7; }
+.predictor-chart-legend .legend-color--predictor-actual{ height: 2px; background: #78963d; }
+.predictor-chart-legend .legend-color--predictor-fitted{ height: 2px; background: #3975bb; }
+.predictor-chart-legend .legend-color--predictor-forecast{ height: 2px; background: #3975bb; }
+.predictor-chart-legend .legend-color--predictor-lower,
+.predictor-chart-legend .legend-color--predictor-upper{ height: 1px; background: #ee9c63; }
+.predictor-bound{ fill: none; stroke: #ee9c63; stroke-width: 1; opacity: .95; }
+.predictor-forecast-boundary{ stroke: #505050; stroke-width: 1; }
+.predictor-phase-label{ fill: #5c6f77; font-size: 9px; font-weight: 700; }
+.predictor-native-legend rect{ fill: #efefef; stroke: #9b9b9b; }
+.predictor-native-legend text{ fill: #202020; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 9px; }
+.predictor-native-legend line{ stroke-width: 1.3; }
+.predictor-accessibility-axis-title{ display: none; }
+.trend-median.series-1{ stroke: #d48738; }
+.trend-median.series-2{ stroke: #8c69a9; }
+.trend-diagnostic{ display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 250px; margin-top: 8px; padding: 20px; color: #8a5a2b; border: 1px dashed #d6b38b; background: #fffaf3; }
+.trend-diagnostic p{ margin: 0; font-size: 11px; }
+.trend-period-label{ fill: #71828a !important; font-size: 9px !important; }
+.trend-unit-label{ fill: #71828a !important; font-size: 9px !important; }
+.predictor-lineage__method{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 8px; align-items: center; margin: 7px 0 2px; padding: 6px 7px; border: 1px solid #cfe3e1; border-radius: 3px; background: #eef8f6; }
+.predictor-lineage__method-badge{ justify-self: start; padding: 2px 5px; color: #17624f; border: 1px solid #9bcabc; border-radius: 3px; background: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.predictor-lineage__method > strong{ min-width: 0; overflow-wrap: anywhere; color: #2f555d; font-size: 10px; }
+.predictor-lineage__method > p{ grid-column: 1 / -1; margin: 1px 0 0; color: #60777b; font-size: 9px; line-height: 1.35; }
+.predictor-method-gallery{ margin: 7px 0 10px; padding: 8px 10px; border: 1px solid #dbe5e7; border-radius: 3px; background: #fbfcfc; }
+.predictor-method-gallery__scroll{ overflow-x: auto; }
+.predictor-method-table{ min-width: 650px; margin-top: 5px; }
+.predictor-method-table caption{ padding: 3px 0 6px; color: #71828a; font-size: 9px; text-align: left; }
+.predictor-method-table td:nth-child(2){ color: #60747d; text-align: left; }
+.predictor-method-table tr[data-method-selected="true"]{ background: #eef8f6; }
+.predictor-method-table tr[data-method-selected="true"] th{ color: #17624f; }
+.predictor-method-table tr[data-method-status="unavailable"]{ background: #fffaf4; }
+.predictor-method-table tr[data-method-status="unavailable"] td:nth-child(2){ color: #9a5b2e; }
+.two-dimensional-chart .chart-axis{ stroke: #91a4aa; fill: none; stroke-width: 1; }
+.two-dimensional-chart .chart-gridline{ stroke: #e7edef; fill: none; stroke-width: 1; }
+.two-dimensional-chart .axis-title{ fill: #5d7179; font-size: 9px; }
+/* Evidence-backed Crystal Ball 11.1 chart colors; default product charts remain unchanged. */
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"]{
+  background: #f0f0f0;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  shape-rendering: geometricPrecision;
+}
+.result-chart[data-oracle-chart-layout-profile="oracle-cb-11.1-forecast-content-700x385-v1"]{ aspect-ratio: 700 / 385; }
+.result-chart[data-oracle-chart-layout-profile="oracle-cb-11.1-forecast-content-708x385-v1"]{ aspect-ratio: 708 / 385; }
+.result-chart .oracle-certainty-footer__panel-border{ fill: none; stroke: #787878; stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
+.result-chart .oracle-certainty-footer__background{ fill: #f0f0f0; stroke: #787878; stroke-width: 1; shape-rendering: crispEdges; }
+.result-chart .oracle-certainty-footer__input rect,
+.result-chart .oracle-certainty-footer__certainty rect{ fill: #fff; stroke: #929292; stroke-width: 1; shape-rendering: crispEdges; }
+.result-chart .oracle-certainty-footer__input:focus{ outline: none; }
+.result-chart .oracle-certainty-footer__input:focus rect{ stroke: #267cc7; stroke-width: 2; }
+.result-chart .oracle-certainty-footer__input[aria-invalid="true"] rect{ stroke: #b44138; }
+.result-chart .oracle-certainty-footer__input text,
+.result-chart .oracle-certainty-footer__certainty text,
+.result-chart .oracle-certainty-footer__label{ fill: #000; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 11px; }
+.result-chart .oracle-certainty-footer__certainty text{ fill: #005bbb; }
+.result-chart .oracle-certainty-footer__arrow{ fill: #a0a0a0; stroke: #000; stroke-width: 1; shape-rendering: crispEdges; }
+.result-chart:not([data-render-profile="oracle-crystal-ball-11.1"]){ overflow: visible; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .compatibility-canvas-background,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-plot-background,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick line,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar{
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-plot-background{ fill: #fffff2; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline{ stroke: #808080; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis--secondary,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick line{ stroke: #a0a0a0; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] text,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title--right,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick text{ fill: #000; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick text{ font-family: Arial, "Microsoft YaHei", sans-serif; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-profile-title{
+  fill: #000;
+  font-family: "SimSun", "Microsoft YaHei", serif;
+  font-size: 16px;
+  font-weight: 700;
+  transform: translateX(-1px);
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-label{
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title{
+  font-family: "SimSun", "Microsoft YaHei", serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar:hover{
+  fill: #1932eb;
+  stroke: #0d1a7c;
+  stroke-width: 1;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar--inside,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar-overlay{
+  fill: #1932eb;
+  stroke: #0d1a7c;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar--outside{
+  fill: #e06f3d;
+  stroke: #a94625;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-area{
+  fill: #1932eb;
+  stroke: #1932eb;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-outline,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-line{ stroke: #1932eb; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker line{
+  stroke: #00009f;
+  stroke-width: 3;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker rect{
+  fill: #fff;
+  stroke: #00009f;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker text{
+  fill: #00009f;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-baseline-handle{
+  fill: #808080;
+  stroke: #000;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-band{
+  fill: #00009f;
+  opacity: .06;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-boundary{
+  display: block;
+  stroke: #00009f;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-handle{
+  fill: #00009f;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-label{
+  fill: #00009f;
+  font-size: 9px;
+}]]></style><title>Unit Sales · 历史实际值、历史拟合、未来期间中位数与95% 置信区间带</title><rect class="predictor-chart-background" x="0.5" y="0.5" width="545" height="325"></rect><rect class="predictor-plot-background" x="50" y="30" width="465" height="220"></rect><text class="predictor-chart-native-title" x="273" y="15" text-anchor="middle">Unit Sales</text><path class="chart-gridline" d="M50 250 H515 M50 222.5 H515 M50 195 H515 M50 167.5 H515 M50 139.99999999999997 H515 M50 112.49999999999997 H515 M50 84.99999999999997 H515 M50 57.50000000000003 H515 M50 30 H515"></path><path class="chart-axis" d="M50 30 V250 H515"></path><g class="predictor-y-axis" data-axis-kind="numeric-y"><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="10000" data-axis-y="250"><line x1="45" x2="50" y1="250" y2="250"></line><text x="42" y="253" text-anchor="end">10,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="20000" data-axis-y="222.5"><line x1="45" x2="50" y1="222.5" y2="222.5"></line><text x="42" y="225.5" text-anchor="end">20,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="30000" data-axis-y="195"><line x1="45" x2="50" y1="195" y2="195"></line><text x="42" y="198" text-anchor="end">30,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="40000" data-axis-y="167.5"><line x1="45" x2="50" y1="167.5" y2="167.5"></line><text x="42" y="170.5" text-anchor="end">40,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="50000" data-axis-y="139.99999999999997"><line x1="45" x2="50" y1="139.99999999999997" y2="139.99999999999997"></line><text x="42" y="142.99999999999997" text-anchor="end">50,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="60000" data-axis-y="112.49999999999997"><line x1="45" x2="50" y1="112.49999999999997" y2="112.49999999999997"></line><text x="42" y="115.49999999999997" text-anchor="end">60,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="70000" data-axis-y="84.99999999999997"><line x1="45" x2="50" y1="84.99999999999997" y2="84.99999999999997"></line><text x="42" y="87.99999999999997" text-anchor="end">70,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="80000" data-axis-y="57.50000000000003"><line x1="45" x2="50" y1="57.50000000000003" y2="57.50000000000003"></line><text x="42" y="60.50000000000003" text-anchor="end">80,000</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="90000" data-axis-y="30"><line x1="45" x2="50" y1="30" y2="30"></line><text x="42" y="33" text-anchor="end">90,000</text></g></g><line class="predictor-forecast-boundary" data-series="history-forecast-boundary" x1="406.03999999999996" x2="406.03999999999996" y1="30" y2="250"></line><polygon class="trend-band predictor-forecast-band" data-series="forecast-interval" data-series-role="confidence-region" data-point-count="24" points="410.55999999999995,96.72597191547459 419.59999999999997,89.27076133564194 428.64,83.97012517856552 437.67999999999995,80.03355750016738 446.71999999999997,74.95513380575775 455.76,72.92314969351958 464.79999999999995,68.17267017660177 473.84,63.52127083715368 482.87999999999994,54.41973042168161 491.91999999999996,48.64219521944318 500.96,43.757357662401176 509.99999999999994,40.30083332157295 509.99999999999994,225.0499192621088 500.96,223.62099591615234 491.91999999999996,220.7637593539821 482.87999999999994,217.01382514661537 473.84,209.93988572601506 464.79999999999995,207.3160873814387 455.76,204.59320885939263 446.71999999999997,204.58882574202624 437.67999999999995,201.53800304248833 428.64,199.6290363589619 419.59999999999997,196.35600119675723 410.55999999999995,190.9283916117963"></polygon><g class="predictor-interval-bars" data-series="forecast-interval-bars"><line x1="410.55999999999995" x2="410.55999999999995" y1="96.72597191547459" y2="190.9283916117963"></line><line x1="419.59999999999997" x2="419.59999999999997" y1="89.27076133564194" y2="196.35600119675723"></line><line x1="428.64" x2="428.64" y1="83.97012517856552" y2="199.6290363589619"></line><line x1="437.67999999999995" x2="437.67999999999995" y1="80.03355750016738" y2="201.53800304248833"></line><line x1="446.71999999999997" x2="446.71999999999997" y1="74.95513380575775" y2="204.58882574202624"></line><line x1="455.76" x2="455.76" y1="72.92314969351958" y2="204.59320885939263"></line><line x1="464.79999999999995" x2="464.79999999999995" y1="68.17267017660177" y2="207.3160873814387"></line><line x1="473.84" x2="473.84" y1="63.52127083715368" y2="209.93988572601506"></line><line x1="482.87999999999994" x2="482.87999999999994" y1="54.41973042168161" y2="217.01382514661537"></line><line x1="491.91999999999996" x2="491.91999999999996" y1="48.64219521944318" y2="220.7637593539821"></line><line x1="500.96" x2="500.96" y1="43.757357662401176" y2="223.62099591615234"></line><line x1="509.99999999999994" x2="509.99999999999994" y1="40.30083332157295" y2="225.0499192621088"></line></g><polyline class="trend-median predictor-forecast" data-series="forecast" data-series-role="forecast" data-point-count="12" points="410.55999999999995,143.82718176363545 419.59999999999997,142.8133812661996 428.64,141.79958076876372 437.67999999999995,140.78578027132784 446.71999999999997,139.77197977389199 455.76,138.75817927645608 464.79999999999995,137.74437877902022 473.84,136.73057828158437 482.87999999999994,135.7167777841485 491.91999999999996,134.7029772867126 500.96,133.68917678927676 509.99999999999994,132.67537629184088"></polyline><polyline class="predictor-bound predictor-upper-bound" data-series="upper-bound" data-series-role="upper-97.5-percentile" data-point-count="12" points="410.55999999999995,96.72597191547459 419.59999999999997,89.27076133564194 428.64,83.97012517856552 437.67999999999995,80.03355750016738 446.71999999999997,74.95513380575775 455.76,72.92314969351958 464.79999999999995,68.17267017660177 473.84,63.52127083715368 482.87999999999994,54.41973042168161 491.91999999999996,48.64219521944318 500.96,43.757357662401176 509.99999999999994,40.30083332157295"></polyline><polyline class="predictor-bound predictor-lower-bound" data-series="lower-bound" data-series-role="lower-2.5-percentile" data-point-count="12" points="410.55999999999995,190.9283916117963 419.59999999999997,196.35600119675723 428.64,199.6290363589619 437.67999999999995,201.53800304248833 446.71999999999997,204.58882574202624 455.76,204.59320885939263 464.79999999999995,207.3160873814387 473.84,209.93988572601506 482.87999999999994,217.01382514661537 491.91999999999996,220.7637593539821 500.96,223.62099591615234 509.99999999999994,225.0499192621088"></polyline><polyline class="predictor-actual" data-series="history" data-series-role="history-actual" data-point-count="39" points="58,235.13625 67.03999999999999,242.102 76.08,214.657 85.12,234.52025 94.16,244.9125 103.19999999999999,240.716 112.24,225.08775 121.28,233.75025 130.32,234.40475 139.35999999999999,231.70974999999999 148.39999999999998,216.428 157.44,211.3075 166.48,146.74849999999998 175.51999999999998,146.2865 184.56,154.17624999999998 193.6,208.343 202.64,181.36 211.67999999999998,182.89999999999998 220.71999999999997,178.0105 229.76,190.6385 238.79999999999998,164.42275 247.83999999999997,176.8555 256.88,153.761 265.91999999999996,205.72775 274.96,193.63875 284,175.12574999999998 293.03999999999996,194.48575 302.08,162.26675 311.12,137.86325 320.15999999999997,148.37099999999998 329.2,137.20875 338.23999999999995,184.44 347.28,153.02949999999998 356.32,140.59675 365.35999999999996,138.01725 374.4,168.54225 383.43999999999994,106.47749999999999 392.47999999999996,135.36075 401.52,161.38125"></polyline><polyline class="predictor-fitted" data-series="fitted" data-series-role="history-fitted" data-point-count="39" points="58,235.13625 67.03999999999999,235.13625 76.08,238.22549091141934 85.12,227.8189313178789 94.16,230.6816599489936 103.19999999999999,236.9277485787315 112.24,238.6362863389304 121.28,232.68105622070883 130.32,233.11950003154794 139.35999999999999,233.66079749731452 148.39999999999998,232.77528564178982 157.44,225.49234807565762 166.48,219.06087126219387 175.51999999999998,186.75708466839623 184.56,168.09902658593626 193.6,160.94837679647196 202.64,180.8997780585022 211.67999999999998,180.34807701655538 220.71999999999997,180.7270526855039 229.76,178.78630241119683 238.79999999999998,183.28877425776113 247.83999999999997,174.24600281925 256.88,174.6032806041616 265.91999999999996,164.57709744757392 274.96,181.90703001644533 284,186.4607136947016 293.03999999999996,180.861742541691 302.08,186.25724741575493 311.12,175.0607338295274 320.15999999999997,157.84920479625066 329.2,152.68615552107974 338.23999999999995,144.80015740987108 347.28,161.25627582970498 356.32,156.744839439602 365.35999999999996,148.66625016649465 374.4,142.92020415824487 383.43999999999994,153.18994035041806 392.47999999999996,131.54863381022307 401.52,132.00711626662678"></polyline><text class="trend-period-label" x="103.19999999999999" y="270" text-anchor="middle">5-Feb</text><text class="trend-period-label" x="157.44" y="270" text-anchor="middle">19-Mar</text><text class="trend-period-label" x="211.67999999999998" y="270" text-anchor="middle">30-Apr</text><text class="trend-period-label" x="265.91999999999996" y="270" text-anchor="middle">11-Jun</text><text class="trend-period-label" x="320.15999999999997" y="270" text-anchor="middle">23-Jul</text><text class="trend-period-label" x="374.4" y="270" text-anchor="middle">3-Sep</text><text class="trend-period-label" x="428.64" y="270" text-anchor="middle">15-Oct</text><text class="trend-period-label" x="482.87999999999994" y="270" text-anchor="middle">26-Nov</text><g class="predictor-native-legend" aria-label="Oracle Predictor 报告式图例"><rect x="76" y="285" width="412" height="26"></rect><g><line class="predictor-fitted" x1="87" x2="101" y1="298" y2="298"></line><text x="105" y="301">拟合</text></g><g><line class="predictor-actual" x1="164" x2="178" y1="298" y2="298"></line><text x="182" y="301">历史</text></g><g><line class="predictor-forecast" x1="242" x2="256" y1="298" y2="298"></line><text x="260" y="301">预测</text></g><g><line class="predictor-bound" x1="319" x2="333" y1="298" y2="298"></line><text x="337" y="301">下限: 2.5%</text></g><g><line class="predictor-bound" x1="402" x2="416" y1="298" y2="298"></line><text x="420" y="301">上限: 97.5%</text></g></g><text class="axis-title predictor-accessibility-axis-title" x="-1000" y="-1000">95% 置信区间与中位数</text></svg>

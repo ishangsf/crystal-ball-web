@@ -1,0 +1,2084 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "evidenceType":  "ana-005-predictor-ui-report-svg-reflection-audit",
+    "generatedAt":  "2026-08-25T02:42:13.0370008Z",
+    "status":  "blocked",
+    "parityStatus":  "oracle-predictor-ui-best-report-svg-golden-missing",
+    "relatedFunctionIds":  [
+                               "ANA-005",
+                               "GFX-004",
+                               "GFX-005"
+                           ],
+    "scope":  {
+                  "oracleExampleWorkbooksOpened":  false,
+                  "oracleExampleWorkbooksWritten":  false,
+                  "macrosExecuted":  false,
+                  "externalLinksUpdated":  false,
+                  "privateOraclePayloadRead":  false,
+                  "privateOraclePayloadInterpreted":  false,
+                  "vbaBytesReadOrExecuted":  false,
+                  "predictorReportTemplatesReadAsBytes":  true,
+                  "predictorReportLegacyOleDecoded":  false,
+                  "predictorNetLoadedForReflectionOnly":  true,
+                  "predictorNetMethodsInvoked":  false,
+                  "policy":  "Only template hashes/container metadata, public documentation text checks, and Predictor.Net managed reflection metadata were inspected. No Excel/COM/VBA/workbook run was performed."
+              },
+    "predictorNetReflection":  {
+                                   "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\Predictor.Net.dll",
+                                   "byteLength":  354816,
+                                   "sha256":  "735CE80FA883E4E99F51A9B8B702A92510654C0CFBDA3AAD7635E18998C87785",
+                                   "reflectionOnly":  true,
+                                   "workbookOpened":  false,
+                                   "workbookWritten":  false,
+                                   "macrosExecuted":  false,
+                                   "privatePayloadRead":  false,
+                                   "privatePayloadInterpreted":  false,
+                                   "status":  "reflection-complete-ui-surface-not-exposed",
+                                   "reflectionError":  null,
+                                   "assemblyName":  "Predictor.Net",
+                                   "assemblyVersion":  "11.1.4323.0",
+                                   "exportedTypeCount":  80,
+                                   "selectedTypes":  [
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAConstant",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAModel",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAModelProperties",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAModelSelection",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAOptions",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.AutomaticArimaMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.BoxCoxTransformation",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.CustomArimaMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.DifferencedTSData",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.PowerTransForecastData",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.PowerTransformedTSData",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ShiftedTSData",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.TimeSeriesDifferenceType",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ARIMA.TransformedData",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.AdditiveMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendAdditiveSeasonalMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendMultiplicativeSeasonalMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendNonSeasonalMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleExponentialSmoothingMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleMovingAverageMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersAdditiveMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersMultiplicativeMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.MultiplicativeMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SeasonalMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleExponentialSmoothingMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleMovingAverageMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ErrorValues",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                         "Decisioneering.OCB.Predictor.Algorithms.ForecastMethods",
+                                                         "Decisioneering.OCB.Predictor.ConfidenceLevelType",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.DataScreeningProperties",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.NeighborInterpolationTypes",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionMethods",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionProperties",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataPoint",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.ScreenedType",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentMethods",
+                                                         "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentProperties",
+                                                         "Decisioneering.OCB.Predictor.ErrorMeasureType",
+                                                         "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentMethod",
+                                                         "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings",
+                                                         "Decisioneering.OCB.Predictor.ForecastData",
+                                                         "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                         "Decisioneering.OCB.Predictor.ForecastEngine+ForecastCalcHandler",
+                                                         "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                         "Decisioneering.OCB.Predictor.ForecastResult",
+                                                         "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                         "Decisioneering.OCB.Predictor.ForecastState",
+                                                         "Decisioneering.OCB.Predictor.ForecastTechniqueType",
+                                                         "Decisioneering.OCB.Predictor.HistoricalData",
+                                                         "Decisioneering.OCB.Predictor.PredictorException",
+                                                         "Decisioneering.OCB.Predictor.PredictorException+PredictorExceptionID",
+                                                         "Decisioneering.OCB.Predictor.PredictorMath",
+                                                         "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                         "Decisioneering.OCB.Predictor.Regression.ForwardStepwiseMethod",
+                                                         "Decisioneering.OCB.Predictor.Regression.IterativeStepwiseMethod",
+                                                         "Decisioneering.OCB.Predictor.Regression.RegressionMethod",
+                                                         "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                         "Decisioneering.OCB.Predictor.Regression.RegressionStep",
+                                                         "Decisioneering.OCB.Predictor.Regression.RegressionVariable",
+                                                         "Decisioneering.OCB.Predictor.Regression.RSquaredStoppingType",
+                                                         "Decisioneering.OCB.Predictor.Regression.StandardMethod",
+                                                         "Decisioneering.OCB.Predictor.Regression.StepwiseMethod",
+                                                         "Decisioneering.OCB.Predictor.Result",
+                                                         "Decisioneering.OCB.Predictor.ResultList",
+                                                         "Decisioneering.OCB.Predictor.SpecialEvents.Event",
+                                                         "Decisioneering.OCB.Predictor.SpecialEvents.EventResults",
+                                                         "Decisioneering.OCB.Predictor.SpecialEvents.EventResults+OriginalUpliftValues",
+                                                         "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                         "Decisioneering.OCB.Predictor.SpecialEvents.EventSet",
+                                                         "Decisioneering.OCB.Predictor.TimeSeries",
+                                                         "Decisioneering.OCB.Predictor.TimeSeriesMethod",
+                                                         "Decisioneering.OCB.Predictor.TimeSeriesStatistics",
+                                                         "Decisioneering.OCB.Predictor.TimeSeriesStatistics+SeasonalityPrefs",
+                                                         "Decisioneering.OCB.Predictor.TimeSeriesStatistics+SeasonalityStatistics",
+                                                         "Decisioneering.OCB.Predictor.TimeSeriesVariable",
+                                                         "Decisioneering.OCB.Predictor.VariableType"
+                                                     ],
+                                   "selectedMembers":  [
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_PiPLastPeriodErrorStat",
+                                                               "signature":  "Double get_PiPLastPeriodErrorStat()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_PiPLastPeriodErrorStat",
+                                                               "signature":  "Void set_PiPLastPeriodErrorStat(Double)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_PiPFirstPeriodErrorStat",
+                                                               "signature":  "Double get_PiPFirstPeriodErrorStat()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_PiPErrorStatLastPeriodIndex",
+                                                               "signature":  "Void set_PiPErrorStatLastPeriodIndex(Double)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastLength",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "SpecialEventResultsSet",
+                                                               "signature":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_PiPErrorStatLastPeriodIndex",
+                                                               "signature":  "Double get_PiPErrorStatLastPeriodIndex()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_PiPFirstPeriodErrorStat",
+                                                               "signature":  "Void set_PiPFirstPeriodErrorStat(Double)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod get_BaseMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_AdjustedForecasts",
+                                                               "signature":  "Void set_AdjustedForecasts(Double[])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_AdjustedForecasts",
+                                                               "signature":  "Double[] get_AdjustedForecasts()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "GetForecastValues",
+                                                               "signature":  "Double[] GetForecastValues()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_PiPErrorStat",
+                                                               "signature":  "Double get_PiPErrorStat()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_PiPErrorStat",
+                                                               "signature":  "Void set_PiPErrorStat(Double)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "GetForecastValue",
+                                                               "signature":  "Double GetForecastValue(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "PiPLastPeriodErrorStat",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "PiPFirstPeriodErrorStat",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "PiPErrorStat",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "PiPErrorStatLastPeriodIndex",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "get_ErrorMeasure",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ErrorMeasureType get_ErrorMeasure()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "get_BestMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod get_BestMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "get_BestMethodType",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethods get_BestMethodType()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "EventAdjustedFittedSeries",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "ResidualsPostScreening",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "Residuals",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "EventAdjustedForecasts",
+                                                               "signature":  "System.Collections.Generic.List`1[[Decisioneering.OCB.Predictor.ForecastData, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "AdjustedForecasts",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "Forecasts",
+                                                               "signature":  "System.Collections.Generic.List`1[[Decisioneering.OCB.Predictor.ForecastData, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "property",
+                                                               "name":  "FittedSeries",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_Forecasts",
+                                                               "signature":  "Void set_Forecasts(System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.ForecastData])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionMethod",
+                                                               "kind":  "property",
+                                                               "name":  "Result",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Regression.RegressionResult"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Decisioneering.OCB.Predictor.ForecastSettings, System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.TimeSeries])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionMethod",
+                                                               "kind":  "method",
+                                                               "name":  "get_Result",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Regression.RegressionResult get_Result()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_Method",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Regression.RegressionMethod get_Method()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_StdErrorOfEstimate",
+                                                               "signature":  "Double get_StdErrorOfEstimate()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod get_BaseMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "method",
+                                                               "name":  "set_Method",
+                                                               "signature":  "Void set_Method(Decisioneering.OCB.Predictor.Regression.RegressionMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.IterativeStepwiseMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "property",
+                                                               "name":  "ErrorDF",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_FStatistic",
+                                                               "signature":  "Double get_FStatistic()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_ErrorMeanSumOfSquares",
+                                                               "signature":  "Double get_ErrorMeanSumOfSquares()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "property",
+                                                               "name":  "ErrorSumOfSquares",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ForwardStepwiseMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "property",
+                                                               "name":  "FStatistic",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "property",
+                                                               "name":  "ErrorMeanSumOfSquares",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_EventAdjustedFittedSeries",
+                                                               "signature":  "Double[] get_EventAdjustedFittedSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "GetFitValue",
+                                                               "signature":  "Double GetFitValue(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_ResidualsPostScreening",
+                                                               "signature":  "Double[] get_ResidualsPostScreening()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_EventAdjustedForecasts",
+                                                               "signature":  "System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.ForecastData] get_EventAdjustedForecasts()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_Forecasts",
+                                                               "signature":  "System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.ForecastData] get_Forecasts()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_FittedSeries",
+                                                               "signature":  "Void set_FittedSeries(Double[])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_FittedSeries",
+                                                               "signature":  "Double[] get_FittedSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_Residuals",
+                                                               "signature":  "Double[] get_Residuals()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "property",
+                                                               "name":  "StdErrorOfEstimate",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "property",
+                                                               "name":  "BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                               "kind":  "property",
+                                                               "name":  "Method",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Regression.RegressionMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.StandardMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastLength",
+                                                               "signature":  "Int32 get_ForecastLength()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "set_SpecialEventResultsSet",
+                                                               "signature":  "Void set_SpecialEventResultsSet(Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Result",
+                                                               "kind":  "method",
+                                                               "name":  "get_SpecialEventResultsSet",
+                                                               "signature":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet get_SpecialEventResultsSet()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "Results",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ResultList"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "Forecast",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "PreAdjustedStatistics",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "PreAdjustedResults",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ResultList"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "TrendForecastValues",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "TrendFitValues",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "SkipFit",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastErrorMessages",
+                                                               "signature":  "System.Collections.Generic.Dictionary`2[Decisioneering.OCB.Predictor.Algorithms.ForecastMethods,System.String] get_ForecastErrorMessages()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_SpecialEventResults",
+                                                               "signature":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet get_SpecialEventResults()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "set_SpecialEventResults",
+                                                               "signature":  "Void set_SpecialEventResults(Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_TrendFitErrorValues",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ErrorValues get_TrendFitErrorValues()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastAdjustmentSettings",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings get_ForecastAdjustmentSettings()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_FitErrorMessages",
+                                                               "signature":  "System.Collections.Generic.Dictionary`2[Decisioneering.OCB.Predictor.Algorithms.ForecastMethods,System.String] get_FitErrorMessages()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "AdjustForecast",
+                                                               "signature":  "Void AdjustForecast()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastAdjustmentSettings",
+                                                               "signature":  "Void set_ForecastAdjustmentSettings(Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics+SeasonalityPrefs",
+                                                               "kind":  "method",
+                                                               "name":  "get_UseLjungBoxStatistic",
+                                                               "signature":  "Boolean get_UseLjungBoxStatistic()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics",
+                                                               "kind":  "method",
+                                                               "name":  "GetDetrendedTimeSeries",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeries GetDetrendedTimeSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesMethod",
+                                                               "kind":  "method",
+                                                               "name":  "AddForecastError",
+                                                               "signature":  "Void AddForecastError(Decisioneering.OCB.Predictor.TimeSeries, System.String)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics+SeasonalityPrefs",
+                                                               "kind":  "method",
+                                                               "name":  "set_UseLjungBoxStatistic",
+                                                               "signature":  "Void set_UseLjungBoxStatistic(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesVariable",
+                                                               "kind":  "property",
+                                                               "name":  "TStatistic",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesVariable",
+                                                               "kind":  "method",
+                                                               "name":  "get_TStatistic",
+                                                               "signature":  "Double get_TStatistic()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics+SeasonalityPrefs",
+                                                               "kind":  "property",
+                                                               "name":  "UseLjungBoxStatistic",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesMethod",
+                                                               "kind":  "method",
+                                                               "name":  "ClearFitError",
+                                                               "signature":  "Void ClearFitError(Decisioneering.OCB.Predictor.TimeSeries)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastAdjustmentSettings",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "SpecialEventResults",
+                                                               "signature":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "TrendFitErrorValues",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ErrorValues"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "FitErrorMessages",
+                                                               "signature":  "System.Collections.Generic.Dictionary`2[[Decisioneering.OCB.Predictor.Algorithms.ForecastMethods, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesMethod",
+                                                               "kind":  "method",
+                                                               "name":  "AddFitError",
+                                                               "signature":  "Void AddFitError(Decisioneering.OCB.Predictor.TimeSeries, System.String)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeriesMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastErrorMessages",
+                                                               "signature":  "System.Collections.Generic.Dictionary`2[[Decisioneering.OCB.Predictor.Algorithms.ForecastMethods, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_TrendForecastValues",
+                                                               "signature":  "Double[] get_TrendForecastValues()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastedUplift",
+                                                               "signature":  "Double[] get_ForecastedUplift()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "property",
+                                                               "name":  "ErrorMeasure",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ErrorMeasureType"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "property",
+                                                               "name":  "BestMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastedUplift",
+                                                               "signature":  "Void set_ForecastedUplift(Double[])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                               "kind":  "method",
+                                                               "name":  "AddEventResults",
+                                                               "signature":  "Void AddEventResults(Decisioneering.OCB.Predictor.SpecialEvents.Event, Decisioneering.OCB.Predictor.SpecialEvents.EventResults)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                               "kind":  "method",
+                                                               "name":  "GetEventResults",
+                                                               "signature":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults GetEventResults(Decisioneering.OCB.Predictor.SpecialEvents.Event)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastedUplift",
+                                                               "signature":  "System.Double[]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "property",
+                                                               "name":  "BestMethodType",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethods"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "OverrideBestMethod",
+                                                               "signature":  "Void OverrideBestMethod(Decisioneering.OCB.Predictor.TimeSeriesMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "SortOnErrorMeasure",
+                                                               "signature":  "Void SortOnErrorMeasure(Decisioneering.OCB.Predictor.ErrorMeasureType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "set_ErrorMeasure",
+                                                               "signature":  "Void set_ErrorMeasure(Decisioneering.OCB.Predictor.ErrorMeasureType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "GetResult",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Result GetResult(Decisioneering.OCB.Predictor.TimeSeriesMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "SetResult",
+                                                               "signature":  "Void SetResult(Decisioneering.OCB.Predictor.TimeSeriesMethod, Decisioneering.OCB.Predictor.Result)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "GetResult",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Result GetResult(Decisioneering.OCB.Predictor.Algorithms.ForecastMethods, Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAModel)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ResultList",
+                                                               "kind":  "method",
+                                                               "name":  "GetResult",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Result GetResult(Decisioneering.OCB.Predictor.Algorithms.ForecastMethods)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_PreAdjustedResults",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ResultList get_PreAdjustedResults()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_Results",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ResultList get_Results()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "set_Forecast",
+                                                               "signature":  "Void set_Forecast(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "GenerateTrendFit",
+                                                               "signature":  "Void GenerateTrendFit(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_TrendFitValues",
+                                                               "signature":  "Double[] get_TrendFitValues()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "set_SkipFit",
+                                                               "signature":  "Void set_SkipFit(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_SkipFit",
+                                                               "signature":  "Boolean get_SkipFit()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_Forecast",
+                                                               "signature":  "Boolean get_Forecast()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                               "kind":  "method",
+                                                               "name":  "GetEventAdjustedForecastValue",
+                                                               "signature":  "Void GetEventAdjustedForecastValue(Int32, Double, Double ByRef, Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                               "kind":  "method",
+                                                               "name":  "GetEventAdjustedForecasts",
+                                                               "signature":  "Double[] GetEventAdjustedForecasts(Double[], Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet",
+                                                               "kind":  "method",
+                                                               "name":  "GetEventAdjustedFittedSeries",
+                                                               "signature":  "Double[] GetEventAdjustedFittedSeries(Double[])"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "get_PreAdjustedStatistics",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics get_PreAdjustedStatistics()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "ClearPostAdjustedStatistics",
+                                                               "signature":  "Void ClearPostAdjustedStatistics()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "GetPostAdjustedStatistics",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesStatistics GetPostAdjustedStatistics(Decisioneering.OCB.Predictor.Algorithms.ForecastMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.TimeSeries",
+                                                               "kind":  "method",
+                                                               "name":  "set_PreAdjustedStatistics",
+                                                               "signature":  "Void set_PreAdjustedStatistics(Decisioneering.OCB.Predictor.TimeSeriesStatistics)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                               "kind":  "method",
+                                                               "name":  "get_ParentTimeSeries",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeries get_ParentTimeSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                               "kind":  "method",
+                                                               "name":  "set_ParentTimeSeries",
+                                                               "signature":  "Void set_ParentTimeSeries(Decisioneering.OCB.Predictor.TimeSeries)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionProperties",
+                                                               "kind":  "property",
+                                                               "name":  "OutlierDetectionMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionMethods"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                               "kind":  "method",
+                                                               "name":  "ClearAllByMethod",
+                                                               "signature":  "Void ClearAllByMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentProperties",
+                                                               "kind":  "method",
+                                                               "name":  "get_ValueAdjustmentMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentMethods get_ValueAdjustmentMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                               "kind":  "property",
+                                                               "name":  "ParentTimeSeries",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeries"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ScreenedDataSet",
+                                                               "kind":  "method",
+                                                               "name":  "GetMethodEnumerator",
+                                                               "signature":  "System.Collections.IEnumerator GetMethodEnumerator(Decisioneering.OCB.Predictor.Algorithms.ForecastMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionProperties",
+                                                               "kind":  "method",
+                                                               "name":  "set_OutlierDetectionMethod",
+                                                               "signature":  "Void set_OutlierDetectionMethod(Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionMethods)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "method",
+                                                               "name":  "get_IsSeasonalMethod",
+                                                               "signature":  "Boolean get_IsSeasonalMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "method",
+                                                               "name":  "get_MethodChanged",
+                                                               "signature":  "Boolean get_MethodChanged()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "property",
+                                                               "name":  "Result",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastResult"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionProperties",
+                                                               "kind":  "method",
+                                                               "name":  "get_OutlierDetectionMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.DataScreening.OutlierDetectionMethods get_OutlierDetectionMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "property",
+                                                               "name":  "IsSeasonalMethod",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "property",
+                                                               "name":  "MethodChanged",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "SetBestForecastMethod",
+                                                               "signature":  "Void SetBestForecastMethod(Decisioneering.OCB.Predictor.TimeSeries, Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "remove_ForecastCalcEvent",
+                                                               "signature":  "Void remove_ForecastCalcEvent(ForecastCalcHandler)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "add_ForecastCalcEvent",
+                                                               "signature":  "Void add_ForecastCalcEvent(ForecastCalcHandler)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "AdjustForecast",
+                                                               "signature":  "Void AdjustForecast()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "get_FittingErrorPresent",
+                                                               "signature":  "Boolean get_FittingErrorPresent()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "ValidateForecastOptions",
+                                                               "signature":  "Void ValidateForecastOptions()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "ValidateMethods",
+                                                               "signature":  "Void ValidateMethods()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastSettings",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastSettings get_ForecastSettings()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentMethod",
+                                                               "kind":  "method",
+                                                               "name":  "AdjustForecast",
+                                                               "signature":  "Void AdjustForecast()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentProperties",
+                                                               "kind":  "property",
+                                                               "name":  "ValueAdjustmentMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentMethods"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentProperties",
+                                                               "kind":  "method",
+                                                               "name":  "set_ValueAdjustmentMethod",
+                                                               "signature":  "Void set_ValueAdjustmentMethod(Decisioneering.OCB.Predictor.DataScreening.ValueAdjustmentMethods)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_AdjustForecast",
+                                                               "signature":  "Boolean get_AdjustForecast()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastProgress",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastProgress get_ForecastProgress()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings",
+                                                               "kind":  "property",
+                                                               "name":  "AdjustForecast",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_AdjustForecast",
+                                                               "signature":  "Void set_AdjustForecast(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                               "kind":  "method",
+                                                               "name":  "get_Result",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastResult get_Result()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendAdditiveSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendAdditiveSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.AdditiveMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendMultiplicativeSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendNonSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendNonSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DampedTrendMultiplicativeSeasonalMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.AdditiveMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.CustomArimaMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.AutomaticArimaMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.ARIMAMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.DifferencedTSData",
+                                                               "kind":  "method",
+                                                               "name":  "get_TimeSeriesDifferenceType",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.TimeSeriesDifferenceType get_TimeSeriesDifferenceType()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.TransformedData",
+                                                               "kind":  "method",
+                                                               "name":  "GetTransformedSeries",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeries GetTransformedSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.DifferencedTSData",
+                                                               "kind":  "property",
+                                                               "name":  "TimeSeriesDifferenceType",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.TimeSeriesDifferenceType"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.DifferencedTSData",
+                                                               "kind":  "method",
+                                                               "name":  "set_TimeSeriesDifferenceType",
+                                                               "signature":  "Void set_TimeSeriesDifferenceType(Decisioneering.OCB.Predictor.Algorithms.ARIMA.TimeSeriesDifferenceType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleExponentialSmoothingMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.MultiplicativeMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.MultiplicativeMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleExponentialSmoothingMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ErrorValues",
+                                                               "kind":  "method",
+                                                               "name":  "GetErrorValue",
+                                                               "signature":  "Double GetErrorValue(Decisioneering.OCB.Predictor.ErrorMeasureType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleMovingAverageMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.SingleMovingAverageMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersMultiplicativeMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleMovingAverageMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleExponentialSmoothingMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleExponentialSmoothingMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.DoubleMovingAverageMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersMultiplicativeMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersAdditiveMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Algorithms.ClassicMethods.HoltWintersAdditiveMethod",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit(Decisioneering.OCB.Predictor.TimeSeries, Decisioneering.OCB.Predictor.ForecastSettings)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_StdErrorCutoffThreshold",
+                                                               "signature":  "Void set_StdErrorCutoffThreshold(Double)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_StdErrorCutoffThreshold",
+                                                               "signature":  "Double get_StdErrorCutoffThreshold()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastOptionChanged",
+                                                               "signature":  "Void set_ForecastOptionChanged(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_SkipMinSeriesLengthValidation",
+                                                               "signature":  "Boolean get_SkipMinSeriesLengthValidation()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastTechnique",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastTechniqueType"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "ErrorMeasure",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ErrorMeasureType"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_SkipMinSeriesLengthValidation",
+                                                               "signature":  "Void set_SkipMinSeriesLengthValidation(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastOptionChanged",
+                                                               "signature":  "Boolean get_ForecastOptionChanged()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastPeriod",
+                                                               "signature":  "Int32 get_ForecastPeriod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastTechnique",
+                                                               "signature":  "Void set_ForecastTechnique(Decisioneering.OCB.Predictor.ForecastTechniqueType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastTechnique",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastTechniqueType get_ForecastTechnique()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastPeriod",
+                                                               "signature":  "Void set_ForecastPeriod(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_AdjustMethodCalcRequired",
+                                                               "signature":  "Void set_AdjustMethodCalcRequired(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_AdjustMethodCalcRequired",
+                                                               "signature":  "Boolean get_AdjustMethodCalcRequired()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_Methods",
+                                                               "signature":  "System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.TimeSeriesMethod] get_Methods()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "property",
+                                                               "name":  "TimeSeriesData",
+                                                               "signature":  "System.Collections.Generic.List`1[[Decisioneering.OCB.Predictor.TimeSeries, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "method",
+                                                               "name":  "GetMinimumLengthSeries",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeries GetMinimumLengthSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "method",
+                                                               "name":  "SetSeasonalityForAllSeries",
+                                                               "signature":  "Void SetSeasonalityForAllSeries(Int32)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "property",
+                                                               "name":  "SeriesCount",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_ErrorSumOfSquares",
+                                                               "signature":  "Double get_ErrorSumOfSquares()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_ErrorDF",
+                                                               "signature":  "Int32 get_ErrorDF()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.PredictorException",
+                                                               "kind":  "method",
+                                                               "name":  "RegisterPredictorErrors",
+                                                               "signature":  "Void RegisterPredictorErrors()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "method",
+                                                               "name":  "get_SeriesCount",
+                                                               "signature":  "Int32 get_SeriesCount()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "AdjustMethodCalcRequired",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "Methods",
+                                                               "signature":  "System.Collections.Generic.List`1[[Decisioneering.OCB.Predictor.TimeSeriesMethod, Predictor.Net, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998]]"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastPeriod",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastOptionChanged",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.HistoricalData",
+                                                               "kind":  "method",
+                                                               "name":  "get_TimeSeriesData",
+                                                               "signature":  "System.Collections.Generic.List`1[Decisioneering.OCB.Predictor.TimeSeries] get_TimeSeriesData()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "SkipMinSeriesLengthValidation",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "property",
+                                                               "name":  "StdErrorCutoffThreshold",
+                                                               "signature":  "System.Double"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "set_ErrorMeasure",
+                                                               "signature":  "Void set_ErrorMeasure(Decisioneering.OCB.Predictor.ErrorMeasureType)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastSettings",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastSettings"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastProgress",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ForecastProgress"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "ConvertToMethodEnum",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethods ConvertToMethodEnum(System.Type)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "property",
+                                                               "name":  "FittingErrorPresent",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "method",
+                                                               "name":  "get_SeriesCompleted",
+                                                               "signature":  "Int32 get_SeriesCompleted()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "property",
+                                                               "name":  "ForecastErrorPresent",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "property",
+                                                               "name":  "RegressionErrorPresent",
+                                                               "signature":  "System.Boolean"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "ConvertToMethodType",
+                                                               "signature":  "System.Type ConvertToMethodType(Decisioneering.OCB.Predictor.Algorithms.ForecastMethods)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "set_RegressionErrorPresent",
+                                                               "signature":  "Void set_RegressionErrorPresent(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "get_RegressionErrorPresent",
+                                                               "signature":  "Boolean get_RegressionErrorPresent()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "set_FittingErrorPresent",
+                                                               "signature":  "Void set_FittingErrorPresent(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "get_ForecastErrorPresent",
+                                                               "signature":  "Boolean get_ForecastErrorPresent()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "CalcForecasts",
+                                                               "signature":  "Void CalcForecasts()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "CalcFit",
+                                                               "signature":  "Void CalcFit()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                               "kind":  "method",
+                                                               "name":  "set_ForecastErrorPresent",
+                                                               "signature":  "Void set_ForecastErrorPresent(Boolean)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_Method",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod get_Method()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                               "kind":  "method",
+                                                               "name":  "set_Method",
+                                                               "signature":  "Void set_Method(Decisioneering.OCB.Predictor.Algorithms.ForecastMethod)"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "property",
+                                                               "name":  "CurrentMethod",
+                                                               "signature":  "System.String"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                               "kind":  "method",
+                                                               "name":  "get_BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod get_BaseMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                               "kind":  "method",
+                                                               "name":  "get_ErrorMeasure",
+                                                               "signature":  "Decisioneering.OCB.Predictor.ErrorMeasureType get_ErrorMeasure()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                               "kind":  "property",
+                                                               "name":  "BaseMethod",
+                                                               "signature":  "Decisioneering.OCB.Predictor.TimeSeriesMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                               "kind":  "property",
+                                                               "name":  "Method",
+                                                               "signature":  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "property",
+                                                               "name":  "TotalMethodCalcs",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "method",
+                                                               "name":  "get_TotalMethodCalcs",
+                                                               "signature":  "Int32 get_TotalMethodCalcs()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "method",
+                                                               "name":  "get_CurrentSeries",
+                                                               "signature":  "System.String get_CurrentSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "method",
+                                                               "name":  "get_TotalSeries",
+                                                               "signature":  "Int32 get_TotalSeries()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "method",
+                                                               "name":  "get_CurrentMethod",
+                                                               "signature":  "System.String get_CurrentMethod()"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "property",
+                                                               "name":  "CurrentSeries",
+                                                               "signature":  "System.String"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "property",
+                                                               "name":  "TotalSeries",
+                                                               "signature":  "System.Int32"
+                                                           },
+                                                           {
+                                                               "type":  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                               "kind":  "property",
+                                                               "name":  "SeriesCompleted",
+                                                               "signature":  "System.Int32"
+                                                           }
+                                                       ],
+                                   "reportFieldSurface":  {
+                                                              "reportTypes":  [
+
+                                                                              ],
+                                                              "chartTypes":  [
+
+                                                                             ],
+                                                              "resultTypes":  [
+                                                                                  "Decisioneering.OCB.Predictor.ForecastData",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastEngine",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastEngine+ForecastCalcHandler",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastTechniqueType",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastSettings",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastState",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastProgress",
+                                                                                  "Decisioneering.OCB.Predictor.Result",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastResult",
+                                                                                  "Decisioneering.OCB.Predictor.ResultList",
+                                                                                  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethod",
+                                                                                  "Decisioneering.OCB.Predictor.Algorithms.ForecastMethods",
+                                                                                  "Decisioneering.OCB.Predictor.Algorithms.ARIMA.PowerTransForecastData",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentMethod",
+                                                                                  "Decisioneering.OCB.Predictor.ForecastAdjustment.ForecastAdjustmentSettings",
+                                                                                  "Decisioneering.OCB.Predictor.Regression.ANOVAResult",
+                                                                                  "Decisioneering.OCB.Predictor.Regression.RegressionResult",
+                                                                                  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults",
+                                                                                  "Decisioneering.OCB.Predictor.SpecialEvents.EventResults+OriginalUpliftValues",
+                                                                                  "Decisioneering.OCB.Predictor.SpecialEvents.EventResultsSet"
+                                                                              ],
+                                                              "methodNames":  [
+                                                                                  "add_ForecastCalcEvent",
+                                                                                  "AddEventResults",
+                                                                                  "AddFitError",
+                                                                                  "AddForecastError",
+                                                                                  "AdjustForecast",
+                                                                                  "CalcFit",
+                                                                                  "CalcForecasts",
+                                                                                  "ClearAllByMethod",
+                                                                                  "ClearFitError",
+                                                                                  "ClearPostAdjustedStatistics",
+                                                                                  "ConvertToMethodEnum",
+                                                                                  "ConvertToMethodType",
+                                                                                  "GenerateTrendFit",
+                                                                                  "get_AdjustedForecasts",
+                                                                                  "get_AdjustForecast",
+                                                                                  "get_AdjustMethodCalcRequired",
+                                                                                  "get_BaseMethod",
+                                                                                  "get_BestMethod",
+                                                                                  "get_BestMethodType",
+                                                                                  "get_CurrentMethod",
+                                                                                  "get_CurrentSeries",
+                                                                                  "get_ErrorDF",
+                                                                                  "get_ErrorMeanSumOfSquares",
+                                                                                  "get_ErrorMeasure",
+                                                                                  "get_ErrorSumOfSquares",
+                                                                                  "get_EventAdjustedFittedSeries",
+                                                                                  "get_EventAdjustedForecasts",
+                                                                                  "get_FitErrorMessages",
+                                                                                  "get_FittedSeries",
+                                                                                  "get_FittingErrorPresent",
+                                                                                  "get_Forecast",
+                                                                                  "get_ForecastAdjustmentSettings",
+                                                                                  "get_ForecastedUplift",
+                                                                                  "get_ForecastErrorMessages",
+                                                                                  "get_ForecastErrorPresent",
+                                                                                  "get_ForecastLength",
+                                                                                  "get_ForecastOptionChanged",
+                                                                                  "get_ForecastPeriod",
+                                                                                  "get_ForecastProgress",
+                                                                                  "get_Forecasts",
+                                                                                  "get_ForecastSettings",
+                                                                                  "get_ForecastTechnique",
+                                                                                  "get_FStatistic",
+                                                                                  "get_IsSeasonalMethod",
+                                                                                  "get_Method",
+                                                                                  "get_MethodChanged",
+                                                                                  "get_Methods",
+                                                                                  "get_OutlierDetectionMethod",
+                                                                                  "get_ParentTimeSeries",
+                                                                                  "get_PiPErrorStat",
+                                                                                  "get_PiPErrorStatLastPeriodIndex",
+                                                                                  "get_PiPFirstPeriodErrorStat",
+                                                                                  "get_PiPLastPeriodErrorStat",
+                                                                                  "get_PreAdjustedResults",
+                                                                                  "get_PreAdjustedStatistics",
+                                                                                  "get_RegressionErrorPresent",
+                                                                                  "get_Residuals",
+                                                                                  "get_ResidualsPostScreening",
+                                                                                  "get_Result",
+                                                                                  "get_Results",
+                                                                                  "get_SeriesCompleted",
+                                                                                  "get_SeriesCount",
+                                                                                  "get_SkipFit",
+                                                                                  "get_SkipMinSeriesLengthValidation",
+                                                                                  "get_SpecialEventResults",
+                                                                                  "get_SpecialEventResultsSet",
+                                                                                  "get_StdErrorCutoffThreshold",
+                                                                                  "get_StdErrorOfEstimate",
+                                                                                  "get_TimeSeriesData",
+                                                                                  "get_TimeSeriesDifferenceType",
+                                                                                  "get_TotalMethodCalcs",
+                                                                                  "get_TotalSeries",
+                                                                                  "get_TrendFitErrorValues",
+                                                                                  "get_TrendFitValues",
+                                                                                  "get_TrendForecastValues",
+                                                                                  "get_TStatistic",
+                                                                                  "get_UseLjungBoxStatistic",
+                                                                                  "get_ValueAdjustmentMethod",
+                                                                                  "GetDetrendedTimeSeries",
+                                                                                  "GetErrorValue",
+                                                                                  "GetEventAdjustedFittedSeries",
+                                                                                  "GetEventAdjustedForecasts",
+                                                                                  "GetEventAdjustedForecastValue",
+                                                                                  "GetEventResults",
+                                                                                  "GetFitValue",
+                                                                                  "GetForecastValue",
+                                                                                  "GetForecastValues",
+                                                                                  "GetMethodEnumerator",
+                                                                                  "GetMinimumLengthSeries",
+                                                                                  "GetPostAdjustedStatistics",
+                                                                                  "GetResult",
+                                                                                  "GetTransformedSeries",
+                                                                                  "OverrideBestMethod",
+                                                                                  "RegisterPredictorErrors",
+                                                                                  "remove_ForecastCalcEvent",
+                                                                                  "set_AdjustedForecasts",
+                                                                                  "set_AdjustForecast",
+                                                                                  "set_AdjustMethodCalcRequired",
+                                                                                  "set_ErrorMeasure",
+                                                                                  "set_FittedSeries",
+                                                                                  "set_FittingErrorPresent",
+                                                                                  "set_Forecast",
+                                                                                  "set_ForecastAdjustmentSettings",
+                                                                                  "set_ForecastedUplift",
+                                                                                  "set_ForecastErrorPresent",
+                                                                                  "set_ForecastOptionChanged",
+                                                                                  "set_ForecastPeriod",
+                                                                                  "set_Forecasts",
+                                                                                  "set_ForecastTechnique",
+                                                                                  "set_Method",
+                                                                                  "set_OutlierDetectionMethod",
+                                                                                  "set_ParentTimeSeries",
+                                                                                  "set_PiPErrorStat",
+                                                                                  "set_PiPErrorStatLastPeriodIndex",
+                                                                                  "set_PiPFirstPeriodErrorStat",
+                                                                                  "set_PiPLastPeriodErrorStat",
+                                                                                  "set_PreAdjustedStatistics",
+                                                                                  "set_RegressionErrorPresent",
+                                                                                  "set_SkipFit",
+                                                                                  "set_SkipMinSeriesLengthValidation",
+                                                                                  "set_SpecialEventResults",
+                                                                                  "set_SpecialEventResultsSet",
+                                                                                  "set_StdErrorCutoffThreshold",
+                                                                                  "set_TimeSeriesDifferenceType",
+                                                                                  "set_UseLjungBoxStatistic",
+                                                                                  "set_ValueAdjustmentMethod",
+                                                                                  "SetBestForecastMethod",
+                                                                                  "SetResult",
+                                                                                  "SetSeasonalityForAllSeries",
+                                                                                  "SortOnErrorMeasure",
+                                                                                  "ValidateForecastOptions",
+                                                                                  "ValidateMethods"
+                                                                              ],
+                                                              "propertyNames":  [
+                                                                                    "AdjustedForecasts",
+                                                                                    "AdjustForecast",
+                                                                                    "AdjustMethodCalcRequired",
+                                                                                    "BaseMethod",
+                                                                                    "BestMethod",
+                                                                                    "BestMethodType",
+                                                                                    "CurrentMethod",
+                                                                                    "CurrentSeries",
+                                                                                    "ErrorDF",
+                                                                                    "ErrorMeanSumOfSquares",
+                                                                                    "ErrorMeasure",
+                                                                                    "ErrorSumOfSquares",
+                                                                                    "EventAdjustedFittedSeries",
+                                                                                    "EventAdjustedForecasts",
+                                                                                    "FitErrorMessages",
+                                                                                    "FittedSeries",
+                                                                                    "FittingErrorPresent",
+                                                                                    "Forecast",
+                                                                                    "ForecastAdjustmentSettings",
+                                                                                    "ForecastedUplift",
+                                                                                    "ForecastErrorMessages",
+                                                                                    "ForecastErrorPresent",
+                                                                                    "ForecastLength",
+                                                                                    "ForecastOptionChanged",
+                                                                                    "ForecastPeriod",
+                                                                                    "ForecastProgress",
+                                                                                    "Forecasts",
+                                                                                    "ForecastSettings",
+                                                                                    "ForecastTechnique",
+                                                                                    "FStatistic",
+                                                                                    "IsSeasonalMethod",
+                                                                                    "Method",
+                                                                                    "MethodChanged",
+                                                                                    "Methods",
+                                                                                    "OutlierDetectionMethod",
+                                                                                    "ParentTimeSeries",
+                                                                                    "PiPErrorStat",
+                                                                                    "PiPErrorStatLastPeriodIndex",
+                                                                                    "PiPFirstPeriodErrorStat",
+                                                                                    "PiPLastPeriodErrorStat",
+                                                                                    "PreAdjustedResults",
+                                                                                    "PreAdjustedStatistics",
+                                                                                    "RegressionErrorPresent",
+                                                                                    "Residuals",
+                                                                                    "ResidualsPostScreening",
+                                                                                    "Result",
+                                                                                    "Results",
+                                                                                    "SeriesCompleted",
+                                                                                    "SeriesCount",
+                                                                                    "SkipFit",
+                                                                                    "SkipMinSeriesLengthValidation",
+                                                                                    "SpecialEventResults",
+                                                                                    "SpecialEventResultsSet",
+                                                                                    "StdErrorCutoffThreshold",
+                                                                                    "StdErrorOfEstimate",
+                                                                                    "TimeSeriesData",
+                                                                                    "TimeSeriesDifferenceType",
+                                                                                    "TotalMethodCalcs",
+                                                                                    "TotalSeries",
+                                                                                    "TrendFitErrorValues",
+                                                                                    "TrendFitValues",
+                                                                                    "TrendForecastValues",
+                                                                                    "TStatistic",
+                                                                                    "UseLjungBoxStatistic",
+                                                                                    "ValueAdjustmentMethod"
+                                                                                ],
+                                                              "conclusion":  "Reflection can enumerate managed Predictor.Net metadata only; it cannot expose Excel Predictor UI ranking, report workbook population, or SVG geometry."
+                                                          }
+                               },
+    "templates":  {
+                      "predictorReportXLT":  {
+                                                 "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\PredictorReport.XLT",
+                                                 "fileName":  "PredictorReport.XLT",
+                                                 "byteLength":  26624,
+                                                 "sha256":  "B92F53791B01BC9F5EBA6D3995F84FA90AAB2829EC810E5A4C50F6460D653709",
+                                                 "format":  "OLE Compound File legacy Excel template",
+                                                 "magicPrefix":  "D0CF11E0A1B11AE10000000000000000",
+                                                 "structuralInspection":  "Hash and magic header only; legacy OLE streams and any macro bytes were not decoded or executed."
+                                             },
+                      "predictorReportXLTM":  {
+                                                  "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\PredictorReport.XLTM",
+                                                  "fileName":  "PredictorReport.XLTM",
+                                                  "byteLength":  10560,
+                                                  "sha256":  "2D0FE8F0E6C82A2255ACD0D2FC4CF829EC04A38B115E634232B642F942CB2CA8",
+                                                  "format":  "OOXML macro-enabled template container",
+                                                  "magicPrefix":  "504B030414000600080000002100B48B",
+                                                  "structuralInspection":  "ZIP entry and visible sheet XML metadata only; no VBA stream was opened or executed.",
+                                                  "container":  {
+                                                                    "entries":  [
+                                                                                    "[Content_Types].xml",
+                                                                                    "_rels/.rels",
+                                                                                    "xl/_rels/workbook.xml.rels",
+                                                                                    "xl/workbook.xml",
+                                                                                    "xl/styles.xml",
+                                                                                    "xl/theme/theme1.xml",
+                                                                                    "xl/worksheets/_rels/sheet1.xml.rels",
+                                                                                    "xl/worksheets/sheet1.xml",
+                                                                                    "xl/printerSettings/printerSettings1.bin",
+                                                                                    "docProps/core.xml",
+                                                                                    "docProps/app.xml"
+                                                                                ],
+                                                                    "hasVbaProjectEntry":  false,
+                                                                    "workbookSheetNames":  [
+                                                                                               "REPORT"
+                                                                                           ],
+                                                                    "worksheetDimension":  "E1:J1",
+                                                                    "worksheetCellReferences":  [
+                                                                                                    "E1"
+                                                                                                ],
+                                                                    "worksheetFormulaCount":  0,
+                                                                    "declaredContentType":  "macro-enabled-template-content-type"
+                                                                }
+                                              },
+                      "reportXLT":  {
+                                        "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\REPORT.XLT",
+                                        "fileName":  "REPORT.XLT",
+                                        "byteLength":  16896,
+                                        "sha256":  "75E96155B0A8A8EFF3CD87F5E70CAA6E0687815853604A1B59683D9B37D8F9B0",
+                                        "format":  "OLE Compound File legacy Excel template",
+                                        "magicPrefix":  "D0CF11E0A1B11AE10000000000000000",
+                                        "structuralInspection":  "Hash and magic header only; legacy OLE streams and any macro bytes were not decoded or executed."
+                                    },
+                      "reportXLTM":  {
+                                         "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\REPORT.XLTM",
+                                         "fileName":  "REPORT.XLTM",
+                                         "byteLength":  9414,
+                                         "sha256":  "07C9952410437DDF33AA346731388AB03F37E5F06005A61B5F77F94DF269BA53",
+                                         "format":  "OOXML macro-enabled template container",
+                                         "magicPrefix":  "504B030414000600080000002100FD03",
+                                         "structuralInspection":  "ZIP entry and visible sheet XML metadata only; no VBA stream was opened or executed.",
+                                         "container":  {
+                                                           "entries":  [
+                                                                           "[Content_Types].xml",
+                                                                           "_rels/.rels",
+                                                                           "xl/_rels/workbook.xml.rels",
+                                                                           "xl/workbook.xml",
+                                                                           "xl/worksheets/_rels/sheet1.xml.rels",
+                                                                           "xl/theme/theme1.xml",
+                                                                           "xl/worksheets/sheet1.xml",
+                                                                           "xl/styles.xml",
+                                                                           "docProps/core.xml",
+                                                                           "xl/printerSettings/printerSettings1.bin",
+                                                                           "docProps/app.xml"
+                                                                       ],
+                                                           "hasVbaProjectEntry":  false,
+                                                           "workbookSheetNames":  [
+                                                                                      "REPORT"
+                                                                                  ],
+                                                           "worksheetDimension":  "E1:J1",
+                                                           "worksheetCellReferences":  [
+                                                                                           "E1"
+                                                                                       ],
+                                                           "worksheetFormulaCount":  0,
+                                                           "declaredContentType":  "macro-enabled-template-content-type"
+                                                       }
+                                     },
+                      "conclusion":  "XLTM files contain a REPORT worksheet shell with no populated report fields or formulas and no vbaProject.bin entry. XLT files are legacy OLE templates intentionally left undecoded. Template structure alone does not yield a Predictor Results run, UI BEST ranking, populated report, or SVG geometry."
+                  },
+    "publicDocumentation":  {
+                                "guideRoot":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide",
+                                "documents":  [
+                                                  {
+                                                      "fileName":  "apas02.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\apas02.html",
+                                                      "byteLength":  11792,
+                                                      "sha256":  "6359EBCFE1ACBA3E299AF6D49753BC1F15ECED3DEC2F907998156D554A269BCB",
+                                                      "contractChecks":  {
+                                                                             "resultsWindow":  true,
+                                                                             "shampooBestMethod":  true,
+                                                                             "predictionPercentiles":  true,
+                                                                             "pastedForecastRange":  true
+                                                                         }
+                                                  },
+                                                  {
+                                                      "fileName":  "apas03s03.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\apas03s03.html",
+                                                      "byteLength":  3669,
+                                                      "sha256":  "652AC0FB7C14AF3ADF3031B4BFDC355BFF3FF13F02B538B18B08E6BB1DEA280F",
+                                                      "contractChecks":  {
+                                                                             "reportBySeries":  true,
+                                                                             "separateWorkbook":  true,
+                                                                             "createReport":  true
+                                                                         }
+                                                  },
+                                                  {
+                                                      "fileName":  "apas03s04.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\apas03s04.html",
+                                                      "byteLength":  4600,
+                                                      "sha256":  "1588250ECABCE4103041093D179E94176E709995673257BC45921A6F0327C88E",
+                                                      "contractChecks":  {
+                                                                             "resultsTable":  true,
+                                                                             "fittedResidualForecast":  true,
+                                                                             "methodsTable":  true
+                                                                         }
+                                                  },
+                                                  {
+                                                      "fileName":  "ch04s02.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\ch04s02.html",
+                                                      "byteLength":  3272,
+                                                      "sha256":  "6C21D0F3D7A820D6B4BD5533DF774DD4FB05C07F985A49B3B1BF02723C5F508C",
+                                                      "contractChecks":  {
+                                                                             "interactiveTables":  true,
+                                                                             "chart":  true,
+                                                                             "report":  true
+                                                                         }
+                                                  },
+                                                  {
+                                                      "fileName":  "ch04s07.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\ch04s07.html",
+                                                      "byteLength":  6015,
+                                                      "sha256":  "71E45622C076E4DEA6B173CD110552599352E2A3390DBA1E649E191081FE61AD",
+                                                      "contractChecks":  {
+                                                                             "resultsTable":  true,
+                                                                             "errors":  true,
+                                                                             "methodsTable":  true
+                                                                         }
+                                                  },
+                                                  {
+                                                      "fileName":  "ch04s07s01.html",
+                                                      "path":  "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\ch04s07s01.html",
+                                                      "byteLength":  5967,
+                                                      "sha256":  "D38F95E97A1F9E2E8D994AD887307BB6DFC8C63D16D61AE896869B24A3488ACE",
+                                                      "contractChecks":  {
+                                                                             "parametersStatistics":  true,
+                                                                             "errorMetrics":  true,
+                                                                             "bestMethod":  true
+                                                                         }
+                                                  }
+                                              ],
+                                "documentedUiContract":  {
+                                                             "resultChart":  [
+                                                                                 "historical values",
+                                                                                 "fitted values",
+                                                                                 "predicted values",
+                                                                                 "prediction interval",
+                                                                                 "2.5th percentile",
+                                                                                 "97.5th percentile",
+                                                                                 "events/period labels"
+                                                                             ],
+                                                             "bestAndMethods":  [
+                                                                                    "series list",
+                                                                                    "method list ordered best-fitting to worst-fitting",
+                                                                                    "BEST method",
+                                                                                    "current BEST parameters",
+                                                                                    "historical statistics",
+                                                                                    "error statistics"
+                                                                                ],
+                                                             "extractedResultsTable":  [
+                                                                                           "historical fit values",
+                                                                                           "historical residuals",
+                                                                                           "forecast values",
+                                                                                           "prediction interval bounds",
+                                                                                           "optional events"
+                                                                                       ],
+                                                             "extractedMethodsTable":  [
+                                                                                           "all selected methods",
+                                                                                           "parameters",
+                                                                                           "statistics",
+                                                                                           "RMSE",
+                                                                                           "MAD",
+                                                                                           "MAPE",
+                                                                                           "best/override method marker"
+                                                                                       ],
+                                                             "report":  [
+                                                                            "summary data",
+                                                                            "dependent and independent variable sections",
+                                                                            "chart and method-used indication"
+                                                                        ],
+                                                             "numericGoldStatus":  "documentation semantics only; no populated workbook, UI export, SVG, or numeric gold was obtained"
+                                                         }
+                            },
+    "existingNumericReference":  {
+                                     "artifact":  "artifacts/predictor-shampoo-public-api-evidence.json",
+                                     "status":  "captured-partial-ui-report-parity",
+                                     "parityStatus":  "oracle-public-api-numeric-captured-ui-report-trend-render-gold-missing",
+                                     "fixedApiMethod":  "Custom ARIMA(1,1,2)",
+                                     "uiAutomaticBestStatus":  "not-captured",
+                                     "reportAndSvgStatus":  "not-captured",
+                                     "conclusion":  "Predictor.Net fixed custom method output is a public numeric reference only; it does not expose the Excel UI method ranking, report workbook population, or SVG/Trend geometry."
+                                 },
+    "missingOracleGoldens":  {
+                                 "uiBest":  [
+                                                "Shampoo UI automatic method gallery ordering and BEST selection",
+                                                "Bakery UI method ordering and BEST selection",
+                                                "Toledo dependent/independent series BEST or override markers",
+                                                "UI-selected method parameters and seasonality/event decisions"
+                                            ],
+                                 "report":  [
+                                                "PredictorReport.XLT/XLTM populated output workbook",
+                                                "summary sheet fields and units",
+                                                "per-series chart/table fields",
+                                                "Results Table rows and columns",
+                                                "Methods Table rows, parameters, statistics, and highlighted method",
+                                                "report workbook hash from a real Create Report run"
+                                            ],
+                                 "svgTrend":  [
+                                                  "historical/fitted/forecast point series",
+                                                  "prediction interval upper/lower geometry",
+                                                  "period labels and units",
+                                                  "event/seasonality markers",
+                                                  "chart dimensions/styles and snapshot hash"
+                                              ]
+                             },
+    "blockers":  [
+                     {
+                         "id":  "PREDICTOR-UI-001",
+                         "category":  "UI",
+                         "evidence":  "Public docs describe BEST and method ordering, but no UI run/export is available; Predictor.Net reflection does not expose Excel UI ranking state."
+                     },
+                     {
+                         "id":  "PREDICTOR-REPORT-001",
+                         "category":  "LINEAGE",
+                         "evidence":  "Report templates are empty shells (XLTM REPORT! E1:J1; no vbaProject.bin); legacy XLT was not decoded. No populated Create Report workbook or field gold exists."
+                     },
+                     {
+                         "id":  "PREDICTOR-RENDER-001",
+                         "category":  "TREND",
+                         "evidence":  "Public docs describe chart content, but no Oracle Predictor Results SVG/snapshot or chart geometry export was obtained."
+                     },
+                     {
+                         "id":  "PREDICTOR-API-001",
+                         "category":  "API",
+                         "evidence":  "Predictor.Net fixed custom API output is numerically captured for Shampoo only; reflection does not provide UI/BEST/report/SVG gold."
+                     }
+                 ],
+    "recoveryConditions":  [
+                               "Run Oracle Predictor UI read-only against each fixed example and export the method gallery/BEST, parameters, fitted values, residuals, metrics, forecasts, intervals, labels, units, and event decisions.",
+                               "Use the documented Create Report and Extract Data flows to obtain populated Results Table, Methods Table, and report workbook hashes without mutating source workbooks.",
+                               "Capture Oracle Predictor Results chart/trend SVG or a supported structural snapshot containing history, fit, forecast, interval, labels, units, and event markers.",
+                               "Repeat each fixed UI configuration twice and compare report fields, result tables, and chart structure before considering parity."
+                           ],
+    "reproduce":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/inspect-predictor-ui-report-svg-public-surface.ps1"
+}

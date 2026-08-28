@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "critical-path-start-fs-oracle-chart-content-golden",
+  "status": "completed",
+  "generatedAt": "2026-08-27T07:44:34.412Z",
+  "sourceRuns": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-graphical-reference-a.json",
+      "evidenceId": "EX-CRITICAL-PATH-START-FS-GFX-BASELINE-MODEL-U4-1000-SEED-999-BELOW",
+      "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-graphical-reference-b.json",
+      "evidenceId": "EX-CRITICAL-PATH-START-FS-GFX-REPEAT-MODEL-U4-1000-SEED-999-BELOW",
+      "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+      "repeatOf": "EX-CRITICAL-PATH-START-FS-GFX-BASELINE-MODEL-U4-1000-SEED-999-BELOW",
+      "comparisonStatus": "matched"
+    }
+  },
+  "source": {
+    "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+    "forecastReference": "Model!U4",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "window": {
+    "captureMode": "oracle-forecast-window-print-window",
+    "captureApi": "PrintWindow/PW_RENDERFULLCONTENT",
+    "measuredPixelWidth": 708,
+    "measuredPixelHeight": 483,
+    "wholeWindowEqual": true
+  },
+  "cropDerivation": {
+    "method": "full-window-preserved-after-byte-identical-A/B",
+    "chartBoundary": "not-cropped",
+    "tableBoundary": "not-cropped",
+    "rationale": "A/B native PNG bytes are identical; full 708x483 window preserves all semantic chart/table content."
+  },
+  "views": {
+    "frequency-column": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\frequency-column.png",
+        "sha256": "7D723C445A6C50D945C83729262C51D8309B6991E1F861AE4F7FE2BA67D5BB3E"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\frequency-column.png",
+        "sha256": "7D723C445A6C50D945C83729262C51D8309B6991E1F861AE4F7FE2BA67D5BB3E"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-column.png",
+      "croppedSha256A": "7D723C445A6C50D945C83729262C51D8309B6991E1F861AE4F7FE2BA67D5BB3E",
+      "croppedSha256B": "7D723C445A6C50D945C83729262C51D8309B6991E1F861AE4F7FE2BA67D5BB3E",
+      "croppedByteLengthA": 20312,
+      "croppedByteLengthB": 20312,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "frequency-area": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\frequency-area.png",
+        "sha256": "DBE39835C66495A6202D22E1AF3B34D42F2FE8BDA3A933C776DB8415B04039EF"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\frequency-area.png",
+        "sha256": "DBE39835C66495A6202D22E1AF3B34D42F2FE8BDA3A933C776DB8415B04039EF"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-area.png",
+      "croppedSha256A": "DBE39835C66495A6202D22E1AF3B34D42F2FE8BDA3A933C776DB8415B04039EF",
+      "croppedSha256B": "DBE39835C66495A6202D22E1AF3B34D42F2FE8BDA3A933C776DB8415B04039EF",
+      "croppedByteLengthA": 19982,
+      "croppedByteLengthB": 19982,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "frequency-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\frequency-outline.png",
+        "sha256": "E77A5CD4935204E2F0ECAB87C8BA9FD930659A7C0A5CACC00528E60B8B368972"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\frequency-outline.png",
+        "sha256": "E77A5CD4935204E2F0ECAB87C8BA9FD930659A7C0A5CACC00528E60B8B368972"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-outline.png",
+      "croppedSha256A": "E77A5CD4935204E2F0ECAB87C8BA9FD930659A7C0A5CACC00528E60B8B368972",
+      "croppedSha256B": "E77A5CD4935204E2F0ECAB87C8BA9FD930659A7C0A5CACC00528E60B8B368972",
+      "croppedByteLengthA": 18603,
+      "croppedByteLengthB": 18603,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\cumulative-outline.png",
+        "sha256": "D71CB40212461097C0E03099E7C9476D257066121CB8F1162C180009985038C8"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\cumulative-outline.png",
+        "sha256": "D71CB40212461097C0E03099E7C9476D257066121CB8F1162C180009985038C8"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\cumulative-outline.png",
+      "croppedSha256A": "D71CB40212461097C0E03099E7C9476D257066121CB8F1162C180009985038C8",
+      "croppedSha256B": "D71CB40212461097C0E03099E7C9476D257066121CB8F1162C180009985038C8",
+      "croppedByteLengthA": 21514,
+      "croppedByteLengthB": 21514,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "reverse-cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\reverse-cumulative-outline.png",
+        "sha256": "E1D66F2AAE931C78D649E56DE5907245963045CDA769BC0FD82DEFA78CECED8F"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\reverse-cumulative-outline.png",
+        "sha256": "E1D66F2AAE931C78D649E56DE5907245963045CDA769BC0FD82DEFA78CECED8F"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\reverse-cumulative-outline.png",
+      "croppedSha256A": "E1D66F2AAE931C78D649E56DE5907245963045CDA769BC0FD82DEFA78CECED8F",
+      "croppedSha256B": "E1D66F2AAE931C78D649E56DE5907245963045CDA769BC0FD82DEFA78CECED8F",
+      "croppedByteLengthA": 21867,
+      "croppedByteLengthB": 21867,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "statistics-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\statistics-table.png",
+        "sha256": "74F07965D69E5BFD44AE9A65E79761429AE806EC7CD5018A14BD32A20BEBE7A7"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\statistics-table.png",
+        "sha256": "74F07965D69E5BFD44AE9A65E79761429AE806EC7CD5018A14BD32A20BEBE7A7"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\statistics-table.png",
+      "croppedSha256A": "74F07965D69E5BFD44AE9A65E79761429AE806EC7CD5018A14BD32A20BEBE7A7",
+      "croppedSha256B": "74F07965D69E5BFD44AE9A65E79761429AE806EC7CD5018A14BD32A20BEBE7A7",
+      "croppedByteLengthA": 13138,
+      "croppedByteLengthB": 13138,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "percentiles-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-a\\percentiles-table.png",
+        "sha256": "40F2C6A7ABD9E4B8C76C18611297A2F9DC1683E0FF5B531D754BFC350B5390C7"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\run-b\\percentiles-table.png",
+        "sha256": "40F2C6A7ABD9E4B8C76C18611297A2F9DC1683E0FF5B531D754BFC350B5390C7"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "columnRange": null,
+        "pixelDifferenceCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 708,
+        "height": 483
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\percentiles-table.png",
+      "croppedSha256A": "40F2C6A7ABD9E4B8C76C18611297A2F9DC1683E0FF5B531D754BFC350B5390C7",
+      "croppedSha256B": "40F2C6A7ABD9E4B8C76C18611297A2F9DC1683E0FF5B531D754BFC350B5390C7",
+      "croppedByteLengthA": 11017,
+      "croppedByteLengthB": 11017,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    }
+  },
+  "stableContentEqual": true,
+  "semantics": {
+    "excluded": "无不稳定窗口焦点像素可排除；A/B 整窗逐字节一致。",
+    "preserved": "Oracle Forecast 图表与 Statistics/Percentiles 表完整内容",
+    "productModelReplay": false,
+    "productRunId": null,
+    "noOracleParityClaim": true
+  }
+}

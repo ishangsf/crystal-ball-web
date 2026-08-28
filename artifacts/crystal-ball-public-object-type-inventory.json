@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-public-object-type-probe",
+  "generatedAt": "2026-08-27T05:14:44.7626328Z",
+  "status": "completed-probe-blocked",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+    "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false,
+    "devKitPath": "C:\\Program Files\\Oracle\\Crystal Ball\\CBDevKit.xla",
+    "crystalBallBinaryPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBAddIn.dll",
+    "cbComDevKit": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBCOMDevKit.dll",
+      "version": "11.1.4323.0",
+      "sha256": "98ABF19829CA2919388AE54D01EB6FEFA05B43A57EA93465BB49FC07AE9757F7"
+    }
+  },
+  "request": {
+    "assumptionReferences": [
+      "Model!G11",
+      "Model!G12"
+    ],
+    "forecastReference": "Model!P6",
+    "objectIndexes": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10
+    ]
+  },
+  "publicSurface": {
+    "getAssum": "GetAssum(Object reference, Int32 index) => Object",
+    "getAssumData": "not exposed by managed DevKit; XLA macro not available in prior public probe",
+    "managedAssumption": "Decisioneering.CB.CBCOMDevKit.Simulation.Assumption: VarType, CellAddress, DisplayName, Exists, CellExists, Cell, VCell",
+    "distributionTypesAssembly": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBCOMDevKit.dll",
+      "version": "11.1.4323.0",
+      "sha256": "98ABF19829CA2919388AE54D01EB6FEFA05B43A57EA93465BB49FC07AE9757F7",
+      "values": {
+        "Normal": 0,
+        "Triangular": 1,
+        "Poisson": 2,
+        "Binomial": 3,
+        "LogNormal": 4,
+        "Uniform": 5,
+        "Exponential": 6,
+        "Geometric": 7,
+        "Weibull": 8,
+        "Beta": 9,
+        "Hypergeometric": 10,
+        "Custom": 11,
+        "Gamma": 12,
+        "Logistic": 13,
+        "Pareto": 14,
+        "ExtremeValue": 15,
+        "NegBinomial": 16,
+        "HypergeometricSuccess": 17,
+        "MinExtreme": 18,
+        "MaxExtreme": 19,
+        "StudentsT": 20,
+        "YesNo": 21,
+        "DiscreteUniform": 22,
+        "BetaPert": 23,
+        "AutoSelectDist": 50
+      }
+    }
+  },
+  "assumptions": {
+    "Model!G11": {
+      "macro": "GetAssum",
+      "reference": "Model!G11",
+      "requestedIndexes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "values": {
+        "1": {
+          "type": "System.String",
+          "value": "F11"
+        },
+        "2": {
+          "type": "System.Int32",
+          "value": "2"
+        },
+        "3": {
+          "type": "System.Int32",
+          "value": "1"
+        },
+        "6": {
+          "type": "System.Double",
+          "value": "-1.11E+307"
+        },
+        "7": {
+          "type": "System.Double",
+          "value": "1.11E+307"
+        },
+        "10": {
+          "type": "System.Boolean",
+          "value": "False"
+        }
+      },
+      "errors": {},
+      "status": "raw-values-available",
+      "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+    },
+    "Model!G12": {
+      "macro": "GetAssum",
+      "reference": "Model!G12",
+      "requestedIndexes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "values": {
+        "1": {
+          "type": "System.String",
+          "value": "G12"
+        },
+        "2": {
+          "type": "System.Int32",
+          "value": "2"
+        },
+        "3": {
+          "type": "System.Int32",
+          "value": "1"
+        },
+        "6": {
+          "type": "System.Double",
+          "value": "-1.11E+307"
+        },
+        "7": {
+          "type": "System.Double",
+          "value": "1.11E+307"
+        },
+        "10": {
+          "type": "System.Boolean",
+          "value": "False"
+        }
+      },
+      "errors": {},
+      "status": "raw-values-available",
+      "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+    }
+  },
+  "assumptionIndex2Repeats": {
+    "Model!G11": [
+      {
+        "macro": "GetAssum",
+        "reference": "Model!G11",
+        "requestedIndexes": [
+          2
+        ],
+        "values": {
+          "2": {
+            "type": "System.Int32",
+            "value": "2"
+          }
+        },
+        "errors": {},
+        "status": "raw-values-available",
+        "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+      },
+      {
+        "macro": "GetAssum",
+        "reference": "Model!G11",
+        "requestedIndexes": [
+          2
+        ],
+        "values": {
+          "2": {
+            "type": "System.Int32",
+            "value": "2"
+          }
+        },
+        "errors": {},
+        "status": "raw-values-available",
+        "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+      }
+    ],
+    "Model!G12": [
+      {
+        "macro": "GetAssum",
+        "reference": "Model!G12",
+        "requestedIndexes": [
+          2
+        ],
+        "values": {
+          "2": {
+            "type": "System.Int32",
+            "value": "2"
+          }
+        },
+        "errors": {},
+        "status": "raw-values-available",
+        "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+      },
+      {
+        "macro": "GetAssum",
+        "reference": "Model!G12",
+        "requestedIndexes": [
+          2
+        ],
+        "values": {
+          "2": {
+            "type": "System.Int32",
+            "value": "2"
+          }
+        },
+        "errors": {},
+        "status": "raw-values-available",
+        "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+      }
+    ]
+  },
+  "forecast": {
+    "macro": "GetFore",
+    "reference": "Model!P6",
+    "requestedIndexes": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "values": {
+      "1": {
+        "type": "System.String",
+        "value": "Total Annual Costs"
+      },
+      "2": {
+        "type": "System.String",
+        "value": "Dollars"
+      },
+      "4": {
+        "type": "System.Int32",
+        "value": "1"
+      },
+      "5": {
+        "type": "System.Int32",
+        "value": "0"
+      },
+      "6": {
+        "type": "System.Int32",
+        "value": "0"
+      },
+      "7": {
+        "type": "System.Int32",
+        "value": "1"
+      },
+      "8": {
+        "type": "System.Double",
+        "value": "0.05"
+      },
+      "9": {
+        "type": "System.Double",
+        "value": "5"
+      },
+      "10": {
+        "type": "System.Int32",
+        "value": "1"
+      }
+    },
+    "errors": {},
+    "status": "raw-values-available",
+    "semanticMapping": "仅保留公开 API 原始返回值；未将索引解释为分布、参数、冻结状态或概率。"
+  },
+  "semanticDiagnostics": {
+    "distribution": {
+      "status": "confirmed-public-enum-type-poisson",
+      "message": "公开 CBCOMDevKit DistributionTypes 明确给出 Poisson=2，且 G11/G12 GetAssum index 2 两次返回 System.Int32=2；仅确认类型。",
+      "parameters": "unresolved"
+    },
+    "parameters": {
+      "status": "unresolved",
+      "message": "GetAssum 原始索引值不具备已声明参数语义。"
+    }
+  },
+  "diagnostics": [
+    "CBCOMDevKit DistributionTypes.Poisson=2，且 G11/G12 index 2 两次返回 System.Int32=2；仅确认对象类型，不推断参数/RNG。",
+    "托管 CBCOMDevKit Assumption 类型仅公开 VarType、CellAddress、DisplayName、Cell/VCell 等属性，不公开分布参数。"
+  ],
+  "execution": {
+    "durationMs": 6970
+  }
+}

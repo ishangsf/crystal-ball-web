@@ -1,0 +1,4026 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "roi-irr-oracle-same-sequence-renderer-conformance",
+  "status": "renderer-bin-conformance-matched",
+  "generatedAt": "2026-08-27T06:50:11.886Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-graphical-reference-a.json",
+      "sha256": "086B7D4D41AA8C683DF89254CCA3A0B07A405C91E64399D0FF4F735A692E6E11",
+      "evidenceId": "EX-ROI-IRR-GFX-BASELINE-ROI MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-roi-irr-graphical-reference-b.json",
+      "sha256": "84EA8B18B57CC68C46D7F6D6EC6953AA5AA6A2AE325C1A1609FEFCC46495981E",
+      "evidenceId": "EX-ROI-IRR-GFX-REPEAT-ROI MODEL-D15-1000-SEED-999-BELOW",
+      "repeatOf": "EX-ROI-IRR-GFX-BASELINE-ROI MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "stableOracleChartGolden": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\roi-irr-oracle-chart-golden.json",
+      "sha256": "CF23232A688F3A94649CCEB48BD0864D9C6D32721514D3BC26CA65F44116A8A8"
+    },
+    "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "forecastReference": "ROI Model!D15"
+  },
+  "replayContract": {
+    "executionMode": "external-sequence-renderer-audit",
+    "productModelReplay": false,
+    "productRunId": null,
+    "sameOracleSequenceAAndB": true,
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below",
+    "bins": 50,
+    "automaticDisplayCandidates": [
+      {
+        "standardDeviations": 2.6,
+        "includeMaximum": true
+      },
+      {
+        "standardDeviations": 2.6,
+        "includeMaximum": false
+      },
+      {
+        "standardDeviations": 2.8,
+        "includeMaximum": true
+      },
+      {
+        "standardDeviations": 2.8,
+        "includeMaximum": false
+      }
+    ],
+    "selectedAutomaticDisplay": {
+      "standardDeviations": 2.8,
+      "includeMaximum": true
+    },
+    "upperBoundaryIdentified": true
+  },
+  "oracleDisplayedRange": {
+    "displayedCount": 996,
+    "belowRangeCount": 4,
+    "aboveRangeCount": 0,
+    "totalCount": 1000,
+    "frequencySource": "public ExtractDataND displayed-range target Forecast column"
+  },
+  "strategyComparisons": [
+    {
+      "standardDeviations": 2.6,
+      "includeMaximum": true,
+      "displayedCount": 992,
+      "belowRangeCount": 7,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": false,
+      "boundariesWithinEightUlps": false,
+      "boundariesBinary64Exact": false,
+      "maxAbsoluteBoundaryDelta": 0.014942227249501394,
+      "maxRelativeBoundaryDelta": 0.014942227249501394,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.014942227249501394,
+          "maximumDelta": 0.01453262682578893,
+          "minimumRelativeDelta": 0.014942227249501394,
+          "maximumRelativeDelta": 0.01453262682578893
+        },
+        {
+          "index": 1,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01453262682578893,
+          "maximumDelta": 0.01412302640207641,
+          "minimumRelativeDelta": 0.01453262682578893,
+          "maximumRelativeDelta": 0.01412302640207641
+        },
+        {
+          "index": 2,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01412302640207641,
+          "maximumDelta": 0.013713425978363947,
+          "minimumRelativeDelta": 0.01412302640207641,
+          "maximumRelativeDelta": 0.013713425978363947
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.013713425978363947,
+          "maximumDelta": 0.013303825554651427,
+          "minimumRelativeDelta": 0.013713425978363947,
+          "maximumRelativeDelta": 0.013303825554651427
+        },
+        {
+          "index": 4,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.013303825554651427,
+          "maximumDelta": 0.012894225130938963,
+          "minimumRelativeDelta": 0.013303825554651427,
+          "maximumRelativeDelta": 0.012894225130938963
+        },
+        {
+          "index": 5,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.012894225130938963,
+          "maximumDelta": 0.012484624707226444,
+          "minimumRelativeDelta": 0.012894225130938963,
+          "maximumRelativeDelta": 0.012484624707226444
+        },
+        {
+          "index": 6,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.012484624707226444,
+          "maximumDelta": 0.01207502428351398,
+          "minimumRelativeDelta": 0.012484624707226444,
+          "maximumRelativeDelta": 0.01207502428351398
+        },
+        {
+          "index": 7,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01207502428351398,
+          "maximumDelta": 0.01166542385980146,
+          "minimumRelativeDelta": 0.01207502428351398,
+          "maximumRelativeDelta": 0.01166542385980146
+        },
+        {
+          "index": 8,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01166542385980146,
+          "maximumDelta": 0.011255823436088996,
+          "minimumRelativeDelta": 0.01166542385980146,
+          "maximumRelativeDelta": 0.011255823436088996
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.011255823436088996,
+          "maximumDelta": 0.010846223012376532,
+          "minimumRelativeDelta": 0.011255823436088996,
+          "maximumRelativeDelta": 0.010846223012376532
+        },
+        {
+          "index": 10,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010846223012376532,
+          "maximumDelta": 0.010436622588664013,
+          "minimumRelativeDelta": 0.010846223012376532,
+          "maximumRelativeDelta": 0.010436622588664013
+        },
+        {
+          "index": 11,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010436622588664013,
+          "maximumDelta": 0.010027022164951549,
+          "minimumRelativeDelta": 0.010436622588664013,
+          "maximumRelativeDelta": 0.010027022164951549
+        },
+        {
+          "index": 12,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010027022164951549,
+          "maximumDelta": 0.00961742174123903,
+          "minimumRelativeDelta": 0.010027022164951549,
+          "maximumRelativeDelta": 0.00961742174123903
+        },
+        {
+          "index": 13,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00961742174123903,
+          "maximumDelta": 0.009207821317526566,
+          "minimumRelativeDelta": 0.00961742174123903,
+          "maximumRelativeDelta": 0.009207821317526566
+        },
+        {
+          "index": 14,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.009207821317526566,
+          "maximumDelta": 0.008798220893814046,
+          "minimumRelativeDelta": 0.009207821317526566,
+          "maximumRelativeDelta": 0.008798220893814046
+        },
+        {
+          "index": 15,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.008798220893814046,
+          "maximumDelta": 0.008388620470101582,
+          "minimumRelativeDelta": 0.008798220893814046,
+          "maximumRelativeDelta": 0.008388620470101582
+        },
+        {
+          "index": 16,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.008388620470101582,
+          "maximumDelta": 0.007979020046389118,
+          "minimumRelativeDelta": 0.008388620470101582,
+          "maximumRelativeDelta": 0.007979020046389118
+        },
+        {
+          "index": 17,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007979020046389118,
+          "maximumDelta": 0.007569419622676599,
+          "minimumRelativeDelta": 0.007979020046389118,
+          "maximumRelativeDelta": 0.007569419622676599
+        },
+        {
+          "index": 18,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007569419622676599,
+          "maximumDelta": 0.007159819198964079,
+          "minimumRelativeDelta": 0.007569419622676599,
+          "maximumRelativeDelta": 0.007159819198964079
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007159819198964079,
+          "maximumDelta": 0.006750218775251615,
+          "minimumRelativeDelta": 0.007159819198964079,
+          "maximumRelativeDelta": 0.006750218775251615
+        },
+        {
+          "index": 20,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.006750218775251615,
+          "maximumDelta": 0.006340618351539151,
+          "minimumRelativeDelta": 0.006750218775251615,
+          "maximumRelativeDelta": 0.006340618351539151
+        },
+        {
+          "index": 21,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.006340618351539151,
+          "maximumDelta": 0.005931017927826632,
+          "minimumRelativeDelta": 0.006340618351539151,
+          "maximumRelativeDelta": 0.005931017927826632
+        },
+        {
+          "index": 22,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005931017927826632,
+          "maximumDelta": 0.005521417504114168,
+          "minimumRelativeDelta": 0.005931017927826632,
+          "maximumRelativeDelta": 0.005521417504114168
+        },
+        {
+          "index": 23,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005521417504114168,
+          "maximumDelta": 0.005111817080401704,
+          "minimumRelativeDelta": 0.005521417504114168,
+          "maximumRelativeDelta": 0.005111817080401704
+        },
+        {
+          "index": 24,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005111817080401704,
+          "maximumDelta": 0.00470221665668924,
+          "minimumRelativeDelta": 0.005111817080401704,
+          "maximumRelativeDelta": 0.00470221665668924
+        },
+        {
+          "index": 25,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00470221665668924,
+          "maximumDelta": 0.00429261623297672,
+          "minimumRelativeDelta": 0.00470221665668924,
+          "maximumRelativeDelta": 0.00429261623297672
+        },
+        {
+          "index": 26,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00429261623297672,
+          "maximumDelta": 0.003883015809264312,
+          "minimumRelativeDelta": 0.00429261623297672,
+          "maximumRelativeDelta": 0.003883015809264312
+        },
+        {
+          "index": 27,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.003883015809264312,
+          "maximumDelta": 0.0034734153855517924,
+          "minimumRelativeDelta": 0.003883015809264312,
+          "maximumRelativeDelta": 0.0034734153855517924
+        },
+        {
+          "index": 28,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0034734153855517924,
+          "maximumDelta": 0.003063814961839273,
+          "minimumRelativeDelta": 0.0034734153855517924,
+          "maximumRelativeDelta": 0.003063814961839273
+        },
+        {
+          "index": 29,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.003063814961839273,
+          "maximumDelta": 0.0026542145381268645,
+          "minimumRelativeDelta": 0.003063814961839273,
+          "maximumRelativeDelta": 0.0026542145381268645
+        },
+        {
+          "index": 30,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0026542145381268645,
+          "maximumDelta": 0.002244614114414345,
+          "minimumRelativeDelta": 0.0026542145381268645,
+          "maximumRelativeDelta": 0.002244614114414345
+        },
+        {
+          "index": 31,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.002244614114414345,
+          "maximumDelta": 0.0018350136907018255,
+          "minimumRelativeDelta": 0.002244614114414345,
+          "maximumRelativeDelta": 0.0018350136907018255
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0018350136907018255,
+          "maximumDelta": 0.001425413266989417,
+          "minimumRelativeDelta": 0.0018350136907018255,
+          "maximumRelativeDelta": 0.001425413266989417
+        },
+        {
+          "index": 33,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.001425413266989417,
+          "maximumDelta": 0.0010158128432767866,
+          "minimumRelativeDelta": 0.001425413266989417,
+          "maximumRelativeDelta": 0.0010158128432767866
+        },
+        {
+          "index": 34,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0010158128432767866,
+          "maximumDelta": 0.0006062124195643781,
+          "minimumRelativeDelta": 0.0010158128432767866,
+          "maximumRelativeDelta": 0.0006062124195643781
+        },
+        {
+          "index": 35,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0006062124195643781,
+          "maximumDelta": 0.00019661199585185862,
+          "minimumRelativeDelta": 0.0006062124195643781,
+          "maximumRelativeDelta": 0.00019661199585185862
+        },
+        {
+          "index": 36,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00019661199585185862,
+          "maximumDelta": -0.00021298842786066086,
+          "minimumRelativeDelta": 0.00019661199585185862,
+          "maximumRelativeDelta": -0.00021298842786066086
+        },
+        {
+          "index": 37,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.00021298842786066086,
+          "maximumDelta": -0.0006225888515730693,
+          "minimumRelativeDelta": -0.00021298842786066086,
+          "maximumRelativeDelta": -0.0006225888515730693
+        },
+        {
+          "index": 38,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0006225888515730693,
+          "maximumDelta": -0.0010321892752855888,
+          "minimumRelativeDelta": -0.0006225888515730693,
+          "maximumRelativeDelta": -0.0010321892752855888
+        },
+        {
+          "index": 39,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0010321892752855888,
+          "maximumDelta": -0.0014417896989981083,
+          "minimumRelativeDelta": -0.0010321892752855888,
+          "maximumRelativeDelta": -0.0014417896989981083
+        },
+        {
+          "index": 40,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0014417896989981083,
+          "maximumDelta": -0.0018513901227105167,
+          "minimumRelativeDelta": -0.0014417896989981083,
+          "maximumRelativeDelta": -0.0018513901227105167
+        },
+        {
+          "index": 41,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0018513901227105167,
+          "maximumDelta": -0.002260990546423036,
+          "minimumRelativeDelta": -0.0018513901227105167,
+          "maximumRelativeDelta": -0.002260990546423036
+        },
+        {
+          "index": 42,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.002260990546423036,
+          "maximumDelta": -0.0026705909701355557,
+          "minimumRelativeDelta": -0.002260990546423036,
+          "maximumRelativeDelta": -0.0026705909701355557
+        },
+        {
+          "index": 43,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0026705909701355557,
+          "maximumDelta": -0.003080191393847964,
+          "minimumRelativeDelta": -0.0026705909701355557,
+          "maximumRelativeDelta": -0.003080191393847964
+        },
+        {
+          "index": 44,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.003080191393847964,
+          "maximumDelta": -0.0034897918175605946,
+          "minimumRelativeDelta": -0.003080191393847964,
+          "maximumRelativeDelta": -0.0034897918175605946
+        },
+        {
+          "index": 45,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0034897918175605946,
+          "maximumDelta": -0.003899392241273003,
+          "minimumRelativeDelta": -0.0034897918175605946,
+          "maximumRelativeDelta": -0.003899392241273003
+        },
+        {
+          "index": 46,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.003899392241273003,
+          "maximumDelta": -0.004308992664985523,
+          "minimumRelativeDelta": -0.003899392241273003,
+          "maximumRelativeDelta": -0.004308992664985523
+        },
+        {
+          "index": 47,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.004308992664985523,
+          "maximumDelta": -0.004718593088698042,
+          "minimumRelativeDelta": -0.004308992664985523,
+          "maximumRelativeDelta": -0.004718593088698042
+        },
+        {
+          "index": 48,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.004718593088698042,
+          "maximumDelta": -0.0051281935124104505,
+          "minimumRelativeDelta": -0.004718593088698042,
+          "maximumRelativeDelta": -0.0051281935124104505
+        },
+        {
+          "index": 49,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0051281935124104505,
+          "maximumDelta": -0.00553779393612297,
+          "minimumRelativeDelta": -0.0051281935124104505,
+          "maximumRelativeDelta": -0.00553779393612297
+        }
+      ],
+      "status": "different",
+      "firstDifference": {
+        "index": 0,
+        "field": "countExact"
+      }
+    },
+    {
+      "standardDeviations": 2.6,
+      "includeMaximum": false,
+      "displayedCount": 992,
+      "belowRangeCount": 7,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": false,
+      "boundariesWithinEightUlps": false,
+      "boundariesBinary64Exact": false,
+      "maxAbsoluteBoundaryDelta": 0.014942227249501394,
+      "maxRelativeBoundaryDelta": 0.014942227249501394,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.014942227249501394,
+          "maximumDelta": 0.01453262682578893,
+          "minimumRelativeDelta": 0.014942227249501394,
+          "maximumRelativeDelta": 0.01453262682578893
+        },
+        {
+          "index": 1,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01453262682578893,
+          "maximumDelta": 0.01412302640207641,
+          "minimumRelativeDelta": 0.01453262682578893,
+          "maximumRelativeDelta": 0.01412302640207641
+        },
+        {
+          "index": 2,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01412302640207641,
+          "maximumDelta": 0.013713425978363947,
+          "minimumRelativeDelta": 0.01412302640207641,
+          "maximumRelativeDelta": 0.013713425978363947
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.013713425978363947,
+          "maximumDelta": 0.013303825554651427,
+          "minimumRelativeDelta": 0.013713425978363947,
+          "maximumRelativeDelta": 0.013303825554651427
+        },
+        {
+          "index": 4,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.013303825554651427,
+          "maximumDelta": 0.012894225130938963,
+          "minimumRelativeDelta": 0.013303825554651427,
+          "maximumRelativeDelta": 0.012894225130938963
+        },
+        {
+          "index": 5,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.012894225130938963,
+          "maximumDelta": 0.012484624707226444,
+          "minimumRelativeDelta": 0.012894225130938963,
+          "maximumRelativeDelta": 0.012484624707226444
+        },
+        {
+          "index": 6,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.012484624707226444,
+          "maximumDelta": 0.01207502428351398,
+          "minimumRelativeDelta": 0.012484624707226444,
+          "maximumRelativeDelta": 0.01207502428351398
+        },
+        {
+          "index": 7,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01207502428351398,
+          "maximumDelta": 0.01166542385980146,
+          "minimumRelativeDelta": 0.01207502428351398,
+          "maximumRelativeDelta": 0.01166542385980146
+        },
+        {
+          "index": 8,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.01166542385980146,
+          "maximumDelta": 0.011255823436088996,
+          "minimumRelativeDelta": 0.01166542385980146,
+          "maximumRelativeDelta": 0.011255823436088996
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.011255823436088996,
+          "maximumDelta": 0.010846223012376532,
+          "minimumRelativeDelta": 0.011255823436088996,
+          "maximumRelativeDelta": 0.010846223012376532
+        },
+        {
+          "index": 10,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010846223012376532,
+          "maximumDelta": 0.010436622588664013,
+          "minimumRelativeDelta": 0.010846223012376532,
+          "maximumRelativeDelta": 0.010436622588664013
+        },
+        {
+          "index": 11,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010436622588664013,
+          "maximumDelta": 0.010027022164951549,
+          "minimumRelativeDelta": 0.010436622588664013,
+          "maximumRelativeDelta": 0.010027022164951549
+        },
+        {
+          "index": 12,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.010027022164951549,
+          "maximumDelta": 0.00961742174123903,
+          "minimumRelativeDelta": 0.010027022164951549,
+          "maximumRelativeDelta": 0.00961742174123903
+        },
+        {
+          "index": 13,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00961742174123903,
+          "maximumDelta": 0.009207821317526566,
+          "minimumRelativeDelta": 0.00961742174123903,
+          "maximumRelativeDelta": 0.009207821317526566
+        },
+        {
+          "index": 14,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.009207821317526566,
+          "maximumDelta": 0.008798220893814046,
+          "minimumRelativeDelta": 0.009207821317526566,
+          "maximumRelativeDelta": 0.008798220893814046
+        },
+        {
+          "index": 15,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.008798220893814046,
+          "maximumDelta": 0.008388620470101582,
+          "minimumRelativeDelta": 0.008798220893814046,
+          "maximumRelativeDelta": 0.008388620470101582
+        },
+        {
+          "index": 16,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.008388620470101582,
+          "maximumDelta": 0.007979020046389118,
+          "minimumRelativeDelta": 0.008388620470101582,
+          "maximumRelativeDelta": 0.007979020046389118
+        },
+        {
+          "index": 17,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007979020046389118,
+          "maximumDelta": 0.007569419622676599,
+          "minimumRelativeDelta": 0.007979020046389118,
+          "maximumRelativeDelta": 0.007569419622676599
+        },
+        {
+          "index": 18,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007569419622676599,
+          "maximumDelta": 0.007159819198964079,
+          "minimumRelativeDelta": 0.007569419622676599,
+          "maximumRelativeDelta": 0.007159819198964079
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.007159819198964079,
+          "maximumDelta": 0.006750218775251615,
+          "minimumRelativeDelta": 0.007159819198964079,
+          "maximumRelativeDelta": 0.006750218775251615
+        },
+        {
+          "index": 20,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.006750218775251615,
+          "maximumDelta": 0.006340618351539151,
+          "minimumRelativeDelta": 0.006750218775251615,
+          "maximumRelativeDelta": 0.006340618351539151
+        },
+        {
+          "index": 21,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.006340618351539151,
+          "maximumDelta": 0.005931017927826632,
+          "minimumRelativeDelta": 0.006340618351539151,
+          "maximumRelativeDelta": 0.005931017927826632
+        },
+        {
+          "index": 22,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005931017927826632,
+          "maximumDelta": 0.005521417504114168,
+          "minimumRelativeDelta": 0.005931017927826632,
+          "maximumRelativeDelta": 0.005521417504114168
+        },
+        {
+          "index": 23,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005521417504114168,
+          "maximumDelta": 0.005111817080401704,
+          "minimumRelativeDelta": 0.005521417504114168,
+          "maximumRelativeDelta": 0.005111817080401704
+        },
+        {
+          "index": 24,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.005111817080401704,
+          "maximumDelta": 0.00470221665668924,
+          "minimumRelativeDelta": 0.005111817080401704,
+          "maximumRelativeDelta": 0.00470221665668924
+        },
+        {
+          "index": 25,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00470221665668924,
+          "maximumDelta": 0.00429261623297672,
+          "minimumRelativeDelta": 0.00470221665668924,
+          "maximumRelativeDelta": 0.00429261623297672
+        },
+        {
+          "index": 26,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00429261623297672,
+          "maximumDelta": 0.003883015809264312,
+          "minimumRelativeDelta": 0.00429261623297672,
+          "maximumRelativeDelta": 0.003883015809264312
+        },
+        {
+          "index": 27,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.003883015809264312,
+          "maximumDelta": 0.0034734153855517924,
+          "minimumRelativeDelta": 0.003883015809264312,
+          "maximumRelativeDelta": 0.0034734153855517924
+        },
+        {
+          "index": 28,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0034734153855517924,
+          "maximumDelta": 0.003063814961839273,
+          "minimumRelativeDelta": 0.0034734153855517924,
+          "maximumRelativeDelta": 0.003063814961839273
+        },
+        {
+          "index": 29,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.003063814961839273,
+          "maximumDelta": 0.0026542145381268645,
+          "minimumRelativeDelta": 0.003063814961839273,
+          "maximumRelativeDelta": 0.0026542145381268645
+        },
+        {
+          "index": 30,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0026542145381268645,
+          "maximumDelta": 0.002244614114414345,
+          "minimumRelativeDelta": 0.0026542145381268645,
+          "maximumRelativeDelta": 0.002244614114414345
+        },
+        {
+          "index": 31,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.002244614114414345,
+          "maximumDelta": 0.0018350136907018255,
+          "minimumRelativeDelta": 0.002244614114414345,
+          "maximumRelativeDelta": 0.0018350136907018255
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0018350136907018255,
+          "maximumDelta": 0.001425413266989417,
+          "minimumRelativeDelta": 0.0018350136907018255,
+          "maximumRelativeDelta": 0.001425413266989417
+        },
+        {
+          "index": 33,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.001425413266989417,
+          "maximumDelta": 0.0010158128432767866,
+          "minimumRelativeDelta": 0.001425413266989417,
+          "maximumRelativeDelta": 0.0010158128432767866
+        },
+        {
+          "index": 34,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0010158128432767866,
+          "maximumDelta": 0.0006062124195643781,
+          "minimumRelativeDelta": 0.0010158128432767866,
+          "maximumRelativeDelta": 0.0006062124195643781
+        },
+        {
+          "index": 35,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.0006062124195643781,
+          "maximumDelta": 0.00019661199585185862,
+          "minimumRelativeDelta": 0.0006062124195643781,
+          "maximumRelativeDelta": 0.00019661199585185862
+        },
+        {
+          "index": 36,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0.00019661199585185862,
+          "maximumDelta": -0.00021298842786066086,
+          "minimumRelativeDelta": 0.00019661199585185862,
+          "maximumRelativeDelta": -0.00021298842786066086
+        },
+        {
+          "index": 37,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.00021298842786066086,
+          "maximumDelta": -0.0006225888515730693,
+          "minimumRelativeDelta": -0.00021298842786066086,
+          "maximumRelativeDelta": -0.0006225888515730693
+        },
+        {
+          "index": 38,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0006225888515730693,
+          "maximumDelta": -0.0010321892752855888,
+          "minimumRelativeDelta": -0.0006225888515730693,
+          "maximumRelativeDelta": -0.0010321892752855888
+        },
+        {
+          "index": 39,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0010321892752855888,
+          "maximumDelta": -0.0014417896989981083,
+          "minimumRelativeDelta": -0.0010321892752855888,
+          "maximumRelativeDelta": -0.0014417896989981083
+        },
+        {
+          "index": 40,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0014417896989981083,
+          "maximumDelta": -0.0018513901227105167,
+          "minimumRelativeDelta": -0.0014417896989981083,
+          "maximumRelativeDelta": -0.0018513901227105167
+        },
+        {
+          "index": 41,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0018513901227105167,
+          "maximumDelta": -0.002260990546423036,
+          "minimumRelativeDelta": -0.0018513901227105167,
+          "maximumRelativeDelta": -0.002260990546423036
+        },
+        {
+          "index": 42,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.002260990546423036,
+          "maximumDelta": -0.0026705909701355557,
+          "minimumRelativeDelta": -0.002260990546423036,
+          "maximumRelativeDelta": -0.0026705909701355557
+        },
+        {
+          "index": 43,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0026705909701355557,
+          "maximumDelta": -0.003080191393847964,
+          "minimumRelativeDelta": -0.0026705909701355557,
+          "maximumRelativeDelta": -0.003080191393847964
+        },
+        {
+          "index": 44,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.003080191393847964,
+          "maximumDelta": -0.0034897918175605946,
+          "minimumRelativeDelta": -0.003080191393847964,
+          "maximumRelativeDelta": -0.0034897918175605946
+        },
+        {
+          "index": 45,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0034897918175605946,
+          "maximumDelta": -0.003899392241273003,
+          "minimumRelativeDelta": -0.0034897918175605946,
+          "maximumRelativeDelta": -0.003899392241273003
+        },
+        {
+          "index": 46,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.003899392241273003,
+          "maximumDelta": -0.004308992664985523,
+          "minimumRelativeDelta": -0.003899392241273003,
+          "maximumRelativeDelta": -0.004308992664985523
+        },
+        {
+          "index": 47,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.004308992664985523,
+          "maximumDelta": -0.004718593088698042,
+          "minimumRelativeDelta": -0.004308992664985523,
+          "maximumRelativeDelta": -0.004718593088698042
+        },
+        {
+          "index": 48,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.004718593088698042,
+          "maximumDelta": -0.0051281935124104505,
+          "minimumRelativeDelta": -0.004718593088698042,
+          "maximumRelativeDelta": -0.0051281935124104505
+        },
+        {
+          "index": 49,
+          "countExact": false,
+          "minimumWithinEightUlps": false,
+          "maximumWithinEightUlps": false,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -0.0051281935124104505,
+          "maximumDelta": -0.00553779393612297,
+          "minimumRelativeDelta": -0.0051281935124104505,
+          "maximumRelativeDelta": -0.00553779393612297
+        }
+      ],
+      "status": "different",
+      "firstDifference": {
+        "index": 0,
+        "field": "countExact"
+      }
+    },
+    {
+      "standardDeviations": 2.8,
+      "includeMaximum": true,
+      "displayedCount": 996,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 0,
+      "totalCount": 1000,
+      "countsExact": true,
+      "boundariesWithinEightUlps": true,
+      "boundariesBinary64Exact": false,
+      "maxAbsoluteBoundaryDelta": 6.661338147750939e-16,
+      "maxRelativeBoundaryDelta": 6.661338147750939e-16,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": true,
+          "minimumDelta": 0,
+          "maximumDelta": 0,
+          "minimumRelativeDelta": 0,
+          "maximumRelativeDelta": 0
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": 0,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 49,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -6.661338147750939e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -6.661338147750939e-16
+        }
+      ],
+      "status": "matched",
+      "firstDifference": null
+    },
+    {
+      "standardDeviations": 2.8,
+      "includeMaximum": false,
+      "displayedCount": 995,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 1,
+      "totalCount": 1000,
+      "countsExact": false,
+      "boundariesWithinEightUlps": true,
+      "boundariesBinary64Exact": false,
+      "maxAbsoluteBoundaryDelta": 6.661338147750939e-16,
+      "maxRelativeBoundaryDelta": 6.661338147750939e-16,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": true,
+          "minimumDelta": 0,
+          "maximumDelta": 0,
+          "minimumRelativeDelta": 0,
+          "maximumRelativeDelta": 0
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": 0,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": 0,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -5.551115123125783e-17,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -5.551115123125783e-17
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-17,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -5.551115123125783e-17,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.1102230246251565e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.1102230246251565e-16
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.1102230246251565e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.1102230246251565e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -1.6653345369377348e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -1.6653345369377348e-16
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -1.6653345369377348e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -1.6653345369377348e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.220446049250313e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.220446049250313e-16
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.220446049250313e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.220446049250313e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -2.7755575615628914e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -2.7755575615628914e-16
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -2.7755575615628914e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -2.7755575615628914e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -3.3306690738754696e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -3.3306690738754696e-16
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -3.3306690738754696e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -3.3306690738754696e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -4.440892098500626e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -4.440892098500626e-16
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -4.440892098500626e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -4.440892098500626e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -5.551115123125783e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -5.551115123125783e-16
+        },
+        {
+          "index": 49,
+          "countExact": false,
+          "minimumWithinEightUlps": true,
+          "maximumWithinEightUlps": true,
+          "boundaryBinary64Exact": false,
+          "minimumDelta": -5.551115123125783e-16,
+          "maximumDelta": -6.661338147750939e-16,
+          "minimumRelativeDelta": -5.551115123125783e-16,
+          "maximumRelativeDelta": -6.661338147750939e-16
+        }
+      ],
+      "status": "different",
+      "firstDifference": {
+        "index": 49,
+        "field": "countExact"
+      }
+    }
+  ],
+  "viewComparisons": [
+    {
+      "view": "frequency",
+      "status": "matched",
+      "displayedCount": 996,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 0,
+      "totalCount": 1000,
+      "exact": true,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 49,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        }
+      ],
+      "firstDifference": null
+    },
+    {
+      "view": "probability",
+      "status": "matched",
+      "displayedCount": 996,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 0,
+      "totalCount": 1000,
+      "exact": true,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 49,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        }
+      ],
+      "firstDifference": null
+    },
+    {
+      "view": "cumulative",
+      "status": "matched",
+      "displayedCount": 996,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 0,
+      "totalCount": 1000,
+      "exact": true,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 49,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        }
+      ],
+      "firstDifference": null
+    },
+    {
+      "view": "reverse-cumulative",
+      "status": "matched",
+      "displayedCount": 996,
+      "belowRangeCount": 4,
+      "aboveRangeCount": 0,
+      "totalCount": 1000,
+      "exact": true,
+      "bins": [
+        {
+          "index": 0,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 1,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 2,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 3,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 4,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 5,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 6,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 7,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 8,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 9,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 10,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 11,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 12,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 13,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 14,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 15,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 16,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 17,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 18,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 19,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 20,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 21,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 22,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 23,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 24,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 25,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 26,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 27,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 28,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 29,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 30,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 31,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 32,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 33,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 34,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 35,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 36,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 37,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 38,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 39,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 40,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 41,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 42,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 43,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 44,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 45,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 46,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 47,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 48,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        },
+        {
+          "index": 49,
+          "countExact": true,
+          "cumulativeExact": true,
+          "probabilityExact": true,
+          "renderedValueExact": true,
+          "boundaryWithinEightUlps": true
+        }
+      ],
+      "firstDifference": null
+    }
+  ],
+  "fullRange": {
+    "binCount": 50,
+    "frequencyTotal": 1000,
+    "minimum": 0.26432155262032675,
+    "maximum": 0.7088793304805084,
+    "certaintyBetweenObservedExtrema": 1,
+    "closedBoundaryMatched": true
+  },
+  "acceptance": {
+    "exactOracleSequenceBound": true,
+    "oracleABRepeatable": true,
+    "selectedSigmaCountsExact": true,
+    "selectedSigmaBoundariesWithinEightUlps": true,
+    "selectedSigmaBoundaryBinary64Exact": false,
+    "fiftyBinCountsExact": true,
+    "frequencyProbabilityCumulativeReverseValuesExact": true,
+    "fullRangeAndCertaintyClosedBoundaryPreserved": true,
+    "browserRgbaPixelParityProven": false,
+    "autonomousRngParityProven": false
+  },
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateEvidence": true
+  },
+  "diagnostics": [
+    "ROI A/B 使用同一 Oracle 逐试验序列且公开统计/分箱逐字段一致；本证据不表示自主模型或 RNG 复现。",
+    "穷举 2.6σ/2.8σ 与右端点包含/排除候选：2.6σ 不匹配，2.8σ 包含上界匹配，2.8σ 排除上界产生 1 个分箱差异并显示 1 个 above，因此本例识别为包含上界。",
+    "边界比较使用 binary64 尺度的 8 ULP 门禁；最大绝对差记录于 strategyComparisons，未使用固定小数阈值。",
+    "浏览器字体、窗口装饰与自主 RNG parity 未纳入证据。"
+  ]
+}

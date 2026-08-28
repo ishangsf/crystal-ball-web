@@ -5,3 +5,13 @@ tools/node_modules/
 coverage/
 *.log
 *.tsbuildinfo
+
+# Local test, report, and rendering outputs.
+tmp/
+.tmp-*
+tmp-*.pdf
+tmp-*.png
+qa-report*
+
+# Oracle private workbook backups must never enter version control.
+artifacts/oracle-private-workbook-backups/

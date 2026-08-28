@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "roi-visible-formula-excel-probe",
+  "status": "blocked",
+  "generatedAt": "2026-08-27T21:35:19.7519052Z",
+  "source": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+    "workbookSha256Before": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "workbookSha256After": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+    "sourceWorkbookModified": false,
+    "workbookOpenedReadOnly": true,
+    "workbookSaved": false,
+    "sourceVbaExecuted": false,
+    "externalLinksUpdated": false,
+    "macrosDisabled": true,
+    "privateOraclePayloadRead": false,
+    "sheetName": "ROI Model",
+    "forecastReference": "D15",
+    "assumptionReferences": [
+      "D21",
+      "E21",
+      "F21",
+      "G21",
+      "H21",
+      "D25",
+      "E25",
+      "F25",
+      "G25",
+      "H25",
+      "D30",
+      "E30",
+      "F30",
+      "G30",
+      "H30",
+      "D34",
+      "E34",
+      "F34",
+      "G34",
+      "H34",
+      "D38",
+      "E38",
+      "F38",
+      "G38",
+      "H38"
+    ],
+    "cashFlowReferences": [
+      "C53",
+      "D53",
+      "E53",
+      "F53",
+      "G53",
+      "H53"
+    ]
+  },
+  "inputs": {
+    "rawPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\roi-public-trial-values-raw-a.json",
+    "rawSha256": "2DD0821E35A31000A2728A50574355EA31ACCA2D7BE3A8B1919DD76800867F13",
+    "analysisPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\roi-irr-numeric-parity-analysis.json",
+    "analysisSha256": "F1B0C0CE24AFBD5856EC0C8A676E7222C75451C627B3D390031C0EB19DC22B6A",
+    "trialCount": 1000
+  },
+  "execution": {
+    "engine": "Microsoft Excel visible formula calculation",
+    "excelVersion": "16.0",
+    "calculationMode": "manual",
+    "completed": 0,
+    "durationMs": 306000,
+    "derivedWorkbookUnsaved": true,
+    "inputReadbackExactCount": 0,
+    "workbookContext": {
+      "sourceWorkbookName": "Return on Investment.xlsx",
+      "derivedWorkbookName": "工作簿1",
+      "sourceSheetCount": 3,
+      "derivedSheetCount": 3,
+      "sourceDefinedNameCount": 156,
+      "derivedDefinedNameCount": 156,
+      "completeWorkbookCopy": true
+    },
+    "trialZeroInputChanged": null,
+    "trialZeroOutputsChanged": null
+  },
+  "visibleFormulaContract": {
+    "forecast": "=IF(ISERROR(IRR(C53:H53))=TRUE,\"N/A\",IRR(C53:H53))",
+    "cashFlows": {
+      "C53": "=-SUM(D57:H57)",
+      "D53": "10",
+      "E53": "=E47",
+      "F53": "=F47",
+      "G53": "=G47",
+      "H53": "=H47"
+    }
+  },
+  "comparison": null,
+  "results": [],
+  "cleanup": {
+    "isolatedExcelProcessId": 71968,
+    "isolatedExcelProcessStartTime": "2026-08-27T21:16:09.7491891Z",
+    "isolatedExcelProcessStartTimeTicks": 0,
+    "sourceCloseWithoutSaveRequested": true,
+    "derivedCloseWithoutSaveRequested": true,
+    "quitRequested": true,
+    "forcedTermination": false,
+    "processExited": true
+  },
+  "diagnostics": [
+    "源工作簿以只读模式打开，并复制全部 3 张工作表与 156 个 defined names 至未保存派生工作簿。",
+    "完整工作簿 CalculateFull 在有界探针时限内未完成，未进入 trial 0；因此拒绝导出任何现金流/D15 对比结果。",
+    "未执行 VBA、未读取私有载荷、未保存源或派生工作簿；隔离 Excel PID 71968 已正常退出。"
+  ]
+}

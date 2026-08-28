@@ -1,0 +1,45 @@
+{
+  "recordId": "ANA-002-BROWSER-001",
+  "capturedAt": "2026-08-14T11:08:02.559Z",
+  "url": "http://127.0.0.1:5176/",
+  "model": "现金流分析",
+  "targetForecast": "企业价值",
+  "runId": "run-064be3872b7c386c-0001",
+  "modelHash": "fnv1a64:b574eca68a71b4d4",
+  "engineVersion": "0.2.0",
+  "resultVersion": "1.1.0",
+  "runConfiguration": {
+    "requestedTrials": 24,
+    "completedTrials": 24,
+    "calculationErrors": 0,
+    "seed": 999,
+    "samplingMethod": "蒙特卡洛",
+    "percentileDirection": "above",
+    "useSameRandomNumbers": true
+  },
+  "views": {
+    "rankCorrelation": {
+      "labels": ["收入增长率", "营业利润率"],
+      "values": [0.9209, 0.4417],
+      "axisTitle": "等级相关（Rank Correlation）"
+    },
+    "contributionToVariance": {
+      "labels": ["收入增长率", "营业利润率"],
+      "values": [0.8129, 0.1871],
+      "sum": 1,
+      "axisTitle": "方差贡献（Contribution To Variance）"
+    },
+    "dataTable": {
+      "ariaLabel": "敏感性数据表",
+      "columns": ["假设", "等级相关", "方差贡献"],
+      "rowCountIncludingHeader": 3,
+      "svgCount": 0
+    }
+  },
+  "status": "browser-verified",
+  "parityStatus": "oracle-example-reference-pending",
+  "limitations": [
+    "当前运行验证产品侧真实序列、表格和谱系，不代表已取得 Oracle Examples 逐试验黄金输入。",
+    "ANA-002 仍需绑定至少一个 Oracle Examples 敏感性参考运行并完成数值与排序复验。"
+  ]
+}

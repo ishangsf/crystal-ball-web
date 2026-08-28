@@ -1,0 +1,25 @@
+[Unit]
+Description=CBW 风险分析平台 API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cbw
+EnvironmentFile=/etc/cbw/cbw-api.env
+Environment=CBW_API_HOST=0.0.0.0
+Environment=CBW_API_PORT=8787
+ExecStart=/usr/bin/pnpm exec tsx server/index.ts
+Restart=on-failure
+RestartSec=5s
+User=cbw
+Group=cbw
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cbw /var/log/cbw
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

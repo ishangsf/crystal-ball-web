@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "critical-path-product-browser-raster-evidence",
+  "status": "strict-pixel-parity-different",
+  "generatedAt": "2026-08-27T14:27:47.8812834Z",
+  "sources": {
+    "replay": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-oracle-external-sequence-replay.cbw.json",
+      "sha256": "F4508C34CDA7C9A545A3E9A08FA32B23DFAE4CDFDCC164356DA6F47D4F9F1AC9",
+      "runId": "run-82a880a3e6472958-0002",
+      "modelHash": "fnv1a64:5fcb1e7cec9c4df0",
+      "resultVersion": "1.1.0"
+    },
+    "publicInputEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-public-trial-input-evidence.json",
+      "sha256": "B7893DD9EE6B01C0B0B1B60A3C5B2EB77ACCA03A50FDD5A343905B0F87A61BC6"
+    },
+    "rendererConformance": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-start-fs-oracle-sequence-renderer-conformance.json",
+      "sha256": "70D087BD0997B14412078F7D228FD525EDDAC8E6C41B08AFFD5C9323ED93EAF9"
+    },
+    "oracleChartGolden": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-start-fs-oracle-chart-golden.json",
+      "sha256": "5A29605F84C417413238F3E044B050D3EAF0861256E1501DF5200E18AD03B3D9"
+    },
+    "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+    "forecastReference": "Model!U4"
+  },
+  "rendering": {
+    "chain": "in-app-browser-production-svg-canvas-native-png",
+    "productionComponent": "src/App.tsx:ChartSvg",
+    "browserRuntime": true,
+    "browserScreenshot": false,
+    "captureApi": "DevelopmentAcceptanceRaster canvas.toDataURL",
+    "width": 708,
+    "height": 385,
+    "noScaling": true,
+    "noInterpolation": true
+  },
+  "replayContract": {
+    "executionMode": "external-sequence",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below",
+    "bins": 50,
+    "automaticDisplay": {
+      "standardDeviations": 2.8,
+      "includeMaximum": true
+    },
+    "productModelReplay": false,
+    "productRunId": null,
+    "autonomousRngParity": false
+  },
+  "renderings": [
+    {
+      "name": "frequency-column",
+      "view": "Probability",
+      "chartStyle": "column",
+      "showMeanMarker": true,
+      "product": {
+        "sourceAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-a\\frequency-column.png",
+        "sourceBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-b\\frequency-column.png",
+        "runAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-a\\frequency-column.png",
+        "runBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-b\\frequency-column.png",
+        "width": 708,
+        "height": 385,
+        "sha256": "EF26E4F5DCA0951C963E973DF401BD8C0485FD12F6E633CB1C70F51EE51761A6",
+        "repeatSha256": "EF26E4F5DCA0951C963E973DF401BD8C0485FD12F6E633CB1C70F51EE51761A6",
+        "byteLength": 20057,
+        "repeat": {
+          "status": "matched",
+          "width": 708,
+          "height": 385,
+          "pixelCount": 272580,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "fullWindowPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-column.png",
+        "fullWindowSha256": "7D723C445A6C50D945C83729262C51D8309B6991E1F861AE4F7FE2BA67D5BB3E",
+        "fullWindowWidth": 708,
+        "fullWindowHeight": 483,
+        "contentCrop": {
+          "left": 0,
+          "top": 98,
+          "width": 708,
+          "height": 385
+        },
+        "contentCropSha256": "B864593DF8CEB7417E4A8F46C94BB53959F3D92B78D3510C8046C66660739757",
+        "contentCropByteLength": 8637
+      },
+      "comparison": {
+        "status": "different",
+        "width": 708,
+        "height": 385,
+        "pixelCount": 272580,
+        "differingPixels": 84041,
+        "exactPixelRatio": 0.6916831755814806,
+        "meanAbsoluteChannelError": 31.994143003888766,
+        "rootMeanSquareChannelError": 80.85294309922728,
+        "maximumChannelError": 255,
+        "diagnostic": "84041 个像素存在 RGBA 差异。",
+        "differencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\difference\\frequency-column.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "frequency-area",
+      "view": "Probability",
+      "chartStyle": "area",
+      "showMeanMarker": true,
+      "product": {
+        "sourceAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-a\\frequency-area.png",
+        "sourceBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-b\\frequency-area.png",
+        "runAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-a\\frequency-area.png",
+        "runBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-b\\frequency-area.png",
+        "width": 708,
+        "height": 385,
+        "sha256": "A92E85BDC1A4BBCE767F647B693D446F41E523B5EA7F327B58C4ABF1696F3066",
+        "repeatSha256": "A92E85BDC1A4BBCE767F647B693D446F41E523B5EA7F327B58C4ABF1696F3066",
+        "byteLength": 25788,
+        "repeat": {
+          "status": "matched",
+          "width": 708,
+          "height": 385,
+          "pixelCount": 272580,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "fullWindowPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-area.png",
+        "fullWindowSha256": "DBE39835C66495A6202D22E1AF3B34D42F2FE8BDA3A933C776DB8415B04039EF",
+        "fullWindowWidth": 708,
+        "fullWindowHeight": 483,
+        "contentCrop": {
+          "left": 0,
+          "top": 98,
+          "width": 708,
+          "height": 385
+        },
+        "contentCropSha256": "541F763C1134EBEE2F1345C9069C81ED51294D99A80CEDBE4148CC5F6E29D42F",
+        "contentCropByteLength": 9007
+      },
+      "comparison": {
+        "status": "different",
+        "width": 708,
+        "height": 385,
+        "pixelCount": 272580,
+        "differingPixels": 81567,
+        "exactPixelRatio": 0.7007594100814439,
+        "meanAbsoluteChannelError": 30.70454270305965,
+        "rootMeanSquareChannelError": 79.02857171257331,
+        "maximumChannelError": 255,
+        "diagnostic": "81567 个像素存在 RGBA 差异。",
+        "differencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\difference\\frequency-area.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "frequency-outline",
+      "view": "Probability",
+      "chartStyle": "outline",
+      "showMeanMarker": true,
+      "product": {
+        "sourceAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-a\\frequency-outline.png",
+        "sourceBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-b\\frequency-outline.png",
+        "runAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-a\\frequency-outline.png",
+        "runBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-b\\frequency-outline.png",
+        "width": 708,
+        "height": 385,
+        "sha256": "C6ED9773F88BDC4158B140C5E566B1D87F1B60D22D9D1B7CAAC2347D2CB507D7",
+        "repeatSha256": "C6ED9773F88BDC4158B140C5E566B1D87F1B60D22D9D1B7CAAC2347D2CB507D7",
+        "byteLength": 23730,
+        "repeat": {
+          "status": "matched",
+          "width": 708,
+          "height": 385,
+          "pixelCount": 272580,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "fullWindowPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\frequency-outline.png",
+        "fullWindowSha256": "E77A5CD4935204E2F0ECAB87C8BA9FD930659A7C0A5CACC00528E60B8B368972",
+        "fullWindowWidth": 708,
+        "fullWindowHeight": 483,
+        "contentCrop": {
+          "left": 0,
+          "top": 98,
+          "width": 708,
+          "height": 385
+        },
+        "contentCropSha256": "504D8957A3869A76DC1E4D9AF3A7572FCCD51E164F3450DF4F78EDD63A8A1387",
+        "contentCropByteLength": 8371
+      },
+      "comparison": {
+        "status": "different",
+        "width": 708,
+        "height": 385,
+        "pixelCount": 272580,
+        "differingPixels": 41509,
+        "exactPixelRatio": 0.8477181011079317,
+        "meanAbsoluteChannelError": 14.179471164428792,
+        "rootMeanSquareChannelError": 52.10004902501091,
+        "maximumChannelError": 255,
+        "diagnostic": "41509 个像素存在 RGBA 差异。",
+        "differencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\difference\\frequency-outline.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "cumulative-outline",
+      "view": "Cumulative",
+      "chartStyle": "outline",
+      "showMeanMarker": true,
+      "product": {
+        "sourceAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-a\\cumulative-outline.png",
+        "sourceBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-b\\cumulative-outline.png",
+        "runAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-a\\cumulative-outline.png",
+        "runBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-b\\cumulative-outline.png",
+        "width": 708,
+        "height": 385,
+        "sha256": "0F9B9A1F850BFB85087BE6164B36891CBB97B07565E82D9E9F2CF597D43477C0",
+        "repeatSha256": "0F9B9A1F850BFB85087BE6164B36891CBB97B07565E82D9E9F2CF597D43477C0",
+        "byteLength": 25751,
+        "repeat": {
+          "status": "matched",
+          "width": 708,
+          "height": 385,
+          "pixelCount": 272580,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "fullWindowPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\cumulative-outline.png",
+        "fullWindowSha256": "D71CB40212461097C0E03099E7C9476D257066121CB8F1162C180009985038C8",
+        "fullWindowWidth": 708,
+        "fullWindowHeight": 483,
+        "contentCrop": {
+          "left": 0,
+          "top": 98,
+          "width": 708,
+          "height": 385
+        },
+        "contentCropSha256": "2BC6C72672A647F30DE7547FC50A95386069872D123AAEAFFE96175FB0BE2EB1",
+        "contentCropByteLength": 10234
+      },
+      "comparison": {
+        "status": "different",
+        "width": 708,
+        "height": 385,
+        "pixelCount": 272580,
+        "differingPixels": 52836,
+        "exactPixelRatio": 0.8061633281972265,
+        "meanAbsoluteChannelError": 17.276290446841294,
+        "rootMeanSquareChannelError": 55.79865466665968,
+        "maximumChannelError": 255,
+        "diagnostic": "52836 个像素存在 RGBA 差异。",
+        "differencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\difference\\cumulative-outline.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "reverse-cumulative-outline",
+      "view": "Reverse Cumulative",
+      "chartStyle": "outline",
+      "showMeanMarker": true,
+      "product": {
+        "sourceAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-a\\reverse-cumulative-outline.png",
+        "sourceBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-live\\run-b\\reverse-cumulative-outline.png",
+        "runAPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-a\\reverse-cumulative-outline.png",
+        "runBPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\run-b\\reverse-cumulative-outline.png",
+        "width": 708,
+        "height": 385,
+        "sha256": "7C42D1C3DA766A9A6AEC35CA223246517E0B85D50C99FBF710BD6F819B7AFB9E",
+        "repeatSha256": "7C42D1C3DA766A9A6AEC35CA223246517E0B85D50C99FBF710BD6F819B7AFB9E",
+        "byteLength": 26288,
+        "repeat": {
+          "status": "matched",
+          "width": 708,
+          "height": 385,
+          "pixelCount": 272580,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "fullWindowPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-critical-path-start-fs-native-charts\\golden\\reverse-cumulative-outline.png",
+        "fullWindowSha256": "E1D66F2AAE931C78D649E56DE5907245963045CDA769BC0FD82DEFA78CECED8F",
+        "fullWindowWidth": 708,
+        "fullWindowHeight": 483,
+        "contentCrop": {
+          "left": 0,
+          "top": 98,
+          "width": 708,
+          "height": 385
+        },
+        "contentCropSha256": "CEF8C09BA0B5C217978A56EA1F3DCC4C1A06E0F54206FE568DFDF950D6AF37B5",
+        "contentCropByteLength": 10413
+      },
+      "comparison": {
+        "status": "different",
+        "width": 708,
+        "height": 385,
+        "pixelCount": 272580,
+        "differingPixels": 52578,
+        "exactPixelRatio": 0.8071098393132291,
+        "meanAbsoluteChannelError": 17.144238388729914,
+        "rootMeanSquareChannelError": 55.55519173762547,
+        "maximumChannelError": 255,
+        "diagnostic": "52578 个像素存在 RGBA 差异。",
+        "differencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\critical-path-product-browser-charts\\difference\\reverse-cumulative-outline.png",
+        "exactPixelMatch": false
+      }
+    }
+  ],
+  "acceptance": {
+    "productPngsAvailable": true,
+    "productPngsRepeatable": true,
+    "oracleABRepeatable": true,
+    "oracleContentCropBound": true,
+    "exactExternalSequenceBound": true,
+    "strictCrossRendererPixelParity": false,
+    "browserRgbaPixelParity": false,
+    "autonomousRngParity": false
+  },
+  "diagnostics": [
+    "产品图像来自 in-app browser 生产 ChartSvg，经 DevelopmentAcceptanceRaster canvas.toDataURL 生成，不是 SSR/窗口截图。",
+    "Oracle 源为 708×483 完整窗口；本证据逐图按绑定合同从原图内存裁切 left=0/top=98/708×385，未把完整窗口冒充内容区。",
+    "频率三图为 Probability 视图并启用均值标记；累计与反向累计使用各自视图。",
+    "均值标记已按最新产品要求恢复为绘图区内的均值竖线、白底蓝边方块和“平均值 = …”文字；方块根据均值位置自动选择左右侧并保持在绘图区内。",
+    "五图已完成逐像素比较；差异保持 different，不升级为 parity。"
+  ],
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateEvidence": true
+  }
+}

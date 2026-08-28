@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "input-contract-only",
+  "parityStatus": "oracle-output-golden-missing",
+  "source": {
+    "relativePath": "Toxic Waste Site.xlsx",
+    "sha256": "86b5a629aa784b47a18de41f9e0a4a3ecd5e4251807938f54683999bbaa74be0",
+    "visibleSheetsOnly": true,
+    "privatePayloadRead": false,
+    "vbaExecuted": false
+  },
+  "model": {
+    "sheet": "Model",
+    "forecast": {
+      "name": "Risk Assessment",
+      "address": "C9",
+      "formula": "=Concentration*Volume*CPF/(Body_Weight*Conv_Factor)",
+      "conversionFactor": 1000
+    },
+    "assumptions": [
+      {
+        "name": "Body Weight",
+        "address": "C4",
+        "group": "variability",
+        "distribution": {
+          "type": "normal",
+          "mean": 70,
+          "standardDeviation": 10
+        },
+        "parameterCells": ["Model!G4", "Model!H4"]
+      },
+      {
+        "name": "Volume of Water per Day",
+        "address": "C5",
+        "group": "variability",
+        "distribution": {
+          "type": "normal",
+          "mean": 2,
+          "standardDeviation": 1
+        },
+        "parameterCells": ["Model!G5", "Model!H5"]
+      },
+      {
+        "name": "Concentration of Contaminant",
+        "address": "C6",
+        "group": "uncertainty",
+        "distribution": {
+          "type": "triangular",
+          "minimum": 80,
+          "likeliest": 110,
+          "maximum": 120
+        },
+        "parameterCells": ["Model!G6", "Model!H6", "Model!I6"]
+      },
+      {
+        "name": "Cancer Potency Factor",
+        "address": "C7",
+        "group": "uncertainty",
+        "visibleDistribution": {
+          "type": "lognormal",
+          "location": 0,
+          "arithmeticMean": 0.03,
+          "arithmeticStandardDeviation": 0.01
+        },
+        "distribution": {
+          "type": "lognormal",
+          "location": 0,
+          "logMean": -3.559238155148895,
+          "logStandardDeviation": 0.32459284597450133
+        },
+        "parameterCells": ["Model!G7", "Model!H7", "Model!I7"]
+      }
+    ]
+  },
+  "suggestedTwoDimensionalConfiguration": {
+    "targetForecastAddress": "C9",
+    "outerTrials": 100,
+    "innerTrials": 1000,
+    "showOnlyTargetForecast": true,
+    "seed": null
+  },
+  "missingOracleGoldenEvidence": [
+    "随机种子与随机数展开合同",
+    "外层与内层逐试验假设值",
+    "二维结果表数值",
+    "预测图与叠加图逐箱数据",
+    "Oracle 图形结构或截图"
+  ],
+  "diagnostic": "当前文件只固定 Oracle 示例可见工作表中的输入、分组建议、公式和运行次数，不包含 Oracle 私有载荷，也不能据此声明二维仿真数值或图形已与 Oracle 一致。"
+}

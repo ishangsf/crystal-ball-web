@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-example-public-sample-fitting",
+  "status": "blocked",
+  "differenceCategory": "ORACLE-GOLDEN-MISSING",
+  "source": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+    "workbookSha256": "C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2",
+    "inputRange": "Operations!B40:E213",
+    "readOnly": true,
+    "workbookWritten": false,
+    "macrosExecuted": false,
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false
+  },
+  "publicInputContract": {
+    "rows": 173,
+    "columns": [
+      {
+        "id": "B",
+        "name": "Week Number"
+      },
+      {
+        "id": "C",
+        "name": "French Bread"
+      },
+      {
+        "id": "D",
+        "name": "Italian Bread"
+      },
+      {
+        "id": "E",
+        "name": "Pizza"
+      }
+    ],
+    "cadence": "week",
+    "source": "标准 OOXML 工作表公开数值"
+  },
+  "productBaseline": {
+    "engine": "自主分布拟合内核",
+    "confidenceLevel": 0.95,
+    "candidates": [
+      "normal",
+      "lognormal",
+      "uniform",
+      "triangular",
+      "beta",
+      "weibull",
+      "poisson"
+    ],
+    "series": [
+      {
+        "id": "C",
+        "name": "French Bread",
+        "source": {
+          "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+          "range": "Operations!C41:C213",
+          "workbookSha256": "C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2"
+        },
+        "sourceCount": 173,
+        "finiteCount": 173,
+        "candidates": [
+          {
+            "id": "normal",
+            "status": "fitted"
+          },
+          {
+            "id": "lognormal",
+            "status": "fitted"
+          },
+          {
+            "id": "uniform",
+            "status": "fitted"
+          },
+          {
+            "id": "triangular",
+            "status": "fitted"
+          },
+          {
+            "id": "beta",
+            "status": "fitted"
+          },
+          {
+            "id": "weibull",
+            "status": "fitted"
+          },
+          {
+            "id": "poisson",
+            "status": "not-applicable",
+            "reason": "样本不是非负整数计数。"
+          }
+        ],
+        "results": [
+          {
+            "id": "beta",
+            "statistic": 0.08965554521036057,
+            "quality": 0.9103444547896394,
+            "rootMeanSquaredError": 0.03289797714423404,
+            "parameters": [
+              4123.547981691825,
+              18621.323941623636,
+              1.4313837199352804,
+              1.0900697198565428
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.11732670604206544,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "四参数 Beta 分布同时使用样本边界和缩放矩估计，当前没有稳定且可审计的解析协方差区间。"
+          },
+          {
+            "id": "lognormal",
+            "statistic": 0.11506785332895919,
+            "quality": 0.8849321466710408,
+            "rootMeanSquaredError": 0.05037246934948409,
+            "parameters": [
+              0,
+              12413.978846867949,
+              4435.893201328482
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.018723784494204376,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              [
+                0,
+                0
+              ],
+              [
+                12019.84454700215,
+                12839.150705897548
+              ],
+              [
+                4068.479246403583,
+                4875.19102399983
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "normal",
+            "statistic": 0.1239624143449608,
+            "quality": 0.8760375856550392,
+            "rootMeanSquaredError": 0.04584568142234046,
+            "parameters": [
+              12353.674367062951,
+              3827.3187273735834
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.008844069135243878,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              [
+                12062.035850615173,
+                12645.312883510729
+              ],
+              [
+                3636.23744731558,
+                4052.0015595244613
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "uniform",
+            "statistic": 0.12786966068422667,
+            "quality": 0.8721303393157733,
+            "rootMeanSquaredError": 0.07891424639216581,
+            "parameters": [
+              4123.547981691825,
+              18621.323941623636
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.006250215540258199,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "均匀分布端点由样本极值估计，当前没有可靠的有限样本参数置信区间。"
+          },
+          {
+            "id": "weibull",
+            "statistic": 0.13300445563107133,
+            "quality": 0.8669955443689287,
+            "rootMeanSquaredError": 0.046343767632435265,
+            "parameters": [
+              970.8459521957502,
+              12524.090966422202,
+              3.2914403584585443
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.0038963735102599643,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "三参数 Weibull 分布使用 P10/P50/P90 分位数匹配，当前没有可靠的解析参数置信区间。"
+          },
+          {
+            "id": "triangular",
+            "statistic": 0.18266054754380423,
+            "quality": 0.8173394524561958,
+            "rootMeanSquaredError": 0.08230354086938463,
+            "parameters": [
+              4123.547981691825,
+              14316.151177873395,
+              18621.323941623636
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.00001545580143755852,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "三角分布端点由样本极值、最可能值由矩估计，当前没有可靠的联合参数置信区间。"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Italian Bread",
+        "source": {
+          "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+          "range": "Operations!D41:D213",
+          "workbookSha256": "C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2"
+        },
+        "sourceCount": 173,
+        "finiteCount": 173,
+        "candidates": [
+          {
+            "id": "normal",
+            "status": "fitted"
+          },
+          {
+            "id": "lognormal",
+            "status": "fitted"
+          },
+          {
+            "id": "uniform",
+            "status": "fitted"
+          },
+          {
+            "id": "triangular",
+            "status": "fitted"
+          },
+          {
+            "id": "beta",
+            "status": "fitted"
+          },
+          {
+            "id": "weibull",
+            "status": "not-applicable",
+            "reason": "P10/P50/P90 无法构造有效 Weibull 参数。"
+          },
+          {
+            "id": "poisson",
+            "status": "not-applicable",
+            "reason": "样本不是非负整数计数。"
+          }
+        ],
+        "results": [
+          {
+            "id": "lognormal",
+            "statistic": 0.03633985409927243,
+            "quality": 0.9636601459007276,
+            "rootMeanSquaredError": 0.01253880712893704,
+            "parameters": [
+              0,
+              7408.823935277117,
+              1101.6952771980987
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.9739762349525493,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              [
+                0,
+                0
+              ],
+              [
+                7318.0075670722035,
+                7502.694957439043
+              ],
+              [
+                1033.3101190821608,
+                1181.9322182458054
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "beta",
+            "statistic": 0.043789878939118856,
+            "quality": 0.9562101210608811,
+            "rootMeanSquaredError": 0.02006366589017142,
+            "parameters": [
+              4409.8059333587125,
+              10457.238370119874,
+              3.3858326844794373,
+              3.4439629410817316
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.8876843529209436,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "四参数 Beta 分布同时使用样本边界和缩放矩估计，当前没有稳定且可审计的解析协方差区间。"
+          },
+          {
+            "id": "normal",
+            "statistic": 0.05200495541039518,
+            "quality": 0.9479950445896048,
+            "rootMeanSquaredError": 0.019618135815164157,
+            "parameters": [
+              7407.786476866513,
+              1080.5629815033665
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.7266664355763741,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              [
+                7325.448472822026,
+                7490.124480911
+              ],
+              [
+                1026.6151991532288,
+                1143.9974556863353
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "triangular",
+            "statistic": 0.07852213891454869,
+            "quality": 0.9214778610854513,
+            "rootMeanSquaredError": 0.03528179633677796,
+            "parameters": [
+              4409.8059333587125,
+              7356.315127120954,
+              10457.238370119874
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.22684154019619668,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "三角分布端点由样本极值、最可能值由矩估计，当前没有可靠的联合参数置信区间。"
+          },
+          {
+            "id": "uniform",
+            "statistic": 0.1978005502448923,
+            "quality": 0.8021994497551077,
+            "rootMeanSquaredError": 0.12021555151492773,
+            "parameters": [
+              4409.8059333587125,
+              10457.238370119874
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.0000020256096639284524,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "均匀分布端点由样本极值估计，当前没有可靠的有限样本参数置信区间。"
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Pizza",
+        "source": {
+          "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+          "range": "Operations!E41:E213",
+          "workbookSha256": "C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2"
+        },
+        "sourceCount": 173,
+        "finiteCount": 173,
+        "candidates": [
+          {
+            "id": "normal",
+            "status": "fitted"
+          },
+          {
+            "id": "lognormal",
+            "status": "fitted"
+          },
+          {
+            "id": "uniform",
+            "status": "fitted"
+          },
+          {
+            "id": "triangular",
+            "status": "fitted"
+          },
+          {
+            "id": "beta",
+            "status": "fitted"
+          },
+          {
+            "id": "weibull",
+            "status": "not-applicable",
+            "reason": "P10/P50/P90 无法构造有效 Weibull 参数。"
+          },
+          {
+            "id": "poisson",
+            "status": "not-applicable",
+            "reason": "样本不是非负整数计数。"
+          }
+        ],
+        "results": [
+          {
+            "id": "beta",
+            "statistic": 0.06152888923408176,
+            "quality": 0.9384711107659183,
+            "rootMeanSquaredError": 0.02978354712816642,
+            "parameters": [
+              1308.8111270111021,
+              1490.36458357916,
+              0.9498484210438992,
+              2.1400048292949587
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.5164536448264438,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "四参数 Beta 分布同时使用样本边界和缩放矩估计，当前没有稳定且可审计的解析协方差区间。"
+          },
+          {
+            "id": "triangular",
+            "statistic": 0.09775587185729429,
+            "quality": 0.9022441281427057,
+            "rootMeanSquaredError": 0.04797103469565763,
+            "parameters": [
+              1308.8111270111021,
+              1308.8111270111021,
+              1490.36458357916
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.06868708248674286,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": true,
+            "parameterConfidenceIntervals": [
+              null,
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "三角分布端点由样本极值、最可能值由矩估计，当前没有可靠的联合参数置信区间。"
+          },
+          {
+            "id": "lognormal",
+            "statistic": 0.11579626974398372,
+            "quality": 0.8842037302560163,
+            "rootMeanSquaredError": 0.057304236856979565,
+            "parameters": [
+              0,
+              1364.6169967480787,
+              40.89740622948565
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.017645280456267082,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              [
+                0,
+                0
+              ],
+              [
+                1361.4454000662774,
+                1367.8104094808064
+              ],
+              [
+                38.764423630162675,
+                43.400791468284815
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "normal",
+            "statistic": 0.12144716949774603,
+            "quality": 0.878552830502254,
+            "rootMeanSquaredError": 0.060199334177104456,
+            "parameters": [
+              1364.6222772776466,
+              41.42355188357085
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 0.010995760018681652,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              [
+                1361.4658369396839,
+                1367.7787176156094
+              ],
+              [
+                39.35545516043917,
+                43.855322430503165
+              ]
+            ],
+            "parameterConfidenceDiagnostic": null
+          },
+          {
+            "id": "uniform",
+            "statistic": 0.327287224073418,
+            "quality": 0.6727127759265821,
+            "rootMeanSquaredError": 0.2174931313552714,
+            "parameters": [
+              1308.8111270111021,
+              1490.36458357916
+            ],
+            "sampleCount": 173,
+            "excludedCount": 0,
+            "confidenceLevel": 0.95,
+            "pValue": 7.750071485261706e-17,
+            "criticalValue": 0.10325454620726403,
+            "acceptedAtConfidence": false,
+            "parameterConfidenceIntervals": [
+              null,
+              null
+            ],
+            "parameterConfidenceDiagnostic": "均匀分布端点由样本极值估计，当前没有可靠的有限样本参数置信区间。"
+          }
+        ]
+      }
+    ]
+  },
+  "reproducibility": {
+    "baselineHash": "f9e139d384bf78caba0dd95846f7661c11aafc4456c7d985eeeba6d57eaffe22",
+    "rerunRequired": true
+  },
+  "oracleComparison": {
+    "status": "blocked",
+    "reason": "未取得 Oracle Crystal Ball 对应样本的公开拟合分布、参数、K-S 统计量或拟合优度黄金输出；不读取 CB_DATA_ 私有载荷、不执行 VBA。"
+  },
+  "diagnostics": [
+    "当前结果来自公开工作表数值和自主内核，不是 Oracle 黄金结果。",
+    "候选不适用原因按列记录，未将缺失候选伪造为拟合成功。"
+  ],
+  "nextAction": "取得受支持的 Oracle 公开分布拟合导出或人工确认的黄金参数后，按同一输入范围、候选集和置信度进行数值差异比较。"
+}

@@ -1,437 +1,631 @@
-# Oracle Crystal Ball Web UI 复刻（V1）产品需求文档
+# 水晶球网页版产品需求文档
+## 1. 产品定位
 
-## 1. 文档信息
+水晶球网页版是一套全中文风险分析与决策平台。产品以开放模型格式 `.cbw.json` 为长期数据基础，通过自主计算内核提供概率建模、蒙特卡洛计算、统计分析、分布拟合、敏感性分析、优化和预测能力，并支持私有化与国产化环境部署。
 
-| 项目 | 内容 |
-| --- | --- |
-| 文档版本 | V1.0 |
-| 编写日期 | 2026-08-10 |
-| 目标交付 | 可在浏览器中运行的 Crystal Ball 桌面式界面复刻 |
-| 版本定位 | 高保真界面、配置流程和演示状态；不实现真实模拟、优化或预测算法 |
-| 语言 | 简体中文为主，保留 Oracle Crystal Ball 命令的英文原名作为对照 |
+产品不依赖 Oracle 运行时、Microsoft Graph、商业计算服务或商业授权组件。Oracle Crystal Ball 工作簿仅通过隔离的只读兼容导入器完成互操作迁移。
 
-### 1.1 目标
+## 2. 产品原则
 
-在浏览器内复刻 Oracle Crystal Ball（与 Microsoft Excel 集成时）的主要工作区、功能区、控制面板、配置页面、图表/报告/数据提取页面和导航关系。用户应能使用示例工作簿完成“选择单元格 -> 定义变量 -> 设置偏好 -> 启动/停止/重置演示 -> 查看演示结果”的完整界面流程，视觉和交互密度接近桌面产品。
+1. 所有结果必须来源于真实模型计算，并记录随机种子、试验次数、引擎版本和模型版本。
+2. 不支持的公式、文件版本或对象类型必须生成明确诊断，不得使用历史缓存值替代。
+3. `.xlsx/.xlsm` 导入过程不执行 VBA；原文件保持只读。
+4. Oracle 私有数据只用于互操作读取，不写回私有格式，不复制 Oracle 程序代码。
+5. 所有生产依赖必须通过许可证、安全和国产平台兼容审查。
+6. 界面、日志、错误和用户文档默认使用中文。
 
-### 1.2 非目标
+### 2.1 主线优先级与目标限制
 
-- 不实现 Monte Carlo、Latin Hypercube、预测、拟合、敏感性计算、OptQuest 优化或任何真实算法。
-- 不承诺读取/写回真实 `.xlsx`、`.xlsm`、`.mpj` 文件，不替代 Microsoft Excel 或 Oracle Crystal Ball 加载项。
-- 不实现用户宏、Smart View/EPM、Dev Kit、网络协同、许可证服务、文件系统权限和企业身份认证。
-- 不新增 Oracle 未在参考资料中体现的产品能力。任何“结果”必须标注为演示数据或占位数据。
+本项目的首要目标是对标 Oracle Crystal Ball 的“启动计算—分析结果—图形解释”闭环，而不是优先完善外围平台能力。完整的排期、调度限制、阶段退出条件和证据要求以[目标限制与开发优先级](./TARGET_CONSTRAINTS.md)为准；后续排期、资源分配和发布验收按以下顺序执行：
 
-## 2. 参考依据与可追溯性
+1. **算法一致性优先**：启动计算后的随机数、概率分布、抽样、公式重算、统计量、百分位数、直方图、相关性、敏感性、情景、分布拟合、优化和预测，必须以 Crystal Ball 可核对的定义、边界和结果口径为对标对象。自主实现不依赖 Oracle 运行时或商业计算服务，但不得用静态样例、缓存值或伪结果替代算法。
+2. **图形一致性优先**：预测分布、直方图、累积分布、趋势、散点、敏感性、龙卷风、拟合比较、优化和预测图必须读取同一真实运行结果，统一坐标、分箱、百分位、排序、标签、单位、空值和错误状态，并与 Crystal Ball 的图形语义和交互结论保持可核对一致。
+3. **算法与图形是阻断门禁**：核心算法或结果图形存在高严重性偏差时，阶段 2、阶段 4 和阶段 7 不得通过；即使 API、RBAC、报告、部署或 PDF 等外围能力已经完成，也不得将产品标记为正式可发布。
+4. **外围能力降级处理**：平台化、报告、许可证、部署、国产化和其他外围任务只能在不延误上述主线的前提下推进。外围功能可以标记为“首轮完成/待验收”，但不得通过界面文案暗示算法或图形已经达到对标水平。
+5. **对标证据要求**：每个核心分析模块必须保留独立黄金数据、参考定义、容差/误差说明、图形快照或结构化图形断言，以及异常和空数据用例。仅有组件渲染成功、下载成功或单元测试通过，不足以证明对标完成。
 
-实现和验收以本机安装文件为参考快照，不能把 Oracle 安装包中的图片、二进制或代码直接打包到产品中。
+该优先级是本 PRD 的范围约束；与其他章节冲突时，以算法正确性和图形结果可核对性为先。
 
-### 2.1 示例工作簿
+### 2.2 GJB 5000B 业务场景基线
 
-根目录：`C:\Program Files\Oracle\Crystal Ball\Examples`。
+产品内置模型和示例数据面向 GJB 5000B 军用软件研制过程，不再向用户提供现金流、房地产、证券组合、油田、商品销售等无关商业模型。内置模型应覆盖需求开发与管理、项目策划和风险管理、技术评审、验证与确认、配置管理、过程和产品质量保证等活动，并满足以下要求：
 
-首批用于界面验收的工作簿场景：
+1. 每个模型使用可解释的研制过程度量，明确数据单位、基准值、假设、决策变量、预测及业务结论，不能使用无来源的演示数值或伪计算结果。
+2. 假设分布、公式和预测必须由产品自主计算内核真实执行；模型修改、随机种子、试验次数和运行参数必须进入结果谱系。
+3. 模型名称、工作表、字段、状态、错误和报告默认使用中文，并以 GJB 5000B 过程活动表述业务含义。
+4. Oracle Crystal Ball Examples 仅作为 C 级本机兼容性与算法/图形对标输入，不作为产品内置业务模型，不在欢迎页快捷入口中展示，也不随产品分发。
+5. Oracle Examples 的只读对标任务仍按功能矩阵执行；业务场景替换不得降低 Crystal Ball 算法、统计和图形一致性门禁。
 
-| 场景 | 参考文件 | 在 Web V1 中的用途 |
-| --- | --- | --- |
-| 现金流/投资 | `DCF Analysis.xlsx`、`Return on Investment.xlsx` | 默认工作簿、Assumption/Forecast 标签示例 |
-| 销售与需求 | `Sales Projection.xlsx`、`Magazine Sales.xlsx`、`Product Forecasting.xlsx` | 多期表格、Forecast 图表示例 |
-| 供应链/库存 | `Inventory System.xlsx`、`Gasoline Supply Chain.xlsx`、`Manufacturing Supply Chain.xlsx` | 决策变量、相关性和结果表示例 |
-| 项目/工程 | `Critical Path.xlsx`、`Project Cost Estimation.xlsx`、`Tolerance Analysis.xlsx` | 变量类型、范围和配置边界示例 |
-| 组合/优化 | `Portfolio Allocation.xlsx`、`Futura with OptQuest.xlsx`、`Project Selection.xlsx` | OptQuest 入口及“无算法/无结果”状态 |
-| Predictor | `CB Predictor Examples\Bakery.xlsx`、`Shampoo Sales.xlsx`、`Toledo Gas.xlsm` | Predictor 入口及配置页面演示 |
-
-其余安装示例（例如 `Cell Phone.xlsx`、`Cost Estimation.xlsm`、`DFSS Fluid Pump.xlsx`、`Product Launch.xlsm`、`Workforce with Queuing.xlsx` 等）可作为后续内容，不作为 V1 的新增功能承诺。
+### 2.2.1 当前目录与图表展示基线（2026-08-24）
 
-### 2.2 安装文档和截图
-
-根目录：`C:\Program Files\Oracle\Crystal Ball\Docs\en\crystal_ball_users_guide`；Predictor 和 OptQuest 文档分别位于 `predictor_users_guide`、`optquest_users_guide`。
-
-本 PRD 直接引用下列页面的结构和字段描述：
-
-- `define_assumption_dialog.htm`、`distribution_gallery.htm`、`define_decision_dialog.htm`、`define_forecast_dialog.htm`、`define_correlation_dialog.htm`。
-- `control_panel.htm`、`run_preferences.htm`、`rp_trials_tab.htm`、`rp_sampling_tab.htm`、`rp_speed_tab.htm`、`rp_options_tab.htm`、`rp_statistics_tab.htm`。
-- `trend_charts_dialog.htm`、`sensitivity_charts_dialog.htm`、`scatter_charts_dialog.htm`、`overlay_charts_dialog.htm`。
-- `create_report_dialog.htm`、`extract_data_dialog.htm`、`cell_preferences_dialog.htm`、`assumption_preferences_dialog.htm`、`forecast_preferences_dialog.htm`。
-- `images/graphics/cbwelcomescreen.gif`、`cbcontrolpanel.gif`、`entire2007ribbon.gif`、`distgallery_basic.gif`、`corr_db_list.gif`、`corr_matrix1.gif`、`deffore1.gif` 等，用于视觉比对；不得直接复制受许可限制的资源。
-
-### 2.3 术语
-
-| 术语 | 本产品含义 |
-| --- | --- |
-| 工作簿（Workbook） | Web 中的模拟表格容器，包含工作表、网格和 Crystal Ball 标记元数据。 |
-| 假设（Assumption） | 带概率分布的输入单元格；V1 只编辑配置并显示静态示例分布。 |
-| 决策变量（Decision Variable） | 可控输入单元格；V1 只编辑名称、边界、类型和步长等配置。 |
-| 预测（Forecast） | 结果/公式单元格；V1 只编辑名称、单位和显示偏好并显示演示结果。 |
-| 试验（Trial） | 模拟的一次迭代；V1 仅显示计数器和状态动画，不计算。 |
-| 结果快照 | 预置的图表、统计和报告数据，明确标记为 Demo。 |
-
-## 3. 用户、角色与权限
-
-### 3.1 角色
-
-| 角色 | 目标 | V1 权限 |
-| --- | --- | --- |
-| 模型构建者 | 定义假设、决策变量、预测并设置偏好 | 读写当前会话的工作簿模型元数据 |
-| 分析查看者 | 查看图表、统计、报告和提取预览 | 只读配置和演示结果，可改变视图偏好 |
-| 演示/评审者 | 快速浏览完整产品界面 | 可加载内置示例、触发模拟状态，不产生真实计算 |
-
-V1 不区分登录用户；所有数据为浏览器当前会话内的本地演示状态。禁用按钮应显示原因或所需前置状态。
-
-## 4. 产品范围
-
-### 4.1 In scope
-
-1. 桌面式应用外壳：标题栏、快速访问工具、功能区、选项卡、状态栏和多窗格工作区。
-2. 示例工作簿选择与预览：示例名称、场景说明、工作表标签、网格内容、变量高亮。
-3. Crystal Ball 功能区命令和菜单：Define、Run、Analyze、Tools 分组及其下拉项。
-4. 假设、决策变量、预测、相关性定义页面及字段校验。
-5. Distribution Gallery（分布库）浏览、分类、详情、搜索/收藏演示。
-6. Run Preferences 五个配置页：Trials、Sampling、Speed、Options、Statistics。
-7. Control Panel：Start/Continue/Single Step、Stop、Reset、状态、试验计数和 More 展开统计。
-8. 图表查看入口和结果窗口：Forecast、Assumption、Overlay、Trend、Sensitivity、Scatter、Comparison 的静态演示视图。
-9. Create Report 与 Extract Data 配置页面、预览、成功/不可用状态。
-10. OptQuest、Predictor、More Tools 入口和“功能不可用/无运行结果”占位页。
-11. 可复现的导航、关闭/取消/应用/重置交互，以及前置条件和错误提示。
-
-### 4.2 Out of scope（V1 明确不实现）
-
-真实公式解析、概率采样、收敛/精度计算、相关性矩阵计算、图表数据聚合、报告文件导出、Excel COM、OptQuest 求解、Predictor 时间序列模型、跨会话持久化、多人协作及真实品牌授权。
-
-## 5. 信息架构与页面清单
-
-### 5.1 外壳布局
-
-| 区域 | 内容 | 交互 |
-| --- | --- | --- |
-| 顶部标题栏 | Crystal Ball Web、当前示例、窗口控制 | 显示当前状态；窗口控制在浏览器中模拟 |
-| 快速访问栏 | Save Demo、Undo、Redo、Help、菜单入口 | 可点击；没有实际文件写入 |
-| 功能区标签 | Home/Crystal Ball、Data、View、Tools、Help | Crystal Ball 标签为默认；切换显示对应命令组 |
-| 功能区命令区 | Define、Run、Analyze、Tools 分组 | 图标+文字、分割按钮、下拉菜单、禁用态 |
-| 名称框/公式栏 | 单元格地址、演示公式和值 | 可输入地址并选中网格单元格；公式仅展示/简单文本编辑 |
-| 工作表区 | 行列标题、网格、滚动条、冻结线、标签页 | 点击/拖选单元格；编辑演示值；变量标记可视化 |
-| 侧栏/面板 | Workbook Navigator、Object List、Description | 显示工作表和 Assumption/Decision/Forecast 列表，支持定位 |
-| 底部状态栏 | Ready/Running/Stopped、Trial、对象数量、缩放 | 状态和缩放可操作；Demo 提示常驻 |
-
-### 5.2 页面/对话框库存
-
-| 编号 | 页面 | 打开方式 | 必要内容 |
-| --- | --- | --- | --- |
-| S01 | Welcome/示例选择 | 首次进入或 File > Examples | 示例卡片、最近使用、打开 Demo |
-| S02 | 工作簿工作区 | 打开示例 | 表格、标签、高亮、对象列表、控制面板入口 |
-| S03 | Distribution Gallery | Define Assumption | Basic/All/Favorites 分类、分布网格、详情窗格、Search、Fit 占位 |
-| S04 | Define Assumption | 选单元格后 Define Assumption | 名称、分布、参数、图形预览、More、Preferences、OK/Cancel/Apply |
-| S05 | Define Decision Variable | 选单元格后 Define Decision | 名称、下/上界、Type（Continuous/Discrete）、Step、More、OK/Cancel |
-| S06 | Define Forecast | 选公式单元格后 Define Forecast | 名称、Units、四类偏好页签、Specification/Precision/Filter/Auto Extract |
-| S07 | Define Correlations | Define > Correlations | List/Matrix 视图、对象选择、系数编辑、校验、应用/取消 |
-| S08 | Run Preferences | Run Preferences | Trials、Sampling、Speed、Options、Statistics 五页及底部按钮 |
-| S09 | Control Panel | Start/Control Panel | Start/Continue、Single Step、Stop、Reset、More、状态与计数 |
-| S10 | Forecast/Assumption Chart | View Charts | 直方图/累积/统计、图例、游标、视图菜单、关闭/复制占位 |
-| S11 | Overlay/Trend Chart | View Charts > Overlay/Trend | Forecast 选择器、图表区域、比例/图例偏好 |
-| S12 | Sensitivity/Scatter/Comparison | View Charts | Forecast/变量选择、矩阵/散点/龙卷风静态图、目标选择 |
-| S13 | Create Report | Create Report | Assumptions、Decision Variables、Forecasts、Full、Index、Custom、OptQuest、Predictor |
-| S14 | Custom Report | Report > Custom | 可选章节、顺序、预览、保存 Demo |
-| S15 | Extract Data | Extract Data | Statistics、Percentiles、Chart Bins、Sensitivity、Values、目标工作表/范围预览 |
-| S16 | Cell Preferences | Tools > Cell Prefs | Assumptions/Decision Variables/Forecasts 页签、Color、Pattern、Comment |
-| S17 | More Tools | Tools > More Tools | Batch Fit、Bootstrap、Decision Table、Scenario Analysis、Tornado、Data Analysis、EPM、未实现标签 |
-| S18 | OptQuest | Tools > OptQuest | Welcome、Decision Variables、Objectives、Constraints、Options、无算法结果页 |
-| S19 | Predictor | Tools > Predictor | Welcome、Input Data、Methods、Options、Results、无算法结果页 |
-| S20 | About/Help | Help | 版本、参考文档、许可说明、反馈入口（链接可为占位） |
-
-## 6. 功能区和命令契约
-
-命令名称、分组和禁用逻辑是 V1 的稳定 UI 合同。图标可以使用开源图标库，但命令文字须保留英文产品名并提供中文辅助标签。
-
-| 分组 | 命令 | 默认行为 | 无算法边界 |
-| --- | --- | --- | --- |
-| Define | Define Assumption | 打开 S03，随后 S04 | 保存表单到会话元数据并高亮单元格 |
-| Define | Define Decision | 打开 S05 | 仅保存配置 |
-| Define | Define Forecast | 打开 S06 | 仅保存配置 |
-| Define | Correlations | 打开 S07 | 系数可编辑、矩阵可视化，不参与计算 |
-| Run | Start/Continue | S09 进入 Running，Demo 计数递增 | 预置进度/结果，不得声称真实模拟 |
-| Run | Single Step | S09 进入 Step 状态并递增一次 Demo trial | 可撤销/重复；无公式求值 |
-| Run | Stop | Running 时转为 Stopped | 保留计数和预置结果 |
-| Run | Reset | 清除本次 Demo 运行状态，保留模型定义 | 弹确认；Reset 后图表/报告变为需运行 |
-| Run | Run Preferences | 打开 S08 | 设置只影响界面演示或标签，不影响算法 |
-| Analyze | View Charts | 打开图表菜单 | 无运行结果时展示前置提示或示例快照选择 |
-| Analyze | Create Report | 打开 S13 | 生成页面预览；下载按钮为明确占位 |
-| Analyze | Extract Data | 打开 S15 | 生成表格预览；不写 Excel |
-| Tools | OptQuest | 打开 S18 | 显示“V1 未实现优化算法”状态 |
-| Tools | Predictor | 打开 S19 | 显示“V1 未实现预测算法”状态 |
-| Tools | More Tools | 打开 S17 | 各工具有配置壳或未实现状态 |
-
-## 7. 状态模型
-
-### 7.1 会话状态
-
-```text
-Session
-├─ workbook: {id, name, sourceLabel, activeSheet}
-├─ cells: [{address, value, formula?, type: normal|assumption|decision|forecast}]
-├─ definitions: {assumptions[], decisions[], forecasts[], correlations[]}
-├─ preferences: {run, chart, cell, report, extract}
-├─ simulation: {status, trial, maxTrials, hasResults, demoSeed}
-├─ windows: {activeDialog, openCharts[], controlPanelOpen}
-└─ notices: [{severity, message, dismissible}]
-```
-
-### 7.2 运行状态枚举
-
-`idle`（未运行） -> `running`（演示运行） -> `paused`（Single Step/用户暂停） -> `stopped`（停止或达到演示上限）；任意非运行状态可 `reset` 回到 `idle`。对话框打开/关闭不改变模拟状态。
-
-### 7.3 前置条件
-
-| 操作 | 前置条件 | 不满足时 |
-| --- | --- | --- |
-| Define Assumption | 至少一个空白或数值单元格 | Toast/对话框错误：不能定义文本或公式单元格 |
-| Define Decision | 至少一个空白或数值单元格 | 提示选择合法单元格；显示边界必填 |
-| Define Forecast | 至少一个公式单元格 | 提示 Forecast 需要公式或演示结果单元格 |
-| Define Correlations | 至少两个 Assumption | 空列表页并提供“先定义 Assumption”链接 |
-| View Charts/Report/Extract | `simulation.hasResults=true` 或用户选择预置快照 | 显示“请先运行 Demo 或加载示例快照” |
-| Stop | `simulation.status=running` | 命令禁用，不弹错误 |
-| Reset | 存在 trial 或结果 | 弹确认；无运行数据时保持禁用/无操作 |
-
-## 8. 核心工作流
-
-### WF-01 首次打开并选择示例
-
-1. 显示 S01，默认选中 `DCF Analysis` 卡片。
-2. 用户可搜索或按场景筛选示例，卡片展示来源文件名、工作表数、Assumption/Decision/Forecast 对象数（演示元数据）。
-3. 点击 Open Demo 进入 S02，顶部显示文件名和 `Demo data` 标签。
-4. 恢复最近打开示例时，若无持久化数据，仅恢复默认示例并提示“当前为临时会话”。
-
-### WF-02 定义假设
-
-1. 在 S02 点击一个或多个可用网格单元格。
-2. 点击 Define Assumption，打开 S03。
-3. 在 Basic/All/Favorites 中选择分布；选择后右侧显示名称、说明、参数输入和静态曲线预览。
-4. 点击 Continue/OK 打开 S04；填写 Name、参数、可选 Preferences。
-5. 必填和数值范围校验通过后点击 Apply/OK，网格高亮为 Assumption 颜色并更新 Object List。
-6. Cancel/关闭不改变工作簿元数据；再次打开可编辑已有定义。
-
-### WF-03 定义决策变量与预测
-
-1. 选择数值单元格并打开 S05；填写名称、下限、上限、Type、Step。
-2. 当 Type=Discrete 时 Step 必填且大于 0；当 Type=Continuous 时 Step 隐藏或禁用。
-3. 选择公式单元格并打开 S06；填写 Name、Units。
-4. 使用页签配置 Window、Precision、Filter、Auto Extract；每页保留默认值和帮助提示。
-5. 保存后分别以 Decision/Forecast 颜色和图标高亮，并在侧栏更新。
-
-### WF-04 定义相关性
-
-1. 至少两个 Assumption 后，从 Define > Correlations 打开 S07。
-2. List 视图显示成对变量和系数；Matrix 视图显示对角线锁定为 1 的相关系数矩阵。
-3. 系数允许 `-1.0` 到 `1.0`，保留最多 3 位小数；非法值标红并阻止保存。
-4. 选择 Apply/OK 后显示已定义关联的摘要；V1 不对系数做任何计算。
-
-### WF-05 设置运行偏好与演示运行
-
-1. 点击 Run Preferences 打开 S08，切换五个页签并修改字段。
-2. Trials：最大试验数、Stop On Calculation Errors、Precision Control；Sampling：Use Same Sequence、Seed、Monte Carlo/Latin Hypercube、Sample Size；Speed：Extreme/Normal/Demo（未授权态）；Options：Store assumption values、Enable correlations、Assume zeroes、Run macros、Show control panel、Leave open on reset；Statistics：percentile direction/format 和 capability metrics。
-3. 点击 Start/Continue，S09 显示 Running、进度条、Demo trial/上限和对象计数；进度应自动停在可复现的预置上限。
-4. 点击 Single Step 时只增加一个 Demo trial 并显示 Paused/Step；点击 Continue 可继续。
-5. 点击 Stop 后保留当前 trial，结果窗口可查看已加载的演示快照；点击 Reset 后清空结果状态但保留定义和偏好。
-
-### WF-06 查看图表、报告和数据预览
-
-1. 运行完成或加载快照后，View Charts 菜单显示 Forecast、Assumption、Overlay、Trend、Sensitivity、Scatter、Comparison。
-2. 图表页支持新建、切换变量、图例/游标/缩放的视觉交互；静态图数据须标识 Demo。
-3. Create Report 打开 S13，选择报告类型后进入 S14 或预览区；Full 默认包含 Assumptions、Decision Variables、Forecasts、Charts、Statistics、Percentiles 等章节。
-4. Extract Data 打开 S15，选择 Statistics、Percentiles、Chart Bins、Sensitivity、Values；右侧预览将展示目标工作表和范围，但不执行文件写入。
-
-### WF-07 OptQuest、Predictor 和 More Tools
-
-1. 点击 OptQuest/Predictor/More Tools 均能打开对应壳页面，不因缺少算法而无响应。
-2. OptQuest 页面可浏览 Decision Variables、Objectives、Constraints、Options 标签；点击 Run/Optimize 时显示明确的“V1 未实现”提示，不生成虚假最优解。
-3. Predictor 页面可浏览 Input Data、Methods、Options、Results 标签；点击 Forecast 时显示“V1 未实现”提示。
-4. More Tools 页面按安装文档列出 Batch Fit、Bootstrap、Decision Table、Scenario Analysis、Tornado、Data Analysis、EPM 等入口，并区分“仅配置壳/未实现”。
-
-## 9. 详细需求（编号可追踪）
-
-### 9.1 外壳与网格
-
-- **UI-001** 应提供固定的桌面式层级：标题栏 > 功能区 > 公式栏 > 工作区 > 状态栏。
-- **UI-002** Crystal Ball 功能区默认可见，Define/Run/Analyze/Tools 分组顺序稳定，命令支持图标、文字、快捷提示和禁用态。
-- **UI-003** 网格至少支持 26 列、100 行演示数据，行列标题、当前单元格框、选区填充、横纵滚动条和工作表标签可见。
-- **UI-004** 单元格类型使用可区分但不依赖颜色的标记（颜色 + 图标/边框/图例），普通、Assumption、Decision、Forecast 三类样式稳定。
-- **UI-005** 侧栏可在列表中定位、重命名（仅会话内）和删除定义；删除前二次确认。
-- **UI-006** 所有面板/对话框具备标题、关闭按钮、拖拽或固定尺寸策略、焦点顺序、Esc 关闭（确认框除外）。
-
-### 9.2 定义与配置
-
-- **CFG-001** S03 Distribution Gallery 必须包含 Basic、All、Favorites 三类；每个分布项有名称、缩略图/曲线、说明和参数入口。
-- **CFG-002** S04 至少支持 Normal、Triangular、Uniform、Lognormal、Yes-No、Discrete Uniform 六个演示分布；其余分布可显示为不可用占位。
-- **CFG-003** S04 参数表必须显示字段标签、单位/范围、默认值、校验错误和重置入口；保存不触发抽样。
-- **CFG-004** S05 支持名称、下界、上界、类型、步长、初始值（若 UI 提供）；上下界关系和离散步长校验必须可见。
-- **CFG-005** S06 支持 Name、Units 及 Window、Precision、Filter、Auto Extract 页签；每个页签保存独立状态。
-- **CFG-006** S07 支持 List/Matrix 切换、选择 Assumption、系数编辑、全选/清空和非法值提示；矩阵对角线只读。
-- **CFG-007** S08 五个运行偏好页签必须可切换、回填当前会话状态并提供 Apply、OK、Cancel、Defaults。
-- **CFG-008** S16 按 Assumptions、Decision Variables、Forecasts 分页，支持 Color、Pattern、Add Comment To Cell 开关的演示保存。
-- **CFG-009** 配置页面的“More”按钮应展开/折叠高级字段，折叠时不丢失已输入内容。
-
-### 9.3 运行控制与演示结果
-
-- **RUN-001** S09 必须提供 Start/Continue、Single Step、Stop、Reset、Run Preferences、More；按钮根据状态启用/禁用。
-- **RUN-002** Start、Single Step、Stop、Reset 必须更新状态栏、计数器、进度条和通知；更新可复现且无真实计算。
-- **RUN-003** 运行中打开配置页面时应保持状态可见；修改会影响 UI 标签或下次 Demo，不得声称改变算法结果。
-- **RUN-004** Reset 只清除 Demo trial/结果快照引用，不删除假设、决策、预测和相关性定义。
-- **RUN-005** 结果窗口必须显示 `Demo result`/`静态示例` 标识，禁止使用“已计算”或不实精度承诺。
-- **RUN-006** 无结果时 View Charts、Create Report、Extract Data 入口显示可恢复提示，并可一键 Start Demo 或 Load Snapshot。
-
-### 9.4 分析与工具
-
-- **ANA-001** View Charts 菜单需覆盖 Forecast、Assumption、Overlay、Trend、Sensitivity、Scatter、Comparison 七类入口。
-- **ANA-002** Forecast/Assumption 图表至少提供 Probability、Cumulative、Reverse Cumulative、Statistics 四种视图的切换外观。
-- **ANA-003** Overlay/Trend 支持选择两个以上 Forecast 的选择器；Sensitivity 支持选择目标 Forecast；Scatter 支持至少两个变量并提示最多 25 个。
-- **ANA-004** 图表窗口支持标题、坐标轴、图例、游标/数据提示、缩放/还原、复制占位和关闭；绘图区在空数据时显示空状态。
-- **ANA-005** S13 报告类型至少包括 Assumptions、Decision Variables、Forecasts、Full、Index、Custom、OptQuest、Predictor；不可用类型说明原因。
-- **ANA-006** S15 数据类型至少包括 Statistics、Percentiles、Chart Bins、Sensitivity、Values；自定义 percentile 输入有格式校验。
-- **ANA-007** S17/S18/S19 所有未实现操作须提供可读的状态、原因和返回工作区按钮，不得静默失败或伪造结果。
-
-### 9.5 反馈、错误和可观察性
-
-- **UX-001** 保存、取消、应用、删除、重置、启动和不可用操作均需有 Toast/状态栏反馈；反馈可关闭且不遮挡主要控件。
-- **UX-002** 校验错误与字段关联，使用文字说明而非只使用颜色；焦点移至第一个错误字段。
-- **UX-003** 长时 Demo 运行显示进行中状态和 Stop；刷新/关闭前若有未保存配置，显示离开确认。
-- **UX-004** 所有占位功能统一使用 `未实现（V1）` 标签和“仅界面演示”说明，避免用户误解。
-
-## 10. 导航合同
-
-### 10.1 路由/深链接
-
-实现可采用前端路由或状态路由，但以下逻辑页面 ID 必须可唯一定位：`welcome`、`workbook`、`distribution-gallery`、`define-assumption`、`define-decision`、`define-forecast`、`define-correlations`、`run-preferences`、`control-panel`、`charts`、`report`、`extract-data`、`cell-preferences`、`more-tools`、`optquest`、`predictor`、`help`。
-
-### 10.2 导航规则
-
-- 打开模态对话框时背景工作区仍可见但不可编辑；关闭后恢复原选区和滚动位置。
-- 从对象列表点击条目返回工作区并选中对应单元格；从图表/报告点击变量可回到对象列表。
-- 浏览器后退应关闭当前最上层对话框，再返回上一个页面状态；不得丢失已应用的会话配置。
-- 刷新页面默认恢复 `welcome` 或最近一次示例（取决于是否实现会话存储），必须显示当前 Demo/临时会话提示。
-
-## 11. 验收标准
-
-### 11.1 视觉与结构验收
-
-| AC 编号 | 验收条件 | 对应需求 |
-| --- | --- | --- |
-| AC-001 | 1440x900 桌面视口首屏同时可见标题栏、功能区、公式栏、网格和状态栏；布局无重叠 | UI-001~UI-003 |
-| AC-002 | 功能区命令分组和文字与第 6 节一致，鼠标悬停可读到命令说明 | UI-002、UX-004 |
-| AC-003 | 加载 `DCF Analysis` 演示后，网格、对象列表和变量颜色/图标可区分；切换工作表不破坏布局 | UI-003~UI-005 |
-| AC-004 | S03/S04 的 Basic/All/Favorites、分布列表、详情窗格、参数表和按钮层级可在一屏内识别 | CFG-001~CFG-003 |
-| AC-005 | S08 五个页签、字段分组、底部按钮与文档描述一致；切换页签不丢值 | CFG-007 |
-| AC-006 | S09 控制按钮、状态、trial 计数和 More 展开统计齐全；图标和文字均有 | RUN-001~RUN-002 |
-| AC-007 | 图表、报告、提取页面使用统一窗口框架，空状态、Demo 标识和返回入口清晰 | RUN-005~RUN-006、ANA-001~ANA-006 |
-
-### 11.2 交互与状态验收
-
-| AC 编号 | 验收步骤与预期 | 对应需求 |
-| --- | --- | --- |
-| AC-008 | 选数值单元格 -> Define Assumption -> 选择 Normal -> 保存；单元格标记为 Assumption，定义出现在列表 | CFG-001~CFG-003 |
-| AC-009 | 在相同工作簿定义 Decision 和 Forecast；非法公式/文本选择会被阻止并提示 | CFG-004~CFG-005、UX-002 |
-| AC-010 | 两个 Assumption 打开 Correlations，List/Matrix 切换，输入 0.5 保存；输入 1.2 时阻止保存 | CFG-006 |
-| AC-011 | 修改 Run Preferences 后 Start Demo；状态依次显示 Running/Stopped，Single Step 只增 1，Reset 保留定义并清除结果 | RUN-001~RUN-004 |
-| AC-012 | 无结果点 View Charts/Create Report/Extract Data，提示前置条件；Load Snapshot 后三者可查看 Demo 内容 | RUN-006、ANA-001~ANA-006 |
-| AC-013 | 点击 OptQuest、Predictor、More Tools 的未实现操作，均显示明确占位状态且可返回 | ANA-007、UX-004 |
-| AC-014 | 浏览器后退/关闭模态窗口后，原单元格选区、配置值和页面状态按第 10 节恢复 | UI-006、导航规则 |
-
-### 11.3 无障碍与兼容性验收
-
-| AC 编号 | 验收条件 | 对应需求 |
-| --- | --- | --- |
-| AC-015 | 全部核心流程可仅用键盘完成：打开示例、打开定义页、填写字段、保存/取消、启动/停止/重置、查看图表 | A11Y-001~A11Y-004 |
-| AC-016 | 关键图标有可访问名称；状态变更使用 live region 或等效读屏提示；错误与字段关联 | A11Y-002~A11Y-003 |
-| AC-017 | 1280x720、1440x900、1920x1080 视口无水平溢出主页面；窄屏提供可滚动工作区和可折叠侧栏，控件文字不截断 | RESP-001~RESP-003 |
-| AC-018 | Chrome/Edge 最新稳定版加载无控制台致命错误；刷新不造成未处理异常 | COMP-001 |
-
-## 12. 无障碍、响应式与视觉约束
-
-### 12.1 无障碍
-
-- **A11Y-001** 使用语义化按钮、菜单、Tab、dialog、grid、row、cell 角色；焦点环始终可见。
-- **A11Y-002** 图标按钮必须有 `aria-label`/可见 Tooltip；图表提供摘要文本或数据表替代视图。
-- **A11Y-003** 状态栏、Toast、错误提示使用 `aria-live` 或等效机制；不能只通过颜色表示状态。
-- **A11Y-004** 键盘顺序遵循视觉顺序；Tab/Shift+Tab、Enter/Space、Esc、箭头键行为稳定；表格支持方向键移动。
-- **A11Y-005** 正文与控件文本满足 WCAG AA 对比度；支持浏览器缩放 200%，不隐藏核心字段。
-
-### 12.2 响应式
-
-- **RESP-001** 桌面优先，主工作区最小宽度 960px；浏览器较窄时网格横向滚动，功能区允许分组折叠。
-- **RESP-002** 侧栏在小于 1100px 时可折叠为图标栏；模态窗口在小于 720px 高度时内容区滚动，底部操作固定可见。
-- **RESP-003** 不使用随视口线性缩放字体；网格、工具栏、按钮等固定格式元素使用稳定尺寸与最小点击区域 32px。
-- **RESP-004** 触控设备的主要操作目标至少 44x44px；悬停提示需有可访问的点击/聚焦替代。
-
-### 12.3 视觉基线
-
-- 采用 Excel/Crystal Ball 风格的浅灰工作区、蓝色选中态、白色对话框、细边框和紧凑间距；不直接复制 Oracle 图像资源。
-- 保留经典功能区的图标+文字层级、分割按钮、下拉箭头、页签和状态颜色语义。
-- 所有图表使用清晰坐标轴、图例和网格线；演示数据以固定色板呈现，并在标题或角标标注 Demo。
-
-### 12.4 浏览器兼容性
-
-- **COMP-001** 支持 Chrome 和 Edge 最新稳定版；加载、核心工作流和页面刷新不得产生控制台致命错误或未处理异常。
-
-## 13. 数据与错误处理
-
-### 13.1 演示数据
-
-- 示例工作簿由前端内置最小 JSON/fixture 表示，包含固定网格值、公式文本、对象定义和静态结果序列。
-- 用户编辑只作用于当前会话；刷新、关闭或切换示例可丢弃未保存修改，必须提前提示。
-- 运行控制只切换状态机和选取静态快照，不执行公式、抽样或网络请求。
-
-### 13.2 必须覆盖的边界
-
-| 场景 | 预期 |
-| --- | --- |
-| 未选择单元格点击 Define | 命令禁用或提示选择单元格 |
-| 选择文本/公式定义 Assumption/Decision | 阻止保存并标注具体单元格 |
-| 选择多个混合类型单元格 | 显示逐项错误；允许用户返回重新选择 |
-| 下限大于上限/步长为 0/系数越界 | 字段级错误，OK/Apply 禁用 |
-| 运行中重复点击 Start/Reset | Start 防抖；Reset 弹确认并说明结果将被清除 |
-| 图表没有足够变量 | 空状态说明最少变量数和返回入口 |
-| 选择超过 25 个 Scatter 变量 | 阻止第 26 个并说明上限 |
-| 浏览器刷新/离开页面 | 有未应用配置时弹离开确认；已应用状态可恢复或明确丢弃 |
-| 图表/报告加载失败 | 保留窗口框架，显示可重试和返回工作区，不显示伪造数据 |
-
-## 14. 质量与验收方法
-
-1. 对照第 2 节文档截图进行桌面视口截图比对，至少覆盖 S02、S03、S04、S08、S09、S10、S13。
-2. 以 AC-008~AC-014 执行手工冒烟流程，记录每个步骤的状态和截图。
-3. 使用浏览器键盘导航和读屏/可访问性检查，验证 AC-015~AC-016。
-4. 在 Chrome 和 Edge 最新稳定版验证 AC-018；运行仓库已有的 lint/typecheck/build 命令（若尚未建立则在交付记录中注明）。
-5. 验收记录必须注明“未实现算法”范围，不能以静态 Demo 结果作为算法正确性证据。
-
-## 15. 许可、品牌与内容合规
-
-- Oracle Crystal Ball、Oracle、OptQuest、Predictor 及相关标识属于其各自权利人；V1 仅用于内部 UI 评估/原型，不能暗示 Oracle 背书或兼容认证。
-- 安装目录 README 明确包含 Oracle 版权及第三方许可限制；产品不得复制安装包中的二进制、HTML、截图、图标或受限文案。实现应使用自绘 CSS/开源图标，并在 About/Help 中显示“非 Oracle 官方产品，仅为界面原型”。
-- 示例文件名和业务场景仅作为参考标签；如需公开发布，应由法务确认示例数据、产品名称和截图的再分发权限，并替换为自有演示数据。
-- 不收集或上传用户工作簿、单元格数据或运行信息；V1 所有状态默认保存在浏览器内存。
-
-## 16. 假设与开放问题
-
-### 16.1 当前假设
-
-1. 交付环境为现代 Chromium 浏览器，桌面视口是主要使用场景。
-2. 第一版由前端本地 fixtures 驱动，不需要后端、数据库或登录。
-3. 用户接受英文命令名+中文说明的混合语言，以保持与 Crystal Ball 文档和 ribbon 一致。
-4. 静态结果快照足以展示图表、报告和提取流程；所有页面都明确标注 Demo。
-5. 实现团队可以依据安装文档截图进行视觉取舍，但不能直接复用受版权限制的图片资源。
-
-### 16.2 开放问题（不阻塞 V1 原型）
-
-| 编号 | 问题 | 默认决策/影响 |
-| --- | --- | --- |
-| Q-01 | 是否需要真实 Excel 文件导入/导出？ | V1 不支持；后续需单独定义解析和权限方案 |
-| Q-02 | 是否需要 Oracle 商标或官方图标？ | 默认不使用；由法务确认后再决定品牌皮肤 |
-| Q-03 | 是否需要持久化会话或用户账号？ | 默认不持久化；V2 再定义存储和认证 |
-| Q-04 | 是否要实现预测/优化算法？ | 不在 V1；需新的算法需求、数据契约和测试计划 |
-| Q-05 | 移动端是否为正式支持目标？ | V1 只保证可滚动和可折叠，不承诺移动端完整体验 |
-| Q-06 | 是否需要导出 PDF/CSV/Excel？ | V1 仅预览；文件导出需确认格式和许可 |
-
-## 17. 交付定义（Definition of Done）
-
-- [ ] S01~S20 页面库存均有可访问入口或明确的“未实现（V1）”占位页。
-- [ ] UI-001~UI-006、CFG-001~CFG-009、RUN-001~RUN-006、ANA-001~ANA-007、UX-001~UX-004 已实现并可演示。
-- [ ] AC-001~AC-014 的手工流程通过，AC-015~AC-018 的兼容性/无障碍结果有记录。
-- [ ] 所有算法、文件写入和外部连接均未被误标为已实现；Demo 数据和提示统一。
-- [ ] 仅使用自有或获授权资源；About/Help 页面包含非官方产品声明。
-- [ ] 交付时记录改动文件、验证命令、结果、已知风险和阻塞项。
+产品内置目录当前固定为七个 GJB 5000B 模型：需求变更影响评估、软件研制进度风险、缺陷清零与测试质量、工作量与成本估算、配置基线完整性、技术评审与验证确认、质量目标与缺陷密度量化。最后一个模型以用户提供的“目标设置—项目策划蒙特卡洛—阶段评审蒙特卡洛—研制总结量化分析”表格流程为业务结构，输出需求评审缺陷密度、配置项缺陷密度和三方测试缺陷率。照片中未提供的数值只作为可编辑的初始基线，不得写成用户真实项目测量。这些模型是面向用户的正式业务夹具；不相干的现金流、房地产、证券组合、油田、商品销售等模型不得作为内置示例、欢迎页卡片、快捷入口或用户手册示例。
+
+Oracle Examples 仍是独立的只读对标数据集。每个“示例 × 功能 × 视图”必须在功能矩阵中记录文件哈希、工作表/区域、输入与配置、Crystal Ball 预期、产品真实 `runId`、差异原因、修复方案和复验命令。Oracle 文件中的 `CB_DATA_`、`CB_*`、`_XLL.CB.*` 和 VBA 不读取、不解释、不执行、不写回；对标证据不进入产品内置目录。
+
+图表工作区必须只有一个“运行结果谱系”事实源：标题仅标识“当前运行结果”，随机种子、运行标识、模型哈希、结果版本和生成时间集中在该谱系区域，避免同一结果在标题徽章和谱系面板重复展示。该展示约束不等于 Oracle 图形黄金通过；当前 Oracle Chart Bins/SVG、逐试验输入和 Predictor UI/报告黄金仍按第 9 节和功能矩阵保持阻塞。
+
+## 3. 用户角色
+
+| 角色 | 主要任务 | 权限目标 |
+|---|---|---|
+| 模型设计者 | 建立工作簿、假设、决策变量、预测和相关性 | 创建、编辑、运行、导入导出 |
+| 分析人员 | 运行模型并解释概率、敏感性和情景结果 | 运行、查看、提取、创建报告 |
+| 审核人员 | 复核模型、参数、计算记录和版本差异 | 只读、审计、签署 |
+| 系统管理员 | 管理用户、任务、存储、部署与审计策略 | 系统级配置和运维 |
+
+## 4. 功能范围
+
+### 4.1 模型与工作簿
+
+- 项目、工作簿和工作表管理。
+- 假设、决策变量、预测、相关性和公式依赖定义。
+- `.cbw.json` 创建、校验、版本迁移、导入和导出。
+- `.xlsx/.xlsm` 单元格、公式、样式和命名区域导入。
+- Oracle `CB_DATA_`、`CB_*`、构建版本和私有数据块只读识别。
+- 导入报告按“精确、部分、未知、损坏”标记每个模型对象。
+
+### 4.2 概率与计算
+
+- 可复现随机数序列。
+- 连续和离散概率分布及参数校验。
+- 蒙特卡洛、拉丁超立方、分层和低差异抽样。
+- 相关矩阵校验、正定修复和联合抽样。
+- 二维仿真：把全部假设明确且无重叠地划分为外层“不确定性”和内层“变异性”，外层值在一次外层试验内保持不变，内层值在每次内层试验重新抽样。
+- 任务开始、暂停、继续、停止、重试和重置。
+- 流式统计、百分位数、直方图和计算错误追踪。
+
+#### 4.2.1 ANA-007 二维仿真结果合同
+
+二维仿真是自主计算功能，不依赖 Oracle 运行时。用户必须配置外层试验数、每个外层试验的内层试验数、随机种子，并将模型中的每个假设且仅一次分配到“不确定性”或“变异性”组。两个组都不能为空；未知、重复、跨组重叠或未分组的假设必须以中文诊断阻断运行。模型至少包含一个预测变量，假设和预测标识必须唯一，外层数、内层数及其乘积必须为可安全执行的正整数。
+
+运行语义与结果必须满足：
+
+1. 每个外层试验只抽样一次不确定性假设，并在该外层试验的全部内层试验中复用；变异性假设在每个内层试验重新抽样。
+2. 固定模型、分组、外层/内层试验数、引擎版本和种子时，完整试验序列、错误位置、统计量和直方图可复现。
+3. 每个预测同时保留成功内层值、0-based 全局内层试验索引、内层统计/直方图，以及每个有成功内层值的外层均值、0-based 外层索引、外层统计/直方图；并按每次外层试验保存冻结的不确定性取值、成功/失败内层计数、逐预测内层值/全局索引、Statistics、P10/P50/P90 和 Chart Bins。计算错误不得导致保留位置被误称为全局试验号。
+4. 顶层结果记录 `runId`、`modelHash`、`resultVersion`、`engineVersion`、生成时间、种子、请求/完成的外层与内层试验数、计算错误数、两类假设标识和诊断。
+5. 外层抽样失败、内层计算失败、非有限预测值和停止条件都必须保留可审计计数及中文诊断；没有成功内层值的外层试验不得伪造外层均值。
+
+当前 `src/engine/twoDimensional.ts` 已实现上述生产核心合同，并在分配前限制外层最多 1,000 次、内层最多 100,000 次、总试验最多 1,000,000 次；`src/App.tsx` 已接入中文配置、运行状态门禁、汇总分布、逐外层累积风险曲线、逐外层统计表和统一运行谱系。累积风险图最多确定性抽取 100 条外层曲线、每条最多 512 个观测坐标，完整计算值和表格不被裁剪；大结果不会通过 `Math.min/max(...values)` 造成参数栈溢出。`.cbw.json` 1.4.0 的 `results.twoDimensional` 已接入快照创建、深拷贝、逐外层结构校验、解析与当前模型/配置/索引重算校验、恢复和失效拒绝；旧版无逐外层明细的合法快照可恢复，但界面必须明确说明不能生成逐外层曲线/表格，不得伪造。报告/提取已消费通过审计的二维快照；篡改、失败、不完整或来源失效时只输出中文诊断。证据为 `tests/two-dimensional.test.ts`、`tests/two-dimensional-ui.test.tsx`、`tests/two-dimensional-failure-ui.test.tsx`、`tests/open-model-ana-007-009-results.test.ts` 和 `tests/ana-007-009-report-extraction-contract.test.ts`。该实现状态为“自主实现/待 Oracle 黄金验证”；Oracle 趋势确定性带的公开构造规则、RNG、抽样顺序、统计口径和 SVG 黄金缺失，不能据此宣称一致。
+
+### 4.3 分析能力
+
+- 预测和假设分布图。
+- 叠加、趋势、散点、对比和敏感性图。
+- 单区域和批量分布拟合。
+- 情景分析、自助法、决策表和龙卷风分析。决策表首轮支持离散范围组合、组合上限和当前工作簿 evaluator 逐组重算。
+- 单目标、多目标和约束优化。
+- 时间序列预测、季节性检测和方法比较。
+- 报告、结果数据集和工作表提取。
+
+#### 4.3.1 ANA-008 自助法（Bootstrap）结果合同
+
+自助法是产品自主统计分析模块。输入只能选择当前成功运行中、谱系完整的 Forecast 或 Assumption 真实有限试验序列；不得读取演示数据、上一次运行缓存、失败或未完成运行、静态结果，也不得在 `runId`、模型哈希、结果版本或 `trialIndexes` 无法核验时继续计算。源序列的 `trialIndexes` 必须与值等长、0-based、严格递增且落在源运行的完成试验范围内；存在缺失、重复、越界、非递增或跨序列不一致时，以中文诊断阻断。
+
+用户可配置固定随机种子、重采样次数、每次重采样的样本大小、目标统计量、百分位和置信水平。算法采用有放回重采样；目标统计量至少覆盖均值、中位数、样本标准差和指定百分位。结果至少提供原始样本统计量、Bootstrap 统计量分布、百分位法置信区间、相对原始统计量的偏差、Bootstrap 标准误，以及完成/失败重采样数与诊断。
+
+每次分析必须生成独立 `bootstrapRunId`，并保存 `sourceRunId`、`modelHash`、`engineVersion`、`resultVersion`、生成时间、源序列类型/标识、源样本数与索引状态、随机种子、重采样次数、样本大小、统计量/百分位/置信水平配置、完成/失败重采样数和诊断。相同源运行、配置、版本和种子必须产生可重复的重采样结果。
+
+空源序列、非有限值、失败或未完成源运行、谱系不完整、无效 `trialIndexes`、非法配置、零次成功重采样或结果非有限时，不得渲染看似有效的分布、置信区间或成功状态，只能显示可恢复的中文阻断诊断。该合同用于验收产品自主实现，不代表 Oracle Crystal Ball Bootstrap 的算法、随机序列、统计口径、图形或导出已经一致；没有独立 Oracle 黄金前不得宣称 `Oracle parity`。
+
+#### 4.3.2 ANA-009 数据分析结果合同
+
+数据分析输入为当前工作簿中用户明确指定的单个连续矩形区域，可配置首行是否为列标题。系统必须按工作表原始行列坐标读取区域并保持行对齐：各列可以分别过滤出真实有限数值用于单列统计，但列对分析只能使用原始同一行中两个值都有效的配对，禁止先独立压缩各列再按位置拼接。每列分别统计有效有限数值、缺失/空白和非数值数量；空字符串、空单元格与文本、布尔值、错误值等非数值输入不得混为同一类，也不得把缓存值或显示文本冒充数值。
+
+每列输出至少包括样本数、缺失/空白数、非数值数、唯一数、均值、中位数、样本标准差、样本方差、偏度、Pearson 峰度、最小值、最大值、配置百分位、按 IQR 规则识别的异常值及基于真实有效值生成的直方图。每个列对输出同时有效样本数、Pearson 相关系数和 Spearman 等级相关系数；常量列、有效配对少于 2、非有限结果或无法计算的统计量必须返回逐列/逐列对中文诊断，不能以 0 或空图伪装有效结论。
+
+每次分析生成独立 `analysisRunId`，并保存 `sourceWorkbookId`、`sourceWorkbookName`、工作表、规范化区域、是否首行标题、`sourceHash`、`engineVersion`、`resultVersion`、生成时间、百分位/直方图/IQR 等完整配置、区域行列规模、逐列计数和诊断。`sourceHash` 必须绑定本次读取的区域值、类型、行列位置及标题配置；工作簿、工作表或区域内容变化后，不得继续把旧结果标记为当前结果。本模块不执行随机抽样，结果谱系和界面必须明确声明“无随机抽样”，不得显示随机种子或模拟试验数来暗示仿真运行。
+
+非法或非连续范围、跨表范围、无有效数值列、超过批准行列/单元格上限的区域、源工作簿谱系不一致、读取后源哈希变化、关键统计出现非有限值或结果结构不完整时，结果区只能显示中文阻断诊断，不得渲染伪统计、伪相关或伪直方图。该模块属于产品自主数据分析能力；字段和交互即使完成，也不代表 Oracle Crystal Ball 数据分析工具的算法、统计口径、图形或导出黄金一致，未取得独立 Oracle 黄金前不得宣称 Oracle 对标通过。`.cbw.json` 1.4.0 的 `results.dataAnalysis` 已接入快照创建、深拷贝、当前区域/sourceHash 重算校验、恢复和失效拒绝；报告/提取已消费通过审计的结果。
+
+#### 4.3.2.1 ANA-005 Predictor 结果与持久化合同
+
+时间序列预测器当前支持产品自主的单序列预测和多元线性回归预测。单序列输入是当前工作簿的连续历史有限数值，可选期间标签、单位和来源区域；结果包括实际使用的方法、拟合值、残差、MAE/RMSE/MAPE、观测数、季节性标志、置信水平及每个未来期间的预测值和上下区间。多元回归输入必须包含行对齐的有限因变量和一个或多个有限驱动变量，可选期间列及未来驱动值；结果还必须包括截距配置、系数、标准误、t 统计量、R²、调整 R²、残差标准误、自由度、因变量预测区间、各驱动变量预测及其方法来源。两种模式的定义和结果不得混用或跨运行拼接。
+
+每次成功预测生成独立 `runId`、`modelHash`、`resultVersion=1.0.0`、`engineVersion=0.2.0` 和 `createdAt`。谱系必须保存不可变预测 `definition`、来源 `workbookId`、工作表、规范化区域、序列标识、单位、期间标签、预测方法/季节/ARIMA/移动窗口/回归配置、预测周期和置信水平。`modelHash` 必须由规范化定义、来源身份和历史输入值重算得到；不得使用缓存、静态示例或上一次预测结果代替当前区域。
+
+`.cbw.json` 1.4.0 的 `results.predictor` 已接入开放模型层和 App，支持产品自主单序列和多元线性回归快照的创建、深拷贝、解析校验、当前来源重算比对、活动状态恢复、失效降级丢弃和开放模型导出。报告（HTML/CSV/XLSX/PDF）和 CSV 提取已接入经审计的 Predictor 快照消费；只有当前有效、可重算、来源一致的快照才能生成 Predictor 报告或提取，失效/无效快照只能输出中文诊断并阻断对应输出。该能力仍处于“进行中”，因为 Oracle Predictor 数值/图形 parity 尚未完成。快照在创建/解析时校验 JSON 安全性、所有输入/系数/统计/区间有限性、来源区域与期间标签、数组长度/顺序、模型哈希和完整结果结构。单序列 `fittedValues`/`residuals` 保留全部历史位置，但 `metrics.observations` 只统计热身期后的有效观测；热身期由当前方法配置重算，不能把热身期零残差计入 MAE/RMSE/MAPE、残差尺度或区间自由度。多元回归不使用时间序列热身，`metrics.observations` 覆盖全部行。多元回归任一因变量/驱动变量非有限、观测行错位、自由度无效、驱动预测缺失或结果无法回查同一配置时，整个快照必须阻断并丢弃，不得恢复部分列。
+
+导入恢复必须先按当前工作簿重建来源区域和预测定义，再核对 `modelHash`、来源身份、历史值、期间标签、方法和全部配置，最后重算并逐字段比较拟合值、残差、指标、系数、驱动预测、未来预测和区间（包括按方法配置重算的热身期后有效 `observations`）。工作簿/模型、工作表或区域内容、区域地址、序列/驱动变量定义、预测方法、季节/ARIMA/回归配置、预测周期、置信水平或期间标签变化后，旧 `results.predictor` 必须立即失效并丢弃/隔离，从当前预测状态、趋势图、报告和提取入口清除，转为中文诊断；不可复验、非有限或来源不一致的快照不得显示、导出或替代重新预测。App 已完成通过校验快照的活动 Predictor 恢复、失效降级丢弃和开放模型导出；报告和提取已完成 Predictor 快照消费，并在审计失败时阻断输出。
+
+该合同只定义产品自主单序列和多元回归预测的结果持久化与失效边界，不构成 Oracle Predictor 的方法选择、参数估计、季节性检测、ARIMA/SARIMA 口径、OLS/区间定义、期间处理、图形或导出黄金。Oracle Examples 的 Predictor 数值、区间带、字段和结构化图形黄金缺失时，ANA-005 保持“进行中/待 Oracle 黄金验证”，不得标记 `Oracle parity`。
+
+**公开 Predictor 数值门禁历史记录（2026-08-25）**：`captured-partial-not-oracle-ui-parity` 描述当时仅有 Custom ARIMA 公开 API 数值的状态。2026-08-27 已另行取得 Shampoo UI/BEST、报告与趋势 A/B，并交付 fixed-Holt exact 回放；历史状态不得继续解释为这些表面缺失。自动 optimizer、像素和完整 parity 仍 blocked，生产不得接入 Oracle 运行时。
+
+**Shampoo Oracle UI 自动预测对标更新（2026-08-27）**：已在本机 Oracle Crystal Ball Predictor 中以只读源工作簿运行 `Shampoo Sales.xlsx` 的 `Model!B3:C42`（39 周）、自动选法、12 期、RMSE、Standard Forecast、95% 区间。Oracle 最佳方法为二次指数平滑，`alpha=0.4369104502259221`、`beta=0.015059409770449159`、RMSE `8738.807257320806`；原生报告 `A1:J91` 和内嵌 `546×326` 图形已保存并绑定哈希。自主引擎现自动选择 Holt 双指数；采用补偿求和后 RMSE 为 `8738.807257320806`、绝对差为 0，12 期 value/lower/upper 最大绝对差约为 `0.0003647`、`0.0004365`、`0.0002928`。该结果是 `0.001` 工程容差内的自主对齐，不构成 Oracle parity 或二进制逐位一致声明。产品 Predictor SVG 已采用 `546×326` 原生报告比例、`10000..90000` 数值轴、Excel 日期标签、逐期区间线、历史/拟合/预测/上下界图例并生成同尺寸栅格；产品与 Oracle 像素对比仍为 `different-not-pixel-identical`，不得标记逐像素 parity。第二次独立 Oracle UI 运行已使用相同来源和向导配置生成第二份原生报告；除 F2 创建时间外，两份报告的预测、区间、统计、排序和参数 binary64 值逐值完全一致，内嵌 `546×326` PNG 哈希也完全一致。`.xlsx` 整体因创建时间和包元数据不同而不宣称整文件逐字节相同。复验证据见 `artifacts/ana-005-shampoo-oracle-ui-auto-repeat-evidence.json`。产品运行时继续完全自主，不加载 Oracle DLL；自动 ARIMA/SARIMA 仍受隐藏 objective/trajectory/stopping 合同阻塞，Toledo 黄金及浏览器与 Excel 栅格栈差异也未关闭。
+
+**Shampoo 显式 fixed-Holt 回放合同（2026-08-27）**：`TimeSeriesDefinition.holtParameters` 仅允许与显式 `method='holt'` 同时使用；固定参数结果必须记录 `holtModel=fixed/fixed-parameters`，未提供参数的自主估计记录 `estimated/least-squares`，自动模式不得偷用固定参数。绑定公开 `alpha=0.4369104502259221`、`beta=0.015059409770449159` 后，`artifacts/shampoo-sales-oracle-fixed-holt-replay.cbw.json` 对同一输入/配置的 RMSE 与 12 期 forecast/lower/upper 均达到 `Object.is` binary64 exact。构建路径为 `scripts/build-shampoo-fixed-holt-oracle-replay-model.ts`；期间标签必须来自可见 `Model!B4:B42` 周度 Excel serials，并持久化 `periodLabelRange`。该 exact 结论仅适用于绑定输入、公开固定参数和配置；自动 Holt 仍只是工程容差，Oracle 私有 optimizer objective/trajectory/stopping、raster/pixel、完整 Predictor、RNG/相关性 parity 均继续 blocked，`productionOracleDependency=false`。
+
+**Bakery Operations Oracle UI 与参数黄金对标更新（2026-08-27）**：已对只读 `Bakery.xlsx` 的 `Operations!B40:E213`（173 周、French Bread/Italian Bread/Pizza 三序列）执行自动季节识别、非季节/季节/ARIMA 候选、12 期、RMSE、Standard Forecast、95% 区间，并保存 `A1:J299` 原生报告与三张 `546×326` Oracle 图形。另通过公开 Predictor.Net `11.1.4323.0` 在内存中逐一运行产品候选规格并各复验两次；源工作簿未打开/写入，未读取或解释私有载荷。Oracle BIC 严格最低规格分别为 `ARIMA(2,1,1)`、`SARIMA(0,1,1)(1,0,0)[52]` 和 `SARIMA(1,1,1)(1,0,1)[52]`，最终参数、AIC/AICc/BIC、拟合值、残差、RMSE 和 12 期区间已固化于 `artifacts/ana-005-bakery-predictor-net-parameter-golden.json`。产品已修复 ARIMA(0,1,1) 将当前残差泄漏到自身拟合值的一期错位，并采用“ARIMA 家族 BIC 代表 -> 与其他方法按样本内 RMSE 比较”的两级自动选模，三序列规格现均与 Oracle 一致；产品 RMSE 为 `176.787882945524`、`398.87419328722`、`2.07939711373959`，仍与 Oracle 的 `175.13719384051635`、`356.02216052837963`、`1.7762867477127189` 不同。产品方法表、报告和提取现输出 BIC 家族标记、CSS/零初始残差口径、参数和 AIC/AICc/BIC。当前状态仍为 `matched-method-selection-numeric-results-different`；后续必须独立实现并验证 Oracle 等价的无条件初始状态/参数估计和有效样本口径，关闭逐值差异后才进入产品/Oracle 像素比较，产品运行时不得加载 Oracle DLL。
+
+**Bakery 无条件最小二乘/backcast 对齐更新（2026-08-27）**：通用 ARIMA/SARIMA 拟合合同已改为 `estimation=unconditional-least-squares`、`residualInitialization=one-pass-full-length-backcast`，`backcastCount` 等于差分后观测数。`artifacts/ana-005-bakery-unconditional-backcast-alignment.json` 证明在 Oracle 公开系数固定不变时，French Bread、Italian Bread、Pizza 三序列的全部残差、RMSE 与 unconditional sum of squares 均在 binary64 容差内对齐；这只证明残差初始化和目标函数重放口径。当前产品参数优化结果中 French/Italian 的参数与 RMSE 已接近约 `1e-6`，Pizza 仍落入不同优化 basin；参数估计器 parity 尚未证明，预测区间及 `546×326` 栅格 parity 仍阻塞。产品运行时继续完全自主，不加载 Oracle DLL、不调用 Oracle 服务；ANA-005/GFX-004 状态不得因本项证据升级。
+
+**Pizza 参数优化器隔离结论（2026-08-27）**：同一 backcast 工件现进一步证明 Oracle Pizza 公开参数在其最终公开 USS `614.746102` 上不是一阶驻点：坐标步长 `0.10` 无改进，但 `0.05` 已可降低 USS；AS191 修正目标和条件 CSS 也都不能解释该参数终点。`artifacts/ana-005-pizza-sharedmath-public-optimizer.json` 又证明，隔离调用公开 SharedMath `NLOptimizer` 时，从零/AR 起点以及 Oracle 参数起点都会走向自主端约 `611.382835` 的更低 USS，不能复现 Oracle `614.746102` 的参数终点。因此剩余参数阻塞应登记为 Oracle Predictor 不同且未公开的目标、搜索轨迹或停止合同，而不是产品缺少一般优化能力；更低 USS 不等于 Oracle 参数 parity。SharedMath 仅用于隔离证据，产品运行时不得加载 Oracle DLL 或调用 Oracle 服务；参数、预测区间和像素 parity 继续保持未通过。
+
+**固定公开参数 ARIMA/SARIMA 重放合同（2026-08-27）**：产品现支持显式固定 ARIMA/SARIMA 参数运行，并在结果定义、快照与恢复谱系中持久化 `parameterSource=fixed`，与自主自动估计的 `parameterSource=estimated` 明确区分。`artifacts/ana-005-bakery-fixed-parameter-replay.json` 使用 Bakery 的三组 Oracle 公开参数、无条件最小二乘和一次全长 backcast，并按 Oracle 报告的五位 z 值 `1.95996` 重放；French Bread、Italian Bread、Pizza 的 RMSE、全部残差以及 12 期 point/lower/upper 均在 `1e-9` 内对齐。该结果只证明显式公开参数下的自主可复现重放，不证明自动参数估计器或栅格 parity；公开优化器隔离证据仍表明 Oracle Predictor 的目标、轨迹或停止合同未公开。产品运行时不加载 Oracle DLL、不调用 Oracle 服务、不读取私有 payload，ANA-005/GFX-004 不得据此升级为完整 Oracle parity。
+
+**Predictor 趋势呈现合同（2026-08-27）**：趋势结果页的“图形呈现”默认使用 `report-2d`（“二维报告图”），并可切换为 `native-3d`（“立体原生图”）；用户界面不得暴露通用 render-profile 术语。两种模式必须复用同一份自主 Predictor 结果、数值序列与运行谱系，均使用 `546×326` 画布，切换只改变呈现方式，不得重新估计或改变预测值。`native-3d` 的季节背景带必须由公开 `seasonLength` 通用推导，非季节结果不显示。`artifacts/ana-005-bakery-fixed-native-raster-comparison.json` 已绑定三条 fixed public parameters 自主重放（数值误差 `<=1e-9`）的产品 PNG；每张 `546×326` 产品栅格重复渲染哈希一致。最新产品/Oracle `exactPixelRatio` 依次为 French `0.7730510798`、Italian `0.7305445066`、Pizza `0.7484044585`，MAE 为 `10.6421/12.4544/10.8336`，状态仍为 `different-not-pixel-identical`，只能证明离线渲染确定性，不能声称 Oracle 像素 parity。自动 ARIMA/SARIMA 参数估计器的隐藏 objective/trajectory/stopping 合同继续阻塞；两种呈现均由自主运行结果驱动，不依赖 Oracle DLL、服务或私有 payload，不得据此升级 ANA-005/GFX-004 状态。
+
+#### 4.3.2.2 GFX-004 普通仿真趋势合同
+
+普通 Simulation Trend 只消费当前完整 `SimulationResult`，且至少选择 2 个不同 Forecast；按用户选择顺序（未显式重排时按模型顺序）把每个 Forecast 作为一个趋势点。每点固定使用 `lower=min(P10,P90)`、描述统计中位数 `median` 和 `upper=max(P10,P90)`，并要求三者有限、有序且形成有限带宽；全部所选 Forecast 必须使用相同单位，`values` 与完整、共享、有效的 0-based `trialIndexes` 对齐，并绑定当前 `runId`、模型哈希、结果/引擎版本及运行配置。SVG/界面必须标记 `data-result-origin=simulation`、`data-chart-contract=simulation-trend` 和 `data-evidence-provenance=product-derived`。单 Forecast、单位不一致、非有限区间、映射不完整或运行谱系失效时必须 fail-closed，只显示中文诊断，不得渲染趋势 SVG、伪中位数或伪区间带。
+
+Predictor Trend 是独立合同，只呈现历史实际值、历史拟合值和未来预测/区间，不得与普通仿真的多 Forecast 分布点混用或互相替代。`tests/simulation-trend-chart-contract.test.tsx` 证明上述普通仿真趋势的产品自主合同；Inventory System 和 Critical Path 的公开证据目前都只有单 Forecast trial sequence，没有可证明期间语义的多 Forecast 结构，也没有 Oracle Trend SVG/快照黄金，因此 P0-4 继续保持 `blocked`。产品派生趋势及其截图不能声明 Oracle parity。
+
+#### 4.3.3.1 ANA-003 情景结果快照合同
+
+情景分析结果可以作为 `.cbw.json` 1.4.0 的可选 `results.scenario` 快照保存，但它只能绑定当前模型的一次完整、零错误、谱系完整的仿真运行。创建接口必须同时取得 `scenarioResult` 和 `scenarioSourceResult`；来源仿真先通过完整 `validateSimulationSnapshot`，然后才允许生成情景 wrapper。快照自动写入 `sourceRunId`、`modelHash`、`resultVersion` 和来源 `runConfiguration`；情景结果若预先携带这些字段，必须与来源完全一致。
+
+快照定义至少包含一个条件，条件只能引用唯一的 Assumption/Forecast 序列，目标必须是唯一 Forecast；运算符、有限阈值、区间上下限和条件唯一性必须通过校验。结果必须保存完整分母 `totalTrials`、匹配数 `matchedTrials`、`probability = matchedTrials / totalTrials`、目标 Forecast 的有限匹配值和可重算 `statistics`，并保存 `matchingTrialIndexes`、`matchingTrialIndexesAreGlobal=true` 和逐项 `matchingTrialPairs`。持久化结果要求 `matchedTrials > 0`；索引和配对须为 `0..totalTrials-1` 内的安全整数、严格递增并一一对应，`retainedPosition`、`globalTrialIndex` 和 `matchingTrialIndexes` 必须逐项相等。目标统计必须由快照值重新计算并完全一致。运行态 legacy 结果可以保留 `globalTrialIndex: null` 供诊断，但无真实全局映射时不得写入 1.4.0 快照。
+
+创建时执行双层校验：先验证 JSON 安全性、有限性、定义、目标、计数、概率、索引/配对和统计的内部自洽性，再以来源仿真重新执行 `analyzeScenario`，逐项比较来源谱系、完整零错误分母、目标 Forecast、匹配数、概率、全局映射标记、索引、`matchingTrialPairs`、目标值和统计。解析器至少执行同样的内部校验；`results.simulation` 与 `results.scenario` 同存时，解析还必须以保存的仿真快照重算情景，并核对二者的 `sourceRunId`、`modelHash`、`resultVersion`、完整 `runConfiguration`、目标和重算结果一致。
+
+导入恢复顺序固定为“先审计并恢复当前模型的 `results.simulation`，再恢复与其同源且重算通过的 `results.scenario`”；情景快照不得替代来源仿真。来源仿真缺失、失效、未完成、存在计算错误、来源不一致、快照非法/非有限、零匹配、旧结果无全局映射或同源重算不一致时，只保留中文诊断，不恢复、不显示、不生成报告/提取，也不允许后续导出。模型、来源运行、目标或条件定义变化时，当前情景结果及依赖的报告/提取状态必须清除并降级为不可用。该合同只证明产品自主结果持久化和恢复，不构成 Oracle Crystal Ball 的 RNG、逐试验输入、官方情景排序/概率口径或图形黄金。
+
+#### 4.3.3 ANA-010 龙卷风分析结果合同
+
+龙卷风分析只能消费当前模型最近一次成功且完整的真实仿真结果：源运行必须已到成功终态、完成全部请求试验，并具备可核验的 `runId`、`modelHash`、随机种子、运行配置、`resultVersion` 和 `engineVersion`。目标必须是该运行中的 Forecast，输入必须是同一运行中的 Assumption。不得使用演示数据、静态样例、旧缓存、失败/取消/未完成运行或来自不同运行的序列。
+
+目标与每个假设必须按 0-based 全局 `trialIndexes` 进行同一试验配对，禁止按数组最短长度截断或把压缩后的保留位置当成全局试验号。计算错误压缩成功值时，仅保留两个序列中全局试验号相同且值均有限的配对，并记录同时有效样本数；`trialIndexes` 缺失、长度不一致、重复、非递增、越界或跨序列无法对齐时，该假设不得产生影响值，并返回中文阻断诊断。
+
+用户配置低分位 `pLow` 和高分位 `pHigh`，必须满足 `0 ≤ pLow < pHigh ≤ 1`。对每个“假设—目标”有效配对，按假设值升序、再按全局试验号升序稳定排序；低分位子集取前 `max(1, ceil(n × pLow))` 个配对，高分位子集从 `min(n - 1, floor(n × pHigh))` 起取至末尾。分位边界出现同值时仍按全局试验号稳定裁定，保持固定子集大小和重复运行一致性，不得因运行时排序实现不同而漂移。
+
+每个假设至少输出同时有效样本数、低/高子集样本数、低/高假设均值、对应目标均值和 `impact = highTargetMean - lowTargetMean`。影响值必须保留正负方向；结果按影响绝对值降序排列，绝对值相同时按模型中的假设顺序、再按假设标识稳定排序。常量假设、非有限值、配对不足、低/高子集不足或目标均值不可计算时必须给出逐假设诊断，不得以 0 伪装无影响。
+
+每次成功分析生成独立 `analysisRunId`，并保存来源 `runId`、`modelHash`、随机种子、完整运行配置、`resultVersion`、`engineVersion`、生成时间、目标 Forecast、低/高分位配置、来源完成/错误计数、逐假设对齐状态和诊断。目标、分位配置、源运行或模型发生变化时，旧分析结果立即失效；不得继续显示为当前结论。
+
+龙卷风必须同时提供同步和异步入口，两者共用同一验证、分位子集、稳定排序和统计内核；非取消运行的逐项结果及排序必须一致。异步分析按假设边界检查取消，以有界分块频率发布“已处理假设/总假设”进度，并让出浏览器宏任务；候选/假设顺序不得由计时器、线程调度或随机数决定。用户取消时可保留同一 `analysisRunId` 下已完成假设的部分审计、处理计数和明确 `cancelled` 停止原因，但该结果不得渲染成功龙卷风图/统计表、不得导出或写入 `.cbw.json`。配置变化、新运行或关闭对话框必须请求当前运行取消，并用运行令牌拒绝陈旧完成回写。
+
+成功结果同时提供中文双向水平龙卷风图和字段完整的数据表，两者必须消费同一个不可变分析结果：基准轴、左右方向、排序、低/高目标均值和影响值必须一致。任何来源失败/不完整、谱系异常、无有效假设或结果含非有限值时都禁止渲染图表和成功表格，只显示中文诊断。该模块为产品自主实现；Oracle RNG、逐试验输入、分位子集口径、Chart Bins 及 SVG/快照黄金缺失时，不得宣称 Oracle parity。
+
+**ANA-010 专项回归更新（2026-08-25）**：`openModel` 的龙卷风快照恢复与边界路径已修复 `highPercentile=1` 的最小高分位子集规则；8 个专项文件、61 项测试全部通过，覆盖同步/异步等价、进度、取消、失败、极端值、来源配置、图形、报告/提取和快照门禁。这些结果只证明产品自主合同，Oracle 分位口径、逐试验输入、Chart Bins、SVG/快照和导出黄金仍缺失，ANA-010 继续保持“自主实现/待 Oracle 黄金验证”，不得标记 Oracle parity。
+
+`.cbw.json` 1.4.0 可选 `results.simulation` 仅保存当前完整、零计算错误、谱系完整、有限且可复验的产品自主仿真结果。写入和解析均必须重算模型身份并核对模型哈希、metadata、引擎/结果版本、完整运行配置、请求/完成试验、种子、抽样方法和百分位方向；Assumption/Forecast 序列必须与当前模型对象一致，保存完整有限值、连续 0-based `trialIndexes`、统计、直方图、可选趋势和相关性。任何未完成、存在计算错误、非有限、JSON 不安全、模型/配置不一致或序列/映射/统计/分箱/趋势/相关性不可复验的快照均拒绝保存和解析；App 对不可复验快照仅显示诊断，禁止恢复图形、报告、提取、情景和龙卷风。
+
+`results.tornado` 仅保存完整、同源、索引有效且有限的产品自主龙卷风分析。创建快照必须同时提供 `tornadoResult` 与完整来源仿真结果并交叉核对来源 `runId`、模型哈希、引擎/结果版本、完整运行配置、完成/错误计数、目标、Assumption/Forecast 序列和 0-based 全局 `trialIndexes`，以及低/高子集的保留位置—全局索引配对。快照保存独立 `analysisRunId`、来源谱系、目标与分位配置、计数、基准/影响明细、全局索引、子集配对和诊断；取消、失败、未完成、失效、来源不一致、无有效项、非有限字段或无效映射均拒绝写入。当 `results.simulation` 同时存在时，龙卷风必须与该持久化仿真快照交叉核对同一运行、配置、计数、目标、假设数量和索引映射；App 只能先恢复当前审计通过的仿真，再恢复同源龙卷风。任一不匹配均阻断恢复及后续导出。上述快照均不构成 Oracle/私有对象结果或 Oracle 黄金。
+
+#### 4.3.4 ANA-004 优化运行谱系与 Pareto 结果合同
+
+ANA-004 提供两个并存且版本化的自主确定性算法。`deterministic-grid` 保留现有精确兼容：仅接受显式离散值或带 `step` 的有限离散范围，按稳定变量顺序执行完整笛卡尔枚举；只有 `searchSpaceSize <= maximumEvaluations` 才启动，否则在评估前结构化拒绝，不截取笛卡尔前缀，也不静默切换算法。`deterministic-adaptive` 用于任一变量为无 `step` 连续范围，或离散组合空间超过预算的场景；它始终为 `randomness=none`，不得调用随机数、当前时间或线程调度决定候选顺序。创建配置时必须向用户显示最终解析出的算法，运行结果不得在途中更换算法。
+
+决策变量沿用可向后兼容的有序判别联合：`values` 保存去重后的有限显式值；`range: { lower, upper, step }` 保存有限上下界和正有限步长，按批准的浮点端点容差展开离散候选；`range: { lower, upper }` 表示无步长连续范围。三类变量均须保存稳定变量 ID、名称、顺序和可选 `initialValue`；初始值必须位于定义域内。空显式集合、反向范围、非有限边界、非法步长、展开溢出或重复变量 ID 必须在运行前以中文诊断拒绝。
+
+`deterministic-adaptive` 的 `evaluationOrder` 固定为“确定性锚点 → 多起点低差异探索 → 局部坐标/网格细化”。锚点至少覆盖配置初始点（如有）和定义域中心；探索阶段使用按变量顺序、算法版本和固定序列索引生成的确定性低差异点，将离散维映射到完整候选集合、连续维线性映射到闭区间，并在评估前按规范化决策向量去重。探索不得等价于笛卡尔组合的前 `maximumEvaluations` 项。细化阶段从按“可行性优先、主目标、稳定决策字典序、首次评估序号”排序的多个起点出发，对连续维执行正负坐标步长收缩，对离散维执行候选索引邻域细化；每轮只消费尚未评估的点。探索配额、起点数、初始细化尺度、收缩系数、最小尺度和改进容差必须作为版本化 `adaptivePolicy` 固化在不可变配置中，使固定输入和预算逐项复现同一评估顺序。
+
+每次运行必须生成独立 `optimizationRunId`，并保存 `sourceModelId`、`sourceModelName`、`modelHash`、`engineVersion`、`resultVersion`、`createdAt` 和完整不可变配置。配置与结果至少包含 `algorithm`、`algorithmVersion`、`evaluationOrder`、`adaptivePolicy`（仅 adaptive）、`randomness=none`、有序变量/目标/约束、`maximumEvaluations`、`searchSpaceSize`、`exhaustive` 和 `terminationReason`。完全离散时 `searchSpaceSize` 为可审计的精确组合数；含连续变量时为 `null` 并明确 `continuous`，不得伪造有限组合总数。`exhaustive=true` 只允许用于 grid 已评估全部离散组合；adaptive 永远为 `false`。
+
+`maximumEvaluations` 必须是正整数硬上限，任一 evaluator 调用都计入预算且不得超限。结果实时记录 `evaluatedCount`、`feasibleCount`、当前阶段、预算占用和 0–100% 进度；进度按已评估数/预算计算且单调不回退。取消采用候选边界协作检查，收到取消后不得再启动新评估。`terminationReason` 至少区分 `exhausted-search-space`、`evaluation-budget-reached`、`converged`、`cancelled`、`evaluator-error` 和 `invalid-configuration`；adaptive 以预算停止或满足细化尺度/改进容差收敛均可形成成功终态，但必须保持 `exhaustive=false`，不得解释为全局最优证明。
+
+每条评估记录必须保存单调 `evaluationIndex`、阶段/起点/父候选来源、有序决策值、全部有限目标值、各约束的实际值/边界/是否满足和确定性违约量。候选排序采用可行性优先：任何可行候选优于不可行候选；可行集合按主目标方向排序，再按稳定次目标、决策字典序和首次评估序号破同分；不可行集合先按总违约量、再按主目标排序。`best` 只能来自本次运行的已评估可行集合。恰有两个目标时，Pareto 集必须从本次运行全部已评估可行点按目标方向计算真实非支配集，预算停止也不得补造未评估点；所有 `best`/Pareto 记录必须通过 `evaluationIndex` 回查同一 `optimizationRunId` 的评估明细。
+
+成功、无可行解、取消和失败必须分开处理。成功且存在有限可行点时才可显示 `best`，二目标时才可显示真实 Pareto；成功但无可行解只显示审计计数与中文诊断，`best=null`、Pareto 为空。取消、evaluator 抛错/返回非有限值、配置失效、谱系或计数矛盾均为非成功终态，UI、报告、导出和快照不得展示或持久化 `best`/Pareto，只能保留运行身份、已评估审计明细、停止原因和中文诊断。来源模型、算法、预算、变量、目标、约束或 adaptive policy 任一变化都会使旧结果失效。
+
+CSV/HTML 报告与 `.cbw.json` 1.4.0 可选 `results.optimization` 必须消费同一审计通过的运行。报告和快照保存上述谱系、完整配置、`algorithm/evaluationOrder/exhaustive/searchSpaceSize/terminationReason/randomness`、进度终值、计数、评估明细及同源 `best`/Pareto。现有 grid 快照缺少新增字段时，迁移器只可在候选和计数可复验的情况下补为 `algorithm=deterministic-grid`、稳定笛卡尔 `evaluationOrder`、可审计 `searchSpaceSize` 和对应终止原因；无法无歧义推断时 fail-closed。旧版本不得凭空生成 adaptive 结果；adaptive 快照缺少算法版本、policy、顺序或来源字段时拒绝恢复。UI 必须提供算法/变量类型/预算配置、运行/取消控件、阶段/进度/停止原因及非穷举中文提示，并在迁移、失效、非有限或来源不一致时阻断结果图、报告和导出。
+
+该能力是自主、可复现的大空间/连续优化合同。`deterministic-adaptive` 成功只证明在已评估预算内得到可审计候选，不构成穷举证明、全局最优保证或 Oracle OptQuest parity。本项目不推断或复刻 Oracle Project Selection、Portfolio、Futura 等示例的私有搜索策略、候选顺序、停止规则或容差；未取得 Oracle 公开黄金前，产品必须标记“自主实现/待 Oracle 黄金验证”。
+
+`Futura with OptQuest.xlsx` 的当前 Oracle 证据仅限只读容器与可见工作表：`Description`、`Model` 的 26 个可见公式在兼容验证中为 26/26 匹配，兼容识别器定位 5 个对象引用、1 个相关性引用和 4 个 `CB_DATA_` 数据块；只读工作簿清单另记录 8 个 `CB_Block*` 定义名元数据条目，二者计数口径不同且不得混用。该记录不读取、不解释或重建私有块，不执行宏、不更新外部链接，也不从对象/相关性计数推断 OptQuest 变量、目标、约束、候选顺序或停止条件。取得明确授权且确认公开结果读取不会写回源文件后，才可在同一文件哈希、版本、模型、目标/约束、种子（如适用）和停止条件下，收集公开的运行状态、评估/可行计数、最优解、二目标 Pareto 点及轴语义、错误/取消状态和至少两次复验；在此之前，Futura 只能展示自主结果或空/禁用状态，不能作为 Oracle 最优解、Pareto 或一致性证据。
+
+### 4.4 平台能力
+
+- 项目版本、模型状态版本和结果版本。
+- RBAC、组织空间、审批和审计日志。
+- 计算任务队列、并发配额、取消和失败恢复。
+- PostgreSQL/openGauss 持久化和可替换文件存储。
+- 指标、结构化日志、链路追踪和健康检查。
+
+## 5. 当前开发基线
+
+当前代码已经具备：
+
+- 九类概率分布：正态、三角、均匀、对数正态、是-否、离散均匀、贝塔、威布尔、泊松。
+- PCG 可复现随机序列和蒙特卡洛分批计算。
+- 均值、中位数、标准差、极值、百分位数和直方图。
+- 基于实际试验序列的分布、趋势、散点、对比、敏感性、情景和龙卷风视图。
+- 正态、对数正态、均匀和三角分布的参数估计与 K-S 排序。
+- 情景条件筛选、概率/统计汇总，以及按低/高分位试验子集计算目标影响的龙卷风分析。
+- 自主确定性优化：保留 `deterministic-grid` 离散穷举兼容，并提供 `deterministic-adaptive` 大空间/连续范围的低差异多起点与局部细化；支持单/双目标、约束、预算/取消/进度、同源最优/Pareto 和可复现停止原因，Oracle OptQuest 黄金仍缺失。
+- `.cbw.json` 1.3.0 多工作表文档创建、校验、相关性往返解析及 1.0.0/1.1.0/1.2.0 自动迁移。
+- 相关矩阵校验、正定修复、高斯 Copula 及蒙特卡洛/拉丁超立方相关联合抽样。
+- 安全公式解析、区域函数、依赖拓扑重算和循环引用诊断。
+- 标准 `.xlsx` 多工作表导入导出、跨表公式、共享/数组公式、定义名称、合并区域、样式表、图表部件保留和私有格式隔离。
+- Oracle 工作簿容器、版本、命名区域、私有载荷和 VBA 只读识别；版本适配器根据可见标签、公式和数值生成逐对象语义候选与相关性引用登记。
+- 二维仿真生产核心与中文前端闭环：外层不确定性按外层试验抽样一次、内层变异性逐内层试验重采样，输出内外层统计/直方图、全局内层索引和独立运行谱系；失败、未完成和谱系不完整时不渲染图形，Oracle 黄金尚未取得。
+- 任务、RBAC、审计、HTTP DTO、持久化端口、内存适配器、租约队列和 Worker 应用服务边界。
+- 任务列表查询与基于审计游标的 SSE 状态流；断线后收敛到最新持久化任务状态。
+- PostgreSQL/openGauss 共用首版迁移、`pg` 驱动、SERIALIZABLE 原子任务仓库和 `SKIP LOCKED` 租约队列；目标数据库真实并发与故障恢复仍待验收。
+- 安全请求标识、单行 JSON 结构化日志、低基数 Prometheus 指标以及独立健康/就绪检查。
+- 默认离线本地 JWKS RS256 JWT 认证、显式开发头模式和既有角色权限映射。
+- 不可变项目/模型版本服务、版本 HTTP 闭环以及任务提交前的存在性和归属校验。
+- Oracle Examples 全目录 46 文件只读验证：38 个匹配工作簿；迭代工作簿以缓存值为初始状态执行自主重算并记录收敛状态，Oracle 私有函数和普通残余差异保留明确诊断，不以缓存值冒充结果。
+
+上述条目表示当前代码已有首轮实现或基础合同，不等于已经完成 Crystal Ball 对标。凡是统计口径、算法基准、结果图形语义、异常路径或跨环境证据尚未满足[目标限制与开发优先级](./TARGET_CONSTRAINTS.md)的核心模块，状态均按“进行中”管理，不能作为正式发布能力对外承诺。
+
+扩展公式兼容矩阵、Oracle 私有对象参数解码、OptQuest 对标、预测和国产平台认证进入后续开发阶段。当前自主连续优化合同不等于 OptQuest 兼容；Oracle 语义输出仅为可审计候选，不自动进入开放模型。平台已具备 PostgreSQL/openGauss 持久化适配器、队列、真实开放模型执行器、独立结果存储和 SSE 状态流，目标环境并发与故障验收仍待完成。
+
+## 6. 关键流程
+
+### 6.1 创建并运行开放模型
+
+1. 用户创建项目或打开业务模型。
+2. 用户定义假设分布、参数、决策变量和预测。
+3. 系统校验模型引用与分布参数。
+4. 用户设置试验次数和随机种子。
+5. 计算内核逐次抽样并执行模型计算。
+6. 系统保存结果、统计量、模型哈希和运行配置。
+7. 用户查看图表、提取结果或导出 `.cbw.json`。
+
+### 6.2 导入 Oracle 工作簿
+
+1. 只读打开 `.xlsx/.xlsm` OOXML 包。
+2. 执行文件大小、条目数量和解压大小安全检查。
+3. 读取工作簿、公式、命名区域、`CB_DATA_` 和构建版本。
+4. 将私有数据块交给对应版本适配器。
+5. 生成版本状态、可见单元格语义候选、相关性引用登记和证据覆盖率。
+6. 生成逐对象可信度、诊断和人工复核清单；未知版本不生成可执行对象。
+7. 用户逐对象确认后，后续导入流程才可保存新的 `.cbw.json`，源文件不发生变化。
+
+### 6.3 运行二维仿真
+
+1. 用户选择至少一个预测，并把全部假设划分为外层不确定性组和内层变异性组。
+2. 用户设置外层试验数、内层试验数和随机种子；系统校验唯一、非空、无重叠、全覆盖和安全整数约束。
+3. 系统在每个外层试验抽样一次不确定性值，在每个内层试验重新抽样变异性值并执行真实模型计算。
+4. 系统保存成功内层序列及全局索引，按外层汇总成功内层均值，同时生成内层与外层统计/直方图。
+5. 结果页展示运行谱系、完成计数、计算错误和两层结果；缺失、无效或失败状态只显示诊断，不回退到静态或缓存结果。
+6. Oracle 对标视图只有在同配置官方逐试验输入、结果统计、Chart Bins 和图形黄金齐全后才可标记一致；Toxic Waste Site 的可见参数候选不构成该黄金。
+
+## 7. 非功能要求
+
+### 7.1 正确性
+
+- 同一模型、引擎版本、随机种子和配置必须得到一致结果。
+- 分布抽样通过理论矩、分位数和统计检验基准。
+- 公式结果与兼容矩阵中的参考实现逐项对齐。
+- 所有计算错误包含对象、试验编号和错误原因。
+
+### 7.2 性能与可靠性
+
+- 浏览器适合中小模型交互计算，后端工作节点承担大规模任务。
+- 统计量支持流式累积，避免必须常驻全部试验数据。
+- 任务具备幂等标识、心跳、取消、重试和故障恢复。
+- 结果记录模型哈希，禁止模型变化后复用旧结果。
+
+### 7.3 安全
+
+- 防止 ZIP 路径穿越、压缩炸弹、XML 外部实体和宏执行。
+- 上传文件进入隔离区并执行类型、大小和恶意内容检查。
+- RBAC、租户隔离、审计和敏感数据加密默认开启。
+- 发布产物提供 SBOM、依赖许可证清单和漏洞扫描结果。
+
+### 7.4 国产化
+
+- 第一批：海光/兆芯 x86_64、鲲鹏/飞腾 ARM64。
+- 操作系统：银河麒麟 V10、统信 UOS Server 20、openEuler LTS。
+- 数据库：PostgreSQL/openGauss；达梦和人大金仓通过数据访问适配层接入。
+- 部署：OCI、Podman、Kubernetes/KubeSphere、systemd 和离线安装包。
+- 不依赖 CDN、公网字体、公网许可证校验或商业 SaaS。
+
+## 8. 开发阶段
+
+阶段门禁的可执行基线分别见：
+
+- [正式功能矩阵](./FUNCTION_MATRIX.md)
+- [公式兼容矩阵](./FORMULA_COMPATIBILITY.md)
+- [第三方许可证白名单](./THIRD_PARTY_LICENSES.md)
+- [性能与安全验收指标](./NON_FUNCTIONAL_ACCEPTANCE.md)
+- [验收数据集与证据管理](./ACCEPTANCE_DATASETS.md)
+- [目标限制与开发优先级](./TARGET_CONSTRAINTS.md)
+
+| 阶段 | 交付物 | 当前状态 | 验收门禁 |
+|---|---|---|---|
+| 0 | PRD、架构、模型规范、功能/公式矩阵、许可证白名单、性能/安全指标和验收数据集 | 可执行基线已补齐；正式评审签署待完成 | 需求、兼容边界、指标和数据集评审通过 |
+| 1 | 正式前端架构、领域状态、中文设计系统 | 进行中；领域状态已覆盖运行、项目、工作表和模型对象，工作簿导航器、标签栏与记忆化网格已组件化，会话仅承载工作簿内容与模型参数，其余大型窗口继续拆分 | 界面没有虚构结果，状态有真实来源 |
+| 2 | 随机数、分布、抽样、统计和蒙特卡洛闭环 | 首轮实现；Crystal Ball 统计/图形对标进行中 | 固定种子、理论基准、统计口径和图形数据合同全部通过 |
+| 3A | `.cbw.json`、公式依赖、Excel 导入导出 | 进行中；1.3.0 多表开放格式、相关性往返、标准 XLSX 保留、P0/P1 常用公式、动态区域、传统数组语义、MAXA 和 Excel 迭代重算已完成；Oracle 私有函数边界仍保留明确诊断 | 模型往返、公式兼容和结构保留测试通过 |
+| 3B | Oracle 只读适配器和逐对象迁移报告 | 版本状态、可见单元格语义候选和相关性登记已完成；私有参数解析待开发 | 版本样本库与人工核对通过 |
+| 4 | 拟合、相关性、情景、优化、预测和报告 | 首轮模块已实现；Crystal Ball 算法口径、结果图形和失败路径对标进行中 | 每个模块算法黄金结果、图形快照/结构化断言和回归测试全部通过 |
+| 5 | API、任务、权限、持久化和可观测性 | 进行中；不可变项目/模型版本、领域任务、离线 JWT、RBAC、审计、HTTP/SSE、真实开放模型执行器、独立结果存储、数据库原子事务、安全日志、Prometheus 指标和健康/就绪已完成首轮；目标数据库实测、追踪和告警待开发 | 多用户与故障恢复测试通过 |
+| 6 | 安全、性能、离线部署和国产平台适配 | 部署基线已建立；平台实测待执行 | 目标环境安装运行通过 |
+| 7 | 试点迁移、用户验收和正式发布材料 | 待开发 | 无高严重性缺陷 |
+
+当前执行顺序遵循[目标限制与开发优先级](./TARGET_CONSTRAINTS.md)，核心算法与图形差异优先，Oracle 私有函数不得侵入产品运行时。Shampoo UI/BEST、报告、趋势 A/B 与显式 fixed-Holt exact 回放已取得；自动 optimizer、产品/Oracle 像素、Bakery/Toledo 剩余差异以及 RNG/相关性仍阻塞，任何局部 exact 或工程容差结果均不得扩张为完整 Oracle parity。
+
+## 9. 当前验收标准
+
+- 固定种子重复运行得到完全一致的试验序列。
+- 单步操作执行一次真实抽样和模型计算。
+- 停止后保留已完成试验的统计结果，重置不删除模型定义。
+- 修改已定义假设的分布参数后，下一次计算使用新参数。
+- 图表、情景分析、报告和提取表读取当前运行的实际统计量，并保留结果序列的试验来源映射。
+- 启动计算后，核心图形必须读取当前运行的真实序列/统计状态，不能使用静态示例或上一次运行缓存；同一模型、配置和固定种子下，图形分箱、百分位、排序、坐标范围和关键数值必须可重复。
+- 核心算法和图形对标必须提供独立黄金结果与结构化断言；数值容差、图形几何容差、空数据、异常数据和计算错误状态均须记录，任何高严重性偏差阻断阶段通过。
+- 分布拟合读取用户选择区域并保存估计参数。
+- `.cbw.json` 导出文件通过 1.3.0 校验器并可重新读取，相关系数无损往返，1.0.0、1.1.0 和 1.2.0 文件可自动迁移。
+- 相关联合抽样在蒙特卡洛与拉丁超立方模式下固定种子可复现，运行结果记录有效矩阵与修复状态。
+- 任务应用服务在创建、控制、取消、重试和审计查询时执行 RBAC，并把调用方身份写入只追加审计事件。
+- Worker 只有在真实执行器报告全部请求试验完成后才可确认成功；提前返回、结构化失败、取消和租约丢失均保持可审计的确定性状态。
+- 任务列表过滤参数返回中文字段诊断；SSE 使用审计事件标识作为断线游标，终态发送最终状态后关闭连接。
+- Oracle 识别器对普通工作簿不误报，对参考工作簿识别 `CB_DATA_`、对象引用、版本适配器、语义候选、相关性引用和私有数据块，并标记人工确认边界。
+- Crystal Ball 核心图形对标必须覆盖[目标限制与开发优先级](./TARGET_CONSTRAINTS.md)中的 GFX-001~GFX-005：频数/概率分箱、累积/反向累积、Statistics/Percentiles 表、趋势中位数区间带和运行结果谱系。
+- Oracle Examples 逐功能对比必须按示例、功能和视图分别记录输入、预期、实际、差异原因、修复方案和复验结果；记录未完成或图形缺陷未关闭时，对应功能保持“进行中”。
+- `pnpm test`、`pnpm lint`、`pnpm build` 全部通过。
+
+全量回归报告必须区分产品自主合同与 Oracle 参考发布门禁：2026-08-25 当前记录为 `190` 个测试文件、`1141` 项测试通过。该结果只证明当前产品代码和测试合同通过，不解除 Oracle 参考发布门禁；Oracle 参考发布仍必须重新建立同一文件哈希、输入、seed、试验数、运行配置和 `runId` 的完整谱系后再复验；Chart Bins/SVG、逐试验输入/RNG 和 Examples 字段黄金缺失期间，相关 GFX/Oracle 条目继续保持阻塞。
+
+### 9.0.1 ANA-007 二维仿真验收
+
+二维仿真的自主实现验收和 Oracle 对标验收必须分别记录，不能用前者替代后者：
+
+1. **分组与参数门禁**：外层不确定性和内层变异性均非空、互斥且完整覆盖全部假设；重复/未知/漏分组、空预测、重复标识、非安全整数种子、无效试验数或乘积溢出均被中文诊断阻断。
+2. **抽样语义**：用可审计 evaluator 证明同一外层试验内不确定性值不变、变异性值逐内层试验重采样；固定种子重复运行的成功值、全局索引、错误位置、统计量和直方图一致。
+3. **统计与索引**：逐预测核对成功内层值与 `outerIndex × requestedInnerTrials + innerIndex` 的 0-based 全局索引、外层成功均值及外层索引，并分别核对内层/外层 Statistics 和 Chart Bins；逐外层记录还要核对冻结的不确定性取值、成功/失败内层计数、P10/P50/P90、内层值与全局索引。失败值压缩后不得改写原始索引。
+4. **运行谱系**：结果完整记录 `runId`、`modelHash`、`resultVersion`、`engineVersion`、生成时间、种子、请求/完成计数、错误数及两类假设分组；配置、图形、表格和提取必须消费同一结果。
+5. **前端闭环**：配置页、启动、终态、结果切换、错误/空状态和重置流程必须完成浏览器验收；逐外层累积风险曲线与统计表必须消费同一完整快照，明确曲线显示预算和产品自主来源；失败、不完整、篡改、来源失效或 legacy 无逐外层数据时不得生成伪图形/表格。前端接线完成前只可标记为进行中。
+6. **Oracle 退出条件**：以 Toxic Waste Site 或经批准的二维 Example，取得 Oracle 官方分组/运行配置、RNG 或逐试验输入、内外层结果、统计、Chart Bins、SVG/快照及至少两次固定配置复验。证据缺失时状态保持“自主实现/待 Oracle 黄金验证”，不得写“已对标通过”或 `Oracle parity`。
+
+### 9.0.2 ANA-008 自助法验收
+
+1. **来源门禁**：只接受当前成功且谱系完整的 Forecast/Assumption 真实有限试验序列；核对 `sourceRunId`、模型哈希、结果版本、完成状态，以及 `trialIndexes` 与值等长、0-based、严格递增且不越界。空、失败、未完成、缓存、静态或谱系无效来源必须阻断。
+2. **重采样合同**：按配置的固定种子执行有放回重采样，严格使用重采样次数和样本大小；同一源运行、版本、配置和种子重复执行时，重采样统计序列和汇总结果一致。产品默认 200 次重采样；百分位分析应提示至少 1,000 次重采样且每次至少 1,000 个试验，但提示不得伪装为 Oracle 数值黄金。
+3. **统计输出**：均值、中位数、样本标准差和指定百分位至少各有独立用例；逐项核对原始统计量、Bootstrap 分布、百分位法置信区间、偏差、Bootstrap 标准误、完成/失败重采样数及非有限/小样本诊断。显示层固定消费审计通过的 18 箱结果，记录完整请求/完成/失败分母、来源类型/ID、全局索引数量、单位和 product-derived 标记。
+4. **独立谱系与持久化边界**：结果必须包含独立 `bootstrapRunId`、`sourceRunId`、`modelHash`、`engineVersion`、`resultVersion=bootstrap-1.0.0`、生成时间、源序列标识/样本数/索引状态和完整配置；`.cbw.json` 1.4.0 的 `results.bootstrap` 已接入快照创建、深拷贝、解析校验、同源运行/模型哈希/索引复验、恢复与失效拒绝，报告/提取已消费通过审计的结果。快照、报告、提取和前端必须复用同一确定性审计：按当前仿真源序列和结果内固定配置重新执行全部 Bootstrap 抽样，逐项核对 values、观测统计量、均值、偏差、标准误、百分位法区间、Statistics、直方图和完成/失败计数；即使攻击者同时重算全部派生字段，结果只要不等于固定种子真实重放也必须拒绝。`tests/open-model-ana-007-009-results.test.ts`、`tests/ana-007-009-report-extraction-contract.test.ts` 和 `tests/bootstrap-failure-ui-gate.test.tsx` 覆盖该 coherent-tamper 门禁。图形、表格、报告及提取只能消费同一 Bootstrap 结果，源运行、模型、配置或结果失效后必须清除并显示中文诊断。
+5. **失败与显示门禁**：非法参数、无有效输入、零次成功重采样、运行失败、结果非有限、固定种子重算不一致或未知/旧结果版本时不得生成伪图形、伪置信区间或成功提示；重置、源运行变化或来源失效后，旧 Bootstrap 结果必须失效并显示中文诊断。当前内核为同步 API，不得伪造分块进度、协作取消或取消结果元数据；这些能力需要先建立真实异步执行合同。
+6. **Oracle 边界**：自主理论基准、固定种子回归和浏览器闭环只证明产品合同。Oracle 的重采样 RNG/顺序、统计定义、置信区间、图形和导出黄金未取得前，ANA-008 状态保持“自主实现/待 Oracle 黄金验证”，不得标记为 Oracle 对标通过。
+
+### 9.0.3 ANA-009 数据分析验收
+
+1. **区域与谱系门禁**：从当前工作簿选择连续矩形区域，分别覆盖有/无首行标题；核对 `sourceWorkbookId`、`sourceWorkbookName`、工作表、规范化区域、`sourceHash` 及标题配置。非法、跨表、空、过大、读取前后变化或谱系不一致的区域必须阻断。
+2. **类型计数与行对齐**：使用含有限数值、空单元格、空字符串、文本、布尔值、错误值和非有限输入的混合区域，逐列核对样本数、缺失/空白数和非数值数。构造各列缺失位置不同的样本，证明列对只使用原始同一行的同时有效值，不得独立压缩后错配。
+3. **逐列统计**：逐字段核对唯一数、均值、中位数、样本标准差、样本方差、偏度、Pearson 峰度、最小/最大、配置百分位、IQR 异常值和直方图；常量、单值、小样本及结果非有限时必须输出明确中文诊断。
+4. **列对统计**：逐列对核对同时有效样本数、Pearson 和 Spearman；覆盖正相关、负相关、重复秩、常量列、样本不足及非有限输入，禁止用 0 替代不可计算结果。
+5. **独立结果谱系与持久化边界**：结果必须包含独立 `analysisRunId`、源工作簿标识/名称、工作表/区域、`sourceHash`、`engineVersion`、`resultVersion=data-analysis-1.0.0`、生成时间、配置、区域规模和诊断，并明确标记“无随机抽样”。`sourceHash` 必须区分空值与 `NaN/+Infinity/-Infinity`，不得因 JSON 序列化为 `null` 造成来源碰撞。`.cbw.json` 1.4.0 的 `results.dataAnalysis` 已接入快照创建、深拷贝、解析校验、当前区域/sourceHash 重算、恢复与失效拒绝；报告、提取和前端也必须从当前工作簿区域按同一配置完整重算数据质量、统计、异常值、直方图和相关矩阵，拒绝 coherent tamper。`tests/open-model-ana-007-009-results.test.ts`、`tests/ana-007-009-report-extraction-contract.test.ts` 和 `tests/data-analysis-failure-ui-gate.test.tsx` 覆盖区域/哈希/随机性/一致篡改审计和消费阻断。表格、图形、报告及提取只能消费同一分析结果，来源区域或哈希变化后必须清除并显示中文诊断。
+6. **显示与失效门禁**：无有效列、非法范围、过大范围、关键统计非有限、结果结构不完整或源内容变化时，不显示伪统计、伪相关、伪直方图或成功提示；旧结果必须失效并提供可恢复操作。
+7. **Oracle 边界**：自主统计基准、区域解析和中文浏览器闭环只证明产品合同。Oracle 的数据清洗、统计定义、相关性、异常值、直方图和导出黄金缺失时，ANA-009 保持“自主实现/待 Oracle 黄金验证”，不得标记 Oracle parity。
+
+#### ANA-007/008/009 持久化与报告闭环边界（2026-08-22）
+
+- **ANA-007 二维仿真**：`2d-1.0.0` 结果已写入 `.cbw.json` `results.twoDimensional`。快照保存外层/内层配置、分组、`runId`、模型哈希、引擎/结果版本、完成/错误计数、内层和外层全局索引、Statistics/Chart Bins；导入时按当前模型、对象、分布和工作簿来源校验，报告/提取只消费完整且无错误的同源快照，否则输出中文诊断。
+- **ANA-008 自助法**：`bootstrap-1.0.0` 结果已写入 `.cbw.json` `results.bootstrap`。快照保存 `bootstrapRunId`、源 `runId`、源序列 `trialIndexes`、固定种子、重采样配置、统计/置信区间/分箱和失败诊断；恢复、报告、提取和前端显示均会从同源仿真按固定种子与完整配置重新执行 Bootstrap，并逐项核对样本和全部派生字段。源变化、索引错位、结果失效或 coherent tamper 时不显示旧图形、报告或提取。
+- **ANA-009 数据分析**：`data-analysis-1.0.0` 结果已写入 `.cbw.json` `results.dataAnalysis`。快照保存工作簿/工作表/区域、`sourceHash`、标题和箱数/IQR 配置、`analysisRunId`、质量计数、统计、相关矩阵、直方图和“无随机抽样”标记；导入时重新提取当前区域并校验哈希/配置，区域或源内容变化后清除并阻断报告/提取。
+- 三项报告/提取已绑定同一版本化结果和来源身份，覆盖二维内外层字段、Bootstrap 统计/置信区间/分箱、数据质量/统计/相关矩阵及 Values/全局索引；不得从缓存、静态样例或另一次运行拼接字段。产品自主闭环与 Oracle 结果/图形黄金严格分开，Oracle 缺少对应统计、Chart Bins/SVG、导出和双次复验时保持 `待 Oracle 黄金验证`。
+
+### 9.0.3.1 ANA-005 Predictor 结果与快照验收
+
+1. **单序列真实来源**：使用当前工作簿连续历史区域、可选期间标签和单位，核对来源工作簿/工作表/规范化区域/序列标识、有限历史值、观测数、预测周期和置信水平；空区域、非连续区域、标签长度不一致、文本/非有限输入或来源变化必须阻断。
+2. **单序列结果**：分别验收朴素、移动平均、线性趋势、Holt、季节性朴素、支持的 ARIMA/SARIMA 及自动比较边界；逐项核对实际选定方法、拟合值、残差、MAE/RMSE/MAPE、季节性标志和每个未来期间的 `period/value/lower/upper`，区间必须有限、有序且与配置一致。
+3. **多元回归真实来源**：使用含期间列、因变量和至少一个驱动变量的行对齐区域，分别覆盖驱动变量提供未来值和由预测方法生成未来值；核对观测行数、列标识/名称、截距开关、驱动方法来源和未来驱动预测。任何行错位、非有限列、缺失驱动预测或自由度无效必须阻断整个回归结果，不得恢复部分列。
+4. **多元回归结果**：逐项核对系数、标准误、t 统计量、拟合值、残差、MAE/RMSE/MAPE、R²、调整 R²、残差标准误、自由度、因变量预测值/上下区间和驱动变量预测序列；结果必须能回查同一不可变定义。
+5. **独立谱系**：每次成功预测必须生成独立 `runId`、`modelHash`、`resultVersion=1.0.0`、`engineVersion=0.2.0`、`createdAt`，并保存完整定义、来源身份、历史值/期间标签、方法/季节/ARIMA/回归配置、预测周期和置信水平；不得读取缓存或静态示例。
+6. **1.4.0 快照范围**：`results.predictor` 已由开放模型层接入创建、深拷贝、解析校验和重算比对，覆盖单序列与多元线性回归。快照只允许保存有限、JSON 安全且结构完整的结果；非有限字段、数组长度/期间顺序不一致、模型哈希/来源不一致或无法重算的快照必须拒绝并丢弃。实现证据为 `src/model/openModel.ts` 与 `tests/open-model-predictor-results.test.ts`。
+7. **恢复与失效清除**：导入必须先重建当前工作簿来源区域和预测定义，再核对模型哈希、来源、历史值、期间标签、配置及全部结果并重算；单序列还必须核对热身期后有效 `observations` 与完整拟合/残差长度，不能把热身期零残差计入误差指标或区间自由度。工作簿/模型、工作表/区域、序列/驱动变量、方法、季节/ARIMA/回归配置、预测周期、置信水平或期间标签变化后，旧预测快照立即失效并丢弃/隔离，从预测状态、趋势图、报告和提取入口清除。开放模型层和 App 已实现严格拒绝边界、活动 Predictor 恢复、失效降级丢弃和开放模型导出；报告和提取已消费当前有效 Predictor 快照，审计失败时不得生成对应报告或提取结果。
+8. **Oracle 边界**：自主单序列/多元回归算法、谱系和快照门禁只证明产品合同。Oracle Predictor 的方法选择、参数、季节性、ARIMA/SARIMA、OLS/区间口径、期间处理、图形结构和导出黄金缺失时，ANA-005 保持“进行中/待 Oracle 黄金验证”，不得标记 Oracle parity。
+9. **待办**：补充浏览器端到端 Predictor 谱系恢复证据，并为 Bakery、Shampoo Sales、Toledo Gas 采集 Oracle Predictor 数值和图形黄金后完成双次固定配置复验。
+
+### 9.0.4 ANA-010 龙卷风分析验收
+
+1. **来源终态门禁**：分别使用成功完整、运行中、失败、取消、未完成、旧缓存和模型已变化的结果，验证只有当前成功且完成全部请求试验、完整携带 `runId`/`modelHash`/seed/config/result/engine version 的结果可执行分析。
+2. **全局试验对齐**：覆盖无错误序列和计算错误压缩序列，按共同全局 `trialIndexes` 核对假设—目标配对及同时有效样本数；缺失、长度不一致、重复、非递增、越界或跨序列不一致映射必须阻断，禁止最短前缀截断和保留位置冒充全局试验号。
+3. **分位子集算法**：核对 `0 ≤ pLow < pHigh ≤ 1`、低/高子集边界、样本数及目标均值；使用分位边界同值样本验证“假设值、全局试验号”的稳定排序和固定子集选择，重复执行结果必须一致。
+4. **影响与排序**：覆盖正影响、负影响、零附近影响和绝对影响同值；逐项核对 `highTargetMean - lowTargetMean`、正负方向、按绝对值降序及同值时按模型假设顺序/标识稳定排序。常量、非有限和不足样本必须显示诊断，不得伪造 0 影响。
+5. **独立谱系与失效**：结果必须包含独立 `analysisRunId`、来源 `runId`、`modelHash`、随机种子、完整配置、结果/引擎版本、生成时间、目标、分位配置、完成/错误计数和逐假设诊断；改变目标、分位配置、源运行或模型后，旧结果立即失效。
+6. **中文 UI 合同**：成功状态的双向水平龙卷风图与表格读取同一分析结果，并逐项核对基准轴、左右方向、顺序、低/高目标均值、影响值及来源谱系；加载、空、失败、不完整和谱系异常状态不渲染图表或伪成功表格，只显示中文诊断与恢复操作。
+7. **Oracle 边界**：产品算法、UI、错误和谱系验收只证明自主合同。Oracle RNG、逐试验输入、分位口径、Chart Bins、SVG/快照及至少两次固定配置黄金复验缺失时，ANA-010 保持“自主实现/待 Oracle 黄金验证”，不得标记 Oracle parity。
+8. **1.4.0 快照与恢复**：仅使用完成、同源、有效全局索引映射和有限分析创建 `results.tornado`；创建时必须以完整来源仿真交叉验证运行/模型/版本/配置/计数、目标/假设序列和低高子集配对。解析仅验证快照内部自洽；恢复显示和后续导出必须再以当前真实仿真结果审计，任一模型、配置、来源运行、计数、目标、序列或索引不一致均拒绝恢复/导出。旧版本迁移不得构造快照，取消、失败、不完整或失效结果不得写入；该持久化验收不构成 Oracle 结果或黄金。
+9. **仿真快照与同源恢复**：`results.simulation` 只接受当前完整、零错误、完整谱系、连续全局索引、有限且 JSON 安全的自主运行；写入与解析均须重算模型身份并验证配置、完整序列、统计、直方图、趋势和相关性。不可复验快照降级为诊断，禁止恢复图形、报告、提取、情景与龙卷风。与 `results.tornado` 同存时，核对同一来源运行、模型哈希、版本、配置、计数、目标、假设数量和索引映射；App 必须先恢复审计通过的仿真，再恢复同源龙卷风，任一不一致均阻断显示/导出。
+10. **异步进度与取消**：使用大试验序列和多假设模型验证异步内核不独占事件循环，进度只按有界分块发布且单调，每个假设边界前均检查取消。取消结果必须保留同源运行身份、已处理计数和已完成假设明细，但禁止成功图表、导出和快照；改变目标/分位/来源、开始新运行或关闭窗口后，陈旧异步结果不得回写。同配置非取消异步结果必须与同步结果逐项一致，并通过有界性能基准。
+
+### 9.0.4.1 ANA-003 情景快照验收
+
+1. **来源完整性**：创建 `results.scenario` 时必须同时提供情景结果和来源仿真；来源必须完成全部请求试验、`calculationErrors=0`、谱系完整且所有目标/条件序列具有可核验的全局映射。来源缺失、运行中、失败、取消、未完成、错误或模型已变化时必须阻断。
+2. **定义与目标**：覆盖至少一个条件、多个 AND 条件、Assumption/Forecast 条件序列、唯一 Forecast 目标、所有合法运算符、有限阈值/区间和重复条件；未知序列、重复条件、非法运算符、非有限值、反向区间或非唯一目标必须返回中文诊断。
+3. **分母与概率**：逐项核对 `totalTrials = source.runConfiguration.requestedTrials`、`matchedTrials > 0`、完整零错误分母及 `probability = matchedTrials / totalTrials`；零匹配结果不得写入快照，也不得以零值或空统计伪装成功。
+4. **全局索引审计**：核对 `matchingTrialIndexesAreGlobal=true`、`matchingTrialIndexes` 与 `matchingTrialPairs` 数量等于 `matchedTrials`，所有索引为范围内安全整数、严格递增且 `retainedPosition === globalTrialIndex === matchingTrialIndexes[position]`。运行态 legacy 的未知全局索引可以显示诊断，但不得持久化为 1.4.0 快照。
+5. **目标序列与统计**：核对目标匹配值全部有限且非空，`forecast.statistics` 由快照值重算后完全一致；条件、目标、匹配值、统计和索引不得来自不同运行或缓存。
+6. **创建/解析门禁**：创建必须执行内部 JSON/有限性/定义/计数/概率/索引/统计校验，并以来源仿真重算 `analyzeScenario`；解析至少执行内部校验，若文件同时保存 `results.simulation`，还必须以该仿真快照重算并逐项核对谱系、运行配置、目标、匹配数、概率、索引、配对、目标值和统计。任一不一致均拒绝写入或恢复。
+7. **同源恢复顺序**：同存 `results.simulation` 时，解析先核对并恢复当前模型仿真，再恢复同源情景；仿真缺失或审计失败、情景与仿真谱系/配置/重算结果不一致时，情景只能作为诊断，不得显示、报告、提取或导出。
+8. **失效与清除**：模型哈希、来源运行、运行配置、目标或条件定义变化后，情景结果和依赖的报告/提取状态立即失效并清除；旧快照不得继续作为当前结论，失败/取消/不完整结果不得写入。
+9. **迁移与 Oracle 边界**：1.0.0 至 1.3.0 迁移后不生成 `results.scenario`；产品自主快照和恢复验收不构成 Oracle RNG、逐试验输入、官方情景排序/概率口径或 Oracle 图形黄金。Oracle 黄金缺失时 ANA-003 保持“自主实现/待 Oracle 黄金验证”。
+
+### 9.0.5 ANA-004 优化运行谱系与 Pareto 图形验收
+
+1. **grid 精确兼容**：以显式离散值和带 `step` 范围分别验证 `deterministic-grid` 的候选展开、稳定变量顺序、完整笛卡尔评估和结果与既有实现一致；组合数超过 `maximumEvaluations` 时必须在零 evaluator 调用下拒绝，不能截取 Cartesian 前缀或自动改写为 adaptive。
+2. **变量与算法路由**：分别验证 `explicit-values`、`stepped-range`、`continuous-range` 的有限性、端点、去重、步长和初始值门禁。无 step 连续范围必须使用 `deterministic-adaptive`；离散组合超预算时允许显式选择 adaptive，并在 UI/结果中保留最终算法和非穷举提示。
+3. **adaptive 探索与细化**：验证评估顺序严格执行确定性锚点、多起点低差异探索、局部坐标/网格细化和候选去重；用能够区分前缀偏差的数据证明结果不是笛卡尔前 `maximumEvaluations` 项。固定模型、配置、预算和算法版本重复至少两次，逐项 `evaluationIndex`、决策值、目标/约束值及终态完全一致。
+4. **预算、进度与停止**：验证任何 evaluator 调用均计入且不超过 `maximumEvaluations`，进度单调并与已评估数一致，取消后不启动新候选。覆盖 `exhausted-search-space`、`evaluation-budget-reached`、`converged`、`cancelled`、`evaluator-error`、`invalid-configuration`；预算/收敛成功必须为 `exhaustive=false`，取消/失败不得展示 `best`/Pareto。
+5. **运行数据合同**：逐字段核对 `optimizationRunId`、来源模型/哈希、引擎/结果版本、生成时间、`algorithm`、`algorithmVersion`、`evaluationOrder`、`adaptivePolicy`、`randomness=none`、`maximumEvaluations`、`searchSpaceSize`、`exhaustive`、`terminationReason`、计数和完整评估明细。连续空间的 `searchSpaceSize` 必须为 `null`/continuous，禁止伪造组合数。
+6. **约束与目标排序**：以含可行/不可行候选的基准验证可行性优先；可行集合按主目标方向和稳定破同分规则排序，不可行集合按违约量后主目标排序。`best` 必须来自同一运行已评估可行点；无可行解时 `best=null` 并仅显示中文审计诊断。
+7. **数值算法基准**：至少覆盖单变量/多变量凸二次、Rosenbrock 或等价非凸函数、多变量混合显式离散/步长离散/连续范围、带约束单目标。断言在批准容差和预算内达到已知解邻域，并验证边界最优、局部起点差异、重复点去重和细化收敛；该容差只验收产品算法，不构成全局最优证明。
+8. **二目标 Pareto**：使用具有已知非支配结构的二目标基准，验证 Pareto 仅来自本次运行全部已评估可行点，目标方向、轴语义、点到 `evaluationIndex` 回查和稳定排序正确；预算停止时允许展示已评估真实 Pareto，但不得插值、外推或补造未评估前沿。取消/失败不得显示 Pareto。
+9. **非有限与异常 evaluator**：分别注入 `NaN`、正负无穷和抛错，验证运行以 `evaluator-error` fail-closed，记录触发候选和中文诊断，不继续消费预算，不产生成功提示、`best`、Pareto、报告成功段或可恢复成功快照。
+10. **UI、报告与全链路**：从中文配置页创建三类变量、选择算法和预算，启动、查看阶段/进度、取消或等待成功，检查结果表/Pareto/停止原因，再执行 CSV/HTML、保存 `.cbw.json`、关闭并重开。所有消费者必须显示同一 `optimizationRunId`、配置、计数、评估明细和同源 `best`/Pareto；任一来源或配置变化立即失效并显示中文诊断。
+11. **快照兼容与迁移**：验收 1.4.0 `results.optimization` 新字段的创建、解析、深拷贝、有限性和同源校验；既有 grid 快照只有在可无歧义推断算法、顺序、空间大小和终止原因时才能迁移，旧版本不得生成 adaptive 结果。缺算法版本/policy、计数矛盾、跨运行 best/Pareto、取消/失败伪成功或模型失效时拒绝恢复、报告和导出。
+12. **Oracle 与非目标边界**：上述基准只验收自主 `deterministic-grid`/`deterministic-adaptive`。adaptive 成功不等于穷举证明、全局最优保证或 OptQuest parity；不得虚构 Oracle 的多起点、候选顺序、局部搜索、停止条件或容差。Oracle Project Selection、Portfolio、Futura 的公开策略、数值结果、Pareto、取消/失败和双次黄金缺失时，ANA-004 保持“自主实现/待 Oracle 黄金验证”。
+
+### 9.1 Crystal Ball 图形语义验收
+
+以下标准与功能矩阵中的 GFX-001~GFX-005 一一对应；它们是计算和图形的阻断门禁，不是仅供视觉参考的建议。
+
+- **PRD-GFX-001 / GFX-001**：预测/假设图必须同时能够表达频数和概率（或频率）分箱。验收记录逐箱比较下/上边界、包含规则、频数、概率、密度、分箱宽度、空箱/溢出箱、坐标标签和单位；边界或密度任一偏差都必须登记为 `BIN` 差异。
+- **PRD-GFX-002 / GFX-002**：累积视图必须表示 `P(X≤x)`，反向累积视图必须表示 `P(X≥x)`；验收需核对端点、曲线单调性、百分位线、游标读数和坐标范围，不能通过翻转 CSS 或图像来冒充语义一致。
+- **PRD-GFX-003 / GFX-003**：Statistics/Percentiles 表必须读取当前真实运行结果，至少提供均值、中位数、标准差、最小/最大、试验数、百分位名称与方向、数值精度及错误/缺失标记；表格字段、排序和四舍五入均需与参考工作簿逐项比对。
+
+**GFX-001~GFX-003 产品前端审计更新（2026-08-25，2026-08-27 图形证据刷新）**：本轮产品前端/结构语义审计共 51 项（核心分箱、累积/反向累积、Statistics/Percentiles、谱系和图形门禁 49 项，空/未完成状态前端用例 2 项），全部通过。51 项仅证明产品自主 UI 与结构语义合同，不是 Oracle 数值或图形黄金；五例 Oracle Chart evidence 均已 available，图形来源 `blockedCount=0`，但逐试验输入/RNG、产品真实 replay、同序列 browser RGBA/pixel parity 与剩余 Oracle 绑定仍缺失，GFX-001/002/003 总状态继续 `待复验`。
+
+GJB 5000B 质量目标与缺陷密度量化模型已完成一次独立的 Oracle 图形对标闭环：隔离派生工作簿在 1000 次、seed 999、Monte Carlo、below、same random numbers 配置下生成七类 Oracle 原生窗口截图，并通过 Extract Data 取得三个 Forecast 各 50 个 Chart Bins。产品预测图必须提供频率柱形/面积/轮廓、累计/反向累计轮廓、Statistics/Percentiles，默认使用 50 箱、2.8σ 显示范围、均值线和概率/频数双轴。该要求只表示图形类型、结构和显示语义对齐；当前产品与 Oracle 逐试验序列不一致，C13 统计门限未通过，因此不得声明数值、柱高、曲线点位或像素级完全一致。证据入口为 `artifacts/gjb5000b-oracle-gfx-run.json` 和 `artifacts/gjb5000b-oracle-comparison.json`。
+- **PRD-GFX-004 / GFX-004**：趋势图必须以每个期间的中位数及下/上确定性界限组成区间带，带宽、期间顺序、单位、缺失期间和图例可追溯；不得用逐次值折线替代区间带，也不得只显示一条中位数线。
+- **PRD-GFX-005 / GFX-005**：每个图表、表格和提取结果必须携带 `runId`、模型哈希、引擎版本、结果版本、生成时间，以及与顶层结果一致的 `runConfiguration`（`requestedTrials`、`seed`、`samplingMethod`、`useSameRandomNumbers`、`percentileDirection`）、完成试验数和计算错误数。每个 `SimulationSeries` 还必须声明 0-based 全局 `trialIndexes` 的提供、缺失、无效或不一致状态；图表、情景分析、报告和逐次值提取不得把保留序列位置误称为全局试验号。计算错误压缩成功值时必须保留原始全局试验号，旧结果无映射时只能按保留位置解释并显示诊断，无效/不一致映射必须阻断全局对齐。服务端只接受 `metadata.sampling.percentileDirection=below|above`；非法值必须返回结构化 `INVALID_TASK_INPUT` 且不得持久化伪造结果。浏览器图表 SVG 必须暴露同源的 `data-*` 谱系字段；运行失败、重置或无结果时只能显示空状态、诊断或禁用入口。上述产品侧合同不能替代 Oracle 同配置参考复验。
+
+#### 9.1.1 敏感性导出边界与当前状态
+
+- **ANA-002 指标合同**：默认视图为 `Contribution To Variance`（CTV）。产品自主口径固定为对每个参与假设与目标 Forecast 的 Spearman `rankCorrelation` 求平方，再按全部有效平方和归一化至 100%；CTV 数值非负并显示百分比，但条形左右方向继续沿用对应 `rankCorrelation` 的正负符号。Rank Correlation 与 CTV 两个视图均使用有方向的零轴条形，并同时在数据表/提取中提供指标定义、排序、有效配对试验数和诊断。界面必须说明 CTV 是“近似方差贡献”，建议至少 10,000 次试验；低于建议值只提示，不阻断当前有效结果。
+- **字段和映射是成对硬门禁**：敏感性导出必须同时提供 `Rank Correlation` 和 `Contribution To Variance`。目标 Forecast 与全部参与假设都必须具有有效、完整且逐位置一致的 0-based `trialIndexes`，并绑定当前 `runId`、模型哈希、运行配置和结果版本；任一映射缺失、长度异常、越界、非递增或逐位置不一致时，UI 和提取均 fail-closed，只输出中文诊断，不得按压缩数组位置计算或伪造敏感性数值。仅导出 Pearson 相关、仅导出一个指标或只给图形读数，均不满足 ANA-002。
+- `src/report/extractionGenerator.ts` 已导出产品侧等级相关与方差贡献，并保留历史“与目标预测的相关系数”列名作为兼容字段；该字段仍必须按等级相关解释，不能被标称为 Pearson 黄金。2026-08-24 浏览器 5000/5000 次真实运行、0 个计算错误，默认 CTV 为 84.09%/15.91%，索引映射状态为 `provided`，`runId`、`modelHash` 和 `resultVersion` 一致，证据来源明确为产品自主。`tests/sensitivity-ana002.test.ts`、`tests/sensitivity-trial-index-ui-contract.test.tsx` 和 `tests/sensitivity-extraction-contract.test.ts` 覆盖默认指标、算法/方向/百分比、试验数提示和索引阻断。
+- 上述交付只闭合产品自主敏感性合同。Oracle Examples 的输入假设与 Forecast 逐试验序列、抽样/相关性/RNG 合同、方法/排序/归一化口径、导出字段和图形黄金仍未取得；P0-5/ANA-002 保持“产品自主完成、Oracle 黄金阻塞”，不得标记 Oracle parity。
+
+### 9.2 Oracle Examples 逐功能对比验收
+
+对比根目录为 `C:\Program Files\Oracle\Crystal Ball\Examples`，包括 `CB Predictor Examples` 子目录。V1 基准集和记录字段见[目标限制与开发优先级 §6.2](./TARGET_CONSTRAINTS.md)和[正式功能矩阵 Examples 追踪](./FUNCTION_MATRIX.md)。每条记录必须包含：
+
+1. **示例输入**：文件、工作表、单元格/区域、对象定义、分布参数、单位、种子、试验数和运行配置。
+2. **对比功能/视图**：CAL/ANA 编号及 GFX-001~GFX-005 语义编号。
+3. **预期**：Crystal Ball 实际运行的数值黄金结果、图形结构断言、快照和字段口径；不得以安装文档截图单独替代。
+4. **实际**：当前提交、引擎版本、`runId`、数值结果、结构断言、快照及空数据/错误行为。
+5. **差异原因**：必须归类为 `ALG/STAT`、`BIN`、`DIR`、`TREND`、`RENDER`、`INPUT`、`LINEAGE` 或 `ENV`，并附证据。
+6. **修复方案**：明确代码/配置/测试变更、负责人、缺陷编号和预计完成提交。
+7. **复验**：修复后重新运行参考和本产品两条路径，记录命令、日期、模型哈希、种子、快照/断言和结果；至少固定输入复验两次。
+
+任何条目处于 `有差异`、`待复验` 或存在未解释图形缺陷时，不得标记对应 CAL/ANA 条目为“已验证”，不得通过阶段 2、阶段 4 或阶段 7。
+
+#### 9.2.1 当前 Oracle 证据阻断与接受门禁
+
+`artifacts/cell-phone-oracle-chart-golden.json` 已闭合 Cell Phone Oracle 图表内容黄金：五张图采用 `top=94`、`700×385` 裁剪，两张表采用 `top=31`、`700×448` 裁剪，7 个视图的 A/B 内容裁剪均逐字节相同。完整窗口仍因标题栏/焦点导致哈希不同，但不属于图表内容。`artifacts/cell-phone-oracle-sequence-renderer-conformance.json` 进一步以同一 1000 条 Oracle Forecast 序列证明：自动 `2.8σ` 显示范围采用 `[minimum, maximum)`，显示/下尾/上尾为 `980/19/1`；50 个柱箱频数逐箱一致，边界与 `ExtractDataND` 十进制输出误差不超过 `1e-12`，频数/概率/累积/反向累积均使用完整 1000 次分母。完整范围与确定性区间仍为闭区间。真实 in-app browser 已生成五种 `700×385` 产品 PNG；`artifacts/cell-phone-product-browser-raster-evidence.json` SHA 为 `3A4AA40A901C9A241994066260E1C60AC70C88FCFD85771B5B1217BB8CF6CE11`，每种 A/B 均逐字节一致，但相对 Oracle 的 column/area/outline/cumulative/reverse exact pixel ratios 仅为 `.7826530612244897/.8308460111317254/.8298923933209648/.8030686456400742/.7999257884972171`，状态为 `strict-pixel-parity-different`。该证据不能被表述为 binary64 边界逐位相同、自主 RNG parity 或浏览器 RGBA 像素 parity。结合其余四例最新证据，五例 Oracle chart-source 汇总为 `blockedCount=0`；产品浏览器重复性已关闭，但真实模型/RNG、Statistics 精度和跨渲染器 RGBA 仍阻塞。
+
+Sales Projection Oracle Chart evidence 现也已 available：baseline/repeat completed，1000 条 trial sequence、Statistics、full/displayed Chart Bins 精确重复；结构为 `82×37`、12 个 Forecast、目标 `F15` 列，频数 `1000/996`。七个原生视图均为 `708×483`；图形 raw A/B 仅在 `y=85` 有 2 个像素差异，使用 `top=98`、`708×385` clean chart crop 后稳定，两张表 full-window 逐字节相同。同序列 renderer 已按 Oracle `2.8σ`、50 bins 和四视图证明 counts/rendered values 一致，边界只允许声明 scale-aware `<=8 ULP`，不得写 binary64 exact；`2.6σ` 不同，upper include/exclude 在 Sales 数据上不可辨识。历史 renderer 工件中的 `productModelReplay=false`、`productRunId=null` 只描述该产品派生语义工件；公开输入与 external-sequence replay 已另行闭合，且本批又取得自主无相关性 RNG 真实运行，但其 Oracle 逐值对比仍为 `0/1000` exact。相关性、Oracle RNG/抽样顺序和浏览器像素 parity 继续阻塞，Oracle 不进入生产依赖。
+
+ROI Oracle Chart evidence 与产品 external-forecast-sequence 回放均已 available：通用 OpenModel 图形合同支持并校验 `xAxisTicks` 与 `frequencyAxisTicks`，ROI 固定横轴 `0.32..0.68`、步长 `0.04`，右频数轴 `0..52`、步长 `4`。频率柱形/面积/轮廓、累计和反向累计五种分布图均支持可关闭的均值竖线与绘图区内有界标签框；统计量和百分位数表格不显示均值标记。五类真实 in-app-browser PNG 的最终 A/B 工件 SHA 为 `3DCB6C5C41668C1831E150BC398A18234757E30A49E4DE81021AD5862EA66998`，五图自身重复稳定；相对 Oracle 的 column/area/outline/cumulative/reverse exact pixel ratios 为 `.7292978208232446/.7962909971384547/.7837662337662338/.803393499156211/.8015151515151515`，跨渲染器状态保持 `strict-pixel-parity-different`。D15 外部预测序列可恢复不等于自主公式对齐：当前公式仅 `147/1000` bit-exact，153 个候选中最佳也仅 `246/1000`，未修改生产公式。自主 IRR、RNG/相关性和像素 parity 继续阻塞，Oracle 不进入生产依赖。
+
+Inventory 与 Critical Path 的 Oracle Chart 来源均 available，且两例都已完成公共输入、可见公式 exact replay、external-sequence 产品 run、browser A/B 与自主独立抽样真实运行基线。两例自主基线自身 A/B exact，但与 Oracle 逐值序列仍有差异，状态均为 `有差异（RNG/CORR）`。剩余阻塞为 Oracle RNG、相关性/抽样顺序、多期间 Trend 与产品/Oracle pixel parity。external-sequence 与自主运行必须分开解释；生产与已提交 replay 均不依赖 Oracle，仅重新取证需要 Oracle。
+
+Loan Process 的公开输入合同已确认：源 SHA-256 `6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19`，当前公开对象恰为 5 个假设 `Model!C14/C16/C18/C20/C24` 与 Forecast `Model!C26`；`Model!C22=16` 是参与 `C26=SUM(C14:C24)` 的可见确定性常量，不是当前 public assumption object，也不得因可见 “Fit to data” 文字自行拟合或读取私有数据补全。C18 的已确认产品定义为 `80% Uniform[16,32] + 20% Uniform[32,48]`，实现类型必须是 `piecewise-uniform-mixture`。`artifacts/crystal-ball-public-assumption-query-loan-process.json` 对 5 个公开假设的 `GetAssumPercent` 均为 11/11、`GetAssumStat` 均为 20/20 available；整体仍为 partial，是因为 `GetAssumData` unavailable，且旧查询脚本没有记录源 SHA before/after 与 PID+StartTime cleanup 审计。不得把这些缺失掩盖或把 partial 升级为完整安全证据。
+
+`artifacts/loan-process-public-trial-input-evidence.json` 已通过 A/B 公共 Trial Values 取得 5 个假设与 C26 各 1000 条，固定 1000/seed999/Monte Carlo/same/below，A/B 六条序列及联合 SHA-256 逐值一致；按 5 条公开输入、`C22=16` 和标准可见公式 `C26=SUM(C14:C24)` 重放 1000/1000 `Object.is` exact、`maxAbs=0`。external-sequence OpenModel 最终 replay SHA-256 为 `89DCF944C86C3C71FD2C9E986ED3973C644A1E1B4AAA15AE4225DB0B60A26B92`，同序列 1000/1000 exact。`contentLayout` 绑定 `841×406` 内容区的 header、title、axes、`hours` 单位和“预测值”legend，频数柱采用 3D 结构并恢复均值线、白底蓝边均值方块与文字；certainty 作为内容区外呈现，`-∞/96` 按 Oracle 插值经验 CDF 将 `0.714063900449553` 显示为 `71.41%`。同序列 renderer SHA-256 `72DAC3AC7111BB81BE3F79FFE1BDDB89E90E33A4FB1FB203B65D3B9A908F6D82` 对 50 箱与 `2.8σ` 复现成功，但当前序列没有命中显示上边界，`includeMaximum=false/true` 均匹配，候选仍为 `[false,true]`、`chartCompatibility=partial`。最终 browser raster 证据 SHA-256 `9219A964CBDA059CB7D30E3A86EDF9AA3C5F11DEF7D7CDC54CAE7876C758473A` 已完成且五图 A/B 可重复；column/area/outline/cumulative/reverse exact-pixel ratios 为 `.7336972757039181/.7740023312617514/.7990868248566391/.7985947997633593/.7863644617304054`，状态 `strict-pixel-parity-different`。certainty 数值/颜色与结构修复不等于像素对齐；3D column 更接近 Oracle 结构，但相对平面渲染存在严格像素 tradeoff，剩余差异仍包括布局、刻度、标题、3D 几何和样式。replay 与 renderer 保持单向语义谱系、无循环 SHA；端点、自主 RNG、相关性与 full parity 继续阻塞。生产及已提交 replay 不依赖 Oracle，且不得读取私有 payload、执行 VBA 或写回源工作簿。
+
+Cell Phone 与 Sales Projection 的历史 `GetAssumData` 路径失败均已由受支持的公开 Trial Values 提取替代，不得再据此声称逐试验输入缺失。Sales Projection 已绑定 `Model!D4:D15+F15`、工作簿 SHA-256 `D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E`、1000 次、seed `999`、Monte Carlo、`useSameRandomNumbers=true`、百分位方向 `below`；12 个可见正态定义和可见公式/公开输入重放 1000/1000 exact。公开相关性返回值仍无系数/分组/顺序语义，Oracle RNG、seed 展开和抽样顺序仍未知；因此自主运行与 Oracle 的差异归类为 `RNG/CORR`，不得推断变量独立或升级 parity。
+
+Sales Projection 的 `artifacts/sales-projection-output-sequence-gfx-evidence.json` 仅对 Oracle 公开 `GetForeData` 1000 条输出完成历史产品 Statistics/Percentiles、2.6σ、18 分箱、993/1000 显示分母及正反向累积语义复核；其中 `productModelReplay=false`、`productRunId=null`，没有产品真实 `runId`、`modelHash`、engine/result version、createdAt、错误计数或 `trialIndexes`。四个 SVG 是历史 product-derived 语义快照，不是 Oracle 黄金；当前 Oracle Chart 已 available，但 GFX-001/GFX-002/GFX-003 总状态仍不得标记为已验证。
+
+#### 9.2.2 P0-2/P0-3 官方表面与写入边界审计（2026-08-24）
+
+Oracle 官方 Extract Data 语义将 `Statistics`、`Percentiles` 和 `Chart Bins` 定义为可提取的数据类别；其中 `Chart Bins` 与 `Trial Values` 通过写入工作表的提取流程产生结果，属于有副作用的 worksheet extraction，不是只读查询。公开托管 API 可直接只读取得 `GetForeData`、`GetForeStat`、`GetForePercent`，但没有直接读取 Chart Bins 或 SVG 的 typed read-only surface。`ExtractDataND(cbExtChartBins=7)` 只暴露导出命令，不提供只读返回值；在批准安全隔离的目标工作簿、写入范围、进程清理和源文件不写回合同前，禁止调用该命令，不得以其存在解除 GFX-001~003 阻塞。
+
+Sales Projection 产品派生证据必须显式保留 `evidenceProvenance=product-derived`，每个产品生成 SVG 根节点必须保留 `data-evidence-provenance=product-derived`。这两个字段说明 Statistics/Percentiles、18 个分箱和四个 SVG 是历史产品派生解释；当前 Oracle Chart 已 available，但这些历史 SVG 仍不是 Oracle 黄金。旧工件的 `productModelReplay=false`、`productRunId=null` 不得覆盖后续 external-sequence 与自主真实运行谱系；当前 P0-2 阻塞是 Oracle RNG/相关性合同及 browser RGBA/full parity 差异，不得省略、降级或改写为 Oracle parity。
+
+Toxic Waste 官方 Scenario Analysis 合同仅确认：4 个假设、目标 Forecast `Risk Assessment`、建议百分位范围 95–100、最多 1000 次试验，以及文档示例结果为包含两个端点在内、按目标 Forecast 升序排列的 51 行。该“51 行”是官方工作流示例语义，不是本项目已采集的逐行数值黄金。2026-08-25 只读证据工件 `artifacts/ana-003-toxic-waste-oracle-scenario-evidence.json` 绑定源文件长度 47131、SHA-256 `86b5a629aa784b47a18de41f9e0a4a3ecd5e4251807938f54683999bba74be0`，并锁定可见公式 `=Concentration*Volume*CPF/(Body_Weight*Conv_Factor)`、4 个假设分组及 `Description`/`Model` 工作表；审计未执行 VBA、未更新外链、未写回工作簿且未读取/解释/导入私有载荷。`Paste Selected Scenario` 及向源/目标工作簿粘贴结果均为写操作，在批准安全隔离写入合同前禁止执行；公开表面没有返回情景结果行或匹配全局试验索引的 typed read-only API。四个假设的官方逐行值、Oracle RNG/逐试验输入、51 行数值、匹配全局索引、Statistics/Percentiles、Chart Bins 和 SVG/图形黄金仍缺失，P0-3/ANA-003 必须保持 `blocked/oracle-scenario-output-golden-missing`。
+
+对应功能和阶段只有在以下门禁全部满足后才能接受：
+
+1. 取得同一版本、输入、种子和试验数下的 Oracle Chart Bins/结构/SVG 或等价的官方结构化黄金；
+2. 对 Cell Phone、Sales Projection 已取得的公开逐试验输入和真实运行谱系持续复验，并取得仍缺失的 Oracle RNG、相关性/抽样顺序合同；
+3. 本产品结果、敏感性导出、图形、报告和提取均绑定当前真实 `runId`、模型哈希、配置、结果版本和有效索引诊断；
+4. 固定输入、配置、种子和试验数至少重复复验两次，所有数值、字段、图形结构和错误状态差异均已分类并关闭；
+5. 不得以演示页面、静态截图、预置 JSON、缓存结果、产品派生图形或组件/浏览器渲染成功替代上述证据。
+
+### 9.3.1 `trialIndexes` 谱系消费追踪
+
+以下是本批新增的产品自主验收条目；它们只证明结果来源映射的合同与消费路径，不构成 Oracle Crystal Ball 黄金或逐试验一致性：
+
+| 追踪 ID | 关联功能 | 必须核对的消费 | 当前实际/证据 | 未完成门禁 |
+|---|---|---|---|---|
+| IDX-GFX-005 | GFX-005 | 图表所选序列的 `trialIndexes` 与 `values` 等长、严格递增、0-based 且不越过 `completedTrials`；映射缺失/无效/不一致时显示诊断并禁止伪造全局对齐 | 当前引擎为成功保留值生成映射；`src/App.tsx` 的图表审计区分已提供、缺失、无效和不一致；产品真实 SVG/谱系已有 `runId` 合同 | 专门图表回归、错误压缩和跨序列一致性证据；Oracle 同配置逐试验谱系仍缺失 |
+| IDX-ANA-003 | ANA-003 | 情景结果同时记录 `matchingTrialIndexes`、`matchingTrialIndexesAreGlobal`、匹配/已完成分母、目标统计和 `matchingTrialPairs`；计算错误压缩时按保留序列位置读取目标值，同时保留原始全局试验号 | `src/engine/scenarios.ts` 已校验统一映射并返回配对；`src/model/openModel.ts` 的 1.4.0 `results.scenario` 创建/解析合同要求完整来源仿真、零错误分母、全局索引和同源 `analyzeScenario` 重算；报告/CSV/XLSX/PDF 对无效映射返回中文诊断 | 仍需补齐 1.4.0 快照往返、先仿真后情景的导入恢复顺序、模型/运行/定义变化后的失效清除及浏览器字段断言；Oracle Examples 情景参考未对标 |
+| IDX-ANA-006 | ANA-006 | 报告/提取必须绑定当前运行谱系，并同时输出全局试验号与保留序列位置；缺失、无效或不一致映射只能输出诊断 | `src/report/reportGenerator.ts` 输出映射摘要，`src/report/extractionGenerator.ts` 的 `Values` 输出全局索引并校验跨序列一致性；`tests/ana-006-report-lineage-contract.test.ts`、`tests/predictor-report-consumer.test.ts` 和 `tests/ana-007-009-report-extraction-contract.test.ts` 已回归 Predictor、Bootstrap、数据分析、二维结果的报告/提取消费与无效诊断 | 产品侧 HTML/CSV/XLSX/PDF、全局索引字段和四类结果报告/提取消费回归已完成；ANA-003 情景结果追溯的剩余门禁以及 Oracle 图形、逐试验输入和正式 Examples 字段黄金仍待补齐，不得标记 Oracle 已验证 |
+
+### 9.3 Oracle Examples 逐功能逐结果追踪表
+
+下表是 PRD 层的主验收索引，具体证据文件、命令和截图/结构化断言应在[正式功能矩阵](./FUNCTION_MATRIX.md)中按同一记录 ID 维护。表中“当前实际/证据”描述的是待补齐或进行中的证据，不代表产品已经通过 Crystal Ball 对标。
+
+| 追踪 ID | Oracle Examples 输入 | 功能/结果视图 | 预期（Crystal Ball） | 当前实际/证据要求 | 差异原因记录 | 解决方案记录 | 复验与退出条件 | 当前状态 |
+|---|---|---|---|---|---|---|---|---|
+| EX-CELL-PHONE-GFX-001 | `Cell Phone.xlsx`；`Model!D15`；1000 次；seed `999`；Monte Carlo；同随机数；`below` | CAL-006、GFX-001/GFX-003；频数/概率分箱、Statistics/Percentiles | A/B trial 序列、Statistics、完整/显示 50 bins 逐字段一致；完整频数 1000、显示频数 980 | Oracle 7 个稳定内容裁剪逐字节一致；产品同序列渲染已闭合 `[min,max)` 自动范围、`980/19/1` 尾部、50 箱频数、四视图值和完整 1000 分母；真实 browser 五图 A/B 逐字节一致 | 产品浏览器工件 SHA `3A4AA40A...6CE11`；相对 Oracle 五图 ratios 为 `.782653/.830846/.829892/.803069/.799926`，均为 `strict-pixel-parity-different`；自主 RNG parity 仍未证明 | 按字体、坐标轴、抗锯齿、边距和图元布局继续归因像素差异；逐试验输入/RNG 差异独立关闭 | 产品真实谱系、同序列像素差异和自主数值差异全部关闭 | 有差异（产品 A/B 可重复；跨渲染器像素/RNG 未对齐） |
+| EX-SALES-PROJECTION-GFX-002 | `Sales Projection.xlsx`；`Model!D4:D15+F15`；SHA-256 `D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E`；1000 次；seed `999`；Monte Carlo；same；below | CAL-006、GFX-001/GFX-002/GFX-003/GFX-005；Forecast 分布、累积/反向累积、表格 | Oracle baseline/repeat、公共 Trial Values、公式 exact、Chart Bins 和七视图可追溯；`2.8σ`、50 bins、full/displayed `1000/996` | 自主无相关性 Monte Carlo A/B 逐值重复，run/repeat `run-821a50c4d9f9d60f-0003`/`run-821a4dc4d9f9d0f6-0004`、model `fnv1a64:0e3a9f53a1c4f5d8`、result/engine `1.1.0/0.2.0`、0 errors；与 Oracle F15 为 `0/1000` exact，maxAbs `8364048.42820384`、maxULP `2436331780471952` | `RNG/CORR`：自主重复性不等于 Oracle RNG/相关性；历史 `productRunId=null` 仅属于旧 renderer 工件 | 取得公开相关性系数/分组/顺序及 Oracle RNG/抽样合同，再以同模型/配置双次复验；继续完成 browser RGBA 差异归类 | 输入、公式、external replay 和自主产品基线已闭合；相关性/RNG、像素与 full parity 未闭合，生产无 Oracle 依赖 | 有差异（RNG/CORR） |
+| EX-ROI-GFX-003 | `Return on Investment.xlsx`；`ROI Model!D15`；SHA-256 `A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398`；1000 次；seed `999`；Monte Carlo；same；below | CAL-006、CAL-007、GFX-001/GFX-002/GFX-003；分箱、轴刻度、累积/反向累积、均值标记 | Oracle A/B 和外部预测序列回放已绑定；合同轴为 x `0.32..0.68/.04`、频数 `0..52/4` | 五种分布图启用时均显示均值线+有界标签，统计/百分位表隐藏；最终 browser A/B SHA `3DCB6C5C...6998`，五图自身重复稳定，跨渲染器仍为 `strict-pixel-parity-different` | D15 外部序列 exact 不等于自主 IRR：当前 `147/1000` bit-exact，153 候选最佳 `246/1000`；自主 RNG/相关性及像素仍阻塞 | 保持生产公式不变，取得可公开复现的 IRR 聚合/舍入与 RNG/相关性合同并继续像素差异分析 | Oracle 不进入生产依赖；不得从外部预测序列或浏览器 A/B 扩张为完整 parity | 有差异（轴/均值和产品 A/B 已交付，IRR/跨渲染器像素阻塞） |
+| EX-INVENTORY-GFX-004 | `Inventory System.xlsx`；52 个假设 `Model!G11:G62`、Forecast `Model!P6`；1000 次；seed `999`；Monte Carlo；same；below | ANA-002、ANA-005、GFX-001/GFX-004；敏感性与趋势 | `G11:G62` 均为公开 CBCOMDevKit `Poisson=2`、`lambda=100`；`H/J/L` 是可见计算列，不是分布参数。公共输入、公式 exact、external replay、browser A/B 与自主真实运行均已取得 | 自主 run/repeat `run-b83bc0ddd4da6b22-0003`/`run-b83bbbddd4da62a3-0004`、model `fnv1a64:f167d2d41d2ba0de`、0 errors、A/B exact；对 Oracle P6 `0/1000` exact、maxAbs `21378.799999999992`、maxULP `6367739128892620`。external replay `run-b83bc1ddd4da6cd5-0002` 对 Oracle external sequence 1000/1000 exact | `RNG/CORR`、pixel/full parity 与多期间 Trend blocked；external exact 不得扩张为自主 RNG parity | 取得公开 RNG/相关性合同并以同配置双次复验；分别关闭像素与期间 Trend 差异 | production/autonomous/external replay 均无 Oracle 依赖；不得声明 full parity | 有差异（RNG/CORR） |
+| EX-CRITICAL-PATH-GFX-004 | `Critical Path.xlsx`；20 个三角假设 `Model!N4:N23` + `U4`；1000/999/MC/same/below；源 SHA `A8CE...B66E04` | GFX-001/GFX-002/GFX-003/GFX-004 | 公共 Trial Values A/B、U4 1000/1000 exact、external-sequence run/model、browser 五图 A/B 与自主独立抽样真实运行均已取得 | 自主 run/repeat `run-82a881a3e6472b0b-0003`/`run-82a886a3e647338a-0004`、model `fnv1a64:5fcb1e7cec9c4df0`、result/engine `1.1.0/0.2.0`、0 errors，A/B exact；对 Oracle U4 为 521/1000 exact、479 differences、maxAbs 1、maxULP `4607182418800017408` | `RNG/CORR`、pixel parity、多期间 Trend blocked；自主重复性与公式 exact 均不等于 Oracle RNG parity | 取得公开相关性/RNG/抽样顺序合同并以同配置双次复验；关闭 browser pixel 与 Trend 差异 | production/autonomous/external replay 均无 Oracle 依赖；不得声明 full parity | 有差异（RNG/CORR） |
+| EX-PREDICTOR-BAKERY-GFX-004 | `CB Predictor Examples\\Bakery.xlsx`；序列/区域待记录 | ANA-005、GFX-004/GFX-005；Predictor 趋势、区间和结果谱系 | 参考期间、预测中位数、确定性区间带、单位、缺失期间及运行来源一致 | 必须记录 Predictor 参考版本、方法配置和 `runId`；缺少真实参考运行时保持未完成 | 归类 `TREND`、`INPUT`、`LINEAGE` 或 `ENV` | 修复序列导入、区间带和谱系显示；补齐环境锁定和断言 | 参考版本与产品版本分别复验，差异关闭并由算法/测试签署 | 未开始 |
+| EX-PREDICTOR-SHAMPOO-GFX-002 | `CB Predictor Examples\\Shampoo Sales.xlsx`；序列/区域待记录 | ANA-005、GFX-002/GFX-003；累积解释和百分位表 | 百分位方向、区间解释、统计表和错误/空数据行为一致 | 必须提交参考与产品的表格/结构断言；不得以 Predictor 截图单独放行 | 归类 `DIR`、`ALG/STAT`、`INPUT` 或 `RENDER` | 修复百分位口径、字段映射和空状态，补回归测试 | 固定序列至少两次复验，表格/端点/空状态全部通过 | 未开始 |
+| EX-PREDICTOR-TOLEDO-GFX-004 | `CB Predictor Examples\\Toledo Gas.xlsm`；序列/区域待记录 | ANA-005、GFX-004/GFX-005；趋势区间带和谱系 | 区间带、期间、单位、方法结果和运行来源与参考一致 | 必须记录 `.xlsm` 只读导入诊断、真实结果版本和图形来源；不执行宏 | 归类 `INPUT`、`TREND`、`LINEAGE` 或 `ENV` | 修复只读导入映射/区间带/结果谱系并保留失败诊断 | 重新导入、运行、对照和复验；宏/私有对象不得被静默执行或转换 | 未开始 |
+| EX-FUTURA-OPTQUEST-GFX-005 | `Futura with OptQuest.xlsx`；SHA-256 `a07ac9f5f4c7dd6817065e2b05129f46148b1afe47ea14cf86f91174f64b4481`；可见 `Description`/`Model` | ANA-004、GFX-005；自主确定性优化与 Oracle OptQuest 边界 | Oracle OptQuest 搜索策略、停止条件、数值最优解及 Pareto 图形黄金 | 当前只读验证仅确认 26/26 个可见公式匹配、5 个对象引用、1 个相关性引用、4 个 `CB_DATA_` 数据块；只读清单的 8 个 `CB_Block*` 定义名条目不是私有载荷或等价数据块计数。产品自主结果必须绑定 `optimizationRunId`、模型哈希、配置和同源评估集，不得把自主最优解或静态值标成 Oracle 结果 | `INPUT/ALG/STAT/LINEAGE/RENDER`：未运行 Oracle OptQuest；私有块不读取、不解释、不重建，计数不构成变量/目标/约束或停止条件 | 获得授权并确认公开结果读取无写回副作用后，固定文件哈希/版本/模型/目标约束/停止条件，采集公开状态、评估/可行计数、最优解、二目标 Pareto 点及轴语义、错误/取消并做结构化对照 | Oracle 与产品同配置路径至少复验两次；搜索策略、停止条件、数值、Pareto 图形和失败状态黄金齐全且差异关闭前保持待验证 | 自主实现/待 Oracle 黄金验证 |
+
+#### 差异处理与连续推进规则
+
+1. 每完成一个 Examples 记录，必须立即填写 `预期`、`当前实际`、`差异原因`、`解决方案` 和 `复验`；未完成字段保持空缺状态，不能写“通过”。
+2. 差异原因必须归类为 `ALG/STAT`、`BIN`、`DIR`、`TREND`、`RENDER`、`INPUT`、`LINEAGE` 或 `ENV`，并说明受影响的 CAL/ANA/GFX 编号；不确定根因时状态只能是 `有差异`，不得调宽容差掩盖。
+3. 解决方案必须指向具体计算、统计、数据谱系、导入、渲染或测试层，并记录缺陷号、负责人、目标提交和新增回归证据；“重新截图”不构成解决方案。
+4. 复验必须重新执行 Oracle 参考路径和本产品真实运行路径，固定模型、配置、种子和试验数，保存数值黄金、结构断言、快照和失败/空数据证据；浏览器重放、静态图或旧缓存不能替代复验。
+5. 采用连续推进节奏：当前记录完成复验或明确阻塞后，立即进入下一条 Examples 记录；若某条记录存在高严重性算法/图形差异，后续工作只能处理该差异及其必要依赖，不能以外围页面、报告或部署完成绕过主线。
+6. 只要任一记录处于 `有差异`、`待复验`、`未开始` 或存在未解释图形缺陷，对应功能和所属阶段保持 `进行中`/阻断；不得发布“完整功能”、不得显示演示/伪结果，不得把参考运行误标为产品已通过。
+
+#### 主验收路径
+
+`读取 Oracle Example（只读） -> 记录对象/区域/配置 -> 启动真实计算 -> 等待终态 -> 生成当前 runId 的数值与图形结果 -> 对照 GFX-001~GFX-005 -> 登记差异 -> 修复并新增回归 -> 重新运行复验 -> 签署记录 -> 推进下一条`。
+
+这条路径是阶段 2、阶段 4 和正式发布的必要路径。任何未运行、运行失败、结果谱系断裂或图形语义未核对的条目，只能处于待处理状态；不得用安装文档截图、预置 JSON、静态样例、历史缓存、伪造成功提示或组件渲染成功替代真实结果。
+
+### 9.4 当前连续对比任务队列（2026-08-14）
+
+该队列把“当前差异修复”和“下一条 Examples 对标”绑定到同一主验收路径。队列状态只表示证据推进状态，不表示产品功能已通过；`有差异`、`待复验` 和 `未开始` 均不得开放成功结果或标记为 `已验证`。
+
+| 队列序号 | 记录/功能 | 当前证据与差异 | 当前动作 | 退出/转入下一条条件 | 状态 |
+|---|---|---|---|---|---|
+| Q-001（当前阻塞） | `EX-CELL-PHONE-GFX-001`；CAL-006；GFX-001/GFX-003；`Cell Phone.xlsx` `Model!D15` | 最新 `artifacts/product-cell-phone-comparison.json`（生成于 `2026-08-14T07:28:50.97Z`）状态仍为 `有差异`，分类 `ALG/STAT`。Crystal Ball 11.1.4323.0 参考均值/样本标准差/P10/P50/P90 为 `0.503007122935046`/`4.394701308267738`/`-5.76641957043536`/`1.630782291953167`/`5.025758314627858`；产品 `run-b12967592e62647f-0001`（模型哈希 `fnv1a64:325de33c85ca414f`、引擎 `0.2.0`、结果 `1.1.0`、1000 次、seed `999`、Monte Carlo、0 个计算错误）对应值为 `0.4860162048082228`/`4.713125732319204`/`-6.147351222113265`/`1.6315701364592492`/`5.038588590587047`。聚合差值仍为均值 `-0.01699091812682324`、样本标准差 `+0.3184244240514662`、P10 `-0.3809316516779049`、P50 `+0.0005052541878858285`、P90 `+0.012830275959188953`；Oracle 序列首个差异为 index `0`（产品 `2.558302462299821`、Oracle `-11.435171075821941`、差值 `13.993473538121762`），`maxAbsoluteTrialDifference=25.605478175892692`、Pearson `0.03518140388924471`、rank `0.013300945300945301`。公式独立核对为 1000/1000 精确，产品重复运行也为 1000/1000 精确；`GetAssumData` 仍不可用（`Model!D11`/`D12` 各 1000 次错误），因此没有可用于逐试验 Oracle 输入对齐的公开序列。 | 先取得 Oracle 假设逐试验值或官方随机数/抽样合同，确认 Crystal Ball 与自主引擎的随机序列/分布采样口径；复核 `Model!D11`/`Model!D12` 与 `D15` 的对象定义、参数和单位。当前映射来源是可见参数表 `F11:G11`、`F12:H12`、`I11:I12`，但 `mappingRequiresManualConfirmation=true`。DevKit 类型查询因宏被禁用而失败，不能据此猜测私有分布参数。 | 1) 保存只读对象/参数确认记录，不执行宏、不写回源文件；2) 取得 Oracle 逐试验输入或官方采样合同并生成同输入、配置、seed、试验数的可审计序列摘要；3) 修复或解释 `ALG/STAT` 根因，新增统计、百分位、分箱回归；4) 修复后本产品固定配置重复运行至少两次，并与 Oracle 参考两次复验；5) GFX-001 分箱、GFX-003 Statistics/Percentiles、`runId`/模型哈希/配置谱系和空/错误状态证据齐全，差异在批准容差内。 | 有差异（阻塞） |
+| Q-002（当前 Sales Projection 队列） | `EX-SALES-PROJECTION-GFX-002`；CAL-006；GFX-001/GFX-002/GFX-003/GFX-005；`Sales Projection.xlsx` `Model!F15` | 输入/公式/external replay 已闭合；最终自主基线工件 SHA `C356508AC2A16597A6E06B279A223CFA3197EBAADB067F60054D2EDF6D86E084` 记录两次自主无相关性运行逐值重复、0 errors，但对 Oracle F15 `0/1000` exact、maxAbs `8364048.42820384`、maxULP `2436331780471952` | 保持 `RNG/CORR`：不得把无相关性自主配置解释为 Oracle 独立性；取得公开相关性与 Oracle RNG/抽样顺序合同后，以相同 workbook/model/config 重跑并继续 browser RGBA 对比 | 1) 相关性系数/分组/顺序和 RNG/抽样合同取得；2) 自主与 Oracle 同配置双次复验；3) 逐值、统计、bins 和 browser RGBA 差异归类并关闭；4) 全程保持 productionOracleDependency=false | 有差异（阻塞：RNG/CORR） |
+
+> **Q-002 公共相关性探针（2026-08-27）**：`artifacts/crystal-ball-public-correlation-sales-projection.json` 与 `artifacts/sales-projection-input-contract-investigation.json` 记录了对 `Sales Projection.xlsx` 的安全只读查询。公开 `GetCorrelationByRef`/`GetCorrelation` 对 78 个重复假设对及 144 个矩阵调用均返回原始状态 `2`；`EnumCorrelation` 返回 `0` 且输出为 `null`。这些原始状态没有公开语义映射，不能据此推断相关系数、相关结构或变量独立。私有 `CBCR_*` 结构只允许计数，禁止解析。产品自主无相关性基线已可运行，但 Q-002 继续阻塞，直至取得相关性导出及 Oracle RNG/抽样顺序证据；本探针与更换为独立假设均不构成 Oracle parity。
+
+> **Q-003 ROI 公共边际与相关性探针证据（2026-08-27）**：`artifacts/crystal-ball-public-assumption-query-roi.json` 与重建的 `artifacts/roi-input-contract-investigation.json` 针对 SHA-256 `A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398`、`ROI Model!D15`、1000 次、seed `999`、Monte Carlo、同随机数配置，确认 25 个可见候选行均与可见 min/mode/max 定义的三角分布一致：每项 11 个分位，共 `275/275` 个公开 `GetAssumPercent` 比较通过，其中 P0/P100 是精确有限三角端点。`artifacts/crystal-ball-public-correlation-roi.json` 对同 25 个引用执行公共相关性探针：325 个重复上三角假设对和 625 个矩阵调用均返回原始状态 `2`，`EnumCorrelation` 返回原始状态 `0` 且输出为 `null`。这些返回码没有公开系数语义，不得解释为零相关或变量独立。25 项 `GetAssumData` 全部不可用，100 个私有 `CBCR_*` 引用继续只计数、无语义，Oracle RNG/抽样顺序未知。Q-003 保持 blocked/no product run，不构成 Oracle parity。
+
+> **Q-003 ROI 完整工作簿可见公式探针（2026-08-28）**：`artifacts/roi-visible-formula-excel-probe.json` 明确为 `blocked`。探针只读打开源文件并复制全部 3 张工作表与 156 个 defined names 到未保存派生工作簿，源 SHA 前后均为 `A4A099...E398`，未执行 VBA、未更新外链、未读取私有载荷且隔离 Excel 已退出；但 `CalculateFull()` 在约 306 秒的有界窗口内未完成，`completed=0`、`comparison=null`、无结果序列。因此此前单工作表复制所得上游现金流差异无效，不能用来判断差异来自上游可见公式还是 IRR。恢复条件是在同等只读/禁宏/不保存约束下取得可在时限内完成的完整上下文计算路径；在此之前不得修改生产公式或声明 ROI 数值根因已确认。
+
+> **Inventory/Critical Path 公共输入证据（更新于 2026-08-28）**：Inventory 的 52 个 `Model!G11:G62` 假设由公开 CBCOMDevKit 类型码确认均为 `Poisson=2`，参数固定为 `lambda=100`；`H/J/L` 仅为可见计算列，禁止解释为分布参数。纠正后的 external replay SHA `E4B2DE90C06D752D56E873DD92685B8C74DC16470B553731AA34BAFE1108864D`，`runId=run-b83bc1ddd4da6cd5-0002`、`modelHash=fnv1a64:f167d2d41d2ba0de`，对 Oracle external sequence 达到 1000/1000 exact。自主比较工件 SHA `1D56AB2B5AE464C656228F32F1A5128A8F7E56C14501515E63CECDB722A6C816`，run/repeat 为 `run-b83bc0ddd4da6b22-0003`/`run-b83bbbddd4da62a3-0004`；两次 1000/1000、0 errors 且逐值重复，但与 Oracle P6 为 `0/1000` exact、`maxAbs=21378.799999999992`、`maxULP=6367739128892620`，状态 `有差异（RNG/CORR）`。browser SHA `4EAAA62B05791BD985A10E90B1A97E30918A7D429A579F42FA7FD47064A4D3B2` 的五图 A/B 自身重复，column/area/outline/cumulative/reverse ratios 为 `.778963285856692/.835288999273489/.828294220014530/.793392130028554/.792036257962052`，仍为 `strict-pixel-parity-different`。Critical Path 同样已有输入/replay/browser及自主独立抽样基线；两例仍缺 Oracle RNG、相关性/抽样顺序、full pixel/full parity 与多期间 Trend，不能把 external exact 或自主重复性误写为 Oracle parity。生产/已提交 replay 不依赖 Oracle。
+
+> **Q-002 历史外部查询记录（2026-08-14T04:39:03Z）**：在不执行工作簿宏、不读取或解释 `CB_DATA_`、不写回源文件的条件下，早期使用 `scripts/query-crystal-ball-objects.ps1` 对 `Sales Projection.xlsx` 的 `Model!D4:D15` 与 `Model!F15` 进行公开 DevKit 原始索引查询，自动化进程在 180 秒内未完成且未生成证据；本次进程按 PID 精确清理。该历史 `ENV` 结果已被后续公共 Trial Values、external replay 和自主产品运行证据取代，只能说明该旧查询路径失败，不能用于否定现有输入/run，也不能作为参数或 parity 结论。
+
+> **Q-002 最小查询复验（2026-08-14T04:52:55Z）**：将查询范围缩小为单个可见假设 `Model!D4` 与预测 `Model!F15` 后再次执行，仍在 120 秒内超时且未生成证据文件；本次自动化 Excel 进程已按启动时间精确清理。该结果继续归类为 `ENV`，不产生任何参数或算法结论。
+
+> **Q-001 证据统一**：队列表和当前产品证据均以 `artifacts/product-cell-phone-comparison.json` 的 `2026-08-14T07:28:50.97Z` 与 `run-b12967592e62647f-0001` 为准，状态仍为 `有差异（阻塞）`。
+
+#### Q-001 差异与退出记录
+
+- **输出分布/KS 证据边界（2026-08-14）**：最新 `artifacts/product-cell-phone-comparison.json` 记录双样本 KS `0.039000000000000035`，95% 临界值 `0.060821048987994286`，输出分布在该检验下相容。这只支持分布级统计相容，不能解除 Oracle 逐试验精确匹配 `0/1000`、`maxAbsoluteTrialDifference=25.605478175892692` 的门禁，也不能激活 Q-002。
+- **已确认事实**：当前 `artifacts/product-cell-phone-comparison.json` 的产品运行 `run-b12967592e62647f-0001` 完成 1000 次且 `calculationErrors=0`；公式独立核对 1000/1000 精确、产品重复运行 1000/1000 精确，但 Oracle 序列 index 0 即不一致，整体 max absolute trial difference 为 `25.605478175892692`，Pearson 为 `0.03518140388924471`、rank 为 `0.013300945300945301`。这些事实只能证明公式和产品重复性，不能证明 Crystal Ball 对标通过；当前状态必须保持 `有差异`。
+- **候选根因**：优先检查 `ALG/STAT`（Oracle 随机序列、分布采样和统计口径），同时保留 `INPUT` 作为未关闭次级原因；`GetAssumData` 不可用使公开 Oracle 逐试验输入无法取得，DevKit 类型查询又因宏禁用失败，因此不得猜测参数或用调大容差关闭差异。
+- **RNG 调查证据（2026-08-14）**：`artifacts/cell-phone-rng-investigation.json` 状态为 `blocked`；独立实现的 90 个公开 RNG/变换/抽样顺序候选均未取得 Oracle 逐试验精确匹配，当前产品基线公式比较和重复运行分别为 `1000/1000` 精确，Oracle 序列为 `0/1000` 精确（首个差异 index `0`，Pearson `0.03518140388924471`）。调查保持只读、禁宏、不写回，未读取或解释私有 `CB_DATA_` 数据块；这项产物只能证明未知的 Oracle 抽样合同仍是阻塞，不能作为替换自主引擎的依据。
+- **GFX 结构化证据（2026-08-14）**：`artifacts/cell-phone-gfx-evidence.json` 已绑定同一参考证据、产品 `runId`、模型哈希、引擎/结果版本和 1000 次试验，记录 GFX-001 分箱、GFX-002 正反向累积和 GFX-003 Statistics/Percentiles 的派生比较；`artifacts/cell-phone-product-svg-snapshot.json` 及四个 SVG 文件已由 `productRun.trialValues` 生成并保存 SHA-256、视图数据和谱系。新增 `productSelfConsistency` 证明产品 histogram 可由同一 `productRun.trialValues` 零差异重建；但 Oracle/产品逐试验序列仍为 `0/1000`，因此跨流分箱、累积和统计差异暂不能单独归因于 `BIN`/`DIR`/`RENDER`。三项仍保持 `有差异`，渲染证据保持 `待复验`；Oracle 官方 Chart Bins/SVG 仍未直接采集，产品侧快照不能替代 Oracle 参考证据。
+- **GFX-005 运行配置谱系交付（2026-08-14，证据增强/待复验）**：`SimulationResult` 的真实运行身份为 `runId`、`modelHash`、`engineVersion`、`resultVersion`、`createdAt`，并保留 `seed`、试验数、抽样方法、同随机数选项、百分位方向和计算错误；其 `runConfiguration` 必须与顶层结果一致，包含 `requestedTrials`、`seed`、`samplingMethod`、`useSameRandomNumbers`、`percentileDirection`。服务端接受 `metadata.sampling.percentileDirection` 的 `below`/`above`，非法值以 `INVALID_TASK_INPUT` 结构化拒绝且不持久化结果。浏览器回归命令 `pnpm exec vitest run tests/run-configuration-lineage.test.ts` 已得到 `Test Files 1 passed (1)`、`Tests 7 passed (7)`；其中真实 SVG 验证 `data-run-id`、`data-model-hash`、引擎/结果版本、`data-created-at`、seed、请求/完成试验数、抽样方法、同随机数、百分位方向和计算错误数。该结果仅证明产品侧合同和渲染绑定，不能将 GFX-005 标记为已验证。
+- **Cell Phone 产品证据重生成与待复验缺口（2026-08-14）**：以 `artifacts/product-cell-phone-comparison.json` 的 `2026-08-14T07:28:50.97Z` 生成记录为准，产品运行 `run-b12967592e62647f-0001` 的 `runConfiguration` 为 1000 次、seed `999`、Monte Carlo、same random numbers、`below`，但与 Oracle 的逐试验精确匹配仍为 `0/1000`，原始 `maxAbsoluteTrialDifference=25.605478175892692`（显示四舍五入为 `25.6054781758927`）。现有产品 SVG 证据位于 `artifacts/cell-phone-gfx-evidence.json`、`artifacts/cell-phone-product-svg-snapshot.json` 和 `artifacts/cell-phone-product-charts/frequency.svg`、`artifacts/cell-phone-product-charts/probability.svg`、`artifacts/cell-phone-product-charts/cumulative.svg`、`artifacts/cell-phone-product-charts/reverse-cumulative.svg`；顺序重跑后，它们与 `artifacts/product-cell-phone-comparison.json` 均绑定 `run-b12967592e62647f-0001`，产品侧谱系一致。此记录取代队列表中较早的产品证据时间戳。该一致性只增强 GFX-005 证据，不能替代 Oracle 对比；GFX-001~GFX-005 均仍未通过/待复验，Q-001 继续为 `有差异（阻塞）`。
+- **独立统计合同证据（2026-08-14）**：`tests/crystal-ball-cell-phone-statistics-contract.test.ts` 直接使用已采集的 Oracle `Cell Phone` 逐试验预测值，验证自主 `summarize`、百分位方向、18 分箱、概率守恒、累积/反向累积单调性和端点；3 个测试通过。该证据把当前 Q-001 未解释差异进一步限定在 Oracle 逐试验输入/随机抽样合同，而不是在不同试验流之间误判统计或图形实现。
+- **最小修复证据**：修复提交必须同时附对象/参数确认、逐试验或可审计序列摘要、Statistics/Percentiles/Chart Bins 结构断言、产品运行 `runId`、模型哈希、引擎版本、seed/试验数和两次复验结果；仅更新总均值或截图不满足退出条件。
+- **状态迁移**：`有差异 -> 待复验 -> 已通过`。只有 Q-001 的所有退出条件满足，Q-002 才能从“预登记”转入实际执行；当前 Q-002 仍为预登记，Q-001 期间不得以页面、报告、部署或其他外围交付冲抵阻塞。
+- **公开 API 反射证据（2026-08-14）**：`artifacts/crystal-ball-public-api-inspection.json` 记录 `CBCOMDevKit.dll`/`DevKit.dll` 的只读程序集表面。`DistributionTypes` 公开枚举确认 `Normal=0`、`Triangular=1`，与 Cell Phone 的 `GetAssum` 类型码一致；这只关闭分布类型名称歧义，不推断参数或 RNG。`Simulation.Assumption` 未公开逐试验值属性，`ForecastStatistics` 只有聚合字段，`SaveAssumptionValues` 仅为运行配置，托管表面未发现 `GetAssumData`，`ExtractDataND(cbExtChartBins)` 仅为导出命令表面；反射未打开工作簿、未执行宏、未写回文件、未读取私有载荷。该证据支持继续保持 Q-001 阻塞，不得猜测 Oracle RNG 或私有数据。
+- **分布定义交叉核对（2026-08-14）**：`artifacts/cell-phone-assumption-crosscheck.json` 通过公开 `GetAssumPercent` 对 `Model!D11`/`D12` 的 20 个普通分位比较，另将正态 P0/P100 的 `±1.11E+307` 标记为 `oracle-sentinel`；普通比较采用绝对容差 `1e-6`、相对容差 `1e-9`。该结果只确认可见参数与公开分位定义相容，不确认 Oracle 逐试验输入、RNG、Chart Bins 或图形语义；Q-001 仍保持 `ALG/STAT` 阻塞，不能据此激活 Q-002 或自动迁移对象。
+
+#### Q-002 恢复条件与证据字段
+
+Q-002 的 Oracle 输入流、可见公式重放、Chart Bins/七视图、external-sequence replay 和自主产品基线均已可审计。自主基线必须保留真实 `runId`、repeatRunId、`modelHash`、`engineVersion`、`resultVersion`、`runConfiguration`、请求/完成试验数、计算错误数与 `trialIndexes`；当前权威值为 `run-821a50c4d9f9d60f-0003`、`run-821a4dc4d9f9d0f6-0004`、`fnv1a64:0e3a9f53a1c4f5d8`、`0.2.0`、`1.1.0` 和 0 errors。只有相关性系数/分组/顺序、Oracle RNG/抽样合同及同尺寸 browser RGBA 差异关闭后才可解除阻塞。历史 `productModelReplay=false`/`productRunId=null` 输出语义工件与 external-sequence replay、自主 RNG run 必须分开解释。
+
+后续按“取得相关性/RNG 公开合同 -> 更新产品相关配置 -> 启动自主真实运行 -> 终态谱系审计 -> 逐值/Statistics/Chart Bins -> browser RGBA -> 固定配置双次复验”执行。任一公开合同缺失、谱系不一致或差异未解释均保持阻塞并显示诊断；禁止读取/解释 `CB_DATA_`、执行 VBA、写回源文件、调用 Oracle 作为生产依赖，或用 external-sequence、静态参考/KS 相容性冒充自主 Oracle parity。
+
+#### 队列连续推进约束
+
+1. 交付编排人必须维护唯一的当前队列项、下一项和恢复条件；每次复验完成或明确阻塞后立即更新队列，不得以阶段性参考采集结束任务。
+2. 当前项存在高严重性 `ALG/STAT` 或 `INPUT` 差异时，主线资源优先处理当前项及必要依赖；下一项只能完成不改变状态的参考资料准备，不能提前生成/展示产品结果。
+3. 每个队列项均须经过“只读输入确认 -> 真实启动 -> 终态 -> 数值/图形证据 -> 差异分类 -> 修复/回归 -> 双次复验 -> 签署 -> 下一项”；缺任一步骤保持阻断。
+4. 任何队列项没有当前真实 `runId`、结果谱系、图形结构断言或错误/空数据证据时，界面只能显示中文诊断、空状态或禁用入口；禁止演示数据、预置图表、历史缓存和伪成功提示。
+
+#### ANA-005 算法修复记录（2026-08-23）
+
+针对公开 Shampoo Custom `ARIMA(1,1,2)` 的历史产品修复与数值差异继续有效；后续已取得 UI/BEST、Create Report 和趋势图 A/B 证据，并交付显式 fixed-Holt exact 回放。Custom ARIMA、自动 optimizer、产品/Oracle raster 和完整 parity 仍不得宣称通过。
+
+#### ANA-005 条件基线修复追踪（2026-08-26）
+
+通用非季节 ARIMA 的数据泄漏修复及 Custom ARIMA 参数/区间差异继续有效；后续 UI/BEST、报告、趋势 A/B 和 fixed-Holt exact 回放不改变该历史 Custom ARIMA 阻塞，也不构成自动 optimizer、像素或完整 parity。
+
+## 10. 法律与知识产权边界
+
+- Oracle、Crystal Ball、Excel 等名称仅用于兼容性说明。
+- 兼容导入器的目的限定为用户自有模型的互操作迁移。
+- 不分发 Oracle 文件、程序、密钥、受限文档或专有算法。
+- 私有格式分析和正式发布须通过适用许可证与司法辖区法律审查。
+- 推荐采用干净室流程：研究人员输出中立格式规范，实现人员依据规范开发解析器。
+
+### Critical Path external-sequence 与像素证据增量
+
+源 SHA `A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04` 的 `Model!N4:N23+U4` 已完成 1000/seed999/MC/same/below 公共 Trial Values A/B（联合 SHA `0033A8A1011536783E82611746B9B0D502E7F97A4F7D90945B71A659E1E2B336`）。U4 可见公式重放 1000/1000 `Object.is`、`maxAbs=0`，sequence SHA `186B4FDE22278CED39918E5AEDF587FB2F7FC72ADCB4347B2D8C40E4F959249A`。external-sequence replay SHA `F4508C34CDA7C9A545A3E9A08FA32B23DFAE4CDFDCC164356DA6F47D4F9F1AC9`，`runId=run-82a880a3e6472958-0002`、`modelHash=fnv1a64:5fcb1e7cec9c4df0`，合同为 `708×385`、50 bins、`2.8σ`、`includeMaximum=true`。
+
+浏览器证据 SHA `17C50E72AAE1DA0DB1ED21FF72641DD504D322DD2E530E7B3D808103E3FEA174` 连续两次稳定，五图 A/B 逐字节/RGBA 重复；Oracle `708×483` 从 `top=98` 严格裁切为 `708×385`。产品/Oracle 状态仍为 `strict-pixel-parity-different`，column/area/outline/cumulative/reverse exact ratios 为 `0.6916831755814806/0.7007594100814439/0.8477181011079317/0.8061633281972265/0.8071098393132291`。频率、累计与反向累计图的可选均值标记都必须渲染均值线、受绘图区约束的白底蓝边框和“平均值/均值”文本，并自动在均值线左右选择不越界位置；统计量与百分位数表格隐藏标记。external-sequence 不是自主 RNG run；相关性、RNG/抽样顺序和全 parity 仍 blocked。生产/已提交 replay 不依赖 Oracle，仅重新取证需要 Oracle。
+
+自主产品基线的权威工件为 `artifacts/critical-path-product-comparison.json`，SHA-256 `B32D1A5ED72809CA87FB528E237C87BC1E85FF98C2C6F4EBBBEB02295A150159`。它以 20 个可见三角假设和 1000/seed999/Monte Carlo/same/below 运行两次，`runId=run-82a881a3e6472b0b-0003`、`repeatRunId=run-82a886a3e647338a-0004`、`modelHash=fnv1a64:5fcb1e7cec9c4df0`、`resultVersion=1.1.0`、`engineVersion=0.2.0`，两次逐值 exact、0 errors。公开输入下的可见公式仍为 1000/1000 `Object.is` exact，但自主 U4 与 Oracle 只有 521/1000 exact，479 项不同，`maxAbs=1`、`maxULP=4607182418800017408`；状态必须保持 `有差异（RNG/CORR）`。该自主运行没有注入 Oracle Trial Values，也不是 external-sequence replay；恢复条件是取得公开、可验证的相关性系数/分组/顺序及 Oracle RNG/抽样合同后，以同一源 SHA、模型和配置双次重跑，并继续关闭 pixel 与多期间 Trend 差异。产品运行不依赖 Oracle，不得声明 Oracle parity。
+
+### Shampoo fixed-Holt 同数据栅格验收增量
+
+`shampoo-sales-oracle-fixed-holt-replay.cbw.json` SHA-256 为 `8588B8AC...F6E4B9`。绑定公开 fixed-Holt 参数时数值保持 binary64 `Object.is` exact；同数据 `546×326` `report-2d` 产品 SSR/PNG 重复渲染一致。Oracle PNG SHA 为 `485806AE...1661DDB`，最终产品 PNG SHA 为 `48857436...DE0620`；严格比较仍有 `30433/177996` 像素不同，`exactPixelRatio=0.8290242477359042`、MAE `7.696292332411964`、RMSE `29.336124975117247`。仅移除 `report-2d` 可见单位文本改善了指标，`data-unit` 与明细单位仍保留。退出阻塞需取得通用公开 optimizer 合同，以及同一字体/GDI 兼容栅格合同或可重放 Oracle 像素证据；此前不得声明自动优化器、像素或完整 Predictor parity，`productionOracleDependency=false`，且不读取私有载荷。

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-assumption-definition-crosscheck",
+  "generatedAt": "2026-08-28T02:20:26.744Z",
+  "status": "已核对分布定义",
+  "safety": {
+    "workbookReadOnly": true,
+    "macrosExecuted": false,
+    "workbookWritten": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false
+  },
+  "source": {
+    "oracleEvidence": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-assumption-query-cell-phone.json",
+    "productEvidence": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\product-cell-phone-comparison.json",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx",
+    "oracleEvidenceId": "EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW",
+    "runId": "run-cbbe27710dfb9276-0001",
+    "modelHash": "fnv1a64:dcc3a7d672fc334b",
+    "engineVersion": "0.2.0",
+    "resultVersion": "1.1.0",
+    "seed": 999,
+    "trials": 1000,
+    "samplingMethod": "monte-carlo"
+  },
+  "diagnostics": {
+    "statusCounts": {
+      "matched": 20,
+      "oracle-sentinel": 2,
+      "mismatch": 0,
+      "missing": 0
+    },
+    "tolerance": {
+      "absolute": 0.000001,
+      "relative": 1e-9
+    },
+    "oracleEndpointPolicy": "正态分布 P0/P100 的 ±1.11E+307 是 Oracle 尾部哨兵值，仅标记为 oracle-sentinel，不参与普通分位数误差判定。",
+    "interpretation": "此交叉核对只证明可见参数与公开分位定义的兼容候选，不证明 Oracle 逐试验输入、随机数序列、Chart Bins 或图形语义已经一致。"
+  },
+  "assumptions": {
+    "Model!D11": {
+      "definition": {
+        "type": "normal",
+        "mean": 400,
+        "standardDeviation": 20
+      },
+      "oracleMacro": "GetAssumPercent",
+      "comparisons": [
+        {
+          "level": 0,
+          "oracleValue": -1.11e+307,
+          "definitionValue": 237.48218684332855,
+          "difference": -1.11e+307,
+          "tolerance": null,
+          "status": "oracle-sentinel",
+          "matched": true
+        },
+        {
+          "level": 1,
+          "oracleValue": 353.4730425191832,
+          "definitionValue": 353.47304251223954,
+          "difference": 6.943650987523142e-9,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 5,
+          "oracleValue": 367.10292746097053,
+          "definitionValue": 367.10292749733566,
+          "difference": -3.636512246885104e-8,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 10,
+          "oracleValue": 374.368968689108,
+          "definitionValue": 374.3689687171986,
+          "difference": -2.80905965155398e-8,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 25,
+          "oracleValue": 386.51020499607836,
+          "definitionValue": 386.5102049955316,
+          "difference": 5.467768460221123e-10,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 50,
+          "oracleValue": 400,
+          "definitionValue": 400,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 75,
+          "oracleValue": 413.48979500392164,
+          "definitionValue": 413.4897950044684,
+          "difference": -5.467768460221123e-10,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 90,
+          "oracleValue": 425.631031310892,
+          "definitionValue": 425.6310312828014,
+          "difference": 2.80905965155398e-8,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 95,
+          "oracleValue": 432.89707253902947,
+          "definitionValue": 432.89707250266326,
+          "difference": 3.6366202493809396e-8,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 99,
+          "oracleValue": 446.5269574808168,
+          "definitionValue": 446.52695748776046,
+          "difference": -6.943650987523142e-9,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 100,
+          "oracleValue": 1.11e+307,
+          "definitionValue": 562.5178131566714,
+          "difference": 1.11e+307,
+          "tolerance": null,
+          "status": "oracle-sentinel",
+          "matched": true
+        }
+      ],
+      "allMatched": true
+    },
+    "Model!D12": {
+      "definition": {
+        "type": "triangular",
+        "minimum": 0.1,
+        "likeliest": 0.3,
+        "maximum": 0.4
+      },
+      "oracleMacro": "GetAssumPercent",
+      "comparisons": [
+        {
+          "level": 0,
+          "oracleValue": 0.1,
+          "definitionValue": 0.10000000365002415,
+          "difference": -3.650024144041808e-9,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 1,
+          "oracleValue": 0.12449489742783179,
+          "definitionValue": 0.12449489742783179,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 5,
+          "oracleValue": 0.15477225575051662,
+          "definitionValue": 0.15477225575051662,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 10,
+          "oracleValue": 0.17745966692414833,
+          "definitionValue": 0.17745966692414833,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 25,
+          "oracleValue": 0.2224744871391589,
+          "definitionValue": 0.2224744871391589,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 50,
+          "oracleValue": 0.27320508075688776,
+          "definitionValue": 0.27320508075688776,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 75,
+          "oracleValue": 0.31339745962155613,
+          "definitionValue": 0.31339745962155613,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 90,
+          "oracleValue": 0.34522774424948344,
+          "definitionValue": 0.3452277442494834,
+          "difference": 5.551115123125783e-17,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 95,
+          "oracleValue": 0.3612701665379258,
+          "definitionValue": 0.3612701665379258,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 99,
+          "oracleValue": 0.3826794919243112,
+          "definitionValue": 0.3826794919243112,
+          "difference": 0,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        },
+        {
+          "level": 100,
+          "oracleValue": 0.4,
+          "definitionValue": 0.3999999974190432,
+          "difference": 2.5809568371393254e-9,
+          "tolerance": 0.000001,
+          "status": "matched",
+          "matched": true
+        }
+      ],
+      "allMatched": true
+    }
+  },
+  "conclusion": "公开 GetAssumPercent 分位值与可见参数候选的理论分布定义逐项一致；这不能证明 Oracle 逐试验输入、随机数序列或 Chart Bins 已一致。",
+  "nextAction": "保留分布定义候选并继续获取合法的 Oracle 逐试验输入或抽样合同；不得用定义分位值替代试验序列。"
+}

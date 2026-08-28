@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-same-sequence-numeric-statistics-chart-comparison",
+  "status": "completed",
+  "generatedAt": "2026-08-27T05:24:45.1171095Z",
+  "sources": {
+    "oracleTrialInputs": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-inputs-cell-phone.json",
+      "sha256": "12488007A3C9B819F0D5C4F3F205796AA6E01B74F7F5A5766DDA38CCE6EC83BF"
+    },
+    "oracleGraphicalBaseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-a.json",
+      "sha256": "4922456816C5ADA4232FC3865C45E0D07D1664DA61DBE79BADF1735BD99B752D",
+      "evidenceId": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "oracleGraphicalRepeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-b.json",
+      "sha256": "F036513943235DB7DE901078A5194482964FAD0E3B807FC49BC73F97D9489A87",
+      "evidenceId": "EX-CELL-PHONE-GFX-REPEAT-MODEL-D15-1000-SEED-999-BELOW",
+      "repeatOf": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW"
+    },
+    "oracleChartGolden": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-chart-golden.json",
+      "sha256": "1648759E6391FF807919422D101C6FB7D977C4B72CAB9366F296A1ABFDBAA2C9"
+    },
+    "rendererConformance": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-sequence-renderer-conformance.json",
+      "sha256": "444AB8FC25E082644C8AE839846642523C6C451CDFDD23F1B7EB3D46C19ED23B"
+    },
+    "externalReplay": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-oracle-external-sequence-replay.cbw.json",
+      "sha256": "DA7D1BE201D37F69E6AC88AE15E6578A3904605395E95449CEF8EF4B5A2CAAAF",
+      "runId": "run-ed47e04d7db94d60-0002",
+      "modelHash": "fnv1a64:10160d09b0637c85"
+    },
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15"
+  },
+  "lineage": {
+    "executionMode": "external-sequence",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below",
+    "forecastValuesExact": true,
+    "autonomousRngParity": false,
+    "oracleProductionDependency": false,
+    "oracleEvidenceRegenerationRequired": true
+  },
+  "forecast": {
+    "reference": "Model!D15",
+    "oracleTrialCount": 1000,
+    "productTrialCount": 1000,
+    "trialValuesObjectIsExact": true,
+    "productStatistics": {
+      "count": 1000,
+      "mean": 0.5030071229350453,
+      "median": 1.635395823078067,
+      "variance": 19.313399588890153,
+      "standardDeviation": 4.394701308267736,
+      "coefficientOfVariation": 8.736857010343442,
+      "range": 31.00162447069055,
+      "skewness": -1.3366060568663656,
+      "kurtosis": 5.13112102644604,
+      "meanStandardError": 0.13897265770247813,
+      "minimum": -23.585453297568698,
+      "maximum": 7.416171173121853,
+      "percentiles": {
+        "p10": -5.76641957043536,
+        "p25": -1.4750988592360343,
+        "p50": 1.6307822919531674,
+        "p75": 3.521206932322798,
+        "p90": 5.025758314627858
+      }
+    },
+    "oracleGetForeStat": {
+      "trials": 1000,
+      "mean": 0.503007122935046,
+      "median": 1.635395823078067,
+      "mode": "#NUM!",
+      "standardDeviation": 4.394701308267738,
+      "variance": 19.313399588890167,
+      "skewness": -1.336606056866369,
+      "kurtosis": 5.13112102644603,
+      "coefficientOfVariation": 8.736857010343433,
+      "minimum": -23.585453297568698,
+      "maximum": 7.416171173121853,
+      "range": 31.00162447069055,
+      "meanStandardError": 0.13897265770247816,
+      "baseCase": 4.609999999999999
+    },
+    "mode": {
+      "oracle": "#NUM!",
+      "binaryExact": false,
+      "status": "unavailable-oracle-#NUM"
+    },
+    "statistics": {
+      "mean": {
+        "product": 0.5030071229350453,
+        "oracle": 0.503007122935046,
+        "binaryExact": false,
+        "absoluteDelta": 6.661338147750939e-16,
+        "ulpDistance": "6"
+      },
+      "median": {
+        "product": 1.635395823078067,
+        "oracle": 1.635395823078067,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "standardDeviation": {
+        "product": 4.394701308267736,
+        "oracle": 4.394701308267738,
+        "binaryExact": false,
+        "absoluteDelta": 1.7763568394002505e-15,
+        "ulpDistance": "2"
+      },
+      "variance": {
+        "product": 19.313399588890153,
+        "oracle": 19.313399588890167,
+        "binaryExact": false,
+        "absoluteDelta": 1.4210854715202004e-14,
+        "ulpDistance": "4"
+      },
+      "skewness": {
+        "product": -1.3366060568663656,
+        "oracle": -1.336606056866369,
+        "binaryExact": false,
+        "absoluteDelta": 3.3306690738754696e-15,
+        "ulpDistance": "15"
+      },
+      "kurtosis": {
+        "product": 5.13112102644604,
+        "oracle": 5.13112102644603,
+        "binaryExact": false,
+        "absoluteDelta": 1.0658141036401503e-14,
+        "ulpDistance": "12"
+      },
+      "coefficientOfVariation": {
+        "product": 8.736857010343442,
+        "oracle": 8.736857010343433,
+        "binaryExact": false,
+        "absoluteDelta": 8.881784197001252e-15,
+        "ulpDistance": "5"
+      },
+      "minimum": {
+        "product": -23.585453297568698,
+        "oracle": -23.585453297568698,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "maximum": {
+        "product": 7.416171173121853,
+        "oracle": 7.416171173121853,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "range": {
+        "product": 31.00162447069055,
+        "oracle": 31.00162447069055,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "meanStandardError": {
+        "product": 0.13897265770247813,
+        "oracle": 0.13897265770247816,
+        "binaryExact": false,
+        "absoluteDelta": 2.7755575615628914e-17,
+        "ulpDistance": "1"
+      }
+    },
+    "statisticsBinaryExact": false,
+    "percentiles": {
+      "p10": {
+        "product": -5.76641957043536,
+        "oracle": -5.76641957043536,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "p25": {
+        "product": -1.4750988592360343,
+        "oracle": -1.4750988592360343,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "p50": {
+        "product": 1.6307822919531674,
+        "oracle": 1.630782291953167,
+        "binaryExact": false,
+        "absoluteDelta": 4.440892098500626e-16,
+        "ulpDistance": "2"
+      },
+      "p75": {
+        "product": 3.521206932322798,
+        "oracle": 3.521206932322798,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      },
+      "p90": {
+        "product": 5.025758314627858,
+        "oracle": 5.025758314627858,
+        "binaryExact": true,
+        "absoluteDelta": 0,
+        "ulpDistance": "0"
+      }
+    },
+    "percentilesBinaryExact": false
+  },
+  "chart": {
+    "displayedRange": {
+      "displayedCount": 980,
+      "belowRangeCount": 19,
+      "aboveRangeCount": 1,
+      "totalCount": 1000
+    },
+    "views": [
+      {
+        "view": "frequency",
+        "status": "matched",
+        "displayedCount": 980,
+        "belowRangeCount": 19,
+        "aboveRangeCount": 1,
+        "totalCount": 1000,
+        "countsExact": true,
+        "boundariesWithinOracleExtractionPrecision": true,
+        "pointValuesExact": true,
+        "bins": [
+          {
+            "index": 0,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 1,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 2,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 3,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 4,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 5,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 6,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 7,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 8,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 9,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 10,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 11,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 12,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 13,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 14,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 15,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 16,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 17,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 18,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 19,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 20,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 21,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 22,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 23,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 24,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 25,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 26,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 27,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 28,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 29,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 30,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 31,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 32,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 33,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 34,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 35,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 36,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 37,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 38,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 39,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 40,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 41,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 42,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 43,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 44,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 45,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 46,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 47,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 48,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 49,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          }
+        ]
+      },
+      {
+        "view": "probability",
+        "status": "matched",
+        "displayedCount": 980,
+        "belowRangeCount": 19,
+        "aboveRangeCount": 1,
+        "totalCount": 1000,
+        "countsExact": true,
+        "boundariesWithinOracleExtractionPrecision": true,
+        "pointValuesExact": true,
+        "bins": [
+          {
+            "index": 0,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 1,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 2,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 3,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 4,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 5,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 6,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 7,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 8,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 9,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 10,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 11,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 12,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 13,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 14,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 15,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 16,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 17,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 18,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 19,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 20,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 21,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 22,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 23,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 24,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 25,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 26,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 27,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 28,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 29,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 30,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 31,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 32,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 33,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 34,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 35,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 36,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 37,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 38,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 39,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 40,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 41,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 42,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 43,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 44,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 45,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 46,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 47,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 48,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 49,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          }
+        ]
+      },
+      {
+        "view": "cumulative",
+        "status": "matched",
+        "displayedCount": 980,
+        "belowRangeCount": 19,
+        "aboveRangeCount": 1,
+        "totalCount": 1000,
+        "countsExact": true,
+        "boundariesWithinOracleExtractionPrecision": true,
+        "pointValuesExact": true,
+        "bins": [
+          {
+            "index": 0,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 1,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 2,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 3,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 4,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 5,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 6,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 7,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 8,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 9,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 10,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 11,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 12,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 13,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 14,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 15,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 16,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 17,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 18,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 19,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 20,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 21,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 22,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 23,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 24,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 25,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 26,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 27,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 28,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 29,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 30,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 31,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 32,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 33,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 34,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 35,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 36,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 37,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 38,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 39,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 40,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 41,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 42,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 43,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 44,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 45,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 46,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 47,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 48,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 49,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          }
+        ]
+      },
+      {
+        "view": "reverse-cumulative",
+        "status": "matched",
+        "displayedCount": 980,
+        "belowRangeCount": 19,
+        "aboveRangeCount": 1,
+        "totalCount": 1000,
+        "countsExact": true,
+        "boundariesWithinOracleExtractionPrecision": true,
+        "pointValuesExact": true,
+        "bins": [
+          {
+            "index": 0,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 1,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 2,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 3,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 4,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 5,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 6,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 7,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 8,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 9,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 10,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 11,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 12,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 13,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 14,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 15,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 16,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 17,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 18,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 19,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 20,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 21,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 22,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 23,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 24,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 25,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 26,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 27,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 28,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 29,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 30,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 31,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 32,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 33,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 34,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 35,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 36,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 37,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 38,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 39,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 40,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 41,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 42,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 43,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 44,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 45,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 46,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 47,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 48,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          },
+          {
+            "index": 49,
+            "countExact": true,
+            "boundaryWithinOracleExtractionPrecision": true
+          }
+        ]
+      }
+    ],
+    "fiftyBinCountsExact": true,
+    "frequencyProbabilityCumulativeReverseValuesExact": true,
+    "nativeOracleCrop": {
+      "width": 700,
+      "height": 385
+    },
+    "productViewBox": {
+      "width": 674,
+      "height": 364
+    },
+    "strictRgbaParity": {
+      "status": "blocked",
+      "reason": "Oracle native crop 700x385 与产品 viewBox 674x364 不同，未进行拉伸、插值或伪像素匹配。"
+    }
+  },
+  "acceptance": {
+    "forecastValuesObjectIsExact": true,
+    "statisticsBinaryExact": false,
+    "percentilesBinaryExact": false,
+    "chartBinCountsExact": true,
+    "chartPointFieldsExact": true,
+    "nativeRgbaParity": false,
+    "autonomousRngParity": false,
+    "oracleProductionDependency": false,
+    "oracleEvidenceRegenerationRequired": true
+  },
+  "diagnostics": [
+    "同一 1000 条 Oracle external-sequence 下，Model!D15 逐项 Forecast values Object.is 完全一致。",
+    "统计字段按 product summarize 与 Oracle GetForeStat 逐项记录；非位级一致字段保留绝对差和 ULP 距离，未伪称 exact。",
+    "公开百分位存在数值差异，已保留逐项比较，未伪称 exact。",
+    "现有 renderer conformance 证明 displayed=980、below=19、above=1、50 箱及 frequency/probability/cumulative/reverse-cumulative 点值一致。",
+    "Oracle native crop 与产品 viewBox 尺寸不同；strict RGBA parity blocked。自主 RNG parity=false，生产不依赖 Oracle，证据重建仍需要 Oracle。"
+  ]
+}

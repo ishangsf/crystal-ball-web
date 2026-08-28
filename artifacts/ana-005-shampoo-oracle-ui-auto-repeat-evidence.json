@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-predictor-ui-automatic-independent-repeat",
+  "capturedAt": "2026-08-27T00:00:00+08:00",
+  "status": "matched-at-oracle-binary64-and-chart-byte-level",
+  "relatedFunctionIds": [
+    "ANA-005",
+    "GFX-004"
+  ],
+  "source": {
+    "fileName": "Shampoo Sales.xlsx",
+    "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Shampoo Sales.xlsx",
+    "sha256": "3D5ECF001BA6703EB73FCEBE82DA67C07495EE1C1FDEF5772AC938E2F91E1FFD",
+    "sourceWorkbookReadOnly": true,
+    "sourceWorkbookWritten": false,
+    "sourceWorkbookMacrosExecuted": false,
+    "oraclePrivatePayloadRead": false,
+    "oraclePrivatePayloadInterpreted": false
+  },
+  "wizardConfiguration": {
+    "seriesRange": "$C$4:$C$42",
+    "observations": 39,
+    "cadence": "week",
+    "horizon": 12,
+    "fillMissingValues": true,
+    "adjustOutliers": false,
+    "seasonalityMode": "automatic",
+    "detectedSeasonality": "nonseasonal",
+    "methodFamilies": [
+      "nonseasonal",
+      "arima"
+    ],
+    "forecastTechnique": "standard",
+    "errorMeasure": "rmse",
+    "confidenceInterval": "2.5%-97.5%"
+  },
+  "displayedResult": {
+    "seriesName": "Unit Sales",
+    "bestMethod": "二次指数平滑法",
+    "canonicalMethod": "double-exponential-smoothing",
+    "rmse": "8,739",
+    "theilsU": "0.9248",
+    "durbinWatson": "1.80",
+    "alpha": "0.4369",
+    "beta": "0.0151",
+    "historyCount": 39,
+    "screenedValues": 0,
+    "repeatMatchesFirstRunAtDisplayedPrecision": true
+  },
+  "screenshot": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-result-repeat-20260827.jpg",
+    "sha256": "F62EC168B4014692E21E8D8F0C9236DAEAB7604BC22EBFCC2E07C2E05260E534",
+    "byteLength": 76653,
+    "width": 836,
+    "height": 534,
+    "productDerived": false,
+    "oracleUiEvidence": true
+  },
+  "nativeReport": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-repeat-20260827.xlsx",
+    "sha256": "7907A5DA0A4B975AAD4AF00F336D6C397CFDD648D7486555C0BA85E46078DE2F",
+    "byteLength": 31568,
+    "sheet": "报表",
+    "usedRange": "A1:J91",
+    "embeddedChartEntry": "xl/media/image1.png",
+    "sourceWorkbookWritten": false
+  },
+  "oracleChartRaster": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-repeat-20260827.png",
+    "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+    "byteLength": 16642,
+    "width": 546,
+    "height": 326,
+    "exactByteMatchWithFirstRun": true,
+    "productDerived": false,
+    "oracleUiEvidence": true
+  },
+  "comparisonToFirstRun": {
+    "firstRunEvidence": "artifacts/ana-005-shampoo-oracle-ui-auto-evidence.json",
+    "sameSourceHash": true,
+    "sameWizardConfiguration": true,
+    "sameBestMethodAtDisplayedPrecision": true,
+    "sameStatisticsAtDisplayedPrecision": true,
+    "sameParameterValuesAtDisplayedPrecision": true,
+    "sameVisibleChartStructure": true,
+    "exactSecondNativeReportAvailable": true,
+    "sameReportValuesExcludingCreationTimestamp": true,
+    "exactBinary64RepeatClaimed": true,
+    "sameEmbeddedChartBytes": true,
+    "pixelRepeatClaimed": true,
+    "exactWorkbookByteMatch": false,
+    "workbookDifferenceReason": "报表 F2 创建时间及工作簿包元数据不同；预测、区间、统计、排序和参数单元格逐值一致，内嵌图表 PNG 逐字节一致。"
+  },
+  "limitation": "两次独立 Oracle UI 运行的原生报告已完成逐单元格比较：除 F2 创建时间外，预测、区间、统计、排序和参数的 binary64 数值完全一致；两份报告的内嵌 546×326 PNG 哈希完全相同。两个 .xlsx 包因创建时间及包元数据不同而不宣称整文件逐字节一致；该 Oracle 内部重复性结论也不等于产品浏览器图形与 Oracle 逐像素一致。"
+}

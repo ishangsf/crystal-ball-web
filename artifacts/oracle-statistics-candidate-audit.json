@@ -1,0 +1,4872 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-statistics-candidate-audit",
+  "status": "no-general-bit-exact-candidate",
+  "generatedAt": "2026-08-27T05:24:45.1171095Z",
+  "sources": {
+    "gjb5000b-oracle-stat-probe-10": {
+      "path": "artifacts/gjb5000b-oracle-stat-probe-10.json",
+      "sha256": "93CE811CEF0A57EC4C08992CAC933CC4DEF4A718A9B1E083C4147A23CB1C98BB",
+      "trials": 10,
+      "repeat": null
+    },
+    "gjb5000b-oracle-stat-probe-100": {
+      "path": "artifacts/gjb5000b-oracle-stat-probe-100.json",
+      "sha256": "FB65CC29BEC6379B8145D376608613606290218F30A5B93087DF724253BFCD9B",
+      "trials": 100,
+      "repeat": null
+    },
+    "gjb5000b-oracle-binary64-run-a": {
+      "path": "artifacts/gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4",
+      "trials": 1000,
+      "repeat": {
+        "path": "artifacts/gjb5000b-oracle-binary64-run-b.json",
+        "sha256": "1BBCDBD4C1AB6488623A0CE5D1E6A684861A4DC3B774AD092E982EA4899D7552"
+      }
+    },
+    "cellPhone": {
+      "path": "artifacts/crystal-ball-cell-phone-graphical-reference-a.json",
+      "sha256": "4922456816C5ADA4232FC3865C45E0D07D1664DA61DBE79BADF1735BD99B752D",
+      "evidenceId": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW",
+      "trials": 1000
+    }
+  },
+  "candidateAlgorithms": [
+    "current-summarize",
+    "welford",
+    "two-pass-original",
+    "two-pass-ascending",
+    "two-pass-descending",
+    "kahan-two-pass",
+    "neumaier-two-pass",
+    "pairwise-two-pass"
+  ],
+  "fields": [
+    "mean",
+    "variance",
+    "standardDeviation",
+    "coefficientOfVariation",
+    "meanStandardError",
+    "skewness",
+    "kurtosis"
+  ],
+  "sequenceCount": 10,
+  "comparisons": [
+    {
+      "id": "gjb5000b-oracle-stat-probe-10:项目策划模拟!C13",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-10",
+      "sourceSha256": "93CE811CEF0A57EC4C08992CAC933CC4DEF4A718A9B1E083C4147A23CB1C98BB",
+      "trials": 10,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.061256593204653945,
+              "oracle": 0.061256593204653945,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18918186314815783,
+              "oracle": 0.18918186314815783,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.5934277448454798,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "6"
+            },
+            "kurtosis": {
+              "product": 2.428733083701012,
+              "oracle": 2.428733083701012,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.061256593204653945,
+              "oracle": 0.061256593204653945,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000134296494366178,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": false,
+              "absoluteDelta": 8.131516293641283e-20,
+              "ulpDistance": "3"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565221,
+              "oracle": 0.011588636432565217,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18918186314815788,
+              "oracle": 0.18918186314815783,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251438,
+              "oracle": 0.003664648610251437,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": -0.5934277448454799,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-16,
+              "ulpDistance": "5"
+            },
+            "kurtosis": {
+              "product": 2.4287330837010126,
+              "oracle": 2.428733083701012,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.061256593204653945,
+              "oracle": 0.061256593204653945,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18918186314815783,
+              "oracle": 0.18918186314815783,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.59342774484548,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "4"
+            },
+            "kurtosis": {
+              "product": 2.428733083701012,
+              "oracle": 2.428733083701012,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.06125659320465395,
+              "oracle": 0.061256593204653945,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1891818631481578,
+              "oracle": 0.18918186314815783,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.5934277448454816,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-15,
+              "ulpDistance": "10"
+            },
+            "kurtosis": {
+              "product": 2.428733083701013,
+              "oracle": 2.428733083701012,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.06125659320465395,
+              "oracle": 0.061256593204653945,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1891818631481578,
+              "oracle": 0.18918186314815783,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.5934277448454818,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "12"
+            },
+            "kurtosis": {
+              "product": 2.428733083701013,
+              "oracle": 2.428733083701012,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.061256593204653945,
+              "oracle": 0.061256593204653945,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18918186314815783,
+              "oracle": 0.18918186314815783,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.59342774484548,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "4"
+            },
+            "kurtosis": {
+              "product": 2.4287330837010117,
+              "oracle": 2.428733083701012,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.061256593204653945,
+              "oracle": 0.061256593204653945,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18918186314815783,
+              "oracle": 0.18918186314815783,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.59342774484548,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "4"
+            },
+            "kurtosis": {
+              "product": 2.428733083701012,
+              "oracle": 2.428733083701012,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.06125659320465395,
+              "oracle": 0.061256593204653945,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0001342964943661779,
+              "oracle": 0.0001342964943661779,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.011588636432565217,
+              "oracle": 0.011588636432565217,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1891818631481578,
+              "oracle": 0.18918186314815783,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.003664648610251437,
+              "oracle": 0.003664648610251437,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.5934277448454818,
+              "oracle": -0.5934277448454804,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "12"
+            },
+            "kurtosis": {
+              "product": 2.428733083701013,
+              "oracle": 2.428733083701012,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-stat-probe-10:项目策划模拟!C14",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-10",
+      "sourceSha256": "93CE811CEF0A57EC4C08992CAC933CC4DEF4A718A9B1E083C4147A23CB1C98BB",
+      "trials": 10,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.3122669942697549,
+              "oracle": 0.31226699426975485,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386023,
+              "oracle": 0.17803521424386023,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350705907,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 1.4354836763708079e-16,
+              "ulpDistance": "1324"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.3122669942697549,
+              "oracle": 0.31226699426975485,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386023,
+              "oracle": 0.17803521424386023,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.000801392435071064,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 6.168026159270035e-16,
+              "ulpDistance": "5689"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.31226699426975485,
+              "oracle": 0.31226699426975485,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386026,
+              "oracle": 0.17803521424386023,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350731894,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 2.7422725548675864e-15,
+              "ulpDistance": "25293"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.3122669942697549,
+              "oracle": 0.31226699426975485,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386023,
+              "oracle": 0.17803521424386023,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350705907,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 1.4354836763708079e-16,
+              "ulpDistance": "1324"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.31226699426975485,
+              "oracle": 0.31226699426975485,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386026,
+              "oracle": 0.17803521424386023,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350732407,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 2.7935553176261507e-15,
+              "ulpDistance": "25766"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.3122669942697549,
+              "oracle": 0.31226699426975485,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386023,
+              "oracle": 0.17803521424386023,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350704645,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-17,
+              "ulpDistance": "160"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.3122669942697549,
+              "oracle": 0.31226699426975485,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386023,
+              "oracle": 0.17803521424386023,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.000801392435070497,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 4.9873299934333204e-17,
+              "ulpDistance": "460"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31226699426975485,
+              "oracle": 0.31226699426975485,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0030907507903595154,
+              "oracle": 0.0030907507903595154,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05559452122610209,
+              "oracle": 0.05559452122610209,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17803521424386026,
+              "oracle": 0.17803521424386023,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.01758053125010594,
+              "oracle": 0.017580531250105943,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0008013924350731777,
+              "oracle": 0.0008013924350704472,
+              "binaryExact": false,
+              "absoluteDelta": 2.730563171404743e-15,
+              "ulpDistance": "25185"
+            },
+            "kurtosis": {
+              "product": 1.3248981617819742,
+              "oracle": 1.3248981617819742,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-stat-probe-10:项目策划模拟!C15",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-10",
+      "sourceSha256": "93CE811CEF0A57EC4C08992CAC933CC4DEF4A718A9B1E083C4147A23CB1C98BB",
+      "trials": 10,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629349,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.0038914598802543693,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1989236127974903,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769908,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.8278074890568022,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.4424906541753444e-15,
+              "ulpDistance": "22"
+            },
+            "kurtosis": {
+              "product": 3.398993821438666,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 2.6645352591003757e-15,
+              "ulpDistance": "6"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629349,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.0038914598802543693,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1989236127974903,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769908,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.8278074890568019,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-15,
+              "ulpDistance": "25"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386664,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-15,
+              "ulpDistance": "5"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629349,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.0038914598802543693,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1989236127974903,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769908,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.8278074890568021,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.55351295663786e-15,
+              "ulpDistance": "23"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386664,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-15,
+              "ulpDistance": "5"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.01956258397647333,
+              "oracle": 0.019562583976473334,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.000015143459999629346,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003891459880254369,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1989236127974903,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769906,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.8278074890568003,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 4.3298697960381105e-15,
+              "ulpDistance": "39"
+            },
+            "kurtosis": {
+              "product": 3.398993821438664,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-15,
+              "ulpDistance": "10"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629346,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003891459880254369,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19892361279749027,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769906,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.8278074890568023,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.3314683517128287e-15,
+              "ulpDistance": "21"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386677,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629346,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003891459880254369,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19892361279749027,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769906,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.8278074890568023,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.3314683517128287e-15,
+              "ulpDistance": "21"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386677,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629346,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003891459880254369,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19892361279749027,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769906,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.8278074890568023,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.3314683517128287e-15,
+              "ulpDistance": "21"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386677,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.019562583976473334,
+              "oracle": 0.019562583976473334,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000015143459999629346,
+              "oracle": 0.000015143459999629349,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003891459880254369,
+              "oracle": 0.0038914598802543693,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19892361279749027,
+              "oracle": 0.19892361279749024,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0012305876644769906,
+              "oracle": 0.0012305876644769908,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.8278074890568025,
+              "oracle": -0.8278074890568047,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-15,
+              "ulpDistance": "20"
+            },
+            "kurtosis": {
+              "product": 3.3989938214386677,
+              "oracle": 3.3989938214386686,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-stat-probe-100:项目策划模拟!C13",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-100",
+      "sourceSha256": "FB65CC29BEC6379B8145D376608613606290218F30A5B93087DF724253BFCD9B",
+      "trials": 100,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096904,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.00012018785433533177,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129154,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1883376306502987,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129154,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.02380336515946542,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 2.4528989950312052e-15,
+              "ulpDistance": "707"
+            },
+            "kurtosis": {
+              "product": 2.620802620532119,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "4"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.058209408800969045,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "2"
+            },
+            "variance": {
+              "product": 0.00012018785433533182,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 1.3552527156068805e-20,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129155,
+              "oracle": 0.010963022135129155,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1883376306502987,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129156,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": 0.023803365159465652,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-15,
+              "ulpDistance": "640"
+            },
+            "kurtosis": {
+              "product": 2.6208026205321175,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096903,
+              "oracle": 0.05820940880096903,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.00012018785433533177,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129154,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18833763065029874,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129154,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.023803365159467557,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 3.157196726277789e-16,
+              "ulpDistance": "91"
+            },
+            "kurtosis": {
+              "product": 2.620802620532118,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.058209408800969024,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.00012018785433533186,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 2.710505431213761e-20,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129157,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18833763065029882,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129156,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": 0.02380336515946928,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 1.4085954624931674e-15,
+              "ulpDistance": "406"
+            },
+            "kurtosis": {
+              "product": 2.6208026205321158,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096901,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "3"
+            },
+            "variance": {
+              "product": 0.00012018785433533177,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129154,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1883376306502988,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129154,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.023803365159473112,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 5.2388648974499574e-15,
+              "ulpDistance": "1510"
+            },
+            "kurtosis": {
+              "product": 2.6208026205321193,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-15,
+              "ulpDistance": "5"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096904,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0001201878543353318,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 2.710505431213761e-20,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129154,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1883376306502987,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129154,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.023803365159465746,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 2.1267709815475655e-15,
+              "ulpDistance": "613"
+            },
+            "kurtosis": {
+              "product": 2.6208026205321184,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096904,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0001201878543353318,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 2.710505431213761e-20,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129154,
+              "oracle": 0.010963022135129155,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1883376306502987,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129154,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.023803365159465743,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 2.130240428499519e-15,
+              "ulpDistance": "614"
+            },
+            "kurtosis": {
+              "product": 2.6208026205321184,
+              "oracle": 2.620802620532117,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.05820940880096904,
+              "oracle": 0.05820940880096903,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.00012018785433533182,
+              "oracle": 0.00012018785433533183,
+              "binaryExact": false,
+              "absoluteDelta": 1.3552527156068805e-20,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.010963022135129155,
+              "oracle": 0.010963022135129155,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.18833763065029874,
+              "oracle": 0.18833763065029877,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0010963022135129156,
+              "oracle": 0.0010963022135129156,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": 0.023803365159465722,
+              "oracle": 0.023803365159467873,
+              "binaryExact": false,
+              "absoluteDelta": 2.1510571102112408e-15,
+              "ulpDistance": "620"
+            },
+            "kurtosis": {
+              "product": 2.620802620532117,
+              "oracle": 2.620802620532117,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-stat-probe-100:项目策划模拟!C14",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-100",
+      "sourceSha256": "FB65CC29BEC6379B8145D376608613606290218F30A5B93087DF724253BFCD9B",
+      "trials": 100,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557856,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0032207047032104244,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-18,
+              "ulpDistance": "5"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789182,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "3"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17855072708891695,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "4"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789182,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 2.6020852139652106e-18,
+              "ulpDistance": "3"
+            },
+            "skewness": {
+              "product": 0.07310896642905759,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 3.372302437298913e-15,
+              "ulpDistance": "243"
+            },
+            "kurtosis": {
+              "product": 2.2683527415415385,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 4.884981308350689e-15,
+              "ulpDistance": "11"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557856,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.178550727088917,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.0731089664290574,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 3.566591466608315e-15,
+              "ulpDistance": "257"
+            },
+            "kurtosis": {
+              "product": 2.268352741541533,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.3178438632155785,
+              "oracle": 0.3178438632155785,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17855072708891703,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.0731089664290607,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 2.636779683484747e-16,
+              "ulpDistance": "19"
+            },
+            "kurtosis": {
+              "product": 2.2683527415415354,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "4"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.3178438632155786,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "2"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17855072708891698,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.07310896642905527,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 5.689893001203927e-15,
+              "ulpDistance": "410"
+            },
+            "kurtosis": {
+              "product": 2.268352741541535,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557867,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-16,
+              "ulpDistance": "3"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.17855072708891692,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-16,
+              "ulpDistance": "5"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.0731089664290523,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 8.659739592076221e-15,
+              "ulpDistance": "624"
+            },
+            "kurtosis": {
+              "product": 2.2683527415415345,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557856,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.178550727088917,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.07310896642905779,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 3.1780134079895106e-15,
+              "ulpDistance": "229"
+            },
+            "kurtosis": {
+              "product": 2.2683527415415345,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557856,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.003220704703210426,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789183,
+              "oracle": 0.05675125287789184,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.178550727088917,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789183,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": 0.07310896642905779,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 3.1780134079895106e-15,
+              "ulpDistance": "229"
+            },
+            "kurtosis": {
+              "product": 2.2683527415415345,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31784386321557856,
+              "oracle": 0.3178438632155785,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.0032207047032104265,
+              "oracle": 0.0032207047032104265,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.05675125287789184,
+              "oracle": 0.05675125287789184,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.178550727088917,
+              "oracle": 0.17855072708891706,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.005675125287789184,
+              "oracle": 0.0056751252877891845,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": 0.0731089664290578,
+              "oracle": 0.07310896642906096,
+              "binaryExact": false,
+              "absoluteDelta": 3.164135620181696e-15,
+              "ulpDistance": "228"
+            },
+            "kurtosis": {
+              "product": 2.268352741541533,
+              "oracle": 2.2683527415415337,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-stat-probe-100:项目策划模拟!C15",
+      "sourceEvidenceId": "gjb5000b-oracle-stat-probe-100",
+      "sourceSha256": "FB65CC29BEC6379B8145D376608613606290218F30A5B93087DF724253BFCD9B",
+      "trials": 100,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581482,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 1.6940658945086007e-21,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.003839218695331315,
+              "oracle": 0.003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19870218797431077,
+              "oracle": 0.19870218797431077,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.0003839218695331315,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.15054167271190133,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-16,
+              "ulpDistance": "6"
+            },
+            "kurtosis": {
+              "product": 2.3907577274631913,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.019321471668080823,
+              "oracle": 0.01932147166808082,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "1"
+            },
+            "variance": {
+              "product": 0.000014739600190581487,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.0038392186953313152,
+              "oracle": 0.003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19870218797431075,
+              "oracle": 0.19870218797431077,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.00038392186953313155,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.1505416727119014,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-16,
+              "ulpDistance": "8"
+            },
+            "kurtosis": {
+              "product": 2.390757727463191,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "4"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581482,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 1.6940658945086007e-21,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.003839218695331315,
+              "oracle": 0.003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19870218797431077,
+              "oracle": 0.19870218797431077,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.0003839218695331315,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.15054167271190166,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 4.996003610813204e-16,
+              "ulpDistance": "18"
+            },
+            "kurtosis": {
+              "product": 2.390757727463193,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581483,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.003839218695331315,
+              "oracle": 0.003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19870218797431077,
+              "oracle": 0.19870218797431077,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.0003839218695331315,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.15054167271190133,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-16,
+              "ulpDistance": "6"
+            },
+            "kurtosis": {
+              "product": 2.3907577274631913,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.019321471668080827,
+              "oracle": 0.01932147166808082,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "2"
+            },
+            "variance": {
+              "product": 0.000014739600190581487,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.0038392186953313152,
+              "oracle": 0.003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19870218797431072,
+              "oracle": 0.19870218797431077,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.00038392186953313155,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.1505416727119074,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 6.2450045135165055e-15,
+              "ulpDistance": "225"
+            },
+            "kurtosis": {
+              "product": 2.390757727463193,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581487,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.0038392186953313152,
+              "oracle": 0.003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1987021879743108,
+              "oracle": 0.19870218797431077,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.00038392186953313155,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.15054167271190164,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 4.718447854656915e-16,
+              "ulpDistance": "17"
+            },
+            "kurtosis": {
+              "product": 2.3907577274631917,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581487,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.0038392186953313152,
+              "oracle": 0.003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1987021879743108,
+              "oracle": 0.19870218797431077,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.00038392186953313155,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.15054167271190158,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 4.163336342344337e-16,
+              "ulpDistance": "15"
+            },
+            "kurtosis": {
+              "product": 2.3907577274631917,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-16,
+              "ulpDistance": "2"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01932147166808082,
+              "oracle": 0.01932147166808082,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000014739600190581487,
+              "oracle": 0.000014739600190581483,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.0038392186953313152,
+              "oracle": 0.003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1987021879743108,
+              "oracle": 0.19870218797431077,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.00038392186953313155,
+              "oracle": 0.0003839218695331315,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.15054167271190158,
+              "oracle": -0.15054167271190116,
+              "binaryExact": false,
+              "absoluteDelta": 4.163336342344337e-16,
+              "ulpDistance": "15"
+            },
+            "kurtosis": {
+              "product": 2.3907577274631913,
+              "oracle": 2.3907577274631926,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-binary64-run-a:项目策划模拟!C13",
+      "sourceEvidenceId": "gjb5000b-oracle-binary64-run-a",
+      "sourceSha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4",
+      "trials": 1000,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728653,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-17,
+              "ulpDistance": "5"
+            },
+            "variance": {
+              "product": 0.00010535180690592558,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 2.0328790734103208e-19,
+              "ulpDistance": "15"
+            },
+            "standardDeviation": {
+              "product": 0.01026410283005415,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 1.0408340855860843e-17,
+              "ulpDistance": "6"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521854,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.0003245794308115128,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 3.7947076036992655e-19,
+              "ulpDistance": "7"
+            },
+            "skewness": {
+              "product": -0.12643593215880028,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 8.243405957841787e-15,
+              "ulpDistance": "297"
+            },
+            "kurtosis": {
+              "product": 2.772079937454374,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 7.993605777301127e-15,
+              "ulpDistance": "18"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728652,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "3"
+            },
+            "variance": {
+              "product": 0.00010535180690592546,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 8.131516293641283e-20,
+              "ulpDistance": "6"
+            },
+            "standardDeviation": {
+              "product": 0.010264102830054142,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521846,
+              "oracle": 0.16899161514521846,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.0003245794308115125,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 1.0842021724855044e-19,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": -0.12643593215880208,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 1.0047518372857667e-14,
+              "ulpDistance": "362"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543854,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "8"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.0607373497272865,
+              "oracle": 0.0607373497272865,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.00010535180690592558,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 2.0328790734103208e-19,
+              "ulpDistance": "15"
+            },
+            "standardDeviation": {
+              "product": 0.01026410283005415,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 1.0408340855860843e-17,
+              "ulpDistance": "6"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521863,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-16,
+              "ulpDistance": "6"
+            },
+            "meanStandardError": {
+              "product": 0.0003245794308115128,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 3.7947076036992655e-19,
+              "ulpDistance": "7"
+            },
+            "skewness": {
+              "product": -0.12643593215879023,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 1.8041124150158794e-15,
+              "ulpDistance": "65"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543685,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 1.3322676295501878e-14,
+              "ulpDistance": "30"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728648,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "3"
+            },
+            "variance": {
+              "product": 0.00010535180690592546,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 8.131516293641283e-20,
+              "ulpDistance": "6"
+            },
+            "standardDeviation": {
+              "product": 0.010264102830054142,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-18,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521857,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "4"
+            },
+            "meanStandardError": {
+              "product": 0.0003245794308115125,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 1.0842021724855044e-19,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": -0.12643593215878485,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 7.188694084447889e-15,
+              "ulpDistance": "259"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543774,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-15,
+              "ulpDistance": "10"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.060737349727286526,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "4"
+            },
+            "variance": {
+              "product": 0.0001053518069059255,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 1.2197274440461925e-19,
+              "ulpDistance": "9"
+            },
+            "standardDeviation": {
+              "product": 0.010264102830054144,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 5.204170427930421e-18,
+              "ulpDistance": "3"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521846,
+              "oracle": 0.16899161514521846,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "meanStandardError": {
+              "product": 0.00032457943081151263,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 2.168404344971009e-19,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.12643593215879867,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 6.63358257213531e-15,
+              "ulpDistance": "239"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543788,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728653,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-17,
+              "ulpDistance": "5"
+            },
+            "variance": {
+              "product": 0.00010535180690592543,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 0.01026410283005414,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521838,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.00032457943081151246,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.1264359321588008,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 8.770761894538737e-15,
+              "ulpDistance": "316"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543823,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728653,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-17,
+              "ulpDistance": "5"
+            },
+            "variance": {
+              "product": 0.00010535180690592543,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 0.01026410283005414,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521838,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.00032457943081151246,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.1264359321588008,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 8.770761894538737e-15,
+              "ulpDistance": "316"
+            },
+            "kurtosis": {
+              "product": 2.7720799374543823,
+              "oracle": 2.772079937454382,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "1"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.06073734972728653,
+              "oracle": 0.0607373497272865,
+              "binaryExact": false,
+              "absoluteDelta": 3.469446951953614e-17,
+              "ulpDistance": "5"
+            },
+            "variance": {
+              "product": 0.00010535180690592542,
+              "oracle": 0.00010535180690592538,
+              "binaryExact": false,
+              "absoluteDelta": 4.0657581468206416e-20,
+              "ulpDistance": "3"
+            },
+            "standardDeviation": {
+              "product": 0.01026410283005414,
+              "oracle": 0.010264102830054139,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.16899161514521838,
+              "oracle": 0.16899161514521846,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.00032457943081151246,
+              "oracle": 0.0003245794308115124,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.1264359321588008,
+              "oracle": -0.12643593215879204,
+              "binaryExact": false,
+              "absoluteDelta": 8.770761894538737e-15,
+              "ulpDistance": "316"
+            },
+            "kurtosis": {
+              "product": 2.772079937454382,
+              "oracle": 2.772079937454382,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-binary64-run-a:项目策划模拟!C14",
+      "sourceEvidenceId": "gjb5000b-oracle-binary64-run-a",
+      "sourceSha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4",
+      "trials": 1000,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.31992421160274076,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 4.996003610813204e-16,
+              "ulpDistance": "9"
+            },
+            "variance": {
+              "product": 0.0039286110964818835,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "8"
+            },
+            "standardDeviation": {
+              "product": 0.06267863349245804,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "4"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052814,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "4"
+            },
+            "meanStandardError": {
+              "product": 0.0019820724246308163,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.032481842225485724,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 1.913053049307223e-14,
+              "ulpDistance": "2757"
+            },
+            "kurtosis": {
+              "product": 3.1766420052913205,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 8.43769498715119e-15,
+              "ulpDistance": "19"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.31992421160274104,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 7.771561172376096e-16,
+              "ulpDistance": "14"
+            },
+            "variance": {
+              "product": 0.003928611096481878,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.062678633492458,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052783,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 4.163336342344337e-16,
+              "ulpDistance": "15"
+            },
+            "meanStandardError": {
+              "product": 0.001982072424630815,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.03248184222548858,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.1989354781482007e-14,
+              "ulpDistance": "3169"
+            },
+            "kurtosis": {
+              "product": 3.1766420052913262,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 2.6645352591003757e-15,
+              "ulpDistance": "6"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.31992421160274026,
+              "oracle": 0.31992421160274026,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.0039286110964818766,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 0.06267863349245799,
+              "oracle": 0.06267863349245799,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052827,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "meanStandardError": {
+              "product": 0.0019820724246308145,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "skewness": {
+              "product": -0.03248184222546443,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.1649348980190553e-15,
+              "ulpDistance": "312"
+            },
+            "kurtosis": {
+              "product": 3.176642005291322,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 7.105427357601002e-15,
+              "ulpDistance": "16"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.3199242116027408,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-16,
+              "ulpDistance": "10"
+            },
+            "variance": {
+              "product": 0.003928611096481879,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 2.6020852139652106e-18,
+              "ulpDistance": "3"
+            },
+            "standardDeviation": {
+              "product": 0.06267863349245802,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052802,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-16,
+              "ulpDistance": "8"
+            },
+            "meanStandardError": {
+              "product": 0.0019820724246308154,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": -0.03248184222548839,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.1795065752172604e-14,
+              "ulpDistance": "3141"
+            },
+            "kurtosis": {
+              "product": 3.1766420052913245,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-15,
+              "ulpDistance": "10"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.3199242116027407,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 4.440892098500626e-16,
+              "ulpDistance": "8"
+            },
+            "variance": {
+              "product": 0.003928611096481883,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 6.071532165918825e-18,
+              "ulpDistance": "7"
+            },
+            "standardDeviation": {
+              "product": 0.06267863349245804,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-17,
+              "ulpDistance": "4"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052816,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.0019820724246308163,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 1.734723475976807e-18,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.0324818422254836,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 1.7007228958476617e-14,
+              "ulpDistance": "2451"
+            },
+            "kurtosis": {
+              "product": 3.1766420052913196,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 9.325873406851315e-15,
+              "ulpDistance": "21"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31992421160274076,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 4.996003610813204e-16,
+              "ulpDistance": "9"
+            },
+            "variance": {
+              "product": 0.003928611096481877,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.062678633492458,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.195917130430528,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 2.498001805406602e-16,
+              "ulpDistance": "9"
+            },
+            "meanStandardError": {
+              "product": 0.001982072424630815,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.032481842225488285,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.1690982343613996e-14,
+              "ulpDistance": "3126"
+            },
+            "kurtosis": {
+              "product": 3.176642005291326,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.31992421160274076,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 4.996003610813204e-16,
+              "ulpDistance": "9"
+            },
+            "variance": {
+              "product": 0.003928611096481877,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.062678633492458,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.195917130430528,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 2.498001805406602e-16,
+              "ulpDistance": "9"
+            },
+            "meanStandardError": {
+              "product": 0.001982072424630815,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.032481842225488285,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.1690982343613996e-14,
+              "ulpDistance": "3126"
+            },
+            "kurtosis": {
+              "product": 3.176642005291326,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.3199242116027408,
+              "oracle": 0.31992421160274026,
+              "binaryExact": false,
+              "absoluteDelta": 5.551115123125783e-16,
+              "ulpDistance": "10"
+            },
+            "variance": {
+              "product": 0.003928611096481877,
+              "oracle": 0.0039286110964818766,
+              "binaryExact": false,
+              "absoluteDelta": 8.673617379884035e-19,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 0.062678633492458,
+              "oracle": 0.06267863349245799,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19591713043052797,
+              "oracle": 0.19591713043052825,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-16,
+              "ulpDistance": "10"
+            },
+            "meanStandardError": {
+              "product": 0.001982072424630815,
+              "oracle": 0.0019820724246308145,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -0.03248184222549091,
+              "oracle": -0.032481842225466594,
+              "binaryExact": false,
+              "absoluteDelta": 2.4313884239290928e-14,
+              "ulpDistance": "3504"
+            },
+            "kurtosis": {
+              "product": 3.176642005291326,
+              "oracle": 3.176642005291329,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "gjb5000b-oracle-binary64-run-a:项目策划模拟!C15",
+      "sourceEvidenceId": "gjb5000b-oracle-binary64-run-a",
+      "sourceSha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4",
+      "trials": 1000,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.01927900735289385,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "4"
+            },
+            "variance": {
+              "product": 0.00001354637271283631,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 2.0328790734103208e-20,
+              "ulpDistance": "12"
+            },
+            "standardDeviation": {
+              "product": 0.0036805397311856732,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 2.6020852139652106e-18,
+              "ulpDistance": "6"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1909091927719614,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-16,
+              "ulpDistance": "10"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290587,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 9.486769009248164e-20,
+              "ulpDistance": "7"
+            },
+            "skewness": {
+              "product": -0.024187814252283807,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.1369377661551994e-14,
+              "ulpDistance": "3277"
+            },
+            "kurtosis": {
+              "product": 2.9505114417692058,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 7.549516567451064e-15,
+              "ulpDistance": "17"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.019279007352893875,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 1.0408340855860843e-17,
+              "ulpDistance": "3"
+            },
+            "variance": {
+              "product": 0.000013546372712836318,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 2.879912020664621e-20,
+              "ulpDistance": "17"
+            },
+            "standardDeviation": {
+              "product": 0.0036805397311856745,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 3.903127820947816e-18,
+              "ulpDistance": "9"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196122,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "4"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290591,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 1.3552527156068805e-19,
+              "ulpDistance": "10"
+            },
+            "skewness": {
+              "product": -0.024187814252283567,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.1608769501236793e-14,
+              "ulpDistance": "3346"
+            },
+            "kurtosis": {
+              "product": 2.950511441769204,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 9.325873406851315e-15,
+              "ulpDistance": "21"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.019279007352893864,
+              "oracle": 0.019279007352893864,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 0.000013546372712836313,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 2.371692252312041e-20,
+              "ulpDistance": "14"
+            },
+            "standardDeviation": {
+              "product": 0.0036805397311856737,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 3.0357660829594124e-18,
+              "ulpDistance": "7"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196128,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-16,
+              "ulpDistance": "6"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290588,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 1.0842021724855044e-19,
+              "ulpDistance": "8"
+            },
+            "skewness": {
+              "product": -0.024187814252295155,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "6"
+            },
+            "kurtosis": {
+              "product": 2.9505114417692075,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 5.773159728050814e-15,
+              "ulpDistance": "13"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.019279007352893857,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 6.938893903907228e-18,
+              "ulpDistance": "2"
+            },
+            "variance": {
+              "product": 0.000013546372712836292,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 3.3881317890172014e-21,
+              "ulpDistance": "2"
+            },
+            "standardDeviation": {
+              "product": 0.003680539731185671,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 4.336808689942018e-19,
+              "ulpDistance": "1"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196122,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-16,
+              "ulpDistance": "4"
+            },
+            "meanStandardError": {
+              "product": 0.0001163888856929058,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 2.710505431213761e-20,
+              "ulpDistance": "2"
+            },
+            "skewness": {
+              "product": -0.024187814252290118,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 5.0584536559483695e-15,
+              "ulpDistance": "1458"
+            },
+            "kurtosis": {
+              "product": 2.950511441769215,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "4"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.019279007352893843,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 2.0816681711721685e-17,
+              "ulpDistance": "6"
+            },
+            "variance": {
+              "product": 0.00001354637271283627,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 1.8634724839594607e-20,
+              "ulpDistance": "11"
+            },
+            "standardDeviation": {
+              "product": 0.003680539731185668,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 2.6020852139652106e-18,
+              "ulpDistance": "6"
+            },
+            "coefficientOfVariation": {
+              "product": 0.1909091927719612,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 8.326672684688674e-17,
+              "ulpDistance": "3"
+            },
+            "meanStandardError": {
+              "product": 0.0001163888856929057,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 6.776263578034403e-20,
+              "ulpDistance": "5"
+            },
+            "skewness": {
+              "product": -0.024187814252278898,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.6278645098566358e-14,
+              "ulpDistance": "4692"
+            },
+            "kurtosis": {
+              "product": 2.9505114417692213,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 7.993605777301127e-15,
+              "ulpDistance": "18"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01927900735289385,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "4"
+            },
+            "variance": {
+              "product": 0.000013546372712836299,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 1.0164395367051604e-20,
+              "ulpDistance": "6"
+            },
+            "standardDeviation": {
+              "product": 0.003680539731185672,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 1.3010426069826053e-18,
+              "ulpDistance": "3"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196133,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-16,
+              "ulpDistance": "8"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290583,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.024187814252283918,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.1258355359089478e-14,
+              "ulpDistance": "3245"
+            },
+            "kurtosis": {
+              "product": 2.95051144176921,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01927900735289385,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "4"
+            },
+            "variance": {
+              "product": 0.000013546372712836299,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 1.0164395367051604e-20,
+              "ulpDistance": "6"
+            },
+            "standardDeviation": {
+              "product": 0.003680539731185672,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 1.3010426069826053e-18,
+              "ulpDistance": "3"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196133,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-16,
+              "ulpDistance": "8"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290583,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.024187814252283907,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.1268763699945339e-14,
+              "ulpDistance": "3248"
+            },
+            "kurtosis": {
+              "product": 2.95051144176921,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 3.1086244689504383e-15,
+              "ulpDistance": "7"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.01927900735289385,
+              "oracle": 0.019279007352893864,
+              "binaryExact": false,
+              "absoluteDelta": 1.3877787807814457e-17,
+              "ulpDistance": "4"
+            },
+            "variance": {
+              "product": 0.000013546372712836299,
+              "oracle": 0.000013546372712836289,
+              "binaryExact": false,
+              "absoluteDelta": 1.0164395367051604e-20,
+              "ulpDistance": "6"
+            },
+            "standardDeviation": {
+              "product": 0.003680539731185672,
+              "oracle": 0.0036805397311856706,
+              "binaryExact": false,
+              "absoluteDelta": 1.3010426069826053e-18,
+              "ulpDistance": "3"
+            },
+            "coefficientOfVariation": {
+              "product": 0.19090919277196133,
+              "oracle": 0.1909091927719611,
+              "binaryExact": false,
+              "absoluteDelta": 2.220446049250313e-16,
+              "ulpDistance": "8"
+            },
+            "meanStandardError": {
+              "product": 0.00011638888569290583,
+              "oracle": 0.00011638888569290577,
+              "binaryExact": false,
+              "absoluteDelta": 5.421010862427522e-20,
+              "ulpDistance": "4"
+            },
+            "skewness": {
+              "product": -0.024187814252283935,
+              "oracle": -0.024187814252295176,
+              "binaryExact": false,
+              "absoluteDelta": 1.124100812432971e-14,
+              "ulpDistance": "3240"
+            },
+            "kurtosis": {
+              "product": 2.9505114417692098,
+              "oracle": 2.9505114417692133,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "8"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    },
+    {
+      "id": "cell-phone:Model!D15",
+      "sourceEvidenceId": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW",
+      "sourceSha256": "4922456816C5ADA4232FC3865C45E0D07D1664DA61DBE79BADF1735BD99B752D",
+      "trials": 1000,
+      "candidates": {
+        "current-summarize": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350453,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "6"
+            },
+            "variance": {
+              "product": 19.313399588890153,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 1.4210854715202004e-14,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267736,
+              "oracle": 4.394701308267738,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343442,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 8.881784197001252e-15,
+              "ulpDistance": "5"
+            },
+            "meanStandardError": {
+              "product": 0.13897265770247813,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663656,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 3.3306690738754696e-15,
+              "ulpDistance": "15"
+            },
+            "kurtosis": {
+              "product": 5.13112102644604,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 1.0658141036401503e-14,
+              "ulpDistance": "12"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "welford": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350452,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 7.771561172376096e-16,
+              "ulpDistance": "7"
+            },
+            "variance": {
+              "product": 19.313399588890153,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 1.4210854715202004e-14,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267736,
+              "oracle": 4.394701308267738,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343444,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 1.0658141036401503e-14,
+              "ulpDistance": "6"
+            },
+            "meanStandardError": {
+              "product": 0.13897265770247813,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663707,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "8"
+            },
+            "kurtosis": {
+              "product": 5.131121026446053,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 2.3092638912203256e-14,
+              "ulpDistance": "26"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-original": {
+          "fields": {
+            "mean": {
+              "product": 0.503007122935046,
+              "oracle": 0.503007122935046,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "variance": {
+              "product": 19.313399588890153,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 1.4210854715202004e-14,
+              "ulpDistance": "4"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267736,
+              "oracle": 4.394701308267738,
+              "binaryExact": false,
+              "absoluteDelta": 1.7763568394002505e-15,
+              "ulpDistance": "2"
+            },
+            "coefficientOfVariation": {
+              "product": 8.73685701034343,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "2"
+            },
+            "meanStandardError": {
+              "product": 0.13897265770247813,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663725,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "16"
+            },
+            "kurtosis": {
+              "product": 5.131121026446051,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 2.1316282072803006e-14,
+              "ulpDistance": "24"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-ascending": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350443,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 1.6653345369377348e-15,
+              "ulpDistance": "15"
+            },
+            "variance": {
+              "product": 19.31339958889017,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267738,
+              "oracle": 4.394701308267738,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343462,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 2.842170943040401e-14,
+              "ulpDistance": "16"
+            },
+            "meanStandardError": {
+              "product": 0.1389726577024782,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663631,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 5.773159728050814e-15,
+              "ulpDistance": "26"
+            },
+            "kurtosis": {
+              "product": 5.131121026446032,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 2.6645352591003757e-15,
+              "ulpDistance": "3"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "two-pass-descending": {
+          "fields": {
+            "mean": {
+              "product": 0.503007122935043,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 2.9976021664879227e-15,
+              "ulpDistance": "27"
+            },
+            "variance": {
+              "product": 19.31339958889017,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267738,
+              "oracle": 4.394701308267738,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343485,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 5.1514348342607263e-14,
+              "ulpDistance": "29"
+            },
+            "meanStandardError": {
+              "product": 0.1389726577024782,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663678,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 1.1102230246251565e-15,
+              "ulpDistance": "5"
+            },
+            "kurtosis": {
+              "product": 5.131121026446042,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 1.2434497875801753e-14,
+              "ulpDistance": "14"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "kahan-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350453,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "6"
+            },
+            "variance": {
+              "product": 19.31339958889017,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267738,
+              "oracle": 4.394701308267738,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343446,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 1.2434497875801753e-14,
+              "ulpDistance": "7"
+            },
+            "meanStandardError": {
+              "product": 0.1389726577024782,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663696,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "3"
+            },
+            "kurtosis": {
+              "product": 5.131121026446045,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 1.509903313490213e-14,
+              "ulpDistance": "17"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "neumaier-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350453,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "6"
+            },
+            "variance": {
+              "product": 19.31339958889017,
+              "oracle": 19.313399588890167,
+              "binaryExact": false,
+              "absoluteDelta": 3.552713678800501e-15,
+              "ulpDistance": "1"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267738,
+              "oracle": 4.394701308267738,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343446,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 1.2434497875801753e-14,
+              "ulpDistance": "7"
+            },
+            "meanStandardError": {
+              "product": 0.1389726577024782,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663696,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "3"
+            },
+            "kurtosis": {
+              "product": 5.131121026446045,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 1.509903313490213e-14,
+              "ulpDistance": "17"
+            }
+          },
+          "allFieldsBitExact": false
+        },
+        "pairwise-two-pass": {
+          "fields": {
+            "mean": {
+              "product": 0.5030071229350453,
+              "oracle": 0.503007122935046,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "6"
+            },
+            "variance": {
+              "product": 19.313399588890167,
+              "oracle": 19.313399588890167,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "standardDeviation": {
+              "product": 4.394701308267738,
+              "oracle": 4.394701308267738,
+              "binaryExact": true,
+              "absoluteDelta": 0,
+              "ulpDistance": "0"
+            },
+            "coefficientOfVariation": {
+              "product": 8.736857010343446,
+              "oracle": 8.736857010343433,
+              "binaryExact": false,
+              "absoluteDelta": 1.2434497875801753e-14,
+              "ulpDistance": "7"
+            },
+            "meanStandardError": {
+              "product": 0.1389726577024782,
+              "oracle": 0.13897265770247816,
+              "binaryExact": false,
+              "absoluteDelta": 2.7755575615628914e-17,
+              "ulpDistance": "1"
+            },
+            "skewness": {
+              "product": -1.3366060568663696,
+              "oracle": -1.336606056866369,
+              "binaryExact": false,
+              "absoluteDelta": 6.661338147750939e-16,
+              "ulpDistance": "3"
+            },
+            "kurtosis": {
+              "product": 5.131121026446045,
+              "oracle": 5.13112102644603,
+              "binaryExact": false,
+              "absoluteDelta": 1.509903313490213e-14,
+              "ulpDistance": "17"
+            }
+          },
+          "allFieldsBitExact": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "current-summarize": {
+      "mean": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "15",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 4,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "10",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "7",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3277",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "19",
+        "allSequencesBitExact": false
+      }
+    },
+    "welford": {
+      "mean": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "14",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "17",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "15",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "10",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "5689",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "26",
+        "allSequencesBitExact": false
+      }
+    },
+    "two-pass-original": {
+      "mean": {
+        "exactMatches": 10,
+        "totalComparisons": 10,
+        "maxUlpDistance": "0",
+        "allSequencesBitExact": true
+      },
+      "variance": {
+        "exactMatches": 4,
+        "totalComparisons": 10,
+        "maxUlpDistance": "15",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 5,
+        "totalComparisons": 10,
+        "maxUlpDistance": "7",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 4,
+        "totalComparisons": 10,
+        "maxUlpDistance": "8",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "25293",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "30",
+        "allSequencesBitExact": false
+      }
+    },
+    "two-pass-ascending": {
+      "mean": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "15",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 4,
+        "totalComparisons": 10,
+        "maxUlpDistance": "2",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "16",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "2",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3141",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "10",
+        "allSequencesBitExact": false
+      }
+    },
+    "two-pass-descending": {
+      "mean": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "27",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "11",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "29",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "5",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "25766",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "21",
+        "allSequencesBitExact": false
+      }
+    },
+    "kahan-two-pass": {
+      "mean": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "4",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3245",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "17",
+        "allSequencesBitExact": false
+      }
+    },
+    "neumaier-two-pass": {
+      "mean": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "9",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 1,
+        "totalComparisons": 10,
+        "maxUlpDistance": "4",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3248",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "17",
+        "allSequencesBitExact": false
+      }
+    },
+    "pairwise-two-pass": {
+      "mean": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "10",
+        "allSequencesBitExact": false
+      },
+      "variance": {
+        "exactMatches": 4,
+        "totalComparisons": 10,
+        "maxUlpDistance": "6",
+        "allSequencesBitExact": false
+      },
+      "standardDeviation": {
+        "exactMatches": 5,
+        "totalComparisons": 10,
+        "maxUlpDistance": "3",
+        "allSequencesBitExact": false
+      },
+      "coefficientOfVariation": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "10",
+        "allSequencesBitExact": false
+      },
+      "meanStandardError": {
+        "exactMatches": 2,
+        "totalComparisons": 10,
+        "maxUlpDistance": "4",
+        "allSequencesBitExact": false
+      },
+      "skewness": {
+        "exactMatches": 0,
+        "totalComparisons": 10,
+        "maxUlpDistance": "25185",
+        "allSequencesBitExact": false
+      },
+      "kurtosis": {
+        "exactMatches": 3,
+        "totalComparisons": 10,
+        "maxUlpDistance": "17",
+        "allSequencesBitExact": false
+      }
+    }
+  },
+  "bestByField": {
+    "mean": {
+      "candidate": "two-pass-original",
+      "exactMatches": 10,
+      "totalComparisons": 10,
+      "maxUlpDistance": "0",
+      "allSequencesBitExact": true
+    },
+    "variance": {
+      "candidate": "pairwise-two-pass",
+      "exactMatches": 4,
+      "totalComparisons": 10,
+      "maxUlpDistance": "6",
+      "allSequencesBitExact": false
+    },
+    "standardDeviation": {
+      "candidate": "pairwise-two-pass",
+      "exactMatches": 5,
+      "totalComparisons": 10,
+      "maxUlpDistance": "3",
+      "allSequencesBitExact": false
+    },
+    "coefficientOfVariation": {
+      "candidate": "current-summarize",
+      "exactMatches": 3,
+      "totalComparisons": 10,
+      "maxUlpDistance": "10",
+      "allSequencesBitExact": false
+    },
+    "meanStandardError": {
+      "candidate": "two-pass-original",
+      "exactMatches": 4,
+      "totalComparisons": 10,
+      "maxUlpDistance": "8",
+      "allSequencesBitExact": false
+    },
+    "skewness": {
+      "candidate": "two-pass-ascending",
+      "exactMatches": 0,
+      "totalComparisons": 10,
+      "maxUlpDistance": "3141",
+      "allSequencesBitExact": false
+    },
+    "kurtosis": {
+      "candidate": "pairwise-two-pass",
+      "exactMatches": 3,
+      "totalComparisons": 10,
+      "maxUlpDistance": "17",
+      "allSequencesBitExact": false
+    }
+  },
+  "recommendation": {
+    "candidate": null,
+    "productionChangeAllowed": false,
+    "rationale": "没有单一通用候选在全部 10 条序列的全部字段位级一致；保留差异证据，不修改生产统计内核。"
+  },
+  "diagnostics": [
+    "输入仅使用公开逐试验 values、Oracle GetForeStat 字段及已绑定证据 SHA；未读取 Oracle DLL、CB_DATA_ 或私有载荷。",
+    "current-summarize/Welford、原序两遍、升序/降序两遍、Kahan、Neumaier、pairwise 候选均按字段记录 exact、绝对差与 ULP。",
+    "统计 ULP 差异不能由单一候选跨 GJB 10/100/1000 与 Cell Phone 10 条序列统一解释；不得用样本分支或常数修正伪造 parity。"
+  ]
+}

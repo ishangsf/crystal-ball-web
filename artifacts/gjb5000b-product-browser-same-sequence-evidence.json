@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-product-browser-same-sequence-rendering",
+  "status": "same-sequence-svg-and-png-browser-evidence-captured",
+  "capturedAt": "2026-08-27T10:39:27.077Z",
+  "source": {
+    "path": "artifacts/gjb5000b-oracle-external-sequence-replay.cbw.json",
+    "sha256": "44AF552DECE8BAA0A9E0D03C6BCB126DDF2E3DBAF41D399DA3F20FED06F177F6",
+    "oracleGraphicalConformanceSha256": "4E6029D457F5AB7FA520E391767233B3BE48E09BDA25C8D2ACC0BD3EC4219FC0",
+    "oraclePixelConformanceSha256": "7E5E28A87B8C79E8C6C1286EA9FB5BC447569464766A45D72BEA46A61237B727"
+  },
+  "capture": {
+    "applicationUrl": "http://127.0.0.1:5173/",
+    "entry": "development-only-same-origin-acceptance-open-model",
+    "sourceResultOrigin": "simulation",
+    "evidenceProvenance": "product-derived",
+    "geometryContractVersion": "distribution-svg-1.0.0",
+    "runId": "run-a8252f2452728156-0002",
+    "modelHash": "fnv1a64:24ac34d508b5ac92",
+    "engineVersion": "0.2.0",
+    "resultVersion": "1.1.0",
+    "seed": 999,
+    "completedTrials": 1000,
+    "calculationErrors": 0,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below"
+  },
+  "views": {
+    "frequency-column": {
+      "outerHtmlSha256": "E40EE4C97E1F4F4F6C75C0E3BD871A53F780248C19B2E067A85D43BF8CB2E4D3",
+      "outerHtmlByteLength": 50556,
+      "viewBox": "0 0 640 290",
+      "chartStyle": "column",
+      "binCount": 50,
+      "displayedTrials": 997,
+      "belowRange": 3,
+      "aboveRange": 0,
+      "plot": {
+        "x": 65,
+        "y": 45,
+        "width": 535,
+        "height": 190,
+        "baseline": 235
+      },
+      "barCount": 50,
+      "barCountsSha256": "431F0E09A53995DD5C75CA7C7028D3FF99D34AA665C4DF334188CC85BFC47A80",
+      "geometryPointCount": 50,
+      "geometrySha256": "2AC91F97134F11990E582F09AE1CFD7973A2224C0BC7818304168873112E7B30"
+    },
+    "frequency-area": {
+      "outerHtmlSha256": "8C30B4B2FD5C37D9471B8281FD769A365F457F0D58DCAF0572E884E9EF9CAB5B",
+      "outerHtmlByteLength": 27998,
+      "viewBox": "0 0 640 290",
+      "chartStyle": "area",
+      "binCount": 50,
+      "displayedTrials": 997,
+      "belowRange": 3,
+      "aboveRange": 0,
+      "plot": {
+        "x": 65,
+        "y": 45,
+        "width": 535,
+        "height": 190,
+        "baseline": 235
+      },
+      "geometryPointCount": 50,
+      "geometrySha256": "2AC91F97134F11990E582F09AE1CFD7973A2224C0BC7818304168873112E7B30"
+    },
+    "frequency-outline": {
+      "outerHtmlSha256": "66DE5C382B46E9C73906BE8A8AD40D186882E62D4954FB5F104C5A5A868E73D8",
+      "outerHtmlByteLength": 27991,
+      "viewBox": "0 0 640 290",
+      "chartStyle": "outline",
+      "binCount": 50,
+      "displayedTrials": 997,
+      "belowRange": 3,
+      "aboveRange": 0,
+      "plot": {
+        "x": 65,
+        "y": 45,
+        "width": 535,
+        "height": 190,
+        "baseline": 235
+      },
+      "geometryPointCount": 50,
+      "geometrySha256": "2AC91F97134F11990E582F09AE1CFD7973A2224C0BC7818304168873112E7B30"
+    },
+    "cumulative-outline": {
+      "outerHtmlSha256": "3E238FCC5D562233EB0A0392286F334C09438B0B5A58B97630516F8A93331C9D",
+      "outerHtmlByteLength": 26802,
+      "viewBox": "0 0 640 290",
+      "chartStyle": "outline",
+      "binCount": 50,
+      "displayedTrials": 997,
+      "belowRange": 3,
+      "aboveRange": 0,
+      "plot": {
+        "x": 65,
+        "y": 45,
+        "width": 535,
+        "height": 190,
+        "baseline": 235
+      },
+      "geometryPointCount": 51,
+      "geometrySha256": "E53F08A8B08D59ACDCF9567F60C2009A39DB96C664D15F42D7843A72AF3CCED7"
+    },
+    "reverse-cumulative-outline": {
+      "outerHtmlSha256": "C4BB01C83E53B657E0E59D0CA3CB3CCAB9E04A98B765E4849C2EEB593ABBE71B",
+      "outerHtmlByteLength": 26757,
+      "viewBox": "0 0 640 290",
+      "chartStyle": "outline",
+      "binCount": 50,
+      "displayedTrials": 997,
+      "belowRange": 3,
+      "aboveRange": 0,
+      "plot": {
+        "x": 65,
+        "y": 45,
+        "width": 535,
+        "height": 190,
+        "baseline": 235
+      },
+      "geometryPointCount": 51,
+      "geometrySha256": "64754ABF21EA569DC81321AE1F1F3A28CA367FFA31E533B8132564F889DDFB9C"
+    },
+    "statistics-table": {
+      "outerHtmlSha256": "3B843267C29B801DF1076FAADCE09F7AE8A91418CCFFE9CB981A6A5B96763985",
+      "outerHtmlByteLength": 1358,
+      "rowsSha256": "643079D0A7057ECD7F4E5C92B4AE0ED6CCA73938D33F1DE6A754D33991F86A83",
+      "values": {
+        "count": 1000,
+        "mean": "0.0607",
+        "median": "0.0611",
+        "standardDeviation": "0.0103",
+        "skewness": "-0.1264",
+        "kurtosis": "2.77",
+        "minimum": "0.0298",
+        "maximum": "0.088"
+      }
+    },
+    "percentiles-table": {
+      "outerHtmlSha256": "51B12FC525D07487A3D2E2BB4E277237164E0F839A764BB934C65E248146F831",
+      "outerHtmlByteLength": 958,
+      "rowsSha256": "3C5B6DDEF44A46DB680734B64D9923C4062CD320D3540E7747BAF8969BCAF417",
+      "values": {
+        "p10": "0.0471",
+        "p25": "0.0537",
+        "p50": "0.0611",
+        "p75": "0.0681",
+        "p90": "0.0738"
+      }
+    }
+  },
+  "rasterCapture": {
+    "entry": "development-only-browser-native-svg-canvas-raster",
+    "mediaType": "image/png",
+    "width": 640,
+    "height": 290,
+    "deviceScale": 1,
+    "runsPixelRepeatable": true,
+    "referenceDirectory": "artifacts/gjb5000b-product-browser-charts",
+    "repeatDirectory": "artifacts/gjb5000b-product-browser-charts-repeat",
+    "views": {
+      "frequency-column": {
+        "sha256": "E57EF12E449A54357FD0163BAF3C7ABE4C6D172BE621D6C247F334B7A3C2FE36",
+        "byteLength": 19781,
+        "repeatSha256": "E57EF12E449A54357FD0163BAF3C7ABE4C6D172BE621D6C247F334B7A3C2FE36"
+      },
+      "frequency-area": {
+        "sha256": "799CFCD50DB4DEBB0410886D4F9D42AE7F10D922A3C880599150CBC0A50DCF89",
+        "byteLength": 26587,
+        "repeatSha256": "799CFCD50DB4DEBB0410886D4F9D42AE7F10D922A3C880599150CBC0A50DCF89"
+      },
+      "frequency-outline": {
+        "sha256": "620D2CF7DBC88A6A9D66B9BFB6E6A48853193F1C9622E43487794723C65C00EF",
+        "byteLength": 30235,
+        "repeatSha256": "620D2CF7DBC88A6A9D66B9BFB6E6A48853193F1C9622E43487794723C65C00EF"
+      },
+      "cumulative-outline": {
+        "sha256": "F631FDECF127EE37E672EE6ECA90B157F1826CD4147B0D0B4054136D52EAC895",
+        "byteLength": 23781,
+        "repeatSha256": "F631FDECF127EE37E672EE6ECA90B157F1826CD4147B0D0B4054136D52EAC895"
+      },
+      "reverse-cumulative-outline": {
+        "sha256": "79C52FE29A45B899E07FF55F3C335B37B32DBE1281BBDF51C6B6572403744690",
+        "byteLength": 23347,
+        "repeatSha256": "79C52FE29A45B899E07FF55F3C335B37B32DBE1281BBDF51C6B6572403744690"
+      }
+    },
+    "compatibilityProfile": {
+      "renderProfile": "oracle-crystal-ball-11.1",
+      "valueLabelFormat": "percentage",
+      "width": 674,
+      "height": 364,
+      "deviceScale": 1,
+      "runsPixelRepeatable": true,
+      "referenceDirectory": "artifacts/gjb5000b-product-browser-charts-compatible",
+      "repeatDirectory": "artifacts/gjb5000b-product-browser-charts-compatible-repeat",
+      "views": {
+        "frequency-column": {
+          "sha256": "E5991B467CA158EBC61AA1D1B31B383393C35C5A971B5B705F19ECEDAAF28297",
+          "byteLength": 22570,
+          "repeatSha256": "E5991B467CA158EBC61AA1D1B31B383393C35C5A971B5B705F19ECEDAAF28297"
+        },
+        "frequency-area": {
+          "sha256": "28BFF32F4FAFD3E1418A7FBD37BF1BC9556CF77680F112859B0A1B32A04869C8",
+          "byteLength": 33346,
+          "repeatSha256": "28BFF32F4FAFD3E1418A7FBD37BF1BC9556CF77680F112859B0A1B32A04869C8"
+        },
+        "frequency-outline": {
+          "sha256": "CA74A81F3D152FE7A5C1E74EE426C39DC6AFFBB01917B66214395C8947E70F77",
+          "byteLength": 38189,
+          "repeatSha256": "CA74A81F3D152FE7A5C1E74EE426C39DC6AFFBB01917B66214395C8947E70F77"
+        },
+        "cumulative-outline": {
+          "sha256": "BD934C604046FFF79C335F42D1FF0E9B19B9ECE73E32CF6260FD400501E6959E",
+          "byteLength": 32047,
+          "repeatSha256": "BD934C604046FFF79C335F42D1FF0E9B19B9ECE73E32CF6260FD400501E6959E"
+        },
+        "reverse-cumulative-outline": {
+          "sha256": "915D45987361D57ADF64234265ABBFA514594E52D4464C1958C4BEC2A63838D3",
+          "byteLength": 32594,
+          "repeatSha256": "915D45987361D57ADF64234265ABBFA514594E52D4464C1958C4BEC2A63838D3"
+        }
+      }
+    }
+  },
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  },
+  "acceptance": {
+    "openModelRestoredInRealBrowser": true,
+    "productSameSequenceDataEvidenceAvailable": true,
+    "productSameSequenceSvgEvidenceAvailable": true,
+    "productFiveChartViewsCaptured": true,
+    "productStatisticsAndPercentilesCaptured": true,
+    "productSameSequencePixelEvidenceAvailable": true,
+    "productSameSequencePixelsRepeatable": true,
+    "oracleCompatibleProfilePixelEvidenceAvailable": true,
+    "oracleCompatibleProfilePixelsRepeatable": true,
+    "oracleAndProductViewportEqual": true,
+    "strictCrossRendererPixelParity": false
+  },
+  "diagnostics": [
+    "当前应用已在真实浏览器中恢复 1000 次 Oracle external-sequence，并渲染 50 箱、997 个显示范围试验、3 个下溢试验和 0 个上溢试验。",
+    "五类 SVG 使用同一分箱几何；累计与反向累计各包含 51 个边界点。",
+    "当前产品五类图已通过浏览器原生 SVG→Canvas 以 640×290、1 倍设备比例生成无损 PNG，两次捕获逐图 SHA-256 一致。",
+    "Crystal Ball 11.1 兼容配置已在真实浏览器中以同一 1000 条 external-sequence 重新生成 674×364 五类无损 PNG；两轮逐图 SHA-256 完全一致。",
+    "频率、累计与反向累计视图均按 Oracle 行为显示均值竖线和绘图区内的白底蓝边均值方块。",
+    "兼容配置已绑定许可证恢复后的 Oracle A/B 裁剪画布像素黄金；跨渲染器严格像素结论由独立 pixel-comparison artifact 给出。"
+  ]
+}

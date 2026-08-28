@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-bakery-fixed-parameter-native-raster-comparison",
+  "generatedAt": "2026-08-27T03:55:33.783Z",
+  "status": "different-not-pixel-identical",
+  "safety": {
+    "productRuntimeDependencyOnOracle": false,
+    "oracleRuntimeLoadedByProduct": false,
+    "oraclePrivatePayloadRead": false,
+    "rasterizer": "sharp 0.35.3 (development evidence only)",
+    "rasterizerIncludedInBrowserProductionBundle": false
+  },
+  "contract": {
+    "parameterMode": "fixed-public-parameters",
+    "numericReplayTolerance": 1e-9,
+    "presentation": "native-3d",
+    "width": 546,
+    "height": 326,
+    "repeatProductRasterRequired": true,
+    "automaticParameterEstimationParity": false,
+    "pixelParityClaimed": false
+  },
+  "series": [
+    {
+      "name": "French Bread",
+      "parameterSource": "fixed",
+      "resultLineage": {
+        "runId": "predictor-722593b4afc834ff-0001",
+        "modelHash": "fnv1a64:4cf627cdbcc3ebd4",
+        "resultVersion": "1.0.0",
+        "engineVersion": "0.2.0"
+      },
+      "oracle": {
+        "path": "artifacts/Bakery-Operations-auto-ui-report-chart-1-20260827.png",
+        "entry": "xl/media/image1.png",
+        "sha256": "CD7673A6A233B62145C0AFF421EB6BC4F2C0B71FC0DAF7F34C2B85181981B4FB",
+        "byteLength": 18076,
+        "width": 546,
+        "height": 326,
+        "productDerived": false,
+        "oracleRasterGold": true
+      },
+      "product": {
+        "svgPath": "artifacts/Bakery-Operations-product-fixed-native-chart-1-french-bread-20260827.svg",
+        "pngPath": "artifacts/Bakery-Operations-product-fixed-native-chart-1-french-bread-20260827.png",
+        "pngSha256": "D7A296606B44DEDF19FEF5A37C39E78AD33FF574F2A896279C2A0762F8AA9B24",
+        "repeatPngSha256": "D7A296606B44DEDF19FEF5A37C39E78AD33FF574F2A896279C2A0762F8AA9B24",
+        "byteLength": 22927,
+        "width": 546,
+        "height": 326,
+        "presentation": "native-3d",
+        "renderProfile": "oracle-predictor-native-3d-autonomous",
+        "productDerived": true,
+        "oracleGoldenResult": false
+      },
+      "comparison": {
+        "status": "different",
+        "width": 546,
+        "height": 326,
+        "pixelCount": 177996,
+        "differingPixels": 40396,
+        "exactPixelRatio": 0.773051079799546,
+        "meanAbsoluteChannelError": 10.642083249061777,
+        "rootMeanSquareChannelError": 34.710503220994845,
+        "maximumChannelError": 255,
+        "diagnostic": "40396 个像素存在 RGBA 差异。",
+        "differencePath": "artifacts/Bakery-Operations-fixed-native-difference-1-french-bread-20260827.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "Italian Bread",
+      "parameterSource": "fixed",
+      "resultLineage": {
+        "runId": "predictor-5f7f2cc7c7f1b4fc-0002",
+        "modelHash": "fnv1a64:a37d74db8dd33e20",
+        "resultVersion": "1.0.0",
+        "engineVersion": "0.2.0"
+      },
+      "oracle": {
+        "path": "artifacts/Bakery-Operations-auto-ui-report-chart-2-20260827.png",
+        "entry": "xl/media/image2.png",
+        "sha256": "87CE302507E38EC4DB2EA50E22D137098774D6C5407697C33CD6AA4AEB3CF159",
+        "byteLength": 37163,
+        "width": 546,
+        "height": 326,
+        "productDerived": false,
+        "oracleRasterGold": true
+      },
+      "product": {
+        "svgPath": "artifacts/Bakery-Operations-product-fixed-native-chart-2-italian-bread-20260827.svg",
+        "pngPath": "artifacts/Bakery-Operations-product-fixed-native-chart-2-italian-bread-20260827.png",
+        "pngSha256": "C227BD4EB89BD565DCC0F79A29BB24B118F01B7808359CF111EA2BE41714A40C",
+        "repeatPngSha256": "C227BD4EB89BD565DCC0F79A29BB24B118F01B7808359CF111EA2BE41714A40C",
+        "byteLength": 35921,
+        "width": 546,
+        "height": 326,
+        "presentation": "native-3d",
+        "renderProfile": "oracle-predictor-native-3d-autonomous",
+        "productDerived": true,
+        "oracleGoldenResult": false
+      },
+      "comparison": {
+        "status": "different",
+        "width": 546,
+        "height": 326,
+        "pixelCount": 177996,
+        "differingPixels": 47962,
+        "exactPixelRatio": 0.7305445066181262,
+        "meanAbsoluteChannelError": 12.454393638059281,
+        "rootMeanSquareChannelError": 37.151966567066744,
+        "maximumChannelError": 255,
+        "diagnostic": "47962 个像素存在 RGBA 差异。",
+        "differencePath": "artifacts/Bakery-Operations-fixed-native-difference-2-italian-bread-20260827.png",
+        "exactPixelMatch": false
+      }
+    },
+    {
+      "name": "Pizza",
+      "parameterSource": "fixed",
+      "resultLineage": {
+        "runId": "predictor-8f51056273e119a4-0003",
+        "modelHash": "fnv1a64:7c3ed0112e5038b7",
+        "resultVersion": "1.0.0",
+        "engineVersion": "0.2.0"
+      },
+      "oracle": {
+        "path": "artifacts/Bakery-Operations-auto-ui-report-chart-3-20260827.png",
+        "entry": "xl/media/image3.png",
+        "sha256": "B25C7416EB620E4EFF5CEE564BC6F0C9EAAE5B6F05C322642D12F6D602CE3181",
+        "byteLength": 26699,
+        "width": 546,
+        "height": 326,
+        "productDerived": false,
+        "oracleRasterGold": true
+      },
+      "product": {
+        "svgPath": "artifacts/Bakery-Operations-product-fixed-native-chart-3-pizza-20260827.svg",
+        "pngPath": "artifacts/Bakery-Operations-product-fixed-native-chart-3-pizza-20260827.png",
+        "pngSha256": "161E913E84F5233D1F9D3482F204D0F8BA0E701B0EA22BD1525B4CF436A05B17",
+        "repeatPngSha256": "161E913E84F5233D1F9D3482F204D0F8BA0E701B0EA22BD1525B4CF436A05B17",
+        "byteLength": 26159,
+        "width": 546,
+        "height": 326,
+        "presentation": "native-3d",
+        "renderProfile": "oracle-predictor-native-3d-autonomous",
+        "productDerived": true,
+        "oracleGoldenResult": false
+      },
+      "comparison": {
+        "status": "different",
+        "width": 546,
+        "height": 326,
+        "pixelCount": 177996,
+        "differingPixels": 44783,
+        "exactPixelRatio": 0.7484044585271579,
+        "meanAbsoluteChannelError": 10.833604406840603,
+        "rootMeanSquareChannelError": 34.43093973044577,
+        "maximumChannelError": 255,
+        "diagnostic": "44783 个像素存在 RGBA 差异。",
+        "differencePath": "artifacts/Bakery-Operations-fixed-native-difference-3-pizza-20260827.png",
+        "exactPixelMatch": false
+      }
+    }
+  ],
+  "releaseGate": {
+    "fixedParameterNumericReplay": "matched-within-1e-9",
+    "productRasterRepeatability": "matched",
+    "productVsOraclePixelParity": "different",
+    "automaticParameterEstimation": "blocked-different-objective-trajectory-or-stopping-contract"
+  }
+}

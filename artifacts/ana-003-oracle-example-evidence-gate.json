@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-003-oracle-example-reference-gate",
+  "status": "blocked",
+  "parityStatus": "oracle-scenario-output-golden-missing",
+  "capturedAt": "2026-08-21T15:30:00.000Z",
+  "sourceRoot": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples",
+  "scope": {
+    "directoryInspected": true,
+    "workbookReadOnly": true,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "sourceWorkbookWritten": false
+  },
+  "publicReference": {
+    "workbook": "Toxic Waste Site.xlsx",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Toxic Waste Site.xlsx",
+    "workbookSha256": "86B5A629AA784B47A18DE41F9E0A4A3ECD5E4251807938F54683999BBAA74BE0",
+    "visibleSheets": ["Description", "Model"],
+    "descriptionCells": ["Description!B38", "Description!B39", "Description!B41", "Description!B43"],
+    "descriptionContract": {
+      "toolMention": "Using the Scenario Analysis Tool",
+      "workflowMention": "runs a simulation and then sorts and matches all the resulting values of a target forecast with their corresponding assumption values",
+      "suggestedForecast": "Risk Assessment",
+      "suggestedPercentileRange": "95 to 100 percent",
+      "suggestedMaximumTrials": 1000,
+      "outputDescription": "the tool will create a new workbook with the Scenario Analysis results"
+    },
+    "formulaContract": {
+      "forecastReference": "Model!C9",
+      "formula": "=Concentration*Volume*CPF/(Body_Weight*Conv_Factor)",
+      "cachedBaseCase": 0.00008571428571428571,
+      "recalculatedValue": 0.00008571428571428571,
+      "recalculationDiagnostics": []
+    },
+    "visibleInputContract": {
+      "variability": ["Model!C4", "Model!C5"],
+      "uncertainty": ["Model!C6", "Model!C7"]
+    }
+  },
+  "oracleScenarioOutputEvidence": {
+    "status": "blocked",
+    "scenarioResultWorkbook": null,
+    "trialInputStreams": null,
+    "sortedMatchedRows": null,
+    "probabilityDenominatorAndOrdering": null,
+    "statistics": null,
+    "chartBins": null,
+    "svgOrSnapshot": null,
+    "missing": [
+      "Oracle Scenario Analysis 输出工作簿或公开导出",
+      "目标预测与假设逐试验配对/排序数据",
+      "匹配概率的分母、边界和排序合同",
+      "情景结果 Statistics/Percentiles 数值黄金",
+      "情景结果 Chart Bins/SVG 或快照黄金"
+    ],
+    "diagnostic": "示例 Description 只说明工具流程和建议设置；可见工作簿未提供可复验的情景结果、逐试验配对、排序/概率口径或图形黄金。"
+  },
+  "productReplayPolicy": {
+    "autonomousScenarioAllowed": true,
+    "oracleParityAllowed": false,
+    "runIdRequiredForParity": true,
+    "prohibition": "缺少 Oracle 情景输出合同时，不得用产品生成样本、静态输入或可见基准值替代 Oracle 黄金，不得标记 Oracle parity。"
+  },
+  "nextVerification": "取得受支持的 Oracle Scenario Analysis 输出工作簿/公开导出及逐试验配对、排序、概率和图形合同后，按同一输入完成至少两次固定配置复验。"
+}

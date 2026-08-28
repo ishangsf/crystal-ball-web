@@ -1,0 +1,723 @@
+{
+    "schemaVersion":  "1.0.0",
+    "generatedAt":  "2026-08-27T03:03:47.8226024Z",
+    "status":  "comparison-only-not-production-dependency",
+    "source":  {
+                   "assembly":  "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\SharedMath.dll",
+                   "sha256":  "F2A5B0860702366F3E638D19166BD9814ACEBCA1A0722DE0A3D75BB982DD8713",
+                   "publicType":  "Decisioneering.SharedMath.XMathKernel.NLOpt.NLOptimizer",
+                   "variableCount":  4,
+                   "productionRuntimeDependency":  false
+               },
+    "contract":  {
+                     "series":  "Bakery Operations / Pizza",
+                     "model":  "SARIMA(1,1,1)(1,0,1)[52]",
+                     "objective":  "autonomous one-pass full-length-backcast unconditional sum of squares",
+                     "variableBounds":  [
+                                            -0.979,
+                                            0.979
+                                        ],
+                     "initialStep":  0.1,
+                     "oraclePublicParameters":  [
+                                                    0.2148113382545615,
+                                                    -0.46470246733375581,
+                                                    0.89994446058254618,
+                                                    -0.40998060910008738
+                                                ],
+                     "oraclePublicUnconditionalSumOfSquares":  614.74610179446972
+                 },
+    "runs":  [
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  50,
+                     "unconditionalSumOfSquares":  2132.2227885002208,
+                     "parameters":  [
+                                        0,
+                                        -0.85875502139047288,
+                                        -0.85875502139047288,
+                                        -0.85875502139047288
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.869717536800702,
+                     "oracleUssAbsoluteDifference":  1517.476686705751,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  100,
+                     "unconditionalSumOfSquares":  1851.7086687902881,
+                     "parameters":  [
+                                        0.4029513854693404,
+                                        -0.81844878831357071,
+                                        -0.81844878831357071,
+                                        -0.81844878831357071
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.8111473568582055,
+                     "oracleUssAbsoluteDifference":  1236.9625669958184,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  200,
+                     "unconditionalSumOfSquares":  1808.32592617848,
+                     "parameters":  [
+                                        0.40896587667565476,
+                                        -0.74563625359774077,
+                                        -0.74563625359774077,
+                                        -0.74563625359774077
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.7138320733430579,
+                     "oracleUssAbsoluteDifference":  1193.5798243840102,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  300,
+                     "unconditionalSumOfSquares":  1525.2188462879344,
+                     "parameters":  [
+                                        0.44095713083747012,
+                                        -0.773620575508879,
+                                        -0.72889472119912935,
+                                        -0.96694262010493182
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.7634897444757676,
+                     "oracleUssAbsoluteDifference":  910.47274449346469,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  400,
+                     "unconditionalSumOfSquares":  1501.7488182067791,
+                     "parameters":  [
+                                        0.44321331023864663,
+                                        -0.72108462598803125,
+                                        -0.72891847075939631,
+                                        -0.97899542571252218
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.7592247106912731,
+                     "oracleUssAbsoluteDifference":  887.00271641230938,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  500,
+                     "unconditionalSumOfSquares":  1496.3036418261195,
+                     "parameters":  [
+                                        0.421285330393057,
+                                        -0.701063956241513,
+                                        -0.7115661532940678,
+                                        -0.968213821565449
+                                    ],
+                     "oracleParameterEuclideanDistance":  1.7340960299258743,
+                     "oracleUssAbsoluteDifference":  881.55754003164975,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  550,
+                     "unconditionalSumOfSquares":  697.61294231248746,
+                     "parameters":  [
+                                        0.475287652384906,
+                                        -0.55278567113688815,
+                                        0.63732435934671861,
+                                        -0.49950184287093968
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.39062761024296011,
+                     "oracleUssAbsoluteDifference":  82.866840518017739,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  575,
+                     "unconditionalSumOfSquares":  676.88899468844681,
+                     "parameters":  [
+                                        0.35498232919649458,
+                                        -0.62585742451946436,
+                                        0.627986615100691,
+                                        -0.57040065699504083
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.38120137514563457,
+                     "oracleUssAbsoluteDifference":  62.142892893977091,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  600,
+                     "unconditionalSumOfSquares":  621.66815220944511,
+                     "parameters":  [
+                                        0.15298955310928036,
+                                        -0.61414404765803376,
+                                        0.84020198105665433,
+                                        -0.44325413491297572
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.17558761467794212,
+                     "oracleUssAbsoluteDifference":  6.9220504149753879,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  625,
+                     "unconditionalSumOfSquares":  611.41622544340657,
+                     "parameters":  [
+                                        0.21085145004124917,
+                                        -0.47979557719504828,
+                                        0.87116635962427669,
+                                        -0.46256784413513147
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.061944160849448066,
+                     "oracleUssAbsoluteDifference":  3.3298763510631488,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  650,
+                     "unconditionalSumOfSquares":  611.38287481979933,
+                     "parameters":  [
+                                        0.21739600266616727,
+                                        -0.47972048962470248,
+                                        0.86868627939126819,
+                                        -0.46609427485371857
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066015444097188347,
+                     "oracleUssAbsoluteDifference":  3.3632269746703969,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  675,
+                     "unconditionalSumOfSquares":  611.38283532801506,
+                     "parameters":  [
+                                        0.2176688299811021,
+                                        -0.47961907662800696,
+                                        0.86869841859743224,
+                                        -0.46615821446660044
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066052319991471667,
+                     "oracleUssAbsoluteDifference":  3.363266466454661,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  700,
+                     "unconditionalSumOfSquares":  611.38283531253887,
+                     "parameters":  [
+                                        0.2176682197084342,
+                                        -0.47961844020791988,
+                                        0.86869705835161459,
+                                        -0.4661612471306914
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055372636384849,
+                     "oracleUssAbsoluteDifference":  3.36326648193085,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  725,
+                     "unconditionalSumOfSquares":  611.3828353123024,
+                     "parameters":  [
+                                        0.21766831520952612,
+                                        -0.4796189394481733,
+                                        0.86869685317892953,
+                                        -0.46616152493597762
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055822833958666,
+                     "oracleUssAbsoluteDifference":  3.3632664821673188,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  750,
+                     "unconditionalSumOfSquares":  611.382835312302,
+                     "parameters":  [
+                                        0.21766833503539124,
+                                        -0.47961890473455543,
+                                        0.86869685561988952,
+                                        -0.46616152027078822
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.0660558107300945,
+                     "oracleUssAbsoluteDifference":  3.3632664821677736,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "zero",
+                     "iterationLimit":  1000,
+                     "unconditionalSumOfSquares":  611.382835312302,
+                     "parameters":  [
+                                        0.21766833503539124,
+                                        -0.47961890473455543,
+                                        0.86869685561988952,
+                                        -0.46616152027078822
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.0660558107300945,
+                     "oracleUssAbsoluteDifference":  3.3632664821677736,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  50,
+                     "unconditionalSumOfSquares":  812.92274982020342,
+                     "parameters":  [
+                                        0.56566926238572213,
+                                        0,
+                                        0.979,
+                                        0
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.71650788147959044,
+                     "oracleUssAbsoluteDifference":  198.1766480257337,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  100,
+                     "unconditionalSumOfSquares":  666.41124586981607,
+                     "parameters":  [
+                                        0.5315129063462094,
+                                        -0.34143370429874764,
+                                        0.94485662957012528,
+                                        -0.34143370429874764
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.34958668775126789,
+                     "oracleUssAbsoluteDifference":  51.665144075346348,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  200,
+                     "unconditionalSumOfSquares":  618.04533482243835,
+                     "parameters":  [
+                                        0.23203274038672173,
+                                        -0.42509261326895875,
+                                        0.93649074022730239,
+                                        -0.42509261326895875
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.058562107683251978,
+                     "oracleUssAbsoluteDifference":  3.2992330279686257,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  300,
+                     "unconditionalSumOfSquares":  613.585558226357,
+                     "parameters":  [
+                                        0.17350891439021163,
+                                        -0.46776086027997965,
+                                        0.89250435661478056,
+                                        -0.46776086027997965
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.0714783642646258,
+                     "oracleUssAbsoluteDifference":  1.1605435681127574,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  400,
+                     "unconditionalSumOfSquares":  613.36576852400424,
+                     "parameters":  [
+                                        0.18455761044960961,
+                                        -0.47369772740401461,
+                                        0.89044499862001447,
+                                        -0.47369772740401461
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.071737812152044042,
+                     "oracleUssAbsoluteDifference":  1.3803332704654849,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  500,
+                     "unconditionalSumOfSquares":  612.63913186564378,
+                     "parameters":  [
+                                        0.20109724969650075,
+                                        -0.47227812640317879,
+                                        0.88742158118823067,
+                                        -0.47227812640317879
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.065446695911772421,
+                     "oracleUssAbsoluteDifference":  2.1069699288259471,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  550,
+                     "unconditionalSumOfSquares":  611.43522850106319,
+                     "parameters":  [
+                                        0.22699459151374746,
+                                        -0.468096732546899,
+                                        0.86886934140651828,
+                                        -0.468096732546899
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.067105137900193609,
+                     "oracleUssAbsoluteDifference":  3.31087329340653,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  575,
+                     "unconditionalSumOfSquares":  611.43516409509971,
+                     "parameters":  [
+                                        0.22713531415004112,
+                                        -0.46823293031562629,
+                                        0.86882054340302273,
+                                        -0.46823293031562629
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.067278344943487431,
+                     "oracleUssAbsoluteDifference":  3.3109376993700153,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  600,
+                     "unconditionalSumOfSquares":  611.43516406563231,
+                     "parameters":  [
+                                        0.22712933248246209,
+                                        -0.4682311959157901,
+                                        0.86882303071271982,
+                                        -0.4682311959157901
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.067274506083066107,
+                     "oracleUssAbsoluteDifference":  3.3109377288374162,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  625,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  650,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  675,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  700,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  725,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  750,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "ar-regression-seasonal-clamped",
+                     "iterationLimit":  1000,
+                     "unconditionalSumOfSquares":  611.43516406562242,
+                     "parameters":  [
+                                        0.22712925843849241,
+                                        -0.46823115589327646,
+                                        0.86882304685420353,
+                                        -0.46823115589327646
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.06727444830516241,
+                     "oracleUssAbsoluteDifference":  3.310937728847307,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  50,
+                     "unconditionalSumOfSquares":  611.39065057023754,
+                     "parameters":  [
+                                        0.2158371176305971,
+                                        -0.48293580578488648,
+                                        0.86646488502187968,
+                                        -0.467742686985564
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.0692159409079442,
+                     "oracleUssAbsoluteDifference":  3.3554512242321834,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  100,
+                     "unconditionalSumOfSquares":  611.38283532446485,
+                     "parameters":  [
+                                        0.21766461767024942,
+                                        -0.4796203420824488,
+                                        0.86869527598844187,
+                                        -0.46616325310287876
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066058195671562792,
+                     "oracleUssAbsoluteDifference":  3.3632664700048736,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  200,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  300,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  400,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  500,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  550,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  575,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  600,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  625,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  650,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  675,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  700,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  725,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  750,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 },
+                 {
+                     "start":  "oracle-public-parameters",
+                     "iterationLimit":  1000,
+                     "unconditionalSumOfSquares":  611.38283531230218,
+                     "parameters":  [
+                                        0.21766833588977882,
+                                        -0.47961890336570079,
+                                        0.86869686128937207,
+                                        -0.46616151109055648
+                                    ],
+                     "oracleParameterEuclideanDistance":  0.066055799968149753,
+                     "oracleUssAbsoluteDifference":  3.3632664821675462,
+                     "termination":  "completed"
+                 }
+             ],
+    "conclusion":  {
+                       "closestPublicOptimizerRun":  {
+                                                         "start":  "oracle-public-parameters",
+                                                         "iterationLimit":  50,
+                                                         "unconditionalSumOfSquares":  611.39065057023754,
+                                                         "parameters":  [
+                                                                            0.2158371176305971,
+                                                                            -0.48293580578488648,
+                                                                            0.86646488502187968,
+                                                                            -0.467742686985564
+                                                                        ],
+                                                         "oracleParameterEuclideanDistance":  0.0692159409079442,
+                                                         "oracleUssAbsoluteDifference":  3.3554512242321834,
+                                                         "termination":  "completed"
+                                                     },
+                       "publicOptimizerReachesProductPureUssOptimum":  true,
+                       "publicOptimizerReproducesOracleParameterEndpoint":  false,
+                       "finding":  "The public SharedMath optimizer reaches the autonomous lower-USS endpoint, including when initialized at the Oracle public parameters. Oracle Predictor parameter estimation therefore uses a different objective, trajectory, or stopping contract from direct optimization of its reported final USS."
+                   },
+    "restriction":  "This artifact probes a public Oracle optimization API in an isolated evidence script. Product runtime must not load or call SharedMath.dll, and a lower USS is not Oracle parameter parity."
+}

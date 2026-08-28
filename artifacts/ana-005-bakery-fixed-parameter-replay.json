@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-bakery-fixed-arima-parameter-autonomous-replay",
+  "generatedAt": "2026-08-27T02:58:57.525Z",
+  "status": "aligned-with-oracle-public-fixed-parameters",
+  "safety": {
+    "oracleRuntimeLoadedByProduct": false,
+    "oracleServiceCalledByProduct": false,
+    "oraclePrivatePayloadRead": false,
+    "publicParameterEvidenceOnly": true
+  },
+  "contract": {
+    "parameterMode": "fixed",
+    "estimationSkipped": true,
+    "intervalCriticalValue": "normal-quantile-rounded-to-five-decimals",
+    "binary64Tolerance": 1e-9,
+    "automaticParameterEstimationParity": false
+  },
+  "series": [
+    {
+      "name": "French Bread",
+      "method": "ARIMA(2,1,1)",
+      "parameters": {
+        "intercept": 0,
+        "nonSeasonalAr": [
+          1.3307062575099375,
+          -0.3333585110943368
+        ],
+        "nonSeasonalMa": [
+          0.9736191930397093
+        ],
+        "seasonalAr": [],
+        "seasonalMa": []
+      },
+      "product": {
+        "runId": "predictor-0cad107c0693349c-0001",
+        "modelHash": "fnv1a64:4cf627cdbcc3ebd4",
+        "parameterSource": "fixed",
+        "rmse": 175.13719384051632,
+        "forecasts": [
+          {
+            "period": 174,
+            "value": 18628.456900336572,
+            "lower": 18285.195005896912,
+            "upper": 18971.718794776232
+          },
+          {
+            "period": 175,
+            "value": 18678.617672156863,
+            "lower": 18099.97083268074,
+            "upper": 19257.264511632984
+          },
+          {
+            "period": 176,
+            "value": 18734.841979652592,
+            "lower": 17960.529108319886,
+            "upper": 19509.1548509853
+          },
+          {
+            "period": 177,
+            "value": 18792.93849725197,
+            "lower": 17849.81894101832,
+            "upper": 19736.05805348562
+          },
+          {
+            "period": 178,
+            "value": 18851.505045326907,
+            "lower": 17757.689521328306,
+            "upper": 19945.320569325508
+          },
+          {
+            "period": 179,
+            "value": 18910.07294872429,
+            "lower": 17678.114103108244,
+            "upper": 20142.031794340335
+          },
+          {
+            "period": 180,
+            "value": 18968.48596699823,
+            "lower": 17607.403241908087,
+            "upper": 20329.56869208837
+          },
+          {
+            "period": 181,
+            "value": 19026.692426860933,
+            "lower": 17543.195616095552,
+            "upper": 20510.189237626313
+          },
+          {
+            "period": 182,
+            "value": 19084.67565042741,
+            "lower": 17483.908346175678,
+            "upper": 20685.44295467914
+          },
+          {
+            "period": 183,
+            "value": 19142.43067006201,
+            "lower": 17428.434171504807,
+            "upper": 20856.427168619215
+          },
+          {
+            "period": 184,
+            "value": 19199.956435015818,
+            "lower": 17375.969353103206,
+            "upper": 21023.94351692843
+          },
+          {
+            "period": 185,
+            "value": 19257.25320305428,
+            "lower": 17325.91199734112,
+            "upper": 21188.594408767436
+          }
+        ]
+      },
+      "oracle": {
+        "rmse": 175.13719384051635,
+        "forecasts": [
+          {
+            "period": 1,
+            "value": 18628.456900336576,
+            "originalValue": 18628.456900336576,
+            "standardDeviation": 175.13719384051646,
+            "lower": 18285.195005896916,
+            "upper": 18971.718794776236
+          },
+          {
+            "period": 2,
+            "value": 18678.617672156874,
+            "originalValue": 18678.617672156874,
+            "standardDeviation": 295.23400450831747,
+            "lower": 18099.970832680752,
+            "upper": 19257.264511632995
+          },
+          {
+            "period": 3,
+            "value": 18734.841979652614,
+            "originalValue": 18734.841979652614,
+            "standardDeviation": 395.0656499789321,
+            "lower": 17960.529108319908,
+            "upper": 19509.15485098532
+          },
+          {
+            "period": 4,
+            "value": 18792.938497252002,
+            "originalValue": 18792.938497252002,
+            "standardDeviation": 481.19326732874805,
+            "lower": 17849.818941018348,
+            "upper": 19736.058053485656
+          },
+          {
+            "period": 5,
+            "value": 18851.505045326954,
+            "originalValue": 18851.505045326954,
+            "standardDeviation": 558.080534295905,
+            "lower": 17757.689521328353,
+            "upper": 19945.320569325555
+          },
+          {
+            "period": 6,
+            "value": 18910.072948724355,
+            "originalValue": 18910.072948724355,
+            "standardDeviation": 628.5632592583758,
+            "lower": 17678.11410310831,
+            "upper": 20142.0317943404
+          },
+          {
+            "period": 7,
+            "value": 18968.485966998316,
+            "originalValue": 18968.485966998316,
+            "standardDeviation": 694.4441341099534,
+            "lower": 17607.40324190817,
+            "upper": 20329.568692088462
+          },
+          {
+            "period": 8,
+            "value": 19026.692426861046,
+            "originalValue": 19026.692426861046,
+            "standardDeviation": 756.9015749124371,
+            "lower": 17543.195616095665,
+            "upper": 20510.189237626426
+          },
+          {
+            "period": 9,
+            "value": 19084.675650427547,
+            "originalValue": 19084.675650427547,
+            "standardDeviation": 816.7346804280363,
+            "lower": 17483.908346175813,
+            "upper": 20685.44295467928
+          },
+          {
+            "period": 10,
+            "value": 19142.43067006218,
+            "originalValue": 19142.43067006218,
+            "standardDeviation": 874.5058565262583,
+            "lower": 17428.434171504974,
+            "upper": 20856.427168619382
+          },
+          {
+            "period": 11,
+            "value": 19199.956435016014,
+            "originalValue": 19199.956435016014,
+            "standardDeviation": 930.6246463767694,
+            "lower": 17375.969353103403,
+            "upper": 21023.943516928626
+          },
+          {
+            "period": 12,
+            "value": 19257.253203054508,
+            "originalValue": 19257.253203054508,
+            "standardDeviation": 985.3982763490889,
+            "lower": 17325.911997341347,
+            "upper": 21188.59440876767
+          }
+        ]
+      },
+      "differences": {
+        "rmseAbsolute": 2.842170943040401e-14,
+        "residualMaximumAbsolute": 5.4569682106375694e-12,
+        "forecastMaximumAbsolute": 2.2919266484677792e-10,
+        "lowerMaximumAbsolute": 2.255546860396862e-10,
+        "upperMaximumAbsolute": 2.3283064365386963e-10
+      },
+      "alignedWithinBinary64Tolerance": true
+    },
+    {
+      "name": "Italian Bread",
+      "method": "SARIMA(0,1,1)(1,0,0)[52]",
+      "parameters": {
+        "intercept": 0,
+        "nonSeasonalAr": [],
+        "nonSeasonalMa": [
+          0.6284420153524577
+        ],
+        "seasonalAr": [
+          0.7796934435756296
+        ],
+        "seasonalMa": []
+      },
+      "product": {
+        "runId": "predictor-89c263b1218b1f36-0002",
+        "modelHash": "fnv1a64:a37d74db8dd33e20",
+        "parameterSource": "fixed",
+        "rmse": 356.02216052837963,
+        "forecasts": [
+          {
+            "period": 174,
+            "value": 9452.621152449285,
+            "lower": 8754.831958700082,
+            "upper": 10150.410346198487
+          },
+          {
+            "period": 175,
+            "value": 9284.835917997876,
+            "lower": 8540.436664062292,
+            "upper": 10029.23517193346
+          },
+          {
+            "period": 176,
+            "value": 9231.544457417736,
+            "lower": 8443.286416160594,
+            "upper": 10019.802498674879
+          },
+          {
+            "period": 177,
+            "value": 9171.123921314174,
+            "lower": 8341.32199919466,
+            "upper": 10000.925843433688
+          },
+          {
+            "period": 178,
+            "value": 9182.432542810406,
+            "lower": 8313.069718495994,
+            "upper": 10051.795367124818
+          },
+          {
+            "period": 179,
+            "value": 8962.379833062738,
+            "lower": 8055.179628782215,
+            "upper": 9869.580037343261
+          },
+          {
+            "period": 180,
+            "value": 9395.150600962255,
+            "lower": 8451.629164537351,
+            "upper": 10338.67203738716
+          },
+          {
+            "period": 181,
+            "value": 9812.401053347434,
+            "lower": 8833.90568220866,
+            "upper": 10790.896424486207
+          },
+          {
+            "period": 182,
+            "value": 9195.02858490278,
+            "lower": 8182.7669182934505,
+            "upper": 10207.29025151211
+          },
+          {
+            "period": 183,
+            "value": 8803.226825612908,
+            "lower": 7758.289424601063,
+            "upper": 9848.164226624753
+          },
+          {
+            "period": 184,
+            "value": 8278.812396224834,
+            "lower": 7202.190520922237,
+            "upper": 9355.43427152743
+          },
+          {
+            "period": 185,
+            "value": 7927.704466223803,
+            "lower": 6820.304288904523,
+            "upper": 9035.104643543084
+          }
+        ]
+      },
+      "oracle": {
+        "rmse": 356.02216052837963,
+        "forecasts": [
+          {
+            "period": 1,
+            "value": 9452.621152449286,
+            "originalValue": 9452.621152449286,
+            "standardDeviation": 356.02216052837963,
+            "lower": 8754.831958700084,
+            "upper": 10150.410346198489
+          },
+          {
+            "period": 2,
+            "value": 9284.835917997876,
+            "originalValue": 9284.835917997876,
+            "standardDeviation": 379.80328880976367,
+            "lower": 8540.436664062292,
+            "upper": 10029.23517193346
+          },
+          {
+            "period": 3,
+            "value": 9231.544457417736,
+            "originalValue": 9231.544457417736,
+            "standardDeviation": 402.1806777980889,
+            "lower": 8443.286416160594,
+            "upper": 10019.802498674879
+          },
+          {
+            "period": 4,
+            "value": 9171.123921314174,
+            "originalValue": 9171.123921314174,
+            "standardDeviation": 423.37696795828134,
+            "lower": 8341.32199919466,
+            "upper": 10000.925843433688
+          },
+          {
+            "period": 5,
+            "value": 9182.432542810406,
+            "originalValue": 9182.432542810406,
+            "standardDeviation": 443.56151366069287,
+            "lower": 8313.069718495994,
+            "upper": 10051.795367124818
+          },
+          {
+            "period": 6,
+            "value": 8962.379833062736,
+            "originalValue": 8962.379833062736,
+            "standardDeviation": 462.86669334094717,
+            "lower": 8055.1796287822135,
+            "upper": 9869.58003734326
+          },
+          {
+            "period": 7,
+            "value": 9395.150600962254,
+            "originalValue": 9395.150600962254,
+            "standardDeviation": 481.3983124272455,
+            "lower": 8451.62916453735,
+            "upper": 10338.672037387158
+          },
+          {
+            "period": 8,
+            "value": 9812.401053347432,
+            "originalValue": 9812.401053347432,
+            "standardDeviation": 499.2425208365342,
+            "lower": 8833.905682208659,
+            "upper": 10790.896424486205
+          },
+          {
+            "period": 9,
+            "value": 9195.02858490278,
+            "originalValue": 9195.02858490278,
+            "standardDeviation": 516.470574200152,
+            "lower": 8182.7669182934505,
+            "upper": 10207.29025151211
+          },
+          {
+            "period": 10,
+            "value": 8803.226825612906,
+            "originalValue": 8803.226825612906,
+            "standardDeviation": 533.1422075000742,
+            "lower": 7758.289424601061,
+            "upper": 9848.16422662475
+          },
+          {
+            "period": 11,
+            "value": 8278.812396224832,
+            "originalValue": 8278.812396224832,
+            "standardDeviation": 549.3080855234788,
+            "lower": 7202.190520922235,
+            "upper": 9355.434271527429
+          },
+          {
+            "period": 12,
+            "value": 7927.704466223802,
+            "originalValue": 7927.704466223802,
+            "standardDeviation": 565.0116213184352,
+            "lower": 6820.304288904522,
+            "upper": 9035.104643543084
+          }
+        ]
+      },
+      "differences": {
+        "rmseAbsolute": 0,
+        "residualMaximumAbsolute": 1.8189894035458565e-12,
+        "forecastMaximumAbsolute": 1.8189894035458565e-12,
+        "lowerMaximumAbsolute": 1.8189894035458565e-12,
+        "upperMaximumAbsolute": 1.8189894035458565e-12
+      },
+      "alignedWithinBinary64Tolerance": true
+    },
+    {
+      "name": "Pizza",
+      "method": "SARIMA(1,1,1)(1,0,1)[52]",
+      "parameters": {
+        "intercept": 0,
+        "nonSeasonalAr": [
+          0.2148113382545615
+        ],
+        "nonSeasonalMa": [
+          -0.4647024673337558
+        ],
+        "seasonalAr": [
+          0.8999444605825462
+        ],
+        "seasonalMa": [
+          -0.4099806091000874
+        ]
+      },
+      "product": {
+        "runId": "predictor-2f09353f5fbb1589-0003",
+        "modelHash": "fnv1a64:7c3ed0112e5038b7",
+        "parameterSource": "fixed",
+        "rmse": 1.776286747712708,
+        "forecasts": [
+          {
+            "period": 174,
+            "value": 1482.9070397955927,
+            "lower": 1479.4255888215457,
+            "upper": 1486.3884907696397
+          },
+          {
+            "period": 175,
+            "value": 1480.8004575797013,
+            "lower": 1473.9953414722247,
+            "upper": 1487.6055736871779
+          },
+          {
+            "period": 176,
+            "value": 1468.5152752611293,
+            "lower": 1459.2040060673414,
+            "upper": 1477.8265444549172
+          },
+          {
+            "period": 177,
+            "value": 1451.8518075056452,
+            "lower": 1440.5164952715966,
+            "upper": 1463.1871197396938
+          },
+          {
+            "period": 178,
+            "value": 1444.5461664884356,
+            "lower": 1431.4854391631125,
+            "upper": 1457.6068938137587
+          },
+          {
+            "period": 179,
+            "value": 1444.111064451705,
+            "lower": 1429.5254112186071,
+            "upper": 1458.696717684803
+          },
+          {
+            "period": 180,
+            "value": 1440.173528390138,
+            "lower": 1424.207501497775,
+            "upper": 1456.139555282501
+          },
+          {
+            "period": 181,
+            "value": 1433.583892162533,
+            "lower": 1416.3475999810435,
+            "upper": 1450.8201843440224
+          },
+          {
+            "period": 182,
+            "value": 1433.858648971531,
+            "lower": 1415.4394695619662,
+            "upper": 1452.2778283810958
+          },
+          {
+            "period": 183,
+            "value": 1439.4403106668174,
+            "lower": 1419.909752267543,
+            "upper": 1458.9708690660918
+          },
+          {
+            "period": 184,
+            "value": 1443.9689416104588,
+            "lower": 1423.386928040875,
+            "upper": 1464.5509551800426
+          },
+          {
+            "period": 185,
+            "value": 1439.3216458227532,
+            "lower": 1417.7393414926337,
+            "upper": 1460.9039501528728
+          }
+        ]
+      },
+      "oracle": {
+        "rmse": 1.7762867477127189,
+        "forecasts": [
+          {
+            "period": 1,
+            "value": 1482.9070397955932,
+            "originalValue": 1482.9070397955932,
+            "standardDeviation": 1.7762867477127187,
+            "lower": 1479.4255888215462,
+            "upper": 1486.3884907696402
+          },
+          {
+            "period": 2,
+            "value": 1480.8004575797022,
+            "originalValue": 1480.8004575797022,
+            "standardDeviation": 3.4720688725670863,
+            "lower": 1473.9953414722256,
+            "upper": 1487.6055736871788
+          },
+          {
+            "period": 3,
+            "value": 1468.51527526113,
+            "originalValue": 1468.51527526113,
+            "standardDeviation": 4.750744501820473,
+            "lower": 1459.2040060673419,
+            "upper": 1477.8265444549181
+          },
+          {
+            "period": 4,
+            "value": 1451.851807505646,
+            "originalValue": 1451.851807505646,
+            "standardDeviation": 5.783440597792125,
+            "lower": 1440.5164952715975,
+            "upper": 1463.1871197396947
+          },
+          {
+            "period": 5,
+            "value": 1444.5461664884365,
+            "originalValue": 1444.5461664884365,
+            "standardDeviation": 6.663772385825849,
+            "lower": 1431.4854391631131,
+            "upper": 1457.6068938137598
+          },
+          {
+            "period": 6,
+            "value": 1444.1110644517064,
+            "originalValue": 1444.1110644517064,
+            "standardDeviation": 7.441811686513025,
+            "lower": 1429.5254112186083,
+            "upper": 1458.6967176848045
+          },
+          {
+            "period": 7,
+            "value": 1440.1735283901394,
+            "originalValue": 1440.1735283901394,
+            "standardDeviation": 8.146098334845213,
+            "lower": 1424.207501497776,
+            "upper": 1456.1395552825027
+          },
+          {
+            "period": 8,
+            "value": 1433.5838921625345,
+            "originalValue": 1433.5838921625345,
+            "standardDeviation": 8.794206096802792,
+            "lower": 1416.347599981045,
+            "upper": 1450.820184344024
+          },
+          {
+            "period": 9,
+            "value": 1433.8586489715326,
+            "originalValue": 1433.8586489715326,
+            "standardDeviation": 9.397732305539305,
+            "lower": 1415.4394695619678,
+            "upper": 1452.2778283810974
+          },
+          {
+            "period": 10,
+            "value": 1439.4403106668196,
+            "originalValue": 1439.4403106668196,
+            "standardDeviation": 9.964773974608935,
+            "lower": 1419.9097522675452,
+            "upper": 1458.970869066094
+          },
+          {
+            "period": 11,
+            "value": 1443.9689416104616,
+            "originalValue": 1443.9689416104616,
+            "standardDeviation": 10.501241642474309,
+            "lower": 1423.3869280408776,
+            "upper": 1464.5509551800455
+          },
+          {
+            "period": 12,
+            "value": 1439.321645822756,
+            "originalValue": 1439.321645822756,
+            "standardDeviation": 11.011604486887338,
+            "lower": 1417.7393414926362,
+            "upper": 1460.9039501528757
+          }
+        ]
+      },
+      "differences": {
+        "rmseAbsolute": 1.0880185641326534e-14,
+        "residualMaximumAbsolute": 1.1368683772161603e-12,
+        "forecastMaximumAbsolute": 2.7284841053187847e-12,
+        "lowerMaximumAbsolute": 2.5011104298755527e-12,
+        "upperMaximumAbsolute": 2.9558577807620168e-12
+      },
+      "alignedWithinBinary64Tolerance": true
+    }
+  ],
+  "releaseGate": {
+    "fixedParameterNumericReplay": "matched",
+    "automaticParameterEstimation": "blocked-different-objective-trajectory-or-stopping-contract",
+    "rasterParity": "not-evaluated-until-the-selected-parameter-mode-is-explicit"
+  }
+}

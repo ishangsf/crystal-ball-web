@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-public-correlation-probe",
+  "generatedAt": "2026-08-27T04:50:40.6985600Z",
+  "status": "blocked",
+  "recordId": "EX-INVENTORY-GFX-004",
+  "source": {
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+    "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+    "workbookReadOnly": true,
+    "workbookWritten": false,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "completedTrials": 1000
+  },
+  "probe": {
+    "api": "GetCorrelationByRef",
+    "pairsRequested": 3,
+    "pairs": [
+      { "left": "Model!G11", "right": "Model!G12", "status": "raw-value", "value": "2" },
+      { "left": "Model!G11", "right": "Model!G13", "status": "raw-value", "value": "2" },
+      { "left": "Model!G12", "right": "Model!G13", "status": "raw-value", "value": "2" }
+    ],
+    "semanticInterpretation": "unavailable",
+    "diagnostic": "GetCorrelationByRef 返回未声明原始值 2；未将其解释为系数、状态、组或顺序。"
+  },
+  "safety": {
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false,
+    "sourceVbaExecuted": false,
+    "sourceWorkbookSaved": false,
+    "isolation": "dedicated hidden Excel instance; closed without save"
+  },
+  "blocker": "公开 API 未提供可辩护的相关系数/分组/顺序语义；需官方公开映射或矩阵导出合同。"
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-shampoo-fixed-holt-report-2d-raster-comparison",
+  "generatedAt": "2026-08-26T23:54:00+08:00",
+  "status": "different-not-pixel-identical",
+  "source": {
+    "replayArtifact": "artifacts/shampoo-sales-oracle-fixed-holt-replay.cbw.json",
+    "replayArtifactSha256": "8588B8ACBA3AB4E5DE4CCF596FC3A0A340DB1BB6923D5A6415D9496F92F6E4B9",
+    "oracleEvidence": "artifacts/ana-005-shampoo-oracle-ui-auto-evidence.json",
+    "oracleEvidenceSourceSha256": "3D5ECF001BA6703EB73FCEBE82DA67C07495EE1C1FDEF5772AC938E2F91E1FFD",
+    "oracleRaster": "artifacts/Shampoo-Sales-auto-ui-report-chart-20260826.png",
+    "oracleRasterSha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB"
+  },
+  "safety": {
+    "productRuntimeDependencyOnOracle": false,
+    "oracleRuntimeLoadedByProduct": false,
+    "oraclePrivatePayloadRead": false,
+    "rasterizer": "sharp 0.35.3 (development evidence only)",
+    "rasterizerIncludedInBrowserProductionBundle": false
+  },
+  "contract": {
+    "parameterMode": "fixed-public-parameters",
+    "selectedMethod": "holt",
+    "presentation": "report-2d",
+    "width": 546,
+    "height": 326,
+    "repeatSsrRequired": true,
+    "repeatRasterRequired": true,
+    "automaticParameterEstimationParity": false,
+    "rasterPixelParityClaimed": false
+  },
+  "lineage": {
+    "runId": "predictor-a8886396e4467619-fixed1",
+    "modelHash": "fnv1a64:a8886396e4467619",
+    "resultVersion": "1.0.0",
+    "engineVersion": "0.2.0",
+    "sourceWorkbookId": "shampoo-sales-visible-input-only",
+    "sourceSheet": "Model",
+    "sourceRange": "Model!C4:C42",
+    "periodLabelRange": "Model!B4:B42"
+  },
+  "oracle": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-20260826.png",
+    "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+    "width": 546,
+    "height": 326,
+    "productDerived": false,
+    "oracleRasterGold": true
+  },
+  "product": {
+    "svgPath": "artifacts/shampoo-sales-fixed-holt-product-report-2d.svg",
+    "repeatSvgPath": "artifacts/shampoo-sales-fixed-holt-product-report-2d-repeat.svg",
+    "pngPath": "artifacts/shampoo-sales-fixed-holt-product-report-2d.png",
+    "repeatPngPath": "artifacts/shampoo-sales-fixed-holt-product-report-2d-repeat.png",
+    "svgSha256": "7993ECA294B833C67AAEF01BE38B08C8ABE9753A9E3480E07F41057D74523886",
+    "repeatSvgSha256": "7993ECA294B833C67AAEF01BE38B08C8ABE9753A9E3480E07F41057D74523886",
+    "pngSha256": "4885743667B08EEC927864D7822F5136F96FB1C1C4E871AF7CC57E1B37DE0620",
+    "repeatPngSha256": "4885743667B08EEC927864D7822F5136F96FB1C1C4E871AF7CC57E1B37DE0620",
+    "byteLength": 23811,
+    "width": 546,
+    "height": 326,
+    "presentation": "report-2d",
+    "renderProfile": "oracle-predictor-report-autonomous",
+    "productDerived": true,
+    "oracleGoldenResult": false
+  },
+  "comparison": {
+    "status": "different",
+    "width": 546,
+    "height": 326,
+    "pixelCount": 177996,
+    "differingPixels": 30433,
+    "exactPixelRatio": 0.8290242477359042,
+    "meanAbsoluteChannelError": 7.696292332411964,
+    "rootMeanSquareChannelError": 29.336124975117247,
+    "maximumChannelError": 227,
+    "diagnostic": "30433 个像素存在 RGBA 差异。",
+    "differencePath": "artifacts/shampoo-sales-fixed-holt-report-2d-difference.png",
+    "exactPixelMatch": false
+  },
+  "releaseGate": {
+    "fixedPublicParameterNumericReplay": "matched-bitwise",
+    "productSsrRepeatability": "matched",
+    "productRasterRepeatability": "matched",
+    "productVsOraclePixelParity": "different",
+    "automaticOptimizerParity": "blocked-fixed-parameters-are-not-auto-selection"
+  }
+}

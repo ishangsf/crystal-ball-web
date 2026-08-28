@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-shampoo-public-api-release-gate",
+  "generatedAt": "2026-08-25T00:00:00.000Z",
+  "status": "captured-partial-not-oracle-ui-parity",
+  "parityStatus": "oracle-public-api-numeric-captured-ui-report-trend-render-gold-missing",
+  "example": "Shampoo Sales.xlsx",
+  "safety": {
+    "sourceWorkbookReadOnly": true,
+    "sourceWorkbookWritten": false,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "workbookOpenedByPublicApi": false
+  },
+  "source": {
+    "workbook": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Shampoo Sales.xlsx",
+      "sha256": "3D5ECF001BA6703EB73FCEBE82DA67C07495EE1C1FDEF5772AC938E2F91E1FFD",
+      "byteLength": 44544,
+      "sheet": "Model",
+      "inputContractRange": "Model!B3:C42",
+      "valuesRange": "Model!C4:C42",
+      "observations": 39,
+      "columns": 2,
+      "cadence": "week"
+    },
+    "publicApi": {
+      "product": "Oracle Crystal Ball Predictor.Net",
+      "assemblyPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\Predictor.Net.dll",
+      "assemblySha256": "735CE80FA883E4E99F51A9B8B702A92510654C0CFBDA3AAD7635E18998C87785",
+      "assemblyVersion": "11.1.4323.0",
+      "executionMode": "isolated in-memory ForecastEngine; workbook not opened"
+    },
+    "publicGuide": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\predictor_users_guide\\apas02.html",
+      "sha256": "6359EBCFE1ACBA3E299AF6D49753BC1F15ECED3DEC2F907998156D554A269BCB",
+      "documentedBestMethod": "ARIMA(1,1,2)",
+      "documentedHorizon": 14,
+      "documentedInterval": "95%: 2.5th and 97.5th percentiles"
+    }
+  },
+  "configuration": {
+    "seriesName": "Shampoo Sales",
+    "observations": 39,
+    "horizon": 14,
+    "errorMeasure": "RMSE",
+    "forecastTechnique": "STANDARD",
+    "confidenceLevel": "CI_95",
+    "methodSelectionMode": "custom",
+    "customArimaOrder": { "p": 1, "d": 1, "q": 2 },
+    "seasonalArimaOrder": null
+  },
+  "publicApiOutput": {
+    "evidence": "artifacts/predictor-shampoo-public-api-evidence.json",
+    "runCount": 2,
+    "exactConfigurationMatch": true,
+    "exactResultMatch": true,
+    "normalizedResultSha256": "B2BA9C5F66CFED3F883FA0AC98BD90BAD44DBD0107F73968D09E9BB201FA4443",
+    "fittedValues": { "length": 39, "nullCount": 1, "finiteCount": 38 },
+    "residuals": { "length": 39, "nullCount": 1, "finiteCount": 38 },
+    "metrics": { "mad": 6660.969846115954, "mape": 19.986844411272997, "rmse": 8689.858376016226 },
+    "futureForecasts": { "count": 14, "firstPeriod": 1, "lastPeriod": 14, "interval": "95%" }
+  },
+  "productBaseline": {
+    "evidence": "artifacts/predictor-examples-input-contract.json",
+    "status": "partial-not-oracle-parity",
+    "baselineKind": "autonomous-product-baseline-not-oracle-gold",
+    "productResultsAreOracleGoldenResults": false,
+    "productRunIdAssigned": true,
+    "comparisonAllowed": "numeric public API field comparison only; no Oracle UI/report/SVG parity claim"
+  },
+  "oracleGoldGaps": [
+    "Oracle Predictor UI 自动方法排序与 BEST 方法选择黄金",
+    "UI 展示的 ARIMA/SARIMA 参数和模型选择规则黄金",
+    "Predictor Results UI 的历史/拟合/预测/区间带 SVG 或快照黄金",
+    "Create Report 生成的 Oracle Predictor 报告工作簿及字段黄金",
+    "UI/报告运行标识与产品 runId/modelHash 的跨系统绑定"
+  ],
+  "recoveryConditions": [
+    "在同一 Shampoo Sales.xlsx、Model!B3:C42、14 周 horizon、RMSE、Standard forecasting 下取得只读 Predictor Results/UI 证据。",
+    "记录自动方法排名、BEST 方法、参数、拟合/残差/指标、14 期预测、95% 下上界及期间标签。",
+    "保存 Predictor Results 图表 SVG/快照和 Create Report 工作簿哈希，分别与两次公开 API 运行逐字段核对。",
+    "补齐 UI/报告 runId、源哈希和模型哈希后，才能评估 ANA-005/GFX-004 parity。"
+  ]
+}

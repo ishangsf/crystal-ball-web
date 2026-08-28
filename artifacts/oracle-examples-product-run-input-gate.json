@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-examples-product-run-input-gate",
+  "generatedAt": "2026-08-25T00:00:00.000Z",
+  "status": "blocked",
+  "policy": {
+    "oracleReferenceMayExistWithoutProductRun": true,
+    "productRunRequiredForComparison": true,
+    "productDerivedEvidenceIsNotOracleGold": true,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "macrosExecuted": false,
+    "workbookWritten": false
+  },
+  "records": [
+    {
+      "recordId": "EX-ROI-GFX-003",
+      "example": "Return on Investment.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+      "sourceWorkbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+      "reference": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-roi-irr.json",
+        "evidenceId": "EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW",
+        "forecastReference": "ROI Model!D15",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below"
+      },
+      "inputContract": {
+        "evidence": "artifacts/roi-input-contract-investigation.json",
+        "status": "blocked",
+        "productReplayMaterial": "not-executable",
+        "missing": [
+          "25 个假设的分布类型与参数合同",
+          "25 个假设逐试验输入数据流",
+          "100 个 CBCR 引用的相关性系数、分组和顺序合同",
+          "Oracle 随机数生成器、种子扩展与抽样顺序合同"
+        ],
+        "blockerIds": ["ROI-INPUT-001", "ROI-ALG-001", "ROI-ALG-002", "ROI-LINEAGE-001"]
+      },
+      "chartEvidence": {
+        "referenceId": "EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW",
+        "status": "blocked",
+        "missing": ["Oracle Chart 配置或结构", "Oracle Chart Bins 逐箱数据", "Oracle 图形 SVG/快照"],
+        "productDerivedMayBeOracleGold": false
+      },
+      "productRun": {
+        "status": "blocked",
+        "runId": null,
+        "modelHash": null,
+        "productModelReplay": false,
+        "productDerivedMayBeOracleGold": false,
+        "reason": "可见最小/最可能/最大值表未提供受支持的分布合同，相关性与逐试验输入未知；不得用猜测分布生成产品运行。"
+      },
+      "recovery": {
+        "input": "取得受支持的 25 个假设逐试验输入、分布/相关性/RNG 合同，且不读取 CB_DATA_、CBCR_ 私有载荷。",
+        "chart": "在只读、禁宏、禁外链条件下取得 Oracle Chart 配置、逐箱 Chart Bins 和 SVG/快照。",
+        "comparison": "以相同工作簿哈希、输入、seed=999、1000 次和百分位方向完成两次 Oracle 与产品运行，绑定 product runId/modelHash 后再比较。"
+      },
+      "safety": {
+        "sourceWorkbookReadOnly": true,
+        "sourceWorkbookWritten": false,
+        "sourceWorkbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "privateOraclePayloadRead": false,
+        "privateOraclePayloadInterpreted": false,
+        "vbaExecuted": false
+      }
+    },
+    {
+      "recordId": "EX-INVENTORY-GFX-004",
+      "example": "Inventory System.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+      "sourceWorkbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+      "reference": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-inventory-weeks.json",
+        "evidenceId": "EX-INVENTORY-SYSTEM-MODEL-P6-1000-SEED-999-BELOW",
+        "forecastReference": "Model!P6",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below"
+      },
+      "inputContract": {
+        "evidence": "artifacts/inventory-critical-path-input-contract-investigation.json",
+        "status": "blocked",
+        "productReplayMaterial": "not-executable",
+        "missing": [
+          "各假设的分布类型与参数合同",
+          "逐试验输入数据流",
+          "相关性系数/分组/顺序合同",
+          "Oracle 随机数生成器与抽样顺序合同"
+        ],
+        "blockerIds": ["visible-input-contract-missing", "oracle-rng-contract-missing"]
+      },
+      "chartEvidence": {
+        "referenceId": "EX-INVENTORY-SYSTEM-MODEL-P6-1000-SEED-999-BELOW",
+        "status": "blocked",
+        "missing": ["Oracle Chart 配置或结构", "Oracle Chart Bins 逐箱数据", "Oracle 图形 SVG/快照"],
+        "productDerivedMayBeOracleGold": false
+      },
+      "productRun": {
+        "status": "blocked",
+        "runId": null,
+        "modelHash": null,
+        "productModelReplay": false,
+        "productDerivedMayBeOracleGold": false,
+        "reason": "仅可见公式重算和 Oracle 预测输出序列不足以重建假设输入、分布、相关性和 RNG；不得创建未绑定的产品对比运行。"
+      },
+      "recovery": {
+        "input": "取得受支持的假设分布/参数、逐试验输入、相关性和抽样合同，保留只读隔离边界。",
+        "chart": "取得 Inventory 的 Oracle Chart 配置、逐箱数据和 SVG/快照。",
+        "comparison": "用同一 Model!P6、seed=999、1000 次和完整输入完成两次运行并绑定产品谱系后复验。"
+      },
+      "safety": {
+        "sourceWorkbookReadOnly": true,
+        "sourceWorkbookWritten": false,
+        "sourceWorkbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "privateOraclePayloadRead": false,
+        "privateOraclePayloadInterpreted": false,
+        "vbaExecuted": false
+      }
+    },
+    {
+      "recordId": "EX-CRITICAL-PATH-GFX-004",
+      "example": "Critical Path.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Critical Path.xlsx",
+      "sourceWorkbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+      "reference": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-critical-path-start-fs.json",
+        "evidenceId": "EX-CRITICAL-PATH-MODEL-U4-1000-SEED-999-BELOW",
+        "forecastReference": "Model!U4",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below"
+      },
+      "inputContract": {
+        "evidence": "artifacts/inventory-critical-path-input-contract-investigation.json",
+        "status": "blocked",
+        "productReplayMaterial": "not-executable",
+        "missing": [
+          "各假设的分布类型与参数合同",
+          "逐试验输入数据流",
+          "相关性系数/分组/顺序合同",
+          "Oracle 随机数生成器与抽样顺序合同"
+        ],
+        "blockerIds": ["visible-input-contract-missing", "oracle-rng-contract-missing"]
+      },
+      "chartEvidence": {
+        "referenceId": "EX-CRITICAL-PATH-MODEL-U4-1000-SEED-999-BELOW",
+        "status": "blocked",
+        "missing": ["Oracle Chart 配置或结构", "Oracle Chart Bins 逐箱数据", "Oracle 图形 SVG/快照"],
+        "productDerivedMayBeOracleGold": false
+      },
+      "productRun": {
+        "status": "blocked",
+        "runId": null,
+        "modelHash": null,
+        "productModelReplay": false,
+        "productDerivedMayBeOracleGold": false,
+        "reason": "可见 IF 公式重算和二元 Forecast 输出序列不足以确定任务持续时间分布、相关性、抽样顺序或 RNG；不得猜测并生成产品运行。"
+      },
+      "recovery": {
+        "input": "取得受支持的任务持续时间分布/参数、逐试验输入、相关性和抽样合同，继续只读、禁宏采集。",
+        "chart": "取得 Critical Path 的期间级 Oracle Trend 配置、点列、带宽和 SVG/快照。",
+        "comparison": "用同一 Model!U4、seed=999、1000 次和明确期间单位完成两次 Oracle 与产品运行，绑定产品谱系后复验。"
+      },
+      "safety": {
+        "sourceWorkbookReadOnly": true,
+        "sourceWorkbookWritten": false,
+        "sourceWorkbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "privateOraclePayloadRead": false,
+        "privateOraclePayloadInterpreted": false,
+        "vbaExecuted": false
+      }
+    }
+  ],
+  "nextAction": "优先取得三份示例受支持的公开输入/相关性/RNG 合同与 Chart Bins/SVG/Trend 黄金；在证据齐全前保持 blocked，禁止把产品自洽结果升级为 Oracle parity。"
+}

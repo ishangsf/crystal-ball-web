@@ -1,0 +1,284 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "inventory-weeks-oracle-chart-content-golden",
+  "status": "completed",
+  "generatedAt": "2026-08-27T07:01:19.157Z",
+  "sourceRuns": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-graphical-reference-a.json",
+      "evidenceId": "EX-INVENTORY-WEEKS-GFX-BASELINE-MODEL-P6-1000-SEED-999-BELOW",
+      "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-graphical-reference-b.json",
+      "evidenceId": "EX-INVENTORY-WEEKS-GFX-REPEAT-MODEL-P6-1000-SEED-999-BELOW",
+      "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+      "repeatOf": "EX-INVENTORY-WEEKS-GFX-BASELINE-MODEL-P6-1000-SEED-999-BELOW"
+    }
+  },
+  "source": {
+    "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+    "forecastReference": "Model!P6",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "window": {
+    "captureMode": "oracle-forecast-window-print-window",
+    "captureApi": "PrintWindow/PW_RENDERFULLCONTENT",
+    "measuredPixelWidth": 654,
+    "measuredPixelHeight": 457,
+    "wholeWindowEqual": false
+  },
+  "cropDerivation": {
+    "method": "measured-unstable-rows-plus-clean-semantic-chart-boundary",
+    "noFixedInventoryCoordinatesAssumed": true,
+    "chartBoundary": "first two consecutive rows after the measured diff band without central title/header ink",
+    "tableBoundary": "full measured window because A/B bytes are identical"
+  },
+  "views": {
+    "frequency-column": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\frequency-column.png",
+        "sha256": "4A56ACF64B16E0FBBBD5F5FE56C0BCAB7E90AC359A2C9433CA5D5FBC098420A4"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\frequency-column.png",
+        "sha256": "FF7D903B2A49AAF8AD91F8323C1EB8743F4D99B4392AAB596E0041F937EDDF71"
+      },
+      "measuredDifference": {
+        "rowRange": {
+          "minimum": 86,
+          "maximum": 89
+        },
+        "rowCount": 4,
+        "columnRange": {
+          "minimum": 306,
+          "maximum": 308
+        },
+        "columnCount": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 95,
+        "width": 654,
+        "height": 362
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\frequency-column.png",
+      "croppedSha256A": "8BD41BE74FFB0347F1D31CBFDB1957A821242A25911824F2B179323C57E2F2A9",
+      "croppedSha256B": "8BD41BE74FFB0347F1D31CBFDB1957A821242A25911824F2B179323C57E2F2A9",
+      "croppedByteLengthA": 13316,
+      "croppedByteLengthB": 13316,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-area": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\frequency-area.png",
+        "sha256": "707481EF9B0C48C768F30697F6AF4F7BBE12384960DA73DCDEFC99712770503F"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\frequency-area.png",
+        "sha256": "A7A595DE9C9B88C3D78055B41C65978120E703F2F427986A9436603D771D7BE3"
+      },
+      "measuredDifference": {
+        "rowRange": {
+          "minimum": 86,
+          "maximum": 89
+        },
+        "rowCount": 4,
+        "columnRange": {
+          "minimum": 306,
+          "maximum": 308
+        },
+        "columnCount": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 95,
+        "width": 654,
+        "height": 362
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\frequency-area.png",
+      "croppedSha256A": "D3796DD8EFD1DDC3C1FD282D97D1A196066CA21D36CB2AC629DEAAB6F463A545",
+      "croppedSha256B": "D3796DD8EFD1DDC3C1FD282D97D1A196066CA21D36CB2AC629DEAAB6F463A545",
+      "croppedByteLengthA": 19035,
+      "croppedByteLengthB": 19035,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\frequency-outline.png",
+        "sha256": "E5EE520F7EA228662E78D089E93DD0FD189D44E017C3CBDF4EFEAB5444D33AEE"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\frequency-outline.png",
+        "sha256": "3D427F234127618B5E2FA2F1A10D023922D25B5A34FC1A06FC02FC93469E2BCA"
+      },
+      "measuredDifference": {
+        "rowRange": {
+          "minimum": 86,
+          "maximum": 89
+        },
+        "rowCount": 4,
+        "columnRange": {
+          "minimum": 306,
+          "maximum": 308
+        },
+        "columnCount": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 95,
+        "width": 654,
+        "height": 362
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\frequency-outline.png",
+      "croppedSha256A": "AAFEC41B00C7C801FFF24BECF62BE392E9D85D97F2F8BEABB9B1831038052B33",
+      "croppedSha256B": "AAFEC41B00C7C801FFF24BECF62BE392E9D85D97F2F8BEABB9B1831038052B33",
+      "croppedByteLengthA": 19253,
+      "croppedByteLengthB": 19253,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\cumulative-outline.png",
+        "sha256": "8E46589914FF9E9FEEACE9411E5BC8B331C287D685F84A26F8DFA6468DFD2CE2"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\cumulative-outline.png",
+        "sha256": "337A71D7B758FC8C0E536ED60D52F910A3E54D06991F98C1A995C9D2930690CC"
+      },
+      "measuredDifference": {
+        "rowRange": {
+          "minimum": 86,
+          "maximum": 89
+        },
+        "rowCount": 4,
+        "columnRange": {
+          "minimum": 298,
+          "maximum": 300
+        },
+        "columnCount": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 95,
+        "width": 654,
+        "height": 362
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\cumulative-outline.png",
+      "croppedSha256A": "CE47D269D8A51946DB4ADD63A4F0CB7353A0E31FB58DB335BA6542D297B1C0E7",
+      "croppedSha256B": "CE47D269D8A51946DB4ADD63A4F0CB7353A0E31FB58DB335BA6542D297B1C0E7",
+      "croppedByteLengthA": 16400,
+      "croppedByteLengthB": 16400,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "reverse-cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\reverse-cumulative-outline.png",
+        "sha256": "17356D108BB3B42B41CFEA8844465FD5031CC566686C7AA9373AD45093163640"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\reverse-cumulative-outline.png",
+        "sha256": "531F9E0A78B4DE48B62A4A1194082FFC7C194238C779E8A419FD4DAB6EE363C4"
+      },
+      "measuredDifference": {
+        "rowRange": {
+          "minimum": 86,
+          "maximum": 89
+        },
+        "rowCount": 4,
+        "columnRange": {
+          "minimum": 298,
+          "maximum": 300
+        },
+        "columnCount": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 95,
+        "width": 654,
+        "height": 362
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\reverse-cumulative-outline.png",
+      "croppedSha256A": "3ECC802080318E1A345EBFB18463037E5D7554738AF063937B1A5C7D8BA8EF91",
+      "croppedSha256B": "3ECC802080318E1A345EBFB18463037E5D7554738AF063937B1A5C7D8BA8EF91",
+      "croppedByteLengthA": 16394,
+      "croppedByteLengthB": 16394,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "statistics-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\statistics-table.png",
+        "sha256": "E8CA4C1B719AE8F37CDAC4D843CC6AE93CF59FFA6A6B232F4AB87BD8A680B12C"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\statistics-table.png",
+        "sha256": "E8CA4C1B719AE8F37CDAC4D843CC6AE93CF59FFA6A6B232F4AB87BD8A680B12C"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "rowCount": 0,
+        "columnRange": null,
+        "columnCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 654,
+        "height": 457
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\statistics-table.png",
+      "croppedSha256A": "9F18524F363A437027D2E41F50A2A28068EB4636F84893B3075D4E23EC6E5128",
+      "croppedSha256B": "9F18524F363A437027D2E41F50A2A28068EB4636F84893B3075D4E23EC6E5128",
+      "croppedByteLengthA": 15766,
+      "croppedByteLengthB": 15766,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    },
+    "percentiles-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-a\\percentiles-table.png",
+        "sha256": "E1C7060E4A9E84630BE534CFA0BCC0B16E84FC1C6547B5BB2E2C362E20D80B25"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\run-b\\percentiles-table.png",
+        "sha256": "E1C7060E4A9E84630BE534CFA0BCC0B16E84FC1C6547B5BB2E2C362E20D80B25"
+      },
+      "measuredDifference": {
+        "rowRange": null,
+        "rowCount": 0,
+        "columnRange": null,
+        "columnCount": 0
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 654,
+        "height": 457
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-inventory-weeks-native-charts\\golden\\percentiles-table.png",
+      "croppedSha256A": "370EF34C6EC511079CD0E1BCC7098697FCD15688F1B9BA3C51001668C37F50D6",
+      "croppedSha256B": "370EF34C6EC511079CD0E1BCC7098697FCD15688F1B9BA3C51001668C37F50D6",
+      "croppedByteLengthA": 14765,
+      "croppedByteLengthB": 14765,
+      "wholeWindowEqual": true,
+      "stableContentEqual": true
+    }
+  },
+  "stableContentEqual": true,
+  "semantics": {
+    "excluded": "实测不稳定的窗口焦点/选择像素行",
+    "preserved": "稳定的 Oracle Forecast 图表或 Statistics/Percentiles 表内容",
+    "productModelReplay": false,
+    "productRunId": null,
+    "noOracleParityClaim": true
+  }
+}

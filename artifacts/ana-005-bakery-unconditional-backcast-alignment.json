@@ -1,0 +1,987 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-005-bakery-oracle-public-coefficient-unconditional-backcast-alignment",
+  "generatedAt": "2026-08-27T02:53:12.343Z",
+  "status": "aligned-at-oracle-public-coefficients",
+  "algorithm": {
+    "estimation": "unconditional-least-squares",
+    "residualInitialization": "one-pass-full-length-backcast",
+    "backcastCount": "number of differenced observations",
+    "implementation": "autonomous TypeScript replay of the public Box-Jenkins forward/backward equations"
+  },
+  "safety": {
+    "oracleRuntimeRequiredByProduct": false,
+    "oracleCodeCopied": false,
+    "privatePayloadRead": false,
+    "sourceWorkbookWritten": false
+  },
+  "sourceArtifacts": [
+    "artifacts/ana-005-bakery-predictor-net-parameter-golden.json",
+    "artifacts/ana-005-bakery-operations-oracle-ui-auto-comparison.json"
+  ],
+  "tolerances": {
+    "rmseAbsolute": 1e-9,
+    "residualMaximumAbsolute": 1e-9,
+    "unconditionalSumOfSquaresAbsolute": 1e-7
+  },
+  "series": [
+    {
+      "name": "French Bread",
+      "observations": 173,
+      "differencedObservations": 172,
+      "backcastCount": 172,
+      "oracle": {
+        "rmse": 175.13719384051635,
+        "unconditionalSumOfSquares": 5348137.693826569
+      },
+      "autonomousReplayAtOraclePublicCoefficients": {
+        "rmse": 175.13719384051635,
+        "unconditionalSumOfSquares": 5348137.693826564
+      },
+      "differences": {
+        "rmseAbsolute": 0,
+        "unconditionalSumOfSquaresAbsolute": 5.587935447692871e-9,
+        "residualMaximumAbsolute": 4.973799150320701e-12
+      },
+      "optimizerDiagnostic": {
+        "oraclePublicParameters": {
+          "nonSeasonalAr": [
+            1.3307062575099375,
+            -0.3333585110943368
+          ],
+          "nonSeasonalMa": [
+            0.9736191930397093
+          ],
+          "seasonalAr": [],
+          "seasonalMa": []
+        },
+        "productParameters": {
+          "nonSeasonalAr": [
+            1.3307041013760306,
+            -0.3333563806720086
+          ],
+          "nonSeasonalMa": [
+            0.9736189962239835
+          ],
+          "seasonalAr": [],
+          "seasonalMa": []
+        },
+        "oracleUnconditionalSumOfSquares": 5348137.693826564,
+        "productUnconditionalSumOfSquares": 5348137.6938514365,
+        "oraclePureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -3.9776787161827087
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": -3.9101578295230865
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 0.8824281394481659
+            }
+          ],
+          "maximumAbsoluteDerivative": 3.9776787161827087,
+          "euclideanNorm": 5.647117994361688
+        },
+        "productPureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -12.095551937818527
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": 10.862480849027634
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -2.2333115339279175
+            }
+          ],
+          "maximumAbsoluteDerivative": 12.095551937818527,
+          "euclideanNorm": 16.409861281666373
+        },
+        "oracleObservedBackcastResidualSumOfSquares": 5275762.306608863,
+        "productObservedBackcastResidualSumOfSquares": 5275762.332866825,
+        "oracleObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -8111374.910920858
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": -8284865.8272996545
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -951583.2969918847
+            }
+          ],
+          "maximumAbsoluteDerivative": 8284865.8272996545,
+          "euclideanNorm": 11633525.497156393
+        },
+        "productObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -8111283.811274916
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": -8284751.335158944
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -951586.5403227508
+            }
+          ],
+          "maximumAbsoluteDerivative": 8284751.335158944,
+          "euclideanNorm": 11633380.707953809
+        },
+        "oracleModifiedSumOfSquares": null,
+        "productModifiedSumOfSquares": null,
+        "oracleModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": null
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": null
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": null
+            }
+          ],
+          "maximumAbsoluteDerivative": null,
+          "euclideanNorm": null
+        },
+        "productModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": null
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": null
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": null
+            }
+          ],
+          "maximumAbsoluteDerivative": null,
+          "euclideanNorm": null
+        },
+        "conditionalWarmup": 2,
+        "oracleConditionalSumOfSquares": 5320452.48785454,
+        "productConditionalSumOfSquares": 5320452.693173686,
+        "oracleConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -2922831.3346393406
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": -2891521.2233550847
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -322330.43760061264
+            }
+          ],
+          "maximumAbsoluteDerivative": 2922831.3346393406,
+          "euclideanNorm": 4124043.5141819585
+        },
+        "productConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -2922780.606895685
+            },
+            {
+              "name": "nonSeasonalAr[1]",
+              "derivative": -2891446.888446808
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -322336.4292643964
+            }
+          ],
+          "maximumAbsoluteDerivative": 2922780.606895685,
+          "euclideanNorm": 4123955.9113047216
+        },
+        "bestOracleGradientBackcastCounts": [
+          {
+            "backcastCount": 172,
+            "score": 5348137.693826564,
+            "maximumAbsoluteDerivative": 3.9776787161827087,
+            "euclideanNorm": 5.647117994361688
+          },
+          {
+            "backcastCount": 171,
+            "score": 5348327.673666524,
+            "maximumAbsoluteDerivative": 52838.92061561346,
+            "euclideanNorm": 74242.89701041428
+          },
+          {
+            "backcastCount": 170,
+            "score": 5348519.180121569,
+            "maximumAbsoluteDerivative": 105525.62400698662,
+            "euclideanNorm": 148268.41871488577
+          },
+          {
+            "backcastCount": 169,
+            "score": 5348712.225523849,
+            "maximumAbsoluteDerivative": 158050.30753836036,
+            "euclideanNorm": 222062.64290094096
+          },
+          {
+            "backcastCount": 18,
+            "score": 5405906.876274022,
+            "maximumAbsoluteDerivative": 244322.47690856457,
+            "euclideanNorm": 266140.4379497429
+          },
+          {
+            "backcastCount": 168,
+            "score": 5348906.822307157,
+            "maximumAbsoluteDerivative": 210407.00748562813,
+            "euclideanNorm": 295617.13631359214
+          },
+          {
+            "backcastCount": 19,
+            "score": 5405249.112715554,
+            "maximumAbsoluteDerivative": 242764.7039294243,
+            "euclideanNorm": 304545.92919966485
+          },
+          {
+            "backcastCount": 17,
+            "score": 5406570.21843698,
+            "maximumAbsoluteDerivative": 245858.14448073506,
+            "euclideanNorm": 325344.38139780646
+          },
+          {
+            "backcastCount": 167,
+            "score": 5349102.983007812,
+            "maximumAbsoluteDerivative": 262589.6711833775,
+            "euclideanNorm": 368923.33507076243
+          },
+          {
+            "backcastCount": 20,
+            "score": 5404596.874414524,
+            "maximumAbsoluteDerivative": 295006.0009025037,
+            "euclideanNorm": 409376.26738621626
+          }
+        ],
+        "oracleCoordinateImprovementProfile": [
+          {
+            "step": 0.1,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.05,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.02,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.01,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.005,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.0001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.00001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Italian Bread",
+      "observations": 173,
+      "differencedObservations": 172,
+      "backcastCount": 172,
+      "oracle": {
+        "rmse": 356.02216052837963,
+        "unconditionalSumOfSquares": 29597263.827491153
+      },
+      "autonomousReplayAtOraclePublicCoefficients": {
+        "rmse": 356.0221605283797,
+        "unconditionalSumOfSquares": 29597263.827491164
+      },
+      "differences": {
+        "rmseAbsolute": 5.684341886080802e-14,
+        "unconditionalSumOfSquaresAbsolute": 1.1175870895385742e-8,
+        "residualMaximumAbsolute": 2.1600499167107046e-12
+      },
+      "optimizerDiagnostic": {
+        "oraclePublicParameters": {
+          "nonSeasonalAr": [],
+          "nonSeasonalMa": [
+            0.6284420153524577
+          ],
+          "seasonalAr": [
+            0.7796934435756296
+          ],
+          "seasonalMa": []
+        },
+        "productParameters": {
+          "nonSeasonalAr": [],
+          "nonSeasonalMa": [
+            0.6284420116480002
+          ],
+          "seasonalAr": [
+            0.7796934400000002
+          ],
+          "seasonalMa": []
+        },
+        "oracleUnconditionalSumOfSquares": 29597263.827491164,
+        "productUnconditionalSumOfSquares": 29597263.827491175,
+        "oraclePureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -0.6835907697677612
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 0.7562339305877686
+            }
+          ],
+          "maximumAbsoluteDerivative": 0.7562339305877686,
+          "euclideanNorm": 1.0194047764670844
+        },
+        "productPureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -0.7487833499908447
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -0.258907675743103
+            }
+          ],
+          "maximumAbsoluteDerivative": 0.7487833499908447,
+          "euclideanNorm": 0.7922813198493371
+        },
+        "oracleObservedBackcastResidualSumOfSquares": 21801305.9514148,
+        "productObservedBackcastResidualSumOfSquares": 21801306.050277088,
+        "oracleObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -5564219.629392028
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -21884223.69584441
+            }
+          ],
+          "maximumAbsoluteDerivative": 21884223.69584441,
+          "euclideanNorm": 22580517.86062201
+        },
+        "productObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -5564219.577237964
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -21884224.05719757
+            }
+          ],
+          "maximumAbsoluteDerivative": 21884224.05719757,
+          "euclideanNorm": 22580518.197980825
+        },
+        "oracleModifiedSumOfSquares": 39396172.74731938,
+        "productModifiedSumOfSquares": 39396172.5761766,
+        "oracleModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 475796.30836844444
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 47370742.75314808
+            }
+          ],
+          "maximumAbsoluteDerivative": 47370742.75314808,
+          "euclideanNorm": 47373132.16488845
+        },
+        "productModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 475796.2077856064
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 47370740.30935764
+            }
+          ],
+          "maximumAbsoluteDerivative": 47370740.30935764,
+          "euclideanNorm": 47373129.72021106
+        },
+        "conditionalWarmup": 52,
+        "oracleConditionalSumOfSquares": 19327392.75790555,
+        "productConditionalSumOfSquares": 19327392.746831216,
+        "oracleConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -3208746.4295327663
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 6421526.528894901
+            }
+          ],
+          "maximumAbsoluteDerivative": 6421526.528894901,
+          "euclideanNorm": 7178583.189623164
+        },
+        "productConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -3208746.5412914753
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 6421526.327729225
+            }
+          ],
+          "maximumAbsoluteDerivative": 6421526.327729225,
+          "euclideanNorm": 7178583.059627407
+        },
+        "bestOracleGradientBackcastCounts": [
+          {
+            "backcastCount": 172,
+            "score": 29597263.827491164,
+            "maximumAbsoluteDerivative": 0.7562339305877686,
+            "euclideanNorm": 1.0194047764670844
+          },
+          {
+            "backcastCount": 169,
+            "score": 29762380.582716428,
+            "maximumAbsoluteDerivative": 965898.7447619438,
+            "euclideanNorm": 965921.6125172068
+          },
+          {
+            "backcastCount": 168,
+            "score": 29763378.532218322,
+            "maximumAbsoluteDerivative": 981791.0846322775,
+            "euclideanNorm": 981955.9241890922
+          },
+          {
+            "backcastCount": 157,
+            "score": 29869298.316391088,
+            "maximumAbsoluteDerivative": 1056647.0008343458,
+            "euclideanNorm": 1063546.7087881838
+          },
+          {
+            "backcastCount": 167,
+            "score": 29836658.390664823,
+            "maximumAbsoluteDerivative": 1371033.5567593575,
+            "euclideanNorm": 1371381.4906154282
+          },
+          {
+            "backcastCount": 165,
+            "score": 29905440.22957485,
+            "maximumAbsoluteDerivative": 2043705.0592154264,
+            "euclideanNorm": 2043776.7820465732
+          },
+          {
+            "backcastCount": 171,
+            "score": 29803281.351749614,
+            "maximumAbsoluteDerivative": 1920953.2793611288,
+            "euclideanNorm": 2118062.506410472
+          },
+          {
+            "backcastCount": 163,
+            "score": 29926243.321773894,
+            "maximumAbsoluteDerivative": 2232388.434931636,
+            "euclideanNorm": 2236936.8854930946
+          },
+          {
+            "backcastCount": 156,
+            "score": 30004231.371806398,
+            "maximumAbsoluteDerivative": 2221048.232167959,
+            "euclideanNorm": 2241125.0514842514
+          },
+          {
+            "backcastCount": 162,
+            "score": 29934357.199104086,
+            "maximumAbsoluteDerivative": 2312163.5168790817,
+            "euclideanNorm": 2320779.413416914
+          }
+        ],
+        "oracleCoordinateImprovementProfile": [
+          {
+            "step": 0.1,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.05,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.02,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.01,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.005,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.0001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.00001,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pizza",
+      "observations": 173,
+      "differencedObservations": 172,
+      "backcastCount": 172,
+      "oracle": {
+        "rmse": 1.7762867477127189,
+        "unconditionalSumOfSquares": 614.7461017944697
+      },
+      "autonomousReplayAtOraclePublicCoefficients": {
+        "rmse": 1.7762867477127027,
+        "unconditionalSumOfSquares": 614.746101794465
+      },
+      "differences": {
+        "rmseAbsolute": 1.6209256159527285e-14,
+        "unconditionalSumOfSquaresAbsolute": 4.774847184307873e-12,
+        "residualMaximumAbsolute": 1.0409451078885468e-12
+      },
+      "optimizerDiagnostic": {
+        "oraclePublicParameters": {
+          "nonSeasonalAr": [
+            0.2148113382545615
+          ],
+          "nonSeasonalMa": [
+            -0.4647024673337558
+          ],
+          "seasonalAr": [
+            0.8999444605825462
+          ],
+          "seasonalMa": [
+            -0.4099806091000874
+          ]
+        },
+        "productParameters": {
+          "nonSeasonalAr": [
+            0.21766842880000006
+          ],
+          "nonSeasonalMa": [
+            -0.47961879040000005
+          ],
+          "seasonalAr": [
+            0.8686969088000003
+          ],
+          "seasonalMa": [
+            -0.4661614592
+          ]
+        },
+        "oracleUnconditionalSumOfSquares": 614.746101794465,
+        "productUnconditionalSumOfSquares": 611.3828353123046,
+        "oraclePureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 0.00006616573955398053
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -0.00009191580829792656
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 0.5346242915038601
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 110.74618203110731
+            }
+          ],
+          "maximumAbsoluteDerivative": 110.74618203110731,
+          "euclideanNorm": 110.74747246602537
+        },
+        "productPureUssGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 0.000044792614062316716
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 0.00003586819730116986
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 0.000046838977141305804
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 0.00010754774848464876
+            }
+          ],
+          "maximumAbsoluteDerivative": 0.00010754774848464876,
+          "euclideanNorm": 0.00013058833728910228
+        },
+        "oracleObservedBackcastResidualSumOfSquares": 542.6934729371605,
+        "productObservedBackcastResidualSumOfSquares": 539.7337846934312,
+        "oracleObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -35.18045122063995
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 85.8595345221147
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -462.60278753607054
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 306.88840718084975
+            }
+          ],
+          "maximumAbsoluteDerivative": 462.60278753607054,
+          "euclideanNorm": 562.8422135151058
+        },
+        "productObservedBackcastResidualGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": -34.26069866918624
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": 81.58260106938542
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -430.3385881030408
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 240.50811532561056
+            }
+          ],
+          "maximumAbsoluteDerivative": 430.3385881030408,
+          "euclideanNorm": 500.8642233365676
+        },
+        "oracleModifiedSumOfSquares": 1651.359459386741,
+        "productModifiedSumOfSquares": 1454.4081273958213,
+        "oracleModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 11.47385250988009
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -17.95144214611355
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 8850.16441316111
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": -314.92248604081396
+            }
+          ],
+          "maximumAbsoluteDerivative": 8850.16441316111,
+          "euclideanNorm": 8855.791337636858
+        },
+        "productModifiedSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 10.30274756885774
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -16.641871070532943
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": 5660.5274180583365
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": -551.4475699328614
+            }
+          ],
+          "maximumAbsoluteDerivative": 5660.5274180583365,
+          "euclideanNorm": 5687.358628700606
+        },
+        "conditionalWarmup": 52,
+        "oracleConditionalSumOfSquares": 564.4208622428662,
+        "productConditionalSumOfSquares": 572.1120272988944,
+        "oracleConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 63.13554592907167
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -61.39040527841644
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -392.3569120729553
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 122.15739911880519
+            }
+          ],
+          "maximumAbsoluteDerivative": 392.3569120729553,
+          "euclideanNorm": 420.2633170179215
+        },
+        "productConditionalSumOfSquaresGradient": {
+          "step": 0.000001,
+          "values": [
+            {
+              "name": "nonSeasonalAr[0]",
+              "derivative": 85.09785891419597
+            },
+            {
+              "name": "nonSeasonalMa[0]",
+              "derivative": -96.0653090373853
+            },
+            {
+              "name": "seasonalAr[0]",
+              "derivative": -359.046275491437
+            },
+            {
+              "name": "seasonalMa[0]",
+              "derivative": 70.48653634456059
+            }
+          ],
+          "maximumAbsoluteDerivative": 359.046275491437,
+          "euclideanNorm": 387.75348991640897
+        },
+        "bestOracleGradientBackcastCounts": [
+          {
+            "backcastCount": 136,
+            "score": 627.7296974960196,
+            "maximumAbsoluteDerivative": 60.62713470100789,
+            "euclideanNorm": 65.66948539150879
+          },
+          {
+            "backcastCount": 154,
+            "score": 625.0837324326639,
+            "maximumAbsoluteDerivative": 65.93225731421626,
+            "euclideanNorm": 70.34670585503338
+          },
+          {
+            "backcastCount": 117,
+            "score": 632.4563387439293,
+            "maximumAbsoluteDerivative": 63.9933961110728,
+            "euclideanNorm": 70.74561139572143
+          },
+          {
+            "backcastCount": 153,
+            "score": 622.470822776879,
+            "maximumAbsoluteDerivative": 73.5446325279554,
+            "euclideanNorm": 74.72812393864596
+          },
+          {
+            "backcastCount": 124,
+            "score": 632.7724687056399,
+            "maximumAbsoluteDerivative": 66.57089920736325,
+            "euclideanNorm": 75.7448886124438
+          },
+          {
+            "backcastCount": 140,
+            "score": 625.4241289062223,
+            "maximumAbsoluteDerivative": 74.39187857016805,
+            "euclideanNorm": 76.20506248609455
+          },
+          {
+            "backcastCount": 114,
+            "score": 633.3749074469091,
+            "maximumAbsoluteDerivative": 63.96986367462887,
+            "euclideanNorm": 76.63633413526726
+          },
+          {
+            "backcastCount": 108,
+            "score": 634.24479731174,
+            "maximumAbsoluteDerivative": 71.82652024084746,
+            "euclideanNorm": 78.9375876838891
+          },
+          {
+            "backcastCount": 125,
+            "score": 627.0675170857232,
+            "maximumAbsoluteDerivative": 79.64882098576709,
+            "euclideanNorm": 85.48014551544881
+          },
+          {
+            "backcastCount": 139,
+            "score": 624.7357775435358,
+            "maximumAbsoluteDerivative": 82.12177590394276,
+            "euclideanNorm": 86.24361128111036
+          }
+        ],
+        "oracleCoordinateImprovementProfile": [
+          {
+            "step": 0.1,
+            "bestParameter": "",
+            "direction": 0,
+            "improvement": 0
+          },
+          {
+            "step": 0.05,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 1.5273528682989763
+          },
+          {
+            "step": 0.02,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 1.6415785792700035
+          },
+          {
+            "step": 0.01,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 0.969074287026956
+          },
+          {
+            "step": 0.005,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 0.5197217386795501
+          },
+          {
+            "step": 0.001,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 0.10940405641861162
+          },
+          {
+            "step": 0.0001,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 0.011061237307330885
+          },
+          {
+            "step": 0.00001,
+            "bestParameter": "seasonalMa[0]",
+            "direction": -1,
+            "improvement": 0.0011073280511482153
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": {
+    "parameterEstimatorParityProved": false,
+    "oracleOptimizerUsesPureUssToFullStationarityProved": false,
+    "forecastIntervalParityProved": false,
+    "rasterParityProved": false
+  }
+}

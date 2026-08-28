@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-oracle-chart-content-golden",
+  "status": "completed",
+  "generatedAt": "2026-08-27T05:38:32.584Z",
+  "sourceRuns": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-a.json",
+      "evidenceId": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW",
+      "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+      "comparisonStatus": "not-requested"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-graphical-reference-b.json",
+      "evidenceId": "EX-CELL-PHONE-GFX-REPEAT-MODEL-D15-1000-SEED-999-BELOW",
+      "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+      "repeatOf": "EX-CELL-PHONE-GFX-BASELINE-MODEL-D15-1000-SEED-999-BELOW",
+      "comparisonStatus": "matched"
+    }
+  },
+  "source": {
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "window": {
+    "captureMode": "oracle-forecast-window-print-window",
+    "captureApi": "PrintWindow/PW_RENDERFULLCONTENT",
+    "width": 700,
+    "height": 479,
+    "wholeWindowEqual": false
+  },
+  "cropRules": {
+    "chartViews": [
+      "frequency-column",
+      "frequency-area",
+      "frequency-outline",
+      "cumulative-outline",
+      "reverse-cumulative-outline"
+    ],
+    "tableViews": [
+      "statistics-table",
+      "percentiles-table"
+    ],
+    "chart": {
+      "left": 0,
+      "top": 94,
+      "width": 700,
+      "height": 385
+    },
+    "tables": {
+      "left": 0,
+      "top": 31,
+      "width": 700,
+      "height": 448
+    }
+  },
+  "views": {
+    "frequency-column": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\frequency-column.png",
+        "sha256": "3D093AF29D8219E2FF42EF027140F4E384AC8541A7AE2205B155510DE041C913"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\frequency-column.png",
+        "sha256": "85FBFDDBB0B449E617DC5FA422D0ED2645B899EB17A17F2BA2EFB42F10714D13"
+      },
+      "crop": {
+        "left": 0,
+        "top": 94,
+        "width": 700,
+        "height": 385
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\frequency-column.png",
+      "croppedSha256A": "42A48734ABBE893F117BF4AF04B9B84D290FA89739DA15D1B34E2F46C37F27E2",
+      "croppedSha256B": "42A48734ABBE893F117BF4AF04B9B84D290FA89739DA15D1B34E2F46C37F27E2",
+      "croppedByteLengthA": 14435,
+      "croppedByteLengthB": 14435,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-area": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\frequency-area.png",
+        "sha256": "326DC90741293E4F68E5383C0B002440C1EE820B79EB4CA53C020DF3EC5A169B"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\frequency-area.png",
+        "sha256": "4E4550BED25ACCBDD307C4A8D79A5B0668AE7AFAF966826A095C5B2F9635AF9E"
+      },
+      "crop": {
+        "left": 0,
+        "top": 94,
+        "width": 700,
+        "height": 385
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\frequency-area.png",
+      "croppedSha256A": "C37E92458E9D0D1BC201B84F2EDBF61D999DB594C8864A32ACEFCE5296C03EB4",
+      "croppedSha256B": "C37E92458E9D0D1BC201B84F2EDBF61D999DB594C8864A32ACEFCE5296C03EB4",
+      "croppedByteLengthA": 20443,
+      "croppedByteLengthB": 20443,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\frequency-outline.png",
+        "sha256": "02D07F1C6A7DCE4FA0F1E9F35B2817B77578A43C02028D3FA686806664F99DA7"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\frequency-outline.png",
+        "sha256": "EAECC341AA6490FC325A82B5BADE4EB3C4AF53FDA076C40053883984AC51E94B"
+      },
+      "crop": {
+        "left": 0,
+        "top": 94,
+        "width": 700,
+        "height": 385
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\frequency-outline.png",
+      "croppedSha256A": "C61868960A599FD93CCB14AC8C8F4353222A0C67C3FEF6CEE83A850ECF5FDE06",
+      "croppedSha256B": "C61868960A599FD93CCB14AC8C8F4353222A0C67C3FEF6CEE83A850ECF5FDE06",
+      "croppedByteLengthA": 20387,
+      "croppedByteLengthB": 20387,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\cumulative-outline.png",
+        "sha256": "15FD001A0B9B44222C4485B0E80B205440C0700C01123A892F9A41E8C07FC88E"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\cumulative-outline.png",
+        "sha256": "B56F35298846C56D50EC8F745AD99AF4A003CB62154222BD3FA3864DF0448826"
+      },
+      "crop": {
+        "left": 0,
+        "top": 94,
+        "width": 700,
+        "height": 385
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\cumulative-outline.png",
+      "croppedSha256A": "2B4B603F361AF43734A7A3B0152928254A8DB649FBAAB3A98FA0DCD05C8AC9B5",
+      "croppedSha256B": "2B4B603F361AF43734A7A3B0152928254A8DB649FBAAB3A98FA0DCD05C8AC9B5",
+      "croppedByteLengthA": 17806,
+      "croppedByteLengthB": 17806,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "reverse-cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\reverse-cumulative-outline.png",
+        "sha256": "6FECB1BB9BB0FD85061EBF3DD952F0B940515E706976C7280F7A3E3EF52F4BD6"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\reverse-cumulative-outline.png",
+        "sha256": "A586A8D781AA108F234B729CA5F84585CA7B1310660D9263AD2F9EF548944CC2"
+      },
+      "crop": {
+        "left": 0,
+        "top": 94,
+        "width": 700,
+        "height": 385
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\reverse-cumulative-outline.png",
+      "croppedSha256A": "C3B1184616CCCC7A20FDDD879DFE044E7290E6525B24B4E791E52EF3869B041F",
+      "croppedSha256B": "C3B1184616CCCC7A20FDDD879DFE044E7290E6525B24B4E791E52EF3869B041F",
+      "croppedByteLengthA": 17865,
+      "croppedByteLengthB": 17865,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "statistics-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\statistics-table.png",
+        "sha256": "B9B1C44A9DD2982C8AE98AF32814A0F58C52376F3ACB7E3C53ADCE476FB1CBC8"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\statistics-table.png",
+        "sha256": "599E8534038AD59181BEA024670AD854CE4566A580D1E3196CD2B3C805234432"
+      },
+      "crop": {
+        "left": 0,
+        "top": 31,
+        "width": 700,
+        "height": 448
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\statistics-table.png",
+      "croppedSha256A": "A9E2ACDCD767A0FB38F9CAD985CD97A776511D51B4A68F5FB44269262D9F1572",
+      "croppedSha256B": "A9E2ACDCD767A0FB38F9CAD985CD97A776511D51B4A68F5FB44269262D9F1572",
+      "croppedByteLengthA": 13380,
+      "croppedByteLengthB": 13380,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "percentiles-table": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-a\\percentiles-table.png",
+        "sha256": "0D0F2831A43CC85D429BCB7327B455CE967C4D5FA61AFA428799216D6A01BCD2"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\run-b\\percentiles-table.png",
+        "sha256": "A27E5A3C6A7A0885A768162BF051C0A2ED56F4E364CA3AB3568F29B8FE147595"
+      },
+      "crop": {
+        "left": 0,
+        "top": 31,
+        "width": 700,
+        "height": 448
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-cell-phone-native-charts\\golden\\percentiles-table.png",
+      "croppedSha256A": "B19E1B3D6F26C47DACDD5026A520529C293774FB22F6B6D8D2BBF91939B0757F",
+      "croppedSha256B": "B19E1B3D6F26C47DACDD5026A520529C293774FB22F6B6D8D2BBF91939B0757F",
+      "croppedByteLengthA": 12400,
+      "croppedByteLengthB": 12400,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    }
+  },
+  "stableContentEqual": true,
+  "semantics": {
+    "excluded": "可变标题栏、窗口焦点和运行时窗口装饰",
+    "preserved": "Forecast 图表、统计表和分位数表内容",
+    "noOracleParityClaim": true
+  }
+}

@@ -1,0 +1,1952 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-stat-order-candidate-analysis",
+  "status": "derived-only",
+  "oracleControlledPermutationRun": "blocked",
+  "oracleControlledPermutationBlocker": "公开 SetAssum/SetForeData 版本化注入合同未确认；CBLoaded 已确认但未执行受控注入。",
+  "sourceArtifacts": [
+    {
+      "path": "artifacts/gjb5000b-oracle-stat-probe-10.json",
+      "sha256": "93ce811cef0a57ec4c08992cac933cc4def4a718a9b1e083c4147a23cb1c98bb"
+    },
+    {
+      "path": "artifacts/gjb5000b-oracle-stat-probe-100.json",
+      "sha256": "fb65cc29bec6379b8145d376608613606290218f30a5b93087df724253bfcd9b"
+    },
+    {
+      "path": "artifacts/gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "d092e9ee1cf7520e128ef2e3ec4e217ec8df527a083654c624b8832bfeca75d4"
+    },
+    {
+      "path": "artifacts/gjb5000b-oracle-controlled-sequence-probe.json",
+      "sha256": "1db91b93cf1b0aef62eb64bd034fa2da0e4532862b102d668657d9ca1805bb3e"
+    }
+  ],
+  "sequenceCount": 9,
+  "sequences": [
+    {
+      "id": "10/项目策划模拟!C15",
+      "trials": 10,
+      "reference": "项目策划模拟!C15"
+    },
+    {
+      "id": "10/项目策划模拟!C13",
+      "trials": 10,
+      "reference": "项目策划模拟!C13"
+    },
+    {
+      "id": "10/项目策划模拟!C14",
+      "trials": 10,
+      "reference": "项目策划模拟!C14"
+    },
+    {
+      "id": "100/项目策划模拟!C15",
+      "trials": 100,
+      "reference": "项目策划模拟!C15"
+    },
+    {
+      "id": "100/项目策划模拟!C14",
+      "trials": 100,
+      "reference": "项目策划模拟!C14"
+    },
+    {
+      "id": "100/项目策划模拟!C13",
+      "trials": 100,
+      "reference": "项目策划模拟!C13"
+    },
+    {
+      "id": "1000/项目策划模拟!C13",
+      "trials": 1000,
+      "reference": "项目策划模拟!C13"
+    },
+    {
+      "id": "1000/项目策划模拟!C15",
+      "trials": 1000,
+      "reference": "项目策划模拟!C15"
+    },
+    {
+      "id": "1000/项目策划模拟!C14",
+      "trials": 1000,
+      "reference": "项目策划模拟!C14"
+    }
+  ],
+  "candidates": {
+    "current": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 23,
+            "kurtosis": 5
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25293,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 18,
+            "kurtosis": 1
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 2,
+            "skewness": 19,
+            "kurtosis": 4
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 91,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 15,
+            "standardDeviation": 6,
+            "coefficientOfVariation": 6,
+            "meanStandardError": 7,
+            "skewness": 65,
+            "kurtosis": 30
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 14,
+            "standardDeviation": 7,
+            "coefficientOfVariation": 6,
+            "meanStandardError": 8,
+            "skewness": 6,
+            "kurtosis": 13
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 0,
+            "skewness": 312,
+            "kurtosis": 16
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 15,
+        "standardDeviation": 7,
+        "coefficientOfVariation": 6,
+        "meanStandardError": 8,
+        "skewness": 25293,
+        "kurtosis": 30
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 4,
+        "standardDeviation": 5,
+        "coefficientOfVariation": 2,
+        "meanStandardError": 4,
+        "skewness": 0,
+        "kurtosis": 2
+      }
+    },
+    "sortedDev": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 22,
+            "kurtosis": 6
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 6,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25475,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 6,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 25,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 161,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 36,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 362,
+            "kurtosis": 10
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 0,
+            "skewness": 379,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 1,
+        "standardDeviation": 0,
+        "coefficientOfVariation": 2,
+        "meanStandardError": 1,
+        "skewness": 25475,
+        "kurtosis": 10
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 8,
+        "standardDeviation": 9,
+        "coefficientOfVariation": 6,
+        "meanStandardError": 6,
+        "skewness": 0,
+        "kurtosis": 3
+      }
+    },
+    "kahan": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 21,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 1
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25293,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 17,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 2,
+            "skewness": 19,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 81,
+            "kurtosis": 4
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 48,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 6,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 4,
+            "skewness": 10,
+            "kurtosis": 7
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 319,
+            "kurtosis": 10
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 6,
+        "standardDeviation": 3,
+        "coefficientOfVariation": 3,
+        "meanStandardError": 4,
+        "skewness": 25293,
+        "kurtosis": 10
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 2,
+        "standardDeviation": 2,
+        "coefficientOfVariation": 1,
+        "meanStandardError": 1,
+        "skewness": 0,
+        "kurtosis": 1
+      }
+    },
+    "sortedKahan": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 21,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25185,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 16,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 2,
+            "skewness": 20,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 77,
+            "kurtosis": 4
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 48,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 6,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 4,
+            "skewness": 9,
+            "kurtosis": 7
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 317,
+            "kurtosis": 10
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 6,
+        "standardDeviation": 3,
+        "coefficientOfVariation": 3,
+        "meanStandardError": 4,
+        "skewness": 25185,
+        "kurtosis": 10
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 2,
+        "standardDeviation": 2,
+        "coefficientOfVariation": 1,
+        "meanStandardError": 1,
+        "skewness": 0,
+        "kurtosis": 2
+      }
+    },
+    "neumaier": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 21,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25089,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 15,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 2,
+            "skewness": 19,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 80,
+            "kurtosis": 4
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 48,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 6,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 4,
+            "skewness": 9,
+            "kurtosis": 7
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 317,
+            "kurtosis": 10
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 6,
+        "standardDeviation": 3,
+        "coefficientOfVariation": 3,
+        "meanStandardError": 4,
+        "skewness": 25089,
+        "kurtosis": 10
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 2,
+        "standardDeviation": 2,
+        "coefficientOfVariation": 1,
+        "meanStandardError": 1,
+        "skewness": 0,
+        "kurtosis": 2
+      }
+    },
+    "pairwise": {
+      "perSequence": [
+        {
+          "id": "10/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 20,
+            "kurtosis": 2
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": true,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "10/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25185,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 15,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 23,
+            "kurtosis": 0
+          },
+          "exact": {
+            "mean": true,
+            "variance": true,
+            "standardDeviation": true,
+            "coefficientOfVariation": true,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": true
+          }
+        },
+        {
+          "id": "100/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 91,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C13",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 48,
+            "kurtosis": 3
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C15",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 6,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 4,
+            "skewness": 10,
+            "kurtosis": 6
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        },
+        {
+          "id": "1000/项目策划模拟!C14",
+          "maxUlp": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 315,
+            "kurtosis": 10
+          },
+          "exact": {
+            "mean": true,
+            "variance": false,
+            "standardDeviation": false,
+            "coefficientOfVariation": false,
+            "meanStandardError": false,
+            "skewness": false,
+            "kurtosis": false
+          }
+        }
+      ],
+      "maxUlpByField": {
+        "mean": 0,
+        "variance": 6,
+        "standardDeviation": 3,
+        "coefficientOfVariation": 3,
+        "meanStandardError": 4,
+        "skewness": 25185,
+        "kurtosis": 10
+      },
+      "exactSequenceCountByField": {
+        "mean": 9,
+        "variance": 3,
+        "standardDeviation": 3,
+        "coefficientOfVariation": 2,
+        "meanStandardError": 1,
+        "skewness": 0,
+        "kurtosis": 3
+      }
+    }
+  },
+  "permutationWitnesses": [
+    {
+      "id": "10/项目策划模拟!C15",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 23,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 23,
+            "kurtosis": 5
+          }
+        },
+        "reverse": {
+          "maxUlp": 20,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 20,
+            "kurtosis": 2
+          }
+        },
+        "ascending": {
+          "maxUlp": 39,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 39,
+            "kurtosis": 10
+          }
+        },
+        "descending": {
+          "maxUlp": 21,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 21,
+            "kurtosis": 2
+          }
+        },
+        "middleOut": {
+          "maxUlp": 22,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 22,
+            "kurtosis": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "10/项目策划模拟!C13",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 4,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 4,
+            "kurtosis": 0
+          }
+        },
+        "reverse": {
+          "maxUlp": 34,
+          "ulpByField": {
+            "mean": 2,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 34,
+            "kurtosis": 8
+          }
+        },
+        "ascending": {
+          "maxUlp": 10,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 0,
+            "skewness": 10,
+            "kurtosis": 2
+          }
+        },
+        "descending": {
+          "maxUlp": 12,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 0,
+            "skewness": 12,
+            "kurtosis": 2
+          }
+        },
+        "middleOut": {
+          "maxUlp": 5,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 5,
+            "kurtosis": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "10/项目策划模拟!C14",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 25293,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25293,
+            "kurtosis": 0
+          }
+        },
+        "reverse": {
+          "maxUlp": 531,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 531,
+            "kurtosis": 0
+          }
+        },
+        "ascending": {
+          "maxUlp": 1324,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 1324,
+            "kurtosis": 0
+          }
+        },
+        "descending": {
+          "maxUlp": 25766,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 25766,
+            "kurtosis": 0
+          }
+        },
+        "middleOut": {
+          "maxUlp": 524,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 524,
+            "kurtosis": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "100/项目策划模拟!C15",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 18,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 18,
+            "kurtosis": 1
+          }
+        },
+        "reverse": {
+          "maxUlp": 11,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 6,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 2,
+            "skewness": 11,
+            "kurtosis": 8
+          }
+        },
+        "ascending": {
+          "maxUlp": 6,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 6,
+            "kurtosis": 3
+          }
+        },
+        "descending": {
+          "maxUlp": 225,
+          "ulpByField": {
+            "mean": 2,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 1,
+            "skewness": 225,
+            "kurtosis": 1
+          }
+        },
+        "middleOut": {
+          "maxUlp": 18,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 18,
+            "kurtosis": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "100/项目策划模拟!C14",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 19,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 2,
+            "skewness": 19,
+            "kurtosis": 4
+          }
+        },
+        "reverse": {
+          "maxUlp": 862,
+          "ulpByField": {
+            "mean": 4,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 5,
+            "meanStandardError": 1,
+            "skewness": 862,
+            "kurtosis": 0
+          }
+        },
+        "ascending": {
+          "maxUlp": 410,
+          "ulpByField": {
+            "mean": 2,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 2,
+            "skewness": 410,
+            "kurtosis": 3
+          }
+        },
+        "descending": {
+          "maxUlp": 624,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 1,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 5,
+            "meanStandardError": 2,
+            "skewness": 624,
+            "kurtosis": 2
+          }
+        },
+        "middleOut": {
+          "maxUlp": 650,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 4,
+            "meanStandardError": 1,
+            "skewness": 650,
+            "kurtosis": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "100/项目策划模拟!C13",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 91,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 91,
+            "kurtosis": 2
+          }
+        },
+        "reverse": {
+          "maxUlp": 103,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 1,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 0,
+            "skewness": 103,
+            "kurtosis": 1
+          }
+        },
+        "ascending": {
+          "maxUlp": 406,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 0,
+            "skewness": 406,
+            "kurtosis": 3
+          }
+        },
+        "descending": {
+          "maxUlp": 1510,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 4,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 1,
+            "skewness": 1510,
+            "kurtosis": 5
+          }
+        },
+        "middleOut": {
+          "maxUlp": 1548,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 6,
+            "standardDeviation": 2,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 2,
+            "skewness": 1548,
+            "kurtosis": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "1000/项目策划模拟!C13",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 65,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 15,
+            "standardDeviation": 6,
+            "coefficientOfVariation": 6,
+            "meanStandardError": 7,
+            "skewness": 65,
+            "kurtosis": 30
+          }
+        },
+        "reverse": {
+          "maxUlp": 22,
+          "ulpByField": {
+            "mean": 1,
+            "variance": 3,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 1,
+            "skewness": 22,
+            "kurtosis": 1
+          }
+        },
+        "ascending": {
+          "maxUlp": 259,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 6,
+            "standardDeviation": 2,
+            "coefficientOfVariation": 4,
+            "meanStandardError": 2,
+            "skewness": 259,
+            "kurtosis": 10
+          }
+        },
+        "descending": {
+          "maxUlp": 239,
+          "ulpByField": {
+            "mean": 4,
+            "variance": 9,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 4,
+            "skewness": 239,
+            "kurtosis": 7
+          }
+        },
+        "middleOut": {
+          "maxUlp": 239,
+          "ulpByField": {
+            "mean": 4,
+            "variance": 7,
+            "standardDeviation": 3,
+            "coefficientOfVariation": 0,
+            "meanStandardError": 4,
+            "skewness": 239,
+            "kurtosis": 8
+          }
+        }
+      }
+    },
+    {
+      "id": "1000/项目策划模拟!C15",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 14,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 14,
+            "standardDeviation": 7,
+            "coefficientOfVariation": 6,
+            "meanStandardError": 8,
+            "skewness": 6,
+            "kurtosis": 13
+          }
+        },
+        "reverse": {
+          "maxUlp": 4045,
+          "ulpByField": {
+            "mean": 5,
+            "variance": 10,
+            "standardDeviation": 5,
+            "coefficientOfVariation": 2,
+            "meanStandardError": 6,
+            "skewness": 4045,
+            "kurtosis": 5
+          }
+        },
+        "ascending": {
+          "maxUlp": 1458,
+          "ulpByField": {
+            "mean": 2,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 4,
+            "meanStandardError": 2,
+            "skewness": 1458,
+            "kurtosis": 4
+          }
+        },
+        "descending": {
+          "maxUlp": 4692,
+          "ulpByField": {
+            "mean": 6,
+            "variance": 11,
+            "standardDeviation": 6,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 5,
+            "skewness": 4692,
+            "kurtosis": 18
+          }
+        },
+        "middleOut": {
+          "maxUlp": 2415,
+          "ulpByField": {
+            "mean": 3,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 5,
+            "meanStandardError": 2,
+            "skewness": 2415,
+            "kurtosis": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "1000/项目策划模拟!C14",
+      "oracleGenerated": false,
+      "note": "仅对已公开 Oracle trialValues 做本地排列重放；未冒充 Oracle 受控排列运行。",
+      "orders": {
+        "original": {
+          "maxUlp": 312,
+          "ulpByField": {
+            "mean": 0,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 1,
+            "meanStandardError": 0,
+            "skewness": 312,
+            "kurtosis": 16
+          }
+        },
+        "reverse": {
+          "maxUlp": 5034,
+          "ulpByField": {
+            "mean": 14,
+            "variance": 0,
+            "standardDeviation": 0,
+            "coefficientOfVariation": 16,
+            "meanStandardError": 0,
+            "skewness": 5034,
+            "kurtosis": 4
+          }
+        },
+        "ascending": {
+          "maxUlp": 3141,
+          "ulpByField": {
+            "mean": 10,
+            "variance": 3,
+            "standardDeviation": 2,
+            "coefficientOfVariation": 8,
+            "meanStandardError": 2,
+            "skewness": 3141,
+            "kurtosis": 10
+          }
+        },
+        "descending": {
+          "maxUlp": 2451,
+          "ulpByField": {
+            "mean": 8,
+            "variance": 7,
+            "standardDeviation": 4,
+            "coefficientOfVariation": 3,
+            "meanStandardError": 4,
+            "skewness": 2451,
+            "kurtosis": 21
+          }
+        },
+        "middleOut": {
+          "maxUlp": 3871,
+          "ulpByField": {
+            "mean": 11,
+            "variance": 2,
+            "standardDeviation": 1,
+            "coefficientOfVariation": 11,
+            "meanStandardError": 1,
+            "skewness": 3871,
+            "kurtosis": 11
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "unifiedRuleFound": false,
+    "closestCandidate": "sortedDev",
+    "conclusion": "升序后二遍求和使标准差在 9 条序列上均 bit-exact，但方差/CV/偏度等仍不统一；公开 trialValues 与最终统计无法唯一确定 Oracle 内部累加顺序。",
+    "safety": "仅使用公开 trialValues/statistics；未读取 CB_DATA_、CB_* 或执行源工作簿 VBA。"
+  }
+}

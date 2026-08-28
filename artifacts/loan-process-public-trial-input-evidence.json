@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "loan-process-public-trial-input-evidence",
+  "status": "captured-public-trial-sequences",
+  "generatedAt": "2026-08-27T21:55:59.1402797Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-values-loan-process-a.json",
+      "sha256": "5724DD409F0F131C406846A461BCA6DE806FAE4521D1AD429235038D87EEAE91",
+      "generatedAt": "2026-08-27T21:55:59.1402797Z"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-values-loan-process-b.json",
+      "sha256": "9B5F33460D1F3F4CB3E1A7A69644CB51E0304505912B33BB1270825C7C74BDFD",
+      "generatedAt": "2026-08-27T21:58:28.6211428Z"
+    },
+    "publicAssumptionQuery": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-assumption-query-loan-process.json",
+      "sha256": "9133D8F71D0C9F5528FE17D7FFA39B64C91A7D299B5C23D58C30A06668E5CDB8",
+      "capturedAt": "2026-08-27T21:56:37.4405973Z"
+    },
+    "oracleWorkbook": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Loan Process.xlsx",
+      "sha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19"
+    }
+  },
+  "request": {
+    "sheetName": "Model",
+    "assumptionReferences": [
+      "Model!C14",
+      "Model!C16",
+      "Model!C18",
+      "Model!C20",
+      "Model!C24"
+    ],
+    "forecastReference": "Model!C26",
+    "expectedReferences": [
+      "Model!C14",
+      "Model!C16",
+      "Model!C18",
+      "Model!C20",
+      "Model!C24",
+      "Model!C26"
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "visibleFormulaContract": {
+    "target": {
+      "reference": "Model!C26",
+      "formula": "=SUM(C14:C24)"
+    },
+    "visibleFormulaCount": 19,
+    "deterministicConstant": {
+      "reference": "Model!C22",
+      "value": 16,
+      "publicAssumptionObject": false
+    }
+  },
+  "captures": [
+    {
+      "label": "A",
+      "inputArtifactSha256": "5724DD409F0F131C406846A461BCA6DE806FAE4521D1AD429235038D87EEAE91",
+      "generatedAt": "2026-08-27T21:55:59.1402797Z",
+      "sourceWorkbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+      "sourceWorkbookSha256After": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+      "sourceWorkbookReadOnly": true,
+      "sourceWorkbookWritten": false,
+      "sourceWorkbookSaved": false,
+      "sourceWorkbookMacrosDisabled": true,
+      "externalLinksUpdated": false,
+      "sourceWorkbookVbaExecuted": false,
+      "privateOraclePayloadRead": false,
+      "trials": 1000,
+      "seed": 999,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true,
+      "processExited": true,
+      "forcedTermination": false
+    },
+    {
+      "label": "B",
+      "inputArtifactSha256": "9B5F33460D1F3F4CB3E1A7A69644CB51E0304505912B33BB1270825C7C74BDFD",
+      "generatedAt": "2026-08-27T21:58:28.6211428Z",
+      "sourceWorkbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+      "sourceWorkbookSha256After": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+      "sourceWorkbookReadOnly": true,
+      "sourceWorkbookWritten": false,
+      "sourceWorkbookSaved": false,
+      "sourceWorkbookMacrosDisabled": true,
+      "externalLinksUpdated": false,
+      "sourceWorkbookVbaExecuted": false,
+      "privateOraclePayloadRead": false,
+      "trials": 1000,
+      "seed": 999,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true,
+      "processExited": true,
+      "forcedTermination": false
+    }
+  ],
+  "repeat": {
+    "runs": [
+      "A",
+      "B"
+    ],
+    "sourceSha256Equal": true,
+    "configurationEqual": true,
+    "columnsObjectIsExact": true,
+    "jointSha256": "2653198D8C36837643431E72212939455E622C5EBF072A363A8603FD5E6E5037",
+    "exact": true
+  },
+  "sequences": {
+    "columns": {
+      "Model!C14": {
+        "column": 2,
+        "sha256": "07F622C3AD2D670031FB770DA3A8E2A783B2AF22628908ADB1727FA0ADDACCCE",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 0.4763394898177625,
+          "maximum": 2.0538304699372105,
+          "mean": 0.9943269576824199
+        }
+      },
+      "Model!C16": {
+        "column": 4,
+        "sha256": "5BD279918620285C07911A25C2468A9FE1427B2321CBC484309FAC3680500DAA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 8.804830001696619,
+          "maximum": 39.55127803231422,
+          "mean": 24.525714229208997
+        }
+      },
+      "Model!C18": {
+        "column": 3,
+        "sha256": "C06CF88574D3F637EE757D9FC0FB167E6AE3EFD028956AE1070DDB907E346D18",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 16.005159517752546,
+          "maximum": 47.97475832699554,
+          "mean": 27.57484090460599
+        }
+      },
+      "Model!C20": {
+        "column": 6,
+        "sha256": "6FB7AD9899B9C205142EAA3FCC20EB57DF81FFCBCEA26C8AB41B9682DD1954B0",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 1.0069767176206115,
+          "maximum": 7.995712019966781,
+          "mean": 4.491323112141493
+        }
+      },
+      "Model!C24": {
+        "column": 5,
+        "sha256": "2E59240E922177D76BAE0ACED3BC89A62BE7C875066CBD619805367E6731A749",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.786469597448427,
+          "maximum": 28.13507579955736,
+          "mean": 16.024544328053835
+        }
+      },
+      "Model!C26": {
+        "column": 1,
+        "sha256": "5C4141F1FC238D5E010271529D1498BFE4E785D40E94DB74EB12F2418622F0AC",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 56.700800621026076,
+          "maximum": 130.95999810888821,
+          "mean": 89.61074953169256
+        }
+      }
+    },
+    "jointSha256": "2653198D8C36837643431E72212939455E622C5EBF072A363A8603FD5E6E5037",
+    "trialCount": 1000
+  },
+  "queryEvidence": {
+    "status": "partial-public-assumption-query",
+    "artifactSha256": "9133D8F71D0C9F5528FE17D7FFA39B64C91A7D299B5C23D58C30A06668E5CDB8",
+    "getAssumPercentileStatus": "raw-values-available",
+    "getAssumStatStatus": "raw-values-available",
+    "getAssumDataStatus": "unavailable",
+    "diagnostics": [
+      "旧公开查询脚本未记录 source SHA before/after、PID+StartTime 清理；本字段不升级其安全级别。",
+      "GetAssumData 未获得公共返回值，不从其缺失推断分布、相关性或 RNG。"
+    ]
+  },
+  "formulaReplay": {
+    "status": "ready",
+    "visibleFormulaConfirmed": true,
+    "target": {
+      "reference": "Model!C26",
+      "formula": "=SUM(C14:C24)"
+    },
+    "deterministicConstant": {
+      "reference": "Model!C22",
+      "value": 16,
+      "replayedTrialCount": 1000
+    },
+    "replayedTrialCount": 1000,
+    "exactMatchCount": 1000,
+    "firstDifference": null,
+    "maxAbsoluteDifference": 0,
+    "sequenceSha256": "5C4141F1FC238D5E010271529D1498BFE4E785D40E94DB74EB12F2418622F0AC",
+    "oracleSequenceSha256": "5C4141F1FC238D5E010271529D1498BFE4E785D40E94DB74EB12F2418622F0AC",
+    "diagnostics": [
+      "标准可见 Model!C14/C16/C18/C20/C24 输入、C22=16 常量和 C26=SUM(C14:C24) 逐条重算；1000/1000 条与公开 C26 Trial Values Object.is 一致。"
+    ]
+  },
+  "externalSequenceFormulaReplay": {
+    "status": "ready",
+    "evidenceOnly": true,
+    "productRunCreated": false,
+    "runId": null,
+    "diagnostics": [
+      "该结果仅允许后续 external-sequence 证据接入，不创建自主产品 runId，也不宣称 RNG、相关性或完整 Oracle parity。"
+    ]
+  },
+  "correlationContract": {
+    "status": "unresolved",
+    "diagnostics": [
+      "仅绑定边际 Trial Values；未读取或解释 CB_DATA_/CBCR_ 私有载荷，公开相关性合同仍未确认。"
+    ]
+  },
+  "autonomousRngAlgorithm": {
+    "status": "unresolved",
+    "diagnostics": [
+      "公开证据未披露 RNG 家族、seed 扩展、抽样顺序或逆分布变换。"
+    ]
+  },
+  "lineage": {
+    "executionMode": "public-trial-values-capture",
+    "oracleProductionDependency": false,
+    "autonomousProductRunCreated": false,
+    "productRunId": null,
+    "productModelHash": null,
+    "oracleParityClaimed": false
+  },
+  "diagnostics": [
+    "A/B 两次固定 1000/999/Monte Carlo/same/below 公开提取均为 1003×7，六条公开序列及联合 SHA-256 逐值一致。",
+    "Model!C22=16 是可见确定性 Step 5 常量，不是当前公开 Trial Values 对象；未从私有载荷推断。",
+    "仅在标准可见公式链完成 external-sequence 证据回放，不代表自主 RNG、相关性或完整 Oracle parity。"
+  ]
+}

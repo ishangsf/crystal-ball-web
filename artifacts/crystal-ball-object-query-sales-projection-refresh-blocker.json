@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-devkit-readonly-object-query-blocker",
+  "capturedAt": "2026-08-19T09:48:00.000Z",
+  "status": "blocked",
+  "scope": {
+    "recordId": "EX-SALES-PROJECTION-GFX-002",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookOpenedReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "workbookWritten": false
+  },
+  "attempt": {
+    "command": "scripts/query-crystal-ball-objects.ps1 with Model!D4:D15 and Model!F15",
+    "publicMacros": ["GetAssum", "GetFore", "GetForeStat"],
+    "observed": "The headless Excel/DevKit automation produced no output artifact after approximately 150 seconds.",
+    "outputArtifactCreated": false,
+    "cleanup": "The exact no-window Excel process created by this attempt was terminated after the timeout."
+  },
+  "conclusion": "No raw object values, distribution parameters, correlation semantics, or trial inputs were obtained. This attempt must not be used to infer private object semantics or claim a product replay.",
+  "nextVerification": {
+    "precondition": "Run on an interactive Windows/Excel session where the Crystal Ball DevKit public macro calls complete, while preserving read-only, macro-disabled, and no-private-payload constraints.",
+    "command": "powershell -ExecutionPolicy Bypass -File scripts/query-crystal-ball-objects.ps1 -WorkbookPath 'C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx' -AssumptionReference @('Model!D4','Model!D5','Model!D6','Model!D7','Model!D8','Model!D9','Model!D10','Model!D11','Model!D12','Model!D13','Model!D14','Model!D15') -ForecastReference @('Model!F15') -OutputPath 'artifacts/crystal-ball-object-query-sales-projection-refresh.json' -TimeoutSeconds 90"
+  }
+}

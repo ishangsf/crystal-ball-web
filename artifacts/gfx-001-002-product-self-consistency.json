@@ -1,0 +1,21 @@
+{
+  "status": "passed-not-oracle-gold",
+  "oracleComparison": "not-run",
+  "source": {
+    "kind": "runSimulation-to-SimulationResult",
+    "staticDemoData": false,
+    "privateOraclePayloadRead": false,
+    "productDerivedDataLabeledOracle": false
+  },
+  "contracts": {
+    "gfx001": "product-self-consistency",
+    "gfx002": "product-self-consistency",
+    "fullDenominator": true,
+    "boundaryInclusion": true,
+    "emptyBins": true,
+    "overflowSafeFiniteFields": true,
+    "belowAboveDirection": true,
+    "runLineage": true,
+    "failureGate": true
+  }
+}

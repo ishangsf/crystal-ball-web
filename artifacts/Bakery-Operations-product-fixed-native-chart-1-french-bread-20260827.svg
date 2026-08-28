@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="326" class="result-chart predictor-report-chart predictor-native-3d-chart" viewBox="0 0 546 326" role="img" aria-label="趋势计算结果" data-result-origin="predictor" data-evidence-provenance="product-derived" data-chart-contract="predictor-trend" data-render-contract="oracle-predictor-native-3d-compatible-1.0.0" data-render-profile="oracle-predictor-native-3d-autonomous" data-presentation="native-3d" data-run-id="predictor-722593b4afc834ff-0001" data-model-hash="fnv1a64:4cf627cdbcc3ebd4" data-result-version="1.0.0" data-created-at="2026-08-27T03:55:33.495Z" data-engine-version="0.2.0" data-series-id="french-bread" data-source-workbook-id="C81DA7B73E9D70EDB73E8AB05DD02101A0A2CD1C111376770792677A42F4EDB2" data-source-sheet="Operations" data-source-range="Operations!C41:C213" data-source-series-id="french-bread" data-history-count="173" data-fitted-count="173" data-forecast-count="12" data-history-period-labels="[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;,&quot;4&quot;,&quot;5&quot;,&quot;6&quot;,&quot;7&quot;,&quot;8&quot;,&quot;9&quot;,&quot;10&quot;,&quot;11&quot;,&quot;12&quot;,&quot;13&quot;,&quot;14&quot;,&quot;15&quot;,&quot;16&quot;,&quot;17&quot;,&quot;18&quot;,&quot;19&quot;,&quot;20&quot;,&quot;21&quot;,&quot;22&quot;,&quot;23&quot;,&quot;24&quot;,&quot;25&quot;,&quot;26&quot;,&quot;27&quot;,&quot;28&quot;,&quot;29&quot;,&quot;30&quot;,&quot;31&quot;,&quot;32&quot;,&quot;33&quot;,&quot;34&quot;,&quot;35&quot;,&quot;36&quot;,&quot;37&quot;,&quot;38&quot;,&quot;39&quot;,&quot;40&quot;,&quot;41&quot;,&quot;42&quot;,&quot;43&quot;,&quot;44&quot;,&quot;45&quot;,&quot;46&quot;,&quot;47&quot;,&quot;48&quot;,&quot;49&quot;,&quot;50&quot;,&quot;51&quot;,&quot;52&quot;,&quot;53&quot;,&quot;54&quot;,&quot;55&quot;,&quot;56&quot;,&quot;57&quot;,&quot;58&quot;,&quot;59&quot;,&quot;60&quot;,&quot;61&quot;,&quot;62&quot;,&quot;63&quot;,&quot;64&quot;,&quot;65&quot;,&quot;66&quot;,&quot;67&quot;,&quot;68&quot;,&quot;69&quot;,&quot;70&quot;,&quot;71&quot;,&quot;72&quot;,&quot;73&quot;,&quot;74&quot;,&quot;75&quot;,&quot;76&quot;,&quot;77&quot;,&quot;78&quot;,&quot;79&quot;,&quot;80&quot;,&quot;81&quot;,&quot;82&quot;,&quot;83&quot;,&quot;84&quot;,&quot;85&quot;,&quot;86&quot;,&quot;87&quot;,&quot;88&quot;,&quot;89&quot;,&quot;90&quot;,&quot;91&quot;,&quot;92&quot;,&quot;93&quot;,&quot;94&quot;,&quot;95&quot;,&quot;96&quot;,&quot;97&quot;,&quot;98&quot;,&quot;99&quot;,&quot;100&quot;,&quot;101&quot;,&quot;102&quot;,&quot;103&quot;,&quot;104&quot;,&quot;105&quot;,&quot;106&quot;,&quot;107&quot;,&quot;108&quot;,&quot;109&quot;,&quot;110&quot;,&quot;111&quot;,&quot;112&quot;,&quot;113&quot;,&quot;114&quot;,&quot;115&quot;,&quot;116&quot;,&quot;117&quot;,&quot;118&quot;,&quot;119&quot;,&quot;120&quot;,&quot;121&quot;,&quot;122&quot;,&quot;123&quot;,&quot;124&quot;,&quot;125&quot;,&quot;126&quot;,&quot;127&quot;,&quot;128&quot;,&quot;129&quot;,&quot;130&quot;,&quot;131&quot;,&quot;132&quot;,&quot;133&quot;,&quot;134&quot;,&quot;135&quot;,&quot;136&quot;,&quot;137&quot;,&quot;138&quot;,&quot;139&quot;,&quot;140&quot;,&quot;141&quot;,&quot;142&quot;,&quot;143&quot;,&quot;144&quot;,&quot;145&quot;,&quot;146&quot;,&quot;147&quot;,&quot;148&quot;,&quot;149&quot;,&quot;150&quot;,&quot;151&quot;,&quot;152&quot;,&quot;153&quot;,&quot;154&quot;,&quot;155&quot;,&quot;156&quot;,&quot;157&quot;,&quot;158&quot;,&quot;159&quot;,&quot;160&quot;,&quot;161&quot;,&quot;162&quot;,&quot;163&quot;,&quot;164&quot;,&quot;165&quot;,&quot;166&quot;,&quot;167&quot;,&quot;168&quot;,&quot;169&quot;,&quot;170&quot;,&quot;171&quot;,&quot;172&quot;,&quot;173&quot;]" data-forecast-period-labels="[&quot;174&quot;,&quot;175&quot;,&quot;176&quot;,&quot;177&quot;,&quot;178&quot;,&quot;179&quot;,&quot;180&quot;,&quot;181&quot;,&quot;182&quot;,&quot;183&quot;,&quot;184&quot;,&quot;185&quot;]" data-period-labels="[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;,&quot;4&quot;,&quot;5&quot;,&quot;6&quot;,&quot;7&quot;,&quot;8&quot;,&quot;9&quot;,&quot;10&quot;,&quot;11&quot;,&quot;12&quot;,&quot;13&quot;,&quot;14&quot;,&quot;15&quot;,&quot;16&quot;,&quot;17&quot;,&quot;18&quot;,&quot;19&quot;,&quot;20&quot;,&quot;21&quot;,&quot;22&quot;,&quot;23&quot;,&quot;24&quot;,&quot;25&quot;,&quot;26&quot;,&quot;27&quot;,&quot;28&quot;,&quot;29&quot;,&quot;30&quot;,&quot;31&quot;,&quot;32&quot;,&quot;33&quot;,&quot;34&quot;,&quot;35&quot;,&quot;36&quot;,&quot;37&quot;,&quot;38&quot;,&quot;39&quot;,&quot;40&quot;,&quot;41&quot;,&quot;42&quot;,&quot;43&quot;,&quot;44&quot;,&quot;45&quot;,&quot;46&quot;,&quot;47&quot;,&quot;48&quot;,&quot;49&quot;,&quot;50&quot;,&quot;51&quot;,&quot;52&quot;,&quot;53&quot;,&quot;54&quot;,&quot;55&quot;,&quot;56&quot;,&quot;57&quot;,&quot;58&quot;,&quot;59&quot;,&quot;60&quot;,&quot;61&quot;,&quot;62&quot;,&quot;63&quot;,&quot;64&quot;,&quot;65&quot;,&quot;66&quot;,&quot;67&quot;,&quot;68&quot;,&quot;69&quot;,&quot;70&quot;,&quot;71&quot;,&quot;72&quot;,&quot;73&quot;,&quot;74&quot;,&quot;75&quot;,&quot;76&quot;,&quot;77&quot;,&quot;78&quot;,&quot;79&quot;,&quot;80&quot;,&quot;81&quot;,&quot;82&quot;,&quot;83&quot;,&quot;84&quot;,&quot;85&quot;,&quot;86&quot;,&quot;87&quot;,&quot;88&quot;,&quot;89&quot;,&quot;90&quot;,&quot;91&quot;,&quot;92&quot;,&quot;93&quot;,&quot;94&quot;,&quot;95&quot;,&quot;96&quot;,&quot;97&quot;,&quot;98&quot;,&quot;99&quot;,&quot;100&quot;,&quot;101&quot;,&quot;102&quot;,&quot;103&quot;,&quot;104&quot;,&quot;105&quot;,&quot;106&quot;,&quot;107&quot;,&quot;108&quot;,&quot;109&quot;,&quot;110&quot;,&quot;111&quot;,&quot;112&quot;,&quot;113&quot;,&quot;114&quot;,&quot;115&quot;,&quot;116&quot;,&quot;117&quot;,&quot;118&quot;,&quot;119&quot;,&quot;120&quot;,&quot;121&quot;,&quot;122&quot;,&quot;123&quot;,&quot;124&quot;,&quot;125&quot;,&quot;126&quot;,&quot;127&quot;,&quot;128&quot;,&quot;129&quot;,&quot;130&quot;,&quot;131&quot;,&quot;132&quot;,&quot;133&quot;,&quot;134&quot;,&quot;135&quot;,&quot;136&quot;,&quot;137&quot;,&quot;138&quot;,&quot;139&quot;,&quot;140&quot;,&quot;141&quot;,&quot;142&quot;,&quot;143&quot;,&quot;144&quot;,&quot;145&quot;,&quot;146&quot;,&quot;147&quot;,&quot;148&quot;,&quot;149&quot;,&quot;150&quot;,&quot;151&quot;,&quot;152&quot;,&quot;153&quot;,&quot;154&quot;,&quot;155&quot;,&quot;156&quot;,&quot;157&quot;,&quot;158&quot;,&quot;159&quot;,&quot;160&quot;,&quot;161&quot;,&quot;162&quot;,&quot;163&quot;,&quot;164&quot;,&quot;165&quot;,&quot;166&quot;,&quot;167&quot;,&quot;168&quot;,&quot;169&quot;,&quot;170&quot;,&quot;171&quot;,&quot;172&quot;,&quot;173&quot;,&quot;174&quot;,&quot;175&quot;,&quot;176&quot;,&quot;177&quot;,&quot;178&quot;,&quot;179&quot;,&quot;180&quot;,&quot;181&quot;,&quot;182&quot;,&quot;183&quot;,&quot;184&quot;,&quot;185&quot;]" data-forecast-period-start="174" data-forecast-boundary-x="454" data-confidence-level="0.95" data-interval-label="95% 置信区间" data-unit="" data-forecast-orders="[1,2,3,4,5,6,7,8,9,10,11,12]" data-forecast-medians="[18628.456900336572,18678.617672156863,18734.841979652592,18792.93849725197,18851.505045326907,18910.07294872429,18968.48596699823,19026.692426860933,19084.67565042741,19142.43067006201,19199.956435015818,19257.25320305428]" data-forecast-lower-bounds="[18285.195005896912,18099.97083268074,17960.529108319886,17849.81894101832,17757.689521328306,17678.114103108244,17607.403241908087,17543.195616095552,17483.908346175678,17428.434171504807,17375.969353103206,17325.91199734112]" data-forecast-upper-bounds="[18971.718794776232,19257.264511632984,19509.1548509853,19736.05805348562,19945.320569325508,20142.031794340335,20329.56869208837,20510.189237626313,20685.44295467914,20856.427168619215,21023.94351692843,21188.594408767436]" data-forecast-bandwidths="[686.5237888793199,1157.2936789522428,1548.625742665412,1886.2391124673013,2187.6310479972017,2463.917691232091,2722.165450180284,2966.9936215307607,3201.5346085034616,3427.9929971144084,3647.9741638252235,3862.6824114263145]" data-period-count="185" data-rendered-period-label-count="10" data-plot-x="101" data-plot-y="42" data-plot-width="390" data-plot-height="208" data-history-x-minimum="104" data-history-x-maximum="444" data-forecast-x-minimum="464" data-forecast-x-maximum="488" data-y-axis-minimum="4000" data-y-axis-maximum="22000" data-y-axis-tick-step="2000" data-y-axis-tick-count="10"><style><![CDATA[.result-chart{ display: block; width: 100%; height: 306px; margin-top: 4px; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"]{ height: auto; aspect-ratio: 674 / 364; }
+.chart-gridline{ stroke: #e1e8ea; stroke-width: 1; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline{ stroke: #b7b7af; }
+.chart-axis{ stroke: #7d8f98; stroke-width: 1; fill: none; }
+.chart-axis--secondary{ stroke: #9aabb1; }
+.result-chart text{ fill: #687b84; font-size: 10px; }
+.result-chart .axis-title{ fill: #4c646d; font-size: 10px; font-weight: 650; }
+.result-chart .distribution-profile-title{ fill: #202020; font-size: 12px; font-weight: 650; }
+.result-chart .chart-y-axis-title{ fill: #536a73; font-size: 9px; font-weight: 700; }
+.result-chart .chart-y-axis-title--right{ fill: #536a73; }
+.chart-axis-tick line{ stroke: #7d8f98; stroke-width: 1; }
+.chart-axis-tick text{ fill: #6d7e86; font-family: Consolas, monospace; font-size: 9px; }
+.chart-axis-tick--right line{ stroke: #9aabb1; }
+.chart-axis-tick--right text{ fill: #72848c; }
+.chart-axis-tick--x text{ fill: #6d7e86; font-size: 9px; }
+.predictor-layout{ display: grid; grid-template-columns: 194px minmax(0, 1fr); min-height: 465px; margin: -15px -17px; }
+.predictor-result .optimization-evaluations > div{ grid-template-columns: 70px 1fr minmax(160px, 1.5fr); }
+.result-chart{ height: auto; aspect-ratio: 640 / 290; }
+.optimization-layout, .predictor-layout{ grid-template-columns: 1fr; margin: -12px; }
+.trend-band{ fill: #7fbeb5; opacity: .24; }
+.trend-band.series-1{ fill: #e0a15c; }
+.trend-band.series-2{ fill: #a58ac0; }
+.trend-median{ stroke: #1e817c; stroke-width: 3; }
+.predictor-report-chart{ height: auto; background: #efefef; aspect-ratio: 546 / 326; }
+.predictor-presentation-control{ width: max-content; margin: 7px 0; }
+.predictor-native-3d-chart{ background: #e3e3e3; }
+.predictor-native-3d-chart .predictor-chart-background{ fill: #e3e3e3; }
+.predictor-native-3d-chart .predictor-plot-background{ fill: #fff; }
+.predictor-native-seasonal-band{ fill: #cbd1da; stroke: none; }
+.predictor-perspective-wall{ stroke: #a4a4a4; stroke-width: 1; }
+.predictor-perspective-wall--left{ fill: #c0c0c0; }
+.predictor-perspective-wall--top{ fill: #ececec; }
+.predictor-perspective-wall--right{ fill: #e4e7e9; }
+.predictor-native-forecast-gap path{ fill: rgba(255, 255, 255, .72); stroke: #606060; stroke-width: .7; }
+.predictor-native-forecast-gap line{ stroke: #505050; stroke-width: 1; }
+.predictor-native-3d-chart .predictor-actual{ stroke-width: 3; }
+.predictor-native-3d-chart .predictor-fitted,
+.predictor-native-3d-chart .predictor-forecast{ stroke-width: 3; }
+.predictor-native-3d-chart .predictor-fitted{ stroke: #4f81bd; }
+.predictor-native-3d-chart .predictor-actual{ stroke: #7f9a48; }
+.predictor-native-3d-chart .predictor-forecast{ stroke: #40699c; }
+.predictor-native-3d-chart .predictor-bound{ stroke: #f79646; }
+.predictor-native-3d-chart .predictor-native-legend > rect{ fill: #e3e3e3; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--fitted{ fill: #4f81bd; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--history{ fill: #7f9a48; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--forecast{ fill: #40699c; stroke: none; }
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--lower,
+.predictor-native-3d-chart .predictor-native-legend .predictor-native-legend-swatch--upper{ fill: #f79646; stroke: none; }
+.result-chart.predictor-native-3d-chart .predictor-chart-native-title{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.result-chart.predictor-native-3d-chart .predictor-y-axis-tick text{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+}
+.result-chart.predictor-native-3d-chart .trend-period-label{
+  fill: #000 !important;
+  font-family: Arial, "Microsoft YaHei", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+}
+.result-chart.predictor-native-3d-chart .predictor-native-legend text{
+  fill: #000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+}
+.predictor-report-chart .chart-gridline{ stroke: #c7c7c7; stroke-width: 1; }
+.predictor-chart-background{ fill: #efefef; stroke: #8f8f8f; }
+.predictor-plot-background{ fill: #fff; stroke: #9b9b9b; }
+.predictor-chart-native-title{ fill: #101010; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; }
+.predictor-y-axis-tick text{ fill: #202020; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 9px; }
+.predictor-actual{ fill: none; stroke: #78963d; stroke-width: 2; }
+.predictor-fitted{ fill: none; stroke: #3975bb; stroke-width: 2; }
+.predictor-forecast{ fill: none; stroke: #3975bb; stroke-width: 2; }
+.predictor-forecast-band{ fill: none; opacity: 0; }
+.predictor-interval-bars line{ stroke: #f2c9a7; stroke-width: .65; }
+.predictor-chart-legend{ margin: 5px 0 9px; padding: 7px 9px; border: 1px solid #cfd7da; background: #f6f7f7; }
+.predictor-chart-legend .legend-color--predictor-actual{ height: 2px; background: #78963d; }
+.predictor-chart-legend .legend-color--predictor-fitted{ height: 2px; background: #3975bb; }
+.predictor-chart-legend .legend-color--predictor-forecast{ height: 2px; background: #3975bb; }
+.predictor-chart-legend .legend-color--predictor-lower,
+.predictor-chart-legend .legend-color--predictor-upper{ height: 1px; background: #ee9c63; }
+.predictor-bound{ fill: none; stroke: #ee9c63; stroke-width: 1; opacity: .95; }
+.predictor-forecast-boundary{ stroke: #505050; stroke-width: 1; }
+.predictor-phase-label{ fill: #5c6f77; font-size: 9px; font-weight: 700; }
+.predictor-native-legend rect{ fill: #efefef; stroke: #9b9b9b; }
+.predictor-native-legend text{ fill: #202020; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 9px; }
+.predictor-native-legend line{ stroke-width: 1.3; }
+.predictor-accessibility-axis-title{ display: none; }
+.trend-median.series-1{ stroke: #d48738; }
+.trend-median.series-2{ stroke: #8c69a9; }
+.trend-diagnostic{ display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 250px; margin-top: 8px; padding: 20px; color: #8a5a2b; border: 1px dashed #d6b38b; background: #fffaf3; }
+.trend-diagnostic p{ margin: 0; font-size: 11px; }
+.trend-period-label{ fill: #71828a !important; font-size: 9px !important; }
+.trend-unit-label{ fill: #71828a !important; font-size: 9px !important; }
+.predictor-lineage__method{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 8px; align-items: center; margin: 7px 0 2px; padding: 6px 7px; border: 1px solid #cfe3e1; border-radius: 3px; background: #eef8f6; }
+.predictor-lineage__method-badge{ justify-self: start; padding: 2px 5px; color: #17624f; border: 1px solid #9bcabc; border-radius: 3px; background: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.predictor-lineage__method > strong{ min-width: 0; overflow-wrap: anywhere; color: #2f555d; font-size: 10px; }
+.predictor-lineage__method > p{ grid-column: 1 / -1; margin: 1px 0 0; color: #60777b; font-size: 9px; line-height: 1.35; }
+.predictor-method-gallery{ margin: 7px 0 10px; padding: 8px 10px; border: 1px solid #dbe5e7; border-radius: 3px; background: #fbfcfc; }
+.predictor-method-gallery__scroll{ overflow-x: auto; }
+.predictor-method-table{ min-width: 650px; margin-top: 5px; }
+.predictor-method-table caption{ padding: 3px 0 6px; color: #71828a; font-size: 9px; text-align: left; }
+.predictor-method-table td:nth-child(2){ color: #60747d; text-align: left; }
+.predictor-method-table tr[data-method-selected="true"]{ background: #eef8f6; }
+.predictor-method-table tr[data-method-selected="true"] th{ color: #17624f; }
+.predictor-method-table tr[data-method-status="unavailable"]{ background: #fffaf4; }
+.predictor-method-table tr[data-method-status="unavailable"] td:nth-child(2){ color: #9a5b2e; }
+.two-dimensional-chart .chart-axis{ stroke: #91a4aa; fill: none; stroke-width: 1; }
+.two-dimensional-chart .chart-gridline{ stroke: #e7edef; fill: none; stroke-width: 1; }
+.two-dimensional-chart .axis-title{ fill: #5d7179; font-size: 9px; }
+/* Evidence-backed Crystal Ball 11.1 chart colors; default product charts remain unchanged. */
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"]{
+  background: #f0f0f0;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  shape-rendering: geometricPrecision;
+}
+.result-chart:not([data-render-profile="oracle-crystal-ball-11.1"]){ overflow: visible; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .compatibility-canvas-background,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-plot-background,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick line,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar{
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-plot-background{ fill: #fffff2; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-gridline{ stroke: #808080; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis--secondary,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick line{ stroke: #a0a0a0; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] text,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title--right,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick text{ fill: #000; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-tick text{ font-family: Arial, "Microsoft YaHei", sans-serif; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-profile-title{
+  fill: #000;
+  font-family: "SimSun", "Microsoft YaHei", serif;
+  font-size: 16px;
+  font-weight: 700;
+  transform: translateX(-1px);
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-axis-label{
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-y-axis-title{
+  font-family: "SimSun", "Microsoft YaHei", serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .chart-bar:hover{
+  fill: #1932eb;
+  stroke: #0d1a7c;
+  stroke-width: 1;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar--inside,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar-overlay{
+  fill: #1932eb;
+  stroke: #0d1a7c;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-bar--outside{
+  fill: #e06f3d;
+  stroke: #a94625;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-area{
+  fill: #1932eb;
+  stroke: #1932eb;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-outline,
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-line{ stroke: #1932eb; }
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker line{
+  stroke: #00009f;
+  stroke-width: 3;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker rect{
+  fill: #fff;
+  stroke: #00009f;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-mean-marker text{
+  fill: #00009f;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .distribution-baseline-handle{
+  fill: #808080;
+  stroke: #000;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-band{
+  fill: #00009f;
+  opacity: .06;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-boundary{
+  display: block;
+  stroke: #00009f;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-handle{
+  fill: #00009f;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.result-chart[data-render-profile="oracle-crystal-ball-11.1"] .certainty-range-label{
+  fill: #00009f;
+  font-size: 9px;
+}]]></style><title>French Bread · 历史实际值、历史拟合、未来期间中位数与95% 置信区间带</title><rect class="predictor-chart-background" x="0.5" y="0.5" width="545" height="325"></rect><rect class="predictor-plot-background" x="101" y="42" width="390" height="208"></rect><g class="predictor-native-3d-plot" data-presentation="native-3d" data-perspective-depth="25" data-plot-left="101" data-plot-right="491" data-plot-top="42" data-plot-bottom="250"><g class="predictor-perspective-frame" aria-hidden="true"><path class="predictor-perspective-wall predictor-perspective-wall--left" d="M101 35 L126 43 V242 L101 250 Z"></path><path class="predictor-perspective-wall predictor-perspective-wall--top" d="M101 35 H491 L481 43 H126 Z"></path><path class="predictor-perspective-wall predictor-perspective-wall--right" d="M491 35 V250 L481 242 V43 Z"></path></g><g class="predictor-native-forecast-gap" data-series="history-forecast-gap" data-boundary-x="454"><line x1="444" x2="444" y1="42" y2="250"></line><line x1="464" x2="464" y1="42" y2="250"></line><path d="M444 42 L464 46 V246 L444 250 Z"></path></g></g><text class="predictor-chart-native-title" x="273" y="15" text-anchor="middle">French Bread</text><path class="chart-gridline" d="M101 250 H491 M101 226.88888888888889 H491 M101 203.77777777777777 H491 M101 180.66666666666669 H491 M101 157.55555555555554 H491 M101 134.44444444444446 H491 M101 111.33333333333334 H491 M101 88.22222222222217 H491 M101 65.11111111111109 H491 M101 42 H491"></path><path class="chart-axis" d="M101 42 V250 H491"></path><g class="predictor-y-axis" data-axis-kind="numeric-y"><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="4000" data-axis-y="250"><line x1="96" x2="101" y1="250" y2="250"></line><text x="93" y="253" text-anchor="end">4,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="6000" data-axis-y="226.88888888888889"><line x1="96" x2="101" y1="226.88888888888889" y2="226.88888888888889"></line><text x="93" y="229.88888888888889" text-anchor="end">6,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="8000" data-axis-y="203.77777777777777"><line x1="96" x2="101" y1="203.77777777777777" y2="203.77777777777777"></line><text x="93" y="206.77777777777777" text-anchor="end">8,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="10000" data-axis-y="180.66666666666669"><line x1="96" x2="101" y1="180.66666666666669" y2="180.66666666666669"></line><text x="93" y="183.66666666666669" text-anchor="end">10,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="12000" data-axis-y="157.55555555555554"><line x1="96" x2="101" y1="157.55555555555554" y2="157.55555555555554"></line><text x="93" y="160.55555555555554" text-anchor="end">12,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="14000" data-axis-y="134.44444444444446"><line x1="96" x2="101" y1="134.44444444444446" y2="134.44444444444446"></line><text x="93" y="137.44444444444446" text-anchor="end">14,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="16000" data-axis-y="111.33333333333334"><line x1="96" x2="101" y1="111.33333333333334" y2="111.33333333333334"></line><text x="93" y="114.33333333333334" text-anchor="end">16,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="18000" data-axis-y="88.22222222222217"><line x1="96" x2="101" y1="88.22222222222217" y2="88.22222222222217"></line><text x="93" y="91.22222222222217" text-anchor="end">18,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="20000" data-axis-y="65.11111111111109"><line x1="96" x2="101" y1="65.11111111111109" y2="65.11111111111109"></line><text x="93" y="68.11111111111109" text-anchor="end">20,000.00</text></g><g class="chart-axis-tick predictor-y-axis-tick" data-axis-value="22000" data-axis-y="42"><line x1="96" x2="101" y1="42" y2="42"></line><text x="93" y="45" text-anchor="end">22,000.00</text></g></g><line class="predictor-forecast-boundary" data-series="history-forecast-boundary" x1="454" x2="454" y1="42" y2="250"></line><polygon class="trend-band predictor-forecast-band" data-series="forecast-interval" data-series-role="confidence-region" data-point-count="24" points="464,76.993471704808 466.1818181818182,73.69383231001882 468.3636363636364,70.78309949972544 470.54545454545456,68.16110693749948 472.72727272727275,65.74296231001634 474.90909090909093,63.46985482095613 477.09090909090907,61.30276178031215 479.27272727272725,59.215591031873714 481.45454545454544,57.19043696815217 483.6363636363636,55.21461938484458 485.8181818181818,53.278874915493674 488,51.37624238757627 488,96.01168358628038 485.8181818181818,95.43324303080738 483.6363636363636,94.82698290705557 481.45454545454544,94.18594799974773 479.27272727272725,93.50085065845141 477.09090909090907,92.7588958712843 474.90909090909093,91.94179258630473 472.72727272727275,91.0222544202062 470.54545454545456,89.95764779267722 468.3636363636364,88.67833030385904 466.1818181818182,87.06700371124478 464,84.92663548741348"></polygon><g class="predictor-interval-bars" data-series="forecast-interval-bars"><line x1="464" x2="464" y1="76.993471704808" y2="84.92663548741348"></line><line x1="466.1818181818182" x2="466.1818181818182" y1="73.69383231001882" y2="87.06700371124478"></line><line x1="468.3636363636364" x2="468.3636363636364" y1="70.78309949972544" y2="88.67833030385904"></line><line x1="470.54545454545456" x2="470.54545454545456" y1="68.16110693749948" y2="89.95764779267722"></line><line x1="472.72727272727275" x2="472.72727272727275" y1="65.74296231001634" y2="91.0222544202062"></line><line x1="474.90909090909093" x2="474.90909090909093" y1="63.46985482095613" y2="91.94179258630473"></line><line x1="477.09090909090907" x2="477.09090909090907" y1="61.30276178031215" y2="92.7588958712843"></line><line x1="479.27272727272725" x2="479.27272727272725" y1="59.215591031873714" y2="93.50085065845141"></line><line x1="481.45454545454544" x2="481.45454545454544" y1="57.19043696815217" y2="94.18594799974773"></line><line x1="483.6363636363636" x2="483.6363636363636" y1="55.21461938484458" y2="94.82698290705557"></line><line x1="485.8181818181818" x2="485.8181818181818" y1="53.278874915493674" y2="95.43324303080738"></line><line x1="488" x2="488" y1="51.37624238757627" y2="96.01168358628038"></line></g><polyline class="trend-median predictor-forecast" data-series="forecast" data-series-role="forecast" data-point-count="12" points="464,80.96005359611073 466.1818181818182,80.38041801063179 468.3636363636364,79.73071490179225 470.54545454545456,79.05937736508832 472.72727272727275,78.38260836511128 474.90909090909093,77.70582370363041 477.09090909090907,77.03082882579827 479.27272727272725,76.35822084516258 481.45454545454544,75.68819248394996 483.6363636363636,75.02080114595009 485.8181818181818,74.35605897315057 488,73.69396298692834"></polyline><polyline class="predictor-bound predictor-upper-bound" data-series="upper-bound" data-series-role="upper-97.5-percentile" data-point-count="12" points="464,76.993471704808 466.1818181818182,73.69383231001882 468.3636363636364,70.78309949972544 470.54545454545456,68.16110693749948 472.72727272727275,65.74296231001634 474.90909090909093,63.46985482095613 477.09090909090907,61.30276178031215 479.27272727272725,59.215591031873714 481.45454545454544,57.19043696815217 483.6363636363636,55.21461938484458 485.8181818181818,53.278874915493674 488,51.37624238757627"></polyline><polyline class="predictor-bound predictor-lower-bound" data-series="lower-bound" data-series-role="lower-2.5-percentile" data-point-count="12" points="464,84.92663548741348 466.1818181818182,87.06700371124478 468.3636363636364,88.67833030385904 470.54545454545456,89.95764779267722 472.72727272727275,91.0222544202062 474.90909090909093,91.94179258630473 477.09090909090907,92.7588958712843 479.27272727272725,93.50085065845141 481.45454545454544,94.18594799974773 483.6363636363636,94.82698290705557 485.8181818181818,95.43324303080738 488,96.01168358628038"></polyline><polyline class="predictor-actual" data-series="history" data-series-role="history-actual" data-point-count="173" points="104,248.57233443378337 105.97674418604652,244.83606065336755 107.95348837209302,242.33202266486225 109.93023255813954,238.28694555018936 111.90697674418604,233.22197727049377 113.88372093023256,232.24031287377107 115.86046511627907,230.6591910487891 117.83720930232558,229.04899732190967 119.81395348837209,227.78567115935323 121.7906976744186,224.40682780690906 123.76744186046511,221.16532546033596 125.74418604651163,220.15529887275778 127.72093023255815,217.08149416928853 129.69767441860466,216.91247898542537 131.67441860465115,216.43195615064536 133.65116279069767,216.03146210533797 135.62790697674419,211.96774260213547 137.6046511627907,210.81412816918896 139.5813953488372,211.9065536566714 141.5581395348837,213.58368830705203 143.53488372093022,211.06728769831142 145.51162790697674,205.82394989719035 147.48837209302326,207.6066939640865 149.46511627906978,208.83804981300545 151.4418604651163,206.2856889340269 153.41860465116278,206.84714790432508 155.3953488372093,205.43005763625024 157.37209302325581,205.16032724971055 159.34883720930233,200.8946306946093 161.32558139534882,198.35704762133503 163.30232558139534,198.178134628376 165.27906976744185,199.08181820520377 167.25581395348837,198.33177898295253 169.2325581395349,198.89938834676929 171.2093023255814,196.5166948420274 173.18604651162792,194.5546351795331 175.1627906976744,190.59728764416298 177.13953488372093,190.58594983570697 179.11627906976744,191.98772722721498 181.09302325581393,191.00415102977217 183.06976744186045,193.33792190505133 185.04651162790697,192.3376050279778 187.02325581395348,191.96275126984395 189,191.22347273635899 190.97674418604652,188.65366909780738 192.95348837209303,189.72939020411687 194.93023255813955,187.6527454230005 196.90697674418604,186.69437182288874 198.88372093023256,185.14998331628206 200.86046511627907,185.14129097986046 202.83720930232556,186.35912815458522 204.81395348837208,186.1319712876509 206.7906976744186,184.24989023031267 208.7674418604651,181.49558119125788 210.74418604651163,175.429432340414 212.72093023255815,174.34941012802122 214.69767441860466,174.73927869285188 216.67441860465118,173.28295466127486 218.65116279069767,174.26301174049092 220.62790697674419,171.6338778495697 222.6046511627907,168.36921157731967 224.5813953488372,165.67843251350428 226.5581395348837,163.8270556858209 228.53488372093022,159.9968048342364 230.51162790697674,155.5312479392852 232.48837209302326,156.2126331036742 234.46511627906978,158.62739748917613 236.44186046511626,162.01788196056555 238.41860465116278,163.91113402909122 240.3953488372093,166.49536902888008 242.37209302325581,166.68584343598195 244.34883720930233,168.1333537863077 246.32558139534882,166.8038578298243 248.30232558139534,164.76366299389508 250.27906976744185,166.9994336195321 252.25581395348837,166.20193137011233 254.2325581395349,167.13461607316754 256.2093023255814,169.04750858115864 258.18604651162786,168.69591133399481 260.1627906976744,166.24565273057277 262.1395348837209,163.9767602706507 264.1162790697674,160.48910356317634 266.09302325581393,155.59631633183238 268.06976744186045,153.59076756059108 270.04651162790697,152.9125246626272 272.0232558139535,152.6818183290791 274,155.20002505453914 275.9767441860465,156.51301460224315 277.95348837209303,158.76016193792782 279.93023255813955,158.2228402925969 281.90697674418607,153.50566582580825 283.8837209302326,151.6815382986747 285.8604651162791,151.0056839819832 287.8372093023256,150.0942760200651 289.8139534883721,150.45873263716908 291.7906976744186,151.68267414277324 293.7674418604651,153.7161192224263 295.74418604651163,153.38751292860974 297.72093023255815,154.90696202816912 299.6976744186046,155.99759702535593 301.6744186046511,153.09174083732978 303.65116279069764,151.72161141967007 305.62790697674416,147.90294089267718 307.6046511627907,142.3216343308523 309.5813953488372,138.87486579077012 311.5581395348837,140.24771058829742 313.5348837209302,139.25630884503204 315.51162790697674,138.3966505788693 317.48837209302326,137.00358803125948 319.4651162790698,133.57198790019928 321.4418604651163,132.03976669232225 323.4186046511628,129.40828335172716 325.3953488372093,128.08097250456217 327.37209302325584,130.49489289287453 329.34883720930236,131.9579631016515 331.3255813953488,129.81878506900955 333.30232558139534,126.43170499255021 335.27906976744185,122.97369758579796 337.25581395348837,118.28041656300095 339.2325581395349,116.30929024031593 341.2093023255814,113.34049314816832 343.18604651162786,110.11569168937052 345.1627906976744,108.79644604018984 347.1395348837209,105.65485146155027 349.1162790697674,104.40528371969819 351.09302325581393,107.02687101847926 353.06976744186045,104.04759569016156 355.04651162790697,102.37457543866938 357.0232558139535,98.77153629674882 359,100.97792322421236 360.9767441860465,102.07311726808527 362.95348837209303,104.1805787158068 364.93023255813955,106.73571870527894 366.90697674418607,107.5602757105033 368.8837209302325,108.65982255326648 370.86046511627904,113.38715373633781 372.83720930232556,111.61361315356629 374.8139534883721,110.86182123266843 376.7906976744186,109.34118912650572 378.7674418604651,109.71017201363287 380.74418604651163,107.87572338495622 382.72093023255815,104.50061162198358 384.69767441860466,104.25571904337917 386.6744186046512,103.47076484033093 388.65116279069764,102.72634809101257 390.62790697674416,103.06168789931104 392.6046511627907,101.6358780615003 394.5813953488372,98.89373737733334 396.5581395348837,98.53598471227915 398.5348837209302,100.02854667925874 400.51162790697674,103.3433489910733 402.48837209302326,101.1298014638061 404.4651162790698,99.59338898588817 406.4418604651163,100.36328298176213 408.4186046511628,98.69189118237955 410.39534883720927,98.57569982417309 412.3720930232558,95.84743999201203 414.3488372093023,93.00655147424544 416.3255813953488,91.85216226727738 418.30232558139534,90.92909373203082 420.27906976744185,90.87847291978846 422.25581395348837,86.16097442623956 424.2325581395349,89.30764055395733 426.2093023255814,89.99264867509083 428.1860465116279,90.07598662726366 430.16279069767444,92.33421649736297 432.1395348837209,91.18042678475572 434.1162790697674,91.1139304053558 436.09302325581393,92.13440376619977 438.06976744186045,90.32834002498242 440.04651162790697,84.99944976180481 442.0232558139535,81.04247889679351 444,81.32489081425592"></polyline><polyline class="predictor-fitted" data-series="fitted" data-series-role="history-fitted" data-point-count="173" points="104,248.57233443378337 105.97674418604652,247.28112120697028 107.95348837209302,242.92468482802317 109.93023255813954,240.82242956603775 111.90697674418604,236.2074743986311 113.88372093023256,230.73719047554206 115.86046511627907,231.15898738633317 117.83720930232558,229.36903983092975 119.81395348837209,227.74498240055323 121.7906976744186,226.60171155642067 123.76744186046511,222.4687012882576 125.74418604651163,219.2471959150183 127.72093023255815,219.00768609946718 129.69767441860466,215.20324140811942 131.67441860465115,216.04810187125798 133.65116279069767,215.47513616383017 135.62790697674419,215.11705893566318 137.6046511627907,209.75986855638055 139.5813953488372,209.60723431412902 141.5581395348837,211.5061568356449 143.53488372093022,213.42856803230558 145.51162790697674,209.45859840522684 147.48837209302326,203.22423458262423 149.46511627906978,207.46006736548168 151.4418604651163,208.54069967999965 153.41860465116278,204.6742851313135 155.3953488372093,206.32959519218213 157.37209302325581,204.23296665200277 159.34883720930233,204.37089836155624 161.32558139534882,198.69271943683418 163.30232558139534,196.72909272129888 165.27906976744185,197.37516389193138 167.25581395348837,198.6823663693597 169.2325581395349,197.37378509309684 171.2093023255814,198.41938502867418 173.18604651162792,195.00930795726154 175.1627906976744,193.18067941112807 177.13953488372093,188.5005296109298 179.11627906976744,189.85967286892566 181.09302325581393,191.78494616161436 183.06976744186045,189.9882027311719 185.04651162790697,193.51001803012502 187.02325581395348,191.36997851700465 189,191.22026024373258 190.97674418604652,190.36154311201884 192.95348837209303,187.14327902615153 194.93023255813955,189.4996374481692 196.90697674418604,186.32890995496777 198.88372093023256,185.75550459956045 200.86046511627907,184.00388500611336 202.83720930232556,184.53715880018726 204.81395348837208,186.20870503537515 206.7906976744186,185.49842528560168 208.7674418604651,183.03671555813006 210.74418604651163,179.95829065554452 212.72093023255815,172.6847258441308 214.69767441860466,173.31365159158707 216.67441860465118,174.2300959204416 218.65116279069767,172.1372040636433 220.62790697674419,173.9829306844681 222.6046511627907,170.09564548589586 224.5813953488372,166.5822330884044 226.5581395348837,164.06605784984865 228.53488372093022,162.4931081526865 230.51162790697674,157.94748710344297 232.48837209302326,153.21824698210722 234.46511627906978,155.69259620407973 236.44186046511626,158.75621516456573 238.41860465116278,162.54901720855344 240.3953488372093,163.97406646881325 242.37209302325581,166.84830645934414 244.34883720930233,166.23600930726514 246.32558139534882,168.14877760193968 248.30232558139534,165.86158904924963 250.27906976744185,163.5609236317754 252.25581395348837,167.3069045747332 254.2325581395349,165.47120008933393 256.2093023255814,167.02206587839834 258.18604651162786,169.31007833774572 260.1627906976744,168.18832446130682 262.1395348837209,164.99370869211918 264.1162790697674,162.76446593792133 266.09302325581393,158.81974804993865 268.06976744186045,153.3864887818313 270.04651162790697,152.35413378776985 272.0232558139535,152.13488927352375 274,152.06841338428524 275.9767441860465,155.5789291943577 277.95348837209303,156.5113088837353 279.93023255813955,159.12323222247733 281.90697674418607,157.63535619101575 283.8837209302326,151.42835878963 285.8604651162791,150.58017021135254 287.8372093023256,150.30012047609944 289.8139534883721,149.30717564390113 291.7906976744186,150.12636494879996 293.7674418604651,151.67463354631406 295.74418604651163,154.02639635967012 297.72093023255815,152.89439742362111 299.6976744186046,155.0789746315432 301.6744186046511,156.04800215748688 303.65116279069764,151.73960012663565 305.62790697674416,150.88457767264617 307.6046511627907,146.1811352253675 309.5813953488372,139.92522523164274 311.5581395348837,137.1714554829294 313.5348837209302,140.22847236629292 315.51162790697674,138.42591190696788 317.48837209302326,137.6116795444483 319.4651162790698,136.02845495007548 321.4418604651163,131.86158885608714 323.4186046511628,130.9713060923394 325.3953488372093,127.93911992380681 327.37209302325584,127.05382862776361 329.34883720930236,130.79929601350779 331.3255813953488,131.97207836173916 333.30232558139534,128.58092824666596 335.27906976744185,124.73013455438013 337.25581395348837,121.21131820633886 339.2325581395349,116.04137643104588 341.2093023255814,114.98999925549762 343.18604651162786,111.65297882161138 345.1627906976744,108.31083424446334 347.1395348837209,107.64313164782621 349.1162790697674,103.84992141307265 351.09302325581393,103.24904199680898 353.06976744186045,107.25382083999051 355.04651162790697,102.33076927237875 357.0232558139535,101.09879318438198 359,96.80052707754356 360.9767441860465,101.04788681351457 362.95348837209303,101.7967969265585 364.93023255813955,104.29900289389519 366.90697674418607,107.06088598573567 368.8837209302325,107.31952579366043 370.86046511627904,108.54318467226128 372.83720930232556,114.59511837331524 374.8139534883721,110.5805062235815 376.7906976744186,110.17873817508527 378.7674418604651,108.38374453167685 380.74418604651163,109.41666025067204 382.72093023255815,106.811893237547 384.69767441860466,102.87116648416762 386.6744186046512,103.70693424327345 388.65116279069764,102.73779745937108 390.62790697674416,102.0085665536869 392.6046511627907,102.7307451850929 394.5813953488372,100.69273925445927 396.5581395348837,97.47160221046028 398.5348837209302,97.93773370542931 400.51162790697674,100.09831248382557 402.48837209302326,104.09738910921408 404.4651162790698,99.96850264333415 406.4418604651163,98.65199805179338 408.4186046511628,100.23382206317933 410.39534883720927,97.71236243991271 412.3720930232558,98.13769409105197 414.3488372093023,94.48549628717916 416.3255813953488,91.57558103761181 418.30232558139534,90.99375889879383 420.27906976744185,90.14854537080748 422.25581395348837,90.40815276950883 424.2325581395349,84.03537889094937 426.2093023255814,89.9343719884732 428.1860465116279,89.7984860324836 430.16279069767444,89.68835176920174 432.1395348837209,92.7354110192214 434.1162790697674,90.40623394268357 436.09302325581393,90.72104201899327 438.06976744186045,92.13844506333851 440.04651162790697,89.34716922966174 442.0232558139535,82.74335198258211 444,79.20934661110502"></polyline><text class="trend-period-label" x="135.62790697674419" y="270" text-anchor="middle">17</text><text class="trend-period-label" x="169.2325581395349" y="270" text-anchor="middle">34</text><text class="trend-period-label" x="202.83720930232556" y="270" text-anchor="middle">51</text><text class="trend-period-label" x="236.44186046511626" y="270" text-anchor="middle">68</text><text class="trend-period-label" x="270.04651162790697" y="270" text-anchor="middle">85</text><text class="trend-period-label" x="303.65116279069764" y="270" text-anchor="middle">102</text><text class="trend-period-label" x="337.25581395348837" y="270" text-anchor="middle">119</text><text class="trend-period-label" x="370.86046511627904" y="270" text-anchor="middle">136</text><text class="trend-period-label" x="404.4651162790698" y="270" text-anchor="middle">153</text><text class="trend-period-label" x="438.06976744186045" y="270" text-anchor="middle">170</text><g class="predictor-native-legend" aria-label="Oracle Predictor 报告式图例"><rect x="82" y="285" width="413" height="26"></rect><g class="predictor-native-legend-item"><rect class="predictor-native-legend-swatch--fitted" x="93" y="294" width="9" height="9"></rect><text x="106" y="302">拟合</text></g><g class="predictor-native-legend-item"><rect class="predictor-native-legend-swatch--history" x="173" y="294" width="9" height="9"></rect><text x="186" y="302">历史</text></g><g class="predictor-native-legend-item"><rect class="predictor-native-legend-swatch--forecast" x="253" y="294" width="9" height="9"></rect><text x="266" y="302">预测</text></g><g class="predictor-native-legend-item"><rect class="predictor-native-legend-swatch--lower" x="332" y="294" width="9" height="9"></rect><text x="345" y="302">下限: 2.5%</text></g><g class="predictor-native-legend-item"><rect class="predictor-native-legend-swatch--upper" x="414" y="294" width="9" height="9"></rect><text x="427" y="302">上限: 97.5%</text></g></g><text class="axis-title predictor-accessibility-axis-title" x="-1000" y="-1000">95% 置信区间与中位数</text></svg>

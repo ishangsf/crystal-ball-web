@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "gateId": "oracle-examples-sales-projection-product-run",
+  "generatedAt": "2026-08-25T00:00:00.000Z",
+  "status": "blocked",
+  "parityStatus": "oracle-product-run-input-contract-missing",
+  "recordId": "EX-SALES-PROJECTION-GFX-002",
+  "example": "Sales Projection.xlsx",
+  "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+  "sourceWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+  "referenceRun": {
+    "status": "captured",
+    "evidence": "artifacts/crystal-ball-reference-sales-projection.json",
+    "evidenceId": "EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW",
+    "forecastReference": "Model!F15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false
+  },
+  "publicInputEvidence": {
+    "status": "partial-not-sufficient-for-product-replay",
+    "available": [
+      "12 个公开边际正态定义",
+      "Model!C4:F15 可见公式递推",
+      "固定试验数、种子、抽样方式和百分位方向"
+    ],
+    "confirmed": "12 个可见 D4:D15 边际正态定义与公开 GetAssumPercent 值一致；该结论不等于逐试验输入合同。",
+    "missing": [
+      "D4:D15 逐试验数据流",
+      "相关系数/分组/顺序合同",
+      "Oracle 随机数生成器与分布抽样合同"
+    ],
+    "publicTrialInputProbe": {
+      "macro": "GetAssumData",
+      "requestedAssumptionCount": 12,
+      "availableReferenceCount": 0,
+      "unavailableReferenceCount": 12,
+      "status": "unavailable"
+    },
+    "correlationContract": {
+      "status": "unresolved",
+      "structuralReferenceCount": 48
+    },
+    "randomNumberGenerationContract": {
+      "status": "unresolved"
+    }
+  },
+  "productRun": {
+    "status": "blocked",
+    "runId": null,
+    "modelHash": null,
+    "productModelReplay": false,
+    "reason": "公开边际定义、公式和参考运行配置不足以重建逐试验输入、相关性和随机数合同；不得用自主生成样本替代。"
+  },
+  "safety": {
+    "sourceWorkbookReadOnly": true,
+    "sourceWorkbookWritten": false,
+    "sourceWorkbookMacrosDisabled": true,
+    "vbaExecuted": false,
+    "externalLinksUpdated": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false
+  },
+  "blockers": [
+    {
+      "id": "Q002-INPUT-003",
+      "category": "INPUT",
+      "evidence": "公开 GetAssumData 查询对 12 个假设均返回不可用，未取得逐试验假设值。"
+    },
+    {
+      "id": "Q002-INPUT-004",
+      "category": "INPUT",
+      "evidence": "工作簿保留 48 个 CBCR 结构引用，但未读取或推断相关系数、分组和顺序。"
+    },
+    {
+      "id": "Q002-RNG-001",
+      "category": "ALG/STAT",
+      "evidence": "公开证据未提供 Oracle RNG、种子扩展、抽样顺序或分布变换合同。"
+    }
+  ],
+  "nextAction": {
+    "requiredExternalEvidence": "取得受支持的 Oracle 公开逐试验输入导出及相关性/RNG 合同；不得读取 CB_DATA_、CBCR_ 或其他私有载荷填补缺口。",
+    "rebuildInvestigation": "pnpm exec tsx scripts/build-sales-projection-input-contract-evidence.ts",
+    "referenceEvidence": "artifacts/crystal-ball-reference-sales-projection.json",
+    "promotionCondition": "仅在输入、配置、两次参考运行与产品 runId/modelHash 完整绑定后，才可从 blocked 进入可比较状态。"
+  }
+}

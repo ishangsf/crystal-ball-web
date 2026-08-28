@@ -1,0 +1,2636 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "cell-phone-gfx-structured-comparison",
+  "generatedAt": "2026-08-24T09:37:45.580Z",
+  "status": "有差异",
+  "differenceCategory": "ALG/STAT",
+  "input": {
+    "oracleEvidenceId": "EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW",
+    "oracleWorkbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "percentileDirection": "below",
+    "requestedBins": 18,
+    "comparisonTolerance": 1e-12
+  },
+  "lineage": {
+    "reference": {
+      "evidence": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-reference-cell-phone.json",
+      "crystalBallVersion": "11.1.4323.0",
+      "workbookReadOnly": true,
+      "workbookMacrosDisabled": true,
+      "externalLinksUpdated": false
+    },
+    "product": {
+      "evidence": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\product-cell-phone-comparison.json",
+      "runId": "run-cbbe27710dfb9276-0001",
+      "modelHash": "fnv1a64:dcc3a7d672fc334b",
+      "engineVersion": "0.2.0",
+      "resultVersion": "1.1.0",
+      "completedTrials": 1000,
+      "calculationErrors": 0
+    }
+  },
+  "streamAlignment": {
+    "status": "未对齐",
+    "oracleSequence": {
+      "actualCount": 1000,
+      "expectedCount": 1000,
+      "comparedCount": 1000,
+      "expectedSequenceAvailable": true,
+      "lengthMatches": true,
+      "withinTolerance": false,
+      "matches": false,
+      "tolerance": 1e-12,
+      "maxAbsoluteDifference": 25.605478175892692,
+      "maxDifferenceIndex": 788,
+      "meanAbsoluteDifference": 4.708216758962759,
+      "exactMatchCount": 0,
+      "firstMismatch": {
+        "index": 0,
+        "actual": 2.558302462299821,
+        "expected": -11.435171075821941,
+        "difference": 13.993473538121762
+      },
+      "pearsonCorrelation": 0.03518140388924471,
+      "rankCorrelation": 0.013300945300945301
+    },
+    "interpretation": "Oracle 与产品逐试验序列尚未对齐；跨流分箱/曲线差异不能单独归因于 BIN 或 RENDER。"
+  },
+  "productSelfConsistency": {
+    "status": "已通过",
+    "diagnostic": "产品 histogram 可由同一 productRun.trialValues 按当前分箱合同零差异重建。",
+    "comparisons": {
+      "frequency": {
+        "expectedCount": 18,
+        "actualCount": 18,
+        "comparedCount": 18,
+        "exactBinCount": 18,
+        "exactFrequencyCount": 18,
+        "maxBoundaryDifference": 0,
+        "maxValueDifference": 0,
+        "countsSumExpected": 1000,
+        "countsSumActual": 1000,
+        "status": "已通过"
+      },
+      "probability": {
+        "expectedCount": 18,
+        "actualCount": 18,
+        "comparedCount": 18,
+        "exactBinCount": 18,
+        "exactFrequencyCount": 18,
+        "maxBoundaryDifference": 0,
+        "maxValueDifference": 0,
+        "countsSumExpected": 1000,
+        "countsSumActual": 1000,
+        "status": "已通过"
+      },
+      "cumulative": {
+        "expectedCount": 18,
+        "actualCount": 18,
+        "comparedCount": 18,
+        "exactBinCount": 18,
+        "exactFrequencyCount": 18,
+        "maxBoundaryDifference": 0,
+        "maxValueDifference": 0,
+        "countsSumExpected": 1000,
+        "countsSumActual": 1000,
+        "status": "已通过"
+      },
+      "reverse-cumulative": {
+        "expectedCount": 18,
+        "actualCount": 18,
+        "comparedCount": 18,
+        "exactBinCount": 18,
+        "exactFrequencyCount": 18,
+        "maxBoundaryDifference": 0,
+        "maxValueDifference": 0,
+        "countsSumExpected": 1000,
+        "countsSumActual": 1000,
+        "status": "已通过"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "comparisonId": "EX-CELL-PHONE-GFX-001-BINS",
+      "functionId": "GFX-001",
+      "view": "Frequency / Probability / Chart Bins",
+      "expectedEvidenceLevel": "由 Oracle 逐次试验值派生；官方 Chart Bins 尚未直接采集",
+      "actualEvidenceLevel": "本产品真实运行 histogram",
+      "expected": {
+        "bins": [
+          {
+            "minimum": -23.585453297568698,
+            "maximum": -21.863140826974778,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 0.001,
+            "displayValue": 0.001
+          },
+          {
+            "minimum": -21.863140826974778,
+            "maximum": -20.140828356380858,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0,
+            "displayValue": 0
+          },
+          {
+            "minimum": -20.140828356380858,
+            "maximum": -18.418515885786938,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0,
+            "displayValue": 0
+          },
+          {
+            "minimum": -18.418515885786938,
+            "maximum": -16.69620341519302,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 2,
+            "cumulativeProbability": 0.002,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.001,
+            "displayValue": 0.001
+          },
+          {
+            "minimum": -16.69620341519302,
+            "maximum": -14.9738909445991,
+            "width": 1.7223124705939181,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0023224589430166794,
+            "cumulativeCount": 6,
+            "cumulativeProbability": 0.006,
+            "reverseCumulativeCount": 998,
+            "reverseCumulativeProbability": 0.998,
+            "value": 0.004,
+            "displayValue": 0.004
+          },
+          {
+            "minimum": -14.9738909445991,
+            "maximum": -13.251578474005182,
+            "width": 1.7223124705939181,
+            "count": 5,
+            "probability": 0.005,
+            "density": 0.0029030736787708494,
+            "cumulativeCount": 11,
+            "cumulativeProbability": 0.011,
+            "reverseCumulativeCount": 994,
+            "reverseCumulativeProbability": 0.994,
+            "value": 0.005,
+            "displayValue": 0.005
+          },
+          {
+            "minimum": -13.251578474005182,
+            "maximum": -11.529266003411262,
+            "width": 1.72231247059392,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.004644917886033359,
+            "cumulativeCount": 19,
+            "cumulativeProbability": 0.019,
+            "reverseCumulativeCount": 989,
+            "reverseCumulativeProbability": 0.989,
+            "value": 0.008,
+            "displayValue": 0.008
+          },
+          {
+            "minimum": -11.529266003411262,
+            "maximum": -9.806953532817342,
+            "width": 1.72231247059392,
+            "count": 20,
+            "probability": 0.02,
+            "density": 0.011612294715083397,
+            "cumulativeCount": 39,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeCount": 981,
+            "reverseCumulativeProbability": 0.981,
+            "value": 0.02,
+            "displayValue": 0.02
+          },
+          {
+            "minimum": -9.806953532817342,
+            "maximum": -8.084641062223422,
+            "width": 1.72231247059392,
+            "count": 13,
+            "probability": 0.013,
+            "density": 0.007547991564804208,
+            "cumulativeCount": 52,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeCount": 961,
+            "reverseCumulativeProbability": 0.961,
+            "value": 0.013,
+            "displayValue": 0.013
+          },
+          {
+            "minimum": -8.084641062223422,
+            "maximum": -6.3623285916295025,
+            "width": 1.72231247059392,
+            "count": 34,
+            "probability": 0.034,
+            "density": 0.019740901015641778,
+            "cumulativeCount": 86,
+            "cumulativeProbability": 0.086,
+            "reverseCumulativeCount": 948,
+            "reverseCumulativeProbability": 0.948,
+            "value": 0.034,
+            "displayValue": 0.034
+          },
+          {
+            "minimum": -6.3623285916295025,
+            "maximum": -4.640016121035583,
+            "width": 1.72231247059392,
+            "count": 44,
+            "probability": 0.044,
+            "density": 0.025547048373183473,
+            "cumulativeCount": 130,
+            "cumulativeProbability": 0.13,
+            "reverseCumulativeCount": 914,
+            "reverseCumulativeProbability": 0.914,
+            "value": 0.044,
+            "displayValue": 0.044
+          },
+          {
+            "minimum": -4.640016121035583,
+            "maximum": -2.9177036504416662,
+            "width": 1.7223124705939163,
+            "count": 54,
+            "probability": 0.054,
+            "density": 0.031353195730725175,
+            "cumulativeCount": 184,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeCount": 870,
+            "reverseCumulativeProbability": 0.87,
+            "value": 0.054,
+            "displayValue": 0.054
+          },
+          {
+            "minimum": -2.9177036504416662,
+            "maximum": -1.1953911798477463,
+            "width": 1.72231247059392,
+            "count": 78,
+            "probability": 0.078,
+            "density": 0.04528794938882525,
+            "cumulativeCount": 262,
+            "cumulativeProbability": 0.262,
+            "reverseCumulativeCount": 816,
+            "reverseCumulativeProbability": 0.816,
+            "value": 0.078,
+            "displayValue": 0.078
+          },
+          {
+            "minimum": -1.1953911798477463,
+            "maximum": 0.5269212907461736,
+            "width": 1.72231247059392,
+            "count": 128,
+            "probability": 0.128,
+            "density": 0.07431868617653374,
+            "cumulativeCount": 390,
+            "cumulativeProbability": 0.39,
+            "reverseCumulativeCount": 738,
+            "reverseCumulativeProbability": 0.738,
+            "value": 0.128,
+            "displayValue": 0.128
+          },
+          {
+            "minimum": 0.5269212907461736,
+            "maximum": 2.2492337613400935,
+            "width": 1.72231247059392,
+            "count": 181,
+            "probability": 0.181,
+            "density": 0.10509126717150474,
+            "cumulativeCount": 571,
+            "cumulativeProbability": 0.571,
+            "reverseCumulativeCount": 610,
+            "reverseCumulativeProbability": 0.61,
+            "value": 0.181,
+            "displayValue": 0.181
+          },
+          {
+            "minimum": 2.2492337613400935,
+            "maximum": 3.9715462319340133,
+            "width": 1.72231247059392,
+            "count": 230,
+            "probability": 0.23,
+            "density": 0.13354138922345907,
+            "cumulativeCount": 801,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeCount": 429,
+            "reverseCumulativeProbability": 0.429,
+            "value": 0.23,
+            "displayValue": 0.23
+          },
+          {
+            "minimum": 3.9715462319340133,
+            "maximum": 5.693858702527933,
+            "width": 1.72231247059392,
+            "count": 156,
+            "probability": 0.156,
+            "density": 0.0905758987776505,
+            "cumulativeCount": 957,
+            "cumulativeProbability": 0.957,
+            "reverseCumulativeCount": 199,
+            "reverseCumulativeProbability": 0.199,
+            "value": 0.156,
+            "displayValue": 0.156
+          },
+          {
+            "minimum": 5.693858702527933,
+            "maximum": 7.416171173121853,
+            "width": 1.72231247059392,
+            "count": 43,
+            "probability": 0.043,
+            "density": 0.024966433637429303,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 43,
+            "reverseCumulativeProbability": 0.043,
+            "value": 0.043,
+            "displayValue": 0.043
+          }
+        ]
+      },
+      "actual": {
+        "bins": [
+          {
+            "minimum": -24.24444273696941,
+            "maximum": -22.487896527612453,
+            "width": 1.7565462093569586,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005692989997491062,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 0.001
+          },
+          {
+            "minimum": -22.487896527612453,
+            "maximum": -20.731350318255494,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.002
+          },
+          {
+            "minimum": -20.731350318255494,
+            "maximum": -18.97480410889854,
+            "width": 1.756546209356955,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0
+          },
+          {
+            "minimum": -18.97480410889854,
+            "maximum": -17.21825789954158,
+            "width": 1.7565462093569586,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0022771959989964247,
+            "cumulativeCount": 7,
+            "cumulativeProbability": 0.007,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0.004
+          },
+          {
+            "minimum": -17.21825789954158,
+            "maximum": -15.461711690184622,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 9,
+            "cumulativeProbability": 0.009,
+            "reverseCumulativeCount": 993,
+            "reverseCumulativeProbability": 0.993,
+            "value": 0.002
+          },
+          {
+            "minimum": -15.461711690184622,
+            "maximum": -13.705165480827665,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 17,
+            "cumulativeProbability": 0.017,
+            "reverseCumulativeCount": 991,
+            "reverseCumulativeProbability": 0.991,
+            "value": 0.008
+          },
+          {
+            "minimum": -13.705165480827665,
+            "maximum": -11.948619271470708,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 25,
+            "cumulativeProbability": 0.025,
+            "reverseCumulativeCount": 983,
+            "reverseCumulativeProbability": 0.983,
+            "value": 0.008
+          },
+          {
+            "minimum": -11.948619271470708,
+            "maximum": -10.19207306211375,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 43,
+            "cumulativeProbability": 0.043,
+            "reverseCumulativeCount": 975,
+            "reverseCumulativeProbability": 0.975,
+            "value": 0.018
+          },
+          {
+            "minimum": -10.19207306211375,
+            "maximum": -8.43552685275679,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 61,
+            "cumulativeProbability": 0.061,
+            "reverseCumulativeCount": 957,
+            "reverseCumulativeProbability": 0.957,
+            "value": 0.018
+          },
+          {
+            "minimum": -8.43552685275679,
+            "maximum": -6.678980643399832,
+            "width": 1.7565462093569586,
+            "count": 28,
+            "probability": 0.028,
+            "density": 0.01594037199297497,
+            "cumulativeCount": 89,
+            "cumulativeProbability": 0.089,
+            "reverseCumulativeCount": 939,
+            "reverseCumulativeProbability": 0.939,
+            "value": 0.028
+          },
+          {
+            "minimum": -6.678980643399832,
+            "maximum": -4.922434434042877,
+            "width": 1.756546209356955,
+            "count": 36,
+            "probability": 0.036,
+            "density": 0.02049476399096782,
+            "cumulativeCount": 125,
+            "cumulativeProbability": 0.125,
+            "reverseCumulativeCount": 911,
+            "reverseCumulativeProbability": 0.911,
+            "value": 0.036
+          },
+          {
+            "minimum": -4.922434434042877,
+            "maximum": -3.1658882246859186,
+            "width": 1.7565462093569586,
+            "count": 42,
+            "probability": 0.042,
+            "density": 0.02391055798946246,
+            "cumulativeCount": 167,
+            "cumulativeProbability": 0.167,
+            "reverseCumulativeCount": 875,
+            "reverseCumulativeProbability": 0.875,
+            "value": 0.042
+          },
+          {
+            "minimum": -3.1658882246859186,
+            "maximum": -1.40934201532896,
+            "width": 1.7565462093569586,
+            "count": 68,
+            "probability": 0.068,
+            "density": 0.03871233198293922,
+            "cumulativeCount": 235,
+            "cumulativeProbability": 0.235,
+            "reverseCumulativeCount": 833,
+            "reverseCumulativeProbability": 0.833,
+            "value": 0.068
+          },
+          {
+            "minimum": -1.40934201532896,
+            "maximum": 0.3472041940279951,
+            "width": 1.756546209356955,
+            "count": 133,
+            "probability": 0.133,
+            "density": 0.07571676696663111,
+            "cumulativeCount": 368,
+            "cumulativeProbability": 0.368,
+            "reverseCumulativeCount": 765,
+            "reverseCumulativeProbability": 0.765,
+            "value": 0.133
+          },
+          {
+            "minimum": 0.3472041940279951,
+            "maximum": 2.1037504033849537,
+            "width": 1.7565462093569586,
+            "count": 180,
+            "probability": 0.18,
+            "density": 0.1024738199548391,
+            "cumulativeCount": 548,
+            "cumulativeProbability": 0.548,
+            "reverseCumulativeCount": 632,
+            "reverseCumulativeProbability": 0.632,
+            "value": 0.18
+          },
+          {
+            "minimum": 2.1037504033849537,
+            "maximum": 3.8602966127419123,
+            "width": 1.7565462093569586,
+            "count": 208,
+            "probability": 0.208,
+            "density": 0.11841419194781407,
+            "cumulativeCount": 756,
+            "cumulativeProbability": 0.756,
+            "reverseCumulativeCount": 452,
+            "reverseCumulativeProbability": 0.452,
+            "value": 0.208
+          },
+          {
+            "minimum": 3.8602966127419123,
+            "maximum": 5.616842822098871,
+            "width": 1.7565462093569586,
+            "count": 198,
+            "probability": 0.198,
+            "density": 0.11272120195032302,
+            "cumulativeCount": 954,
+            "cumulativeProbability": 0.954,
+            "reverseCumulativeCount": 244,
+            "reverseCumulativeProbability": 0.244,
+            "value": 0.198
+          },
+          {
+            "minimum": 5.616842822098871,
+            "maximum": 7.3733890314558295,
+            "width": 1.7565462093569586,
+            "count": 46,
+            "probability": 0.046,
+            "density": 0.026187753988458882,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 46,
+            "reverseCumulativeProbability": 0.046,
+            "value": 0.046
+          }
+        ]
+      },
+      "metrics": {
+        "expectedCount": 18,
+        "actualCount": 18,
+        "comparedCount": 18,
+        "exactBinCount": 0,
+        "exactFrequencyCount": 3,
+        "maxBoundaryDifference": 0.6589894394007132,
+        "maxValueDifference": 0.04200000000000001,
+        "countsSumExpected": 1000,
+        "countsSumActual": 1000,
+        "status": "有差异"
+      },
+      "status": "有差异",
+      "rootCauses": [
+        "ALG/STAT",
+        "BIN"
+      ],
+      "interpretation": "当前 Oracle/产品试验序列未对齐，跨流分箱差异不可归因于 BIN；产品自身分箱自洽性见 productSelfConsistency。",
+      "nextAction": "取得同一次 Oracle 运行的官方 Chart Bins 或 SVG 结构，并先完成逐试验输入对齐，再确认分箱口径。"
+    },
+    {
+      "comparisonId": "EX-CELL-PHONE-GFX-001-CUMULATIVE",
+      "functionId": "GFX-002",
+      "view": "Cumulative / Reverse Cumulative",
+      "expectedEvidenceLevel": "由 Oracle 逐次试验值派生；官方 SVG 点列尚未直接采集",
+      "actualEvidenceLevel": "本产品真实运行 histogram 的累积字段",
+      "expected": {
+        "cumulative": [
+          {
+            "minimum": -23.585453297568698,
+            "maximum": -21.863140826974778,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 0.001,
+            "displayValue": 0.001
+          },
+          {
+            "minimum": -21.863140826974778,
+            "maximum": -20.140828356380858,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.001,
+            "displayValue": 0.001
+          },
+          {
+            "minimum": -20.140828356380858,
+            "maximum": -18.418515885786938,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.001,
+            "displayValue": 0.001
+          },
+          {
+            "minimum": -18.418515885786938,
+            "maximum": -16.69620341519302,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 2,
+            "cumulativeProbability": 0.002,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.002,
+            "displayValue": 0.002
+          },
+          {
+            "minimum": -16.69620341519302,
+            "maximum": -14.9738909445991,
+            "width": 1.7223124705939181,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0023224589430166794,
+            "cumulativeCount": 6,
+            "cumulativeProbability": 0.006,
+            "reverseCumulativeCount": 998,
+            "reverseCumulativeProbability": 0.998,
+            "value": 0.006,
+            "displayValue": 0.006
+          },
+          {
+            "minimum": -14.9738909445991,
+            "maximum": -13.251578474005182,
+            "width": 1.7223124705939181,
+            "count": 5,
+            "probability": 0.005,
+            "density": 0.0029030736787708494,
+            "cumulativeCount": 11,
+            "cumulativeProbability": 0.011,
+            "reverseCumulativeCount": 994,
+            "reverseCumulativeProbability": 0.994,
+            "value": 0.011,
+            "displayValue": 0.011
+          },
+          {
+            "minimum": -13.251578474005182,
+            "maximum": -11.529266003411262,
+            "width": 1.72231247059392,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.004644917886033359,
+            "cumulativeCount": 19,
+            "cumulativeProbability": 0.019,
+            "reverseCumulativeCount": 989,
+            "reverseCumulativeProbability": 0.989,
+            "value": 0.019,
+            "displayValue": 0.019
+          },
+          {
+            "minimum": -11.529266003411262,
+            "maximum": -9.806953532817342,
+            "width": 1.72231247059392,
+            "count": 20,
+            "probability": 0.02,
+            "density": 0.011612294715083397,
+            "cumulativeCount": 39,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeCount": 981,
+            "reverseCumulativeProbability": 0.981,
+            "value": 0.039,
+            "displayValue": 0.039
+          },
+          {
+            "minimum": -9.806953532817342,
+            "maximum": -8.084641062223422,
+            "width": 1.72231247059392,
+            "count": 13,
+            "probability": 0.013,
+            "density": 0.007547991564804208,
+            "cumulativeCount": 52,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeCount": 961,
+            "reverseCumulativeProbability": 0.961,
+            "value": 0.052,
+            "displayValue": 0.052
+          },
+          {
+            "minimum": -8.084641062223422,
+            "maximum": -6.3623285916295025,
+            "width": 1.72231247059392,
+            "count": 34,
+            "probability": 0.034,
+            "density": 0.019740901015641778,
+            "cumulativeCount": 86,
+            "cumulativeProbability": 0.086,
+            "reverseCumulativeCount": 948,
+            "reverseCumulativeProbability": 0.948,
+            "value": 0.086,
+            "displayValue": 0.086
+          },
+          {
+            "minimum": -6.3623285916295025,
+            "maximum": -4.640016121035583,
+            "width": 1.72231247059392,
+            "count": 44,
+            "probability": 0.044,
+            "density": 0.025547048373183473,
+            "cumulativeCount": 130,
+            "cumulativeProbability": 0.13,
+            "reverseCumulativeCount": 914,
+            "reverseCumulativeProbability": 0.914,
+            "value": 0.13,
+            "displayValue": 0.13
+          },
+          {
+            "minimum": -4.640016121035583,
+            "maximum": -2.9177036504416662,
+            "width": 1.7223124705939163,
+            "count": 54,
+            "probability": 0.054,
+            "density": 0.031353195730725175,
+            "cumulativeCount": 184,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeCount": 870,
+            "reverseCumulativeProbability": 0.87,
+            "value": 0.184,
+            "displayValue": 0.184
+          },
+          {
+            "minimum": -2.9177036504416662,
+            "maximum": -1.1953911798477463,
+            "width": 1.72231247059392,
+            "count": 78,
+            "probability": 0.078,
+            "density": 0.04528794938882525,
+            "cumulativeCount": 262,
+            "cumulativeProbability": 0.262,
+            "reverseCumulativeCount": 816,
+            "reverseCumulativeProbability": 0.816,
+            "value": 0.262,
+            "displayValue": 0.262
+          },
+          {
+            "minimum": -1.1953911798477463,
+            "maximum": 0.5269212907461736,
+            "width": 1.72231247059392,
+            "count": 128,
+            "probability": 0.128,
+            "density": 0.07431868617653374,
+            "cumulativeCount": 390,
+            "cumulativeProbability": 0.39,
+            "reverseCumulativeCount": 738,
+            "reverseCumulativeProbability": 0.738,
+            "value": 0.39,
+            "displayValue": 0.39
+          },
+          {
+            "minimum": 0.5269212907461736,
+            "maximum": 2.2492337613400935,
+            "width": 1.72231247059392,
+            "count": 181,
+            "probability": 0.181,
+            "density": 0.10509126717150474,
+            "cumulativeCount": 571,
+            "cumulativeProbability": 0.571,
+            "reverseCumulativeCount": 610,
+            "reverseCumulativeProbability": 0.61,
+            "value": 0.571,
+            "displayValue": 0.571
+          },
+          {
+            "minimum": 2.2492337613400935,
+            "maximum": 3.9715462319340133,
+            "width": 1.72231247059392,
+            "count": 230,
+            "probability": 0.23,
+            "density": 0.13354138922345907,
+            "cumulativeCount": 801,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeCount": 429,
+            "reverseCumulativeProbability": 0.429,
+            "value": 0.801,
+            "displayValue": 0.801
+          },
+          {
+            "minimum": 3.9715462319340133,
+            "maximum": 5.693858702527933,
+            "width": 1.72231247059392,
+            "count": 156,
+            "probability": 0.156,
+            "density": 0.0905758987776505,
+            "cumulativeCount": 957,
+            "cumulativeProbability": 0.957,
+            "reverseCumulativeCount": 199,
+            "reverseCumulativeProbability": 0.199,
+            "value": 0.957,
+            "displayValue": 0.957
+          },
+          {
+            "minimum": 5.693858702527933,
+            "maximum": 7.416171173121853,
+            "width": 1.72231247059392,
+            "count": 43,
+            "probability": 0.043,
+            "density": 0.024966433637429303,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 43,
+            "reverseCumulativeProbability": 0.043,
+            "value": 1,
+            "displayValue": 1
+          }
+        ],
+        "reverseCumulative": [
+          {
+            "minimum": -23.585453297568698,
+            "maximum": -21.863140826974778,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 1,
+            "displayValue": 1
+          },
+          {
+            "minimum": -21.863140826974778,
+            "maximum": -20.140828356380858,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.999,
+            "displayValue": 0.999
+          },
+          {
+            "minimum": -20.140828356380858,
+            "maximum": -18.418515885786938,
+            "width": 1.72231247059392,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.999,
+            "displayValue": 0.999
+          },
+          {
+            "minimum": -18.418515885786938,
+            "maximum": -16.69620341519302,
+            "width": 1.72231247059392,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005806147357541699,
+            "cumulativeCount": 2,
+            "cumulativeProbability": 0.002,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.999,
+            "displayValue": 0.999
+          },
+          {
+            "minimum": -16.69620341519302,
+            "maximum": -14.9738909445991,
+            "width": 1.7223124705939181,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0023224589430166794,
+            "cumulativeCount": 6,
+            "cumulativeProbability": 0.006,
+            "reverseCumulativeCount": 998,
+            "reverseCumulativeProbability": 0.998,
+            "value": 0.998,
+            "displayValue": 0.998
+          },
+          {
+            "minimum": -14.9738909445991,
+            "maximum": -13.251578474005182,
+            "width": 1.7223124705939181,
+            "count": 5,
+            "probability": 0.005,
+            "density": 0.0029030736787708494,
+            "cumulativeCount": 11,
+            "cumulativeProbability": 0.011,
+            "reverseCumulativeCount": 994,
+            "reverseCumulativeProbability": 0.994,
+            "value": 0.994,
+            "displayValue": 0.994
+          },
+          {
+            "minimum": -13.251578474005182,
+            "maximum": -11.529266003411262,
+            "width": 1.72231247059392,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.004644917886033359,
+            "cumulativeCount": 19,
+            "cumulativeProbability": 0.019,
+            "reverseCumulativeCount": 989,
+            "reverseCumulativeProbability": 0.989,
+            "value": 0.989,
+            "displayValue": 0.989
+          },
+          {
+            "minimum": -11.529266003411262,
+            "maximum": -9.806953532817342,
+            "width": 1.72231247059392,
+            "count": 20,
+            "probability": 0.02,
+            "density": 0.011612294715083397,
+            "cumulativeCount": 39,
+            "cumulativeProbability": 0.039,
+            "reverseCumulativeCount": 981,
+            "reverseCumulativeProbability": 0.981,
+            "value": 0.981,
+            "displayValue": 0.981
+          },
+          {
+            "minimum": -9.806953532817342,
+            "maximum": -8.084641062223422,
+            "width": 1.72231247059392,
+            "count": 13,
+            "probability": 0.013,
+            "density": 0.007547991564804208,
+            "cumulativeCount": 52,
+            "cumulativeProbability": 0.052,
+            "reverseCumulativeCount": 961,
+            "reverseCumulativeProbability": 0.961,
+            "value": 0.961,
+            "displayValue": 0.961
+          },
+          {
+            "minimum": -8.084641062223422,
+            "maximum": -6.3623285916295025,
+            "width": 1.72231247059392,
+            "count": 34,
+            "probability": 0.034,
+            "density": 0.019740901015641778,
+            "cumulativeCount": 86,
+            "cumulativeProbability": 0.086,
+            "reverseCumulativeCount": 948,
+            "reverseCumulativeProbability": 0.948,
+            "value": 0.948,
+            "displayValue": 0.948
+          },
+          {
+            "minimum": -6.3623285916295025,
+            "maximum": -4.640016121035583,
+            "width": 1.72231247059392,
+            "count": 44,
+            "probability": 0.044,
+            "density": 0.025547048373183473,
+            "cumulativeCount": 130,
+            "cumulativeProbability": 0.13,
+            "reverseCumulativeCount": 914,
+            "reverseCumulativeProbability": 0.914,
+            "value": 0.914,
+            "displayValue": 0.914
+          },
+          {
+            "minimum": -4.640016121035583,
+            "maximum": -2.9177036504416662,
+            "width": 1.7223124705939163,
+            "count": 54,
+            "probability": 0.054,
+            "density": 0.031353195730725175,
+            "cumulativeCount": 184,
+            "cumulativeProbability": 0.184,
+            "reverseCumulativeCount": 870,
+            "reverseCumulativeProbability": 0.87,
+            "value": 0.87,
+            "displayValue": 0.87
+          },
+          {
+            "minimum": -2.9177036504416662,
+            "maximum": -1.1953911798477463,
+            "width": 1.72231247059392,
+            "count": 78,
+            "probability": 0.078,
+            "density": 0.04528794938882525,
+            "cumulativeCount": 262,
+            "cumulativeProbability": 0.262,
+            "reverseCumulativeCount": 816,
+            "reverseCumulativeProbability": 0.816,
+            "value": 0.816,
+            "displayValue": 0.816
+          },
+          {
+            "minimum": -1.1953911798477463,
+            "maximum": 0.5269212907461736,
+            "width": 1.72231247059392,
+            "count": 128,
+            "probability": 0.128,
+            "density": 0.07431868617653374,
+            "cumulativeCount": 390,
+            "cumulativeProbability": 0.39,
+            "reverseCumulativeCount": 738,
+            "reverseCumulativeProbability": 0.738,
+            "value": 0.738,
+            "displayValue": 0.738
+          },
+          {
+            "minimum": 0.5269212907461736,
+            "maximum": 2.2492337613400935,
+            "width": 1.72231247059392,
+            "count": 181,
+            "probability": 0.181,
+            "density": 0.10509126717150474,
+            "cumulativeCount": 571,
+            "cumulativeProbability": 0.571,
+            "reverseCumulativeCount": 610,
+            "reverseCumulativeProbability": 0.61,
+            "value": 0.61,
+            "displayValue": 0.61
+          },
+          {
+            "minimum": 2.2492337613400935,
+            "maximum": 3.9715462319340133,
+            "width": 1.72231247059392,
+            "count": 230,
+            "probability": 0.23,
+            "density": 0.13354138922345907,
+            "cumulativeCount": 801,
+            "cumulativeProbability": 0.801,
+            "reverseCumulativeCount": 429,
+            "reverseCumulativeProbability": 0.429,
+            "value": 0.429,
+            "displayValue": 0.429
+          },
+          {
+            "minimum": 3.9715462319340133,
+            "maximum": 5.693858702527933,
+            "width": 1.72231247059392,
+            "count": 156,
+            "probability": 0.156,
+            "density": 0.0905758987776505,
+            "cumulativeCount": 957,
+            "cumulativeProbability": 0.957,
+            "reverseCumulativeCount": 199,
+            "reverseCumulativeProbability": 0.199,
+            "value": 0.199,
+            "displayValue": 0.199
+          },
+          {
+            "minimum": 5.693858702527933,
+            "maximum": 7.416171173121853,
+            "width": 1.72231247059392,
+            "count": 43,
+            "probability": 0.043,
+            "density": 0.024966433637429303,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 43,
+            "reverseCumulativeProbability": 0.043,
+            "value": 0.043,
+            "displayValue": 0.043
+          }
+        ]
+      },
+      "actual": {
+        "cumulative": [
+          {
+            "minimum": -24.24444273696941,
+            "maximum": -22.487896527612453,
+            "width": 1.7565462093569586,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005692989997491062,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 0.001
+          },
+          {
+            "minimum": -22.487896527612453,
+            "maximum": -20.731350318255494,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.003
+          },
+          {
+            "minimum": -20.731350318255494,
+            "maximum": -18.97480410889854,
+            "width": 1.756546209356955,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0.003
+          },
+          {
+            "minimum": -18.97480410889854,
+            "maximum": -17.21825789954158,
+            "width": 1.7565462093569586,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0022771959989964247,
+            "cumulativeCount": 7,
+            "cumulativeProbability": 0.007,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0.007
+          },
+          {
+            "minimum": -17.21825789954158,
+            "maximum": -15.461711690184622,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 9,
+            "cumulativeProbability": 0.009,
+            "reverseCumulativeCount": 993,
+            "reverseCumulativeProbability": 0.993,
+            "value": 0.009
+          },
+          {
+            "minimum": -15.461711690184622,
+            "maximum": -13.705165480827665,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 17,
+            "cumulativeProbability": 0.017,
+            "reverseCumulativeCount": 991,
+            "reverseCumulativeProbability": 0.991,
+            "value": 0.017
+          },
+          {
+            "minimum": -13.705165480827665,
+            "maximum": -11.948619271470708,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 25,
+            "cumulativeProbability": 0.025,
+            "reverseCumulativeCount": 983,
+            "reverseCumulativeProbability": 0.983,
+            "value": 0.025
+          },
+          {
+            "minimum": -11.948619271470708,
+            "maximum": -10.19207306211375,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 43,
+            "cumulativeProbability": 0.043,
+            "reverseCumulativeCount": 975,
+            "reverseCumulativeProbability": 0.975,
+            "value": 0.043
+          },
+          {
+            "minimum": -10.19207306211375,
+            "maximum": -8.43552685275679,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 61,
+            "cumulativeProbability": 0.061,
+            "reverseCumulativeCount": 957,
+            "reverseCumulativeProbability": 0.957,
+            "value": 0.061
+          },
+          {
+            "minimum": -8.43552685275679,
+            "maximum": -6.678980643399832,
+            "width": 1.7565462093569586,
+            "count": 28,
+            "probability": 0.028,
+            "density": 0.01594037199297497,
+            "cumulativeCount": 89,
+            "cumulativeProbability": 0.089,
+            "reverseCumulativeCount": 939,
+            "reverseCumulativeProbability": 0.939,
+            "value": 0.089
+          },
+          {
+            "minimum": -6.678980643399832,
+            "maximum": -4.922434434042877,
+            "width": 1.756546209356955,
+            "count": 36,
+            "probability": 0.036,
+            "density": 0.02049476399096782,
+            "cumulativeCount": 125,
+            "cumulativeProbability": 0.125,
+            "reverseCumulativeCount": 911,
+            "reverseCumulativeProbability": 0.911,
+            "value": 0.125
+          },
+          {
+            "minimum": -4.922434434042877,
+            "maximum": -3.1658882246859186,
+            "width": 1.7565462093569586,
+            "count": 42,
+            "probability": 0.042,
+            "density": 0.02391055798946246,
+            "cumulativeCount": 167,
+            "cumulativeProbability": 0.167,
+            "reverseCumulativeCount": 875,
+            "reverseCumulativeProbability": 0.875,
+            "value": 0.167
+          },
+          {
+            "minimum": -3.1658882246859186,
+            "maximum": -1.40934201532896,
+            "width": 1.7565462093569586,
+            "count": 68,
+            "probability": 0.068,
+            "density": 0.03871233198293922,
+            "cumulativeCount": 235,
+            "cumulativeProbability": 0.235,
+            "reverseCumulativeCount": 833,
+            "reverseCumulativeProbability": 0.833,
+            "value": 0.235
+          },
+          {
+            "minimum": -1.40934201532896,
+            "maximum": 0.3472041940279951,
+            "width": 1.756546209356955,
+            "count": 133,
+            "probability": 0.133,
+            "density": 0.07571676696663111,
+            "cumulativeCount": 368,
+            "cumulativeProbability": 0.368,
+            "reverseCumulativeCount": 765,
+            "reverseCumulativeProbability": 0.765,
+            "value": 0.368
+          },
+          {
+            "minimum": 0.3472041940279951,
+            "maximum": 2.1037504033849537,
+            "width": 1.7565462093569586,
+            "count": 180,
+            "probability": 0.18,
+            "density": 0.1024738199548391,
+            "cumulativeCount": 548,
+            "cumulativeProbability": 0.548,
+            "reverseCumulativeCount": 632,
+            "reverseCumulativeProbability": 0.632,
+            "value": 0.548
+          },
+          {
+            "minimum": 2.1037504033849537,
+            "maximum": 3.8602966127419123,
+            "width": 1.7565462093569586,
+            "count": 208,
+            "probability": 0.208,
+            "density": 0.11841419194781407,
+            "cumulativeCount": 756,
+            "cumulativeProbability": 0.756,
+            "reverseCumulativeCount": 452,
+            "reverseCumulativeProbability": 0.452,
+            "value": 0.756
+          },
+          {
+            "minimum": 3.8602966127419123,
+            "maximum": 5.616842822098871,
+            "width": 1.7565462093569586,
+            "count": 198,
+            "probability": 0.198,
+            "density": 0.11272120195032302,
+            "cumulativeCount": 954,
+            "cumulativeProbability": 0.954,
+            "reverseCumulativeCount": 244,
+            "reverseCumulativeProbability": 0.244,
+            "value": 0.954
+          },
+          {
+            "minimum": 5.616842822098871,
+            "maximum": 7.3733890314558295,
+            "width": 1.7565462093569586,
+            "count": 46,
+            "probability": 0.046,
+            "density": 0.026187753988458882,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 46,
+            "reverseCumulativeProbability": 0.046,
+            "value": 1
+          }
+        ],
+        "reverseCumulative": [
+          {
+            "minimum": -24.24444273696941,
+            "maximum": -22.487896527612453,
+            "width": 1.7565462093569586,
+            "count": 1,
+            "probability": 0.001,
+            "density": 0.0005692989997491062,
+            "cumulativeCount": 1,
+            "cumulativeProbability": 0.001,
+            "reverseCumulativeCount": 1000,
+            "reverseCumulativeProbability": 1,
+            "value": 1
+          },
+          {
+            "minimum": -22.487896527612453,
+            "maximum": -20.731350318255494,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 999,
+            "reverseCumulativeProbability": 0.999,
+            "value": 0.999
+          },
+          {
+            "minimum": -20.731350318255494,
+            "maximum": -18.97480410889854,
+            "width": 1.756546209356955,
+            "count": 0,
+            "probability": 0,
+            "density": 0,
+            "cumulativeCount": 3,
+            "cumulativeProbability": 0.003,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0.997
+          },
+          {
+            "minimum": -18.97480410889854,
+            "maximum": -17.21825789954158,
+            "width": 1.7565462093569586,
+            "count": 4,
+            "probability": 0.004,
+            "density": 0.0022771959989964247,
+            "cumulativeCount": 7,
+            "cumulativeProbability": 0.007,
+            "reverseCumulativeCount": 997,
+            "reverseCumulativeProbability": 0.997,
+            "value": 0.997
+          },
+          {
+            "minimum": -17.21825789954158,
+            "maximum": -15.461711690184622,
+            "width": 1.7565462093569586,
+            "count": 2,
+            "probability": 0.002,
+            "density": 0.0011385979994982124,
+            "cumulativeCount": 9,
+            "cumulativeProbability": 0.009,
+            "reverseCumulativeCount": 993,
+            "reverseCumulativeProbability": 0.993,
+            "value": 0.993
+          },
+          {
+            "minimum": -15.461711690184622,
+            "maximum": -13.705165480827665,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 17,
+            "cumulativeProbability": 0.017,
+            "reverseCumulativeCount": 991,
+            "reverseCumulativeProbability": 0.991,
+            "value": 0.991
+          },
+          {
+            "minimum": -13.705165480827665,
+            "maximum": -11.948619271470708,
+            "width": 1.7565462093569568,
+            "count": 8,
+            "probability": 0.008,
+            "density": 0.0045543919979928495,
+            "cumulativeCount": 25,
+            "cumulativeProbability": 0.025,
+            "reverseCumulativeCount": 983,
+            "reverseCumulativeProbability": 0.983,
+            "value": 0.983
+          },
+          {
+            "minimum": -11.948619271470708,
+            "maximum": -10.19207306211375,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 43,
+            "cumulativeProbability": 0.043,
+            "reverseCumulativeCount": 975,
+            "reverseCumulativeProbability": 0.975,
+            "value": 0.975
+          },
+          {
+            "minimum": -10.19207306211375,
+            "maximum": -8.43552685275679,
+            "width": 1.7565462093569586,
+            "count": 18,
+            "probability": 0.018,
+            "density": 0.01024738199548391,
+            "cumulativeCount": 61,
+            "cumulativeProbability": 0.061,
+            "reverseCumulativeCount": 957,
+            "reverseCumulativeProbability": 0.957,
+            "value": 0.957
+          },
+          {
+            "minimum": -8.43552685275679,
+            "maximum": -6.678980643399832,
+            "width": 1.7565462093569586,
+            "count": 28,
+            "probability": 0.028,
+            "density": 0.01594037199297497,
+            "cumulativeCount": 89,
+            "cumulativeProbability": 0.089,
+            "reverseCumulativeCount": 939,
+            "reverseCumulativeProbability": 0.939,
+            "value": 0.939
+          },
+          {
+            "minimum": -6.678980643399832,
+            "maximum": -4.922434434042877,
+            "width": 1.756546209356955,
+            "count": 36,
+            "probability": 0.036,
+            "density": 0.02049476399096782,
+            "cumulativeCount": 125,
+            "cumulativeProbability": 0.125,
+            "reverseCumulativeCount": 911,
+            "reverseCumulativeProbability": 0.911,
+            "value": 0.911
+          },
+          {
+            "minimum": -4.922434434042877,
+            "maximum": -3.1658882246859186,
+            "width": 1.7565462093569586,
+            "count": 42,
+            "probability": 0.042,
+            "density": 0.02391055798946246,
+            "cumulativeCount": 167,
+            "cumulativeProbability": 0.167,
+            "reverseCumulativeCount": 875,
+            "reverseCumulativeProbability": 0.875,
+            "value": 0.875
+          },
+          {
+            "minimum": -3.1658882246859186,
+            "maximum": -1.40934201532896,
+            "width": 1.7565462093569586,
+            "count": 68,
+            "probability": 0.068,
+            "density": 0.03871233198293922,
+            "cumulativeCount": 235,
+            "cumulativeProbability": 0.235,
+            "reverseCumulativeCount": 833,
+            "reverseCumulativeProbability": 0.833,
+            "value": 0.833
+          },
+          {
+            "minimum": -1.40934201532896,
+            "maximum": 0.3472041940279951,
+            "width": 1.756546209356955,
+            "count": 133,
+            "probability": 0.133,
+            "density": 0.07571676696663111,
+            "cumulativeCount": 368,
+            "cumulativeProbability": 0.368,
+            "reverseCumulativeCount": 765,
+            "reverseCumulativeProbability": 0.765,
+            "value": 0.765
+          },
+          {
+            "minimum": 0.3472041940279951,
+            "maximum": 2.1037504033849537,
+            "width": 1.7565462093569586,
+            "count": 180,
+            "probability": 0.18,
+            "density": 0.1024738199548391,
+            "cumulativeCount": 548,
+            "cumulativeProbability": 0.548,
+            "reverseCumulativeCount": 632,
+            "reverseCumulativeProbability": 0.632,
+            "value": 0.632
+          },
+          {
+            "minimum": 2.1037504033849537,
+            "maximum": 3.8602966127419123,
+            "width": 1.7565462093569586,
+            "count": 208,
+            "probability": 0.208,
+            "density": 0.11841419194781407,
+            "cumulativeCount": 756,
+            "cumulativeProbability": 0.756,
+            "reverseCumulativeCount": 452,
+            "reverseCumulativeProbability": 0.452,
+            "value": 0.452
+          },
+          {
+            "minimum": 3.8602966127419123,
+            "maximum": 5.616842822098871,
+            "width": 1.7565462093569586,
+            "count": 198,
+            "probability": 0.198,
+            "density": 0.11272120195032302,
+            "cumulativeCount": 954,
+            "cumulativeProbability": 0.954,
+            "reverseCumulativeCount": 244,
+            "reverseCumulativeProbability": 0.244,
+            "value": 0.244
+          },
+          {
+            "minimum": 5.616842822098871,
+            "maximum": 7.3733890314558295,
+            "width": 1.7565462093569586,
+            "count": 46,
+            "probability": 0.046,
+            "density": 0.026187753988458882,
+            "cumulativeCount": 1000,
+            "cumulativeProbability": 1,
+            "reverseCumulativeCount": 46,
+            "reverseCumulativeProbability": 0.046,
+            "value": 0.046
+          }
+        ]
+      },
+      "metrics": {
+        "cumulative": {
+          "expectedCount": 18,
+          "actualCount": 18,
+          "comparedCount": 18,
+          "exactBinCount": 0,
+          "exactFrequencyCount": 3,
+          "maxBoundaryDifference": 0.6589894394007132,
+          "maxValueDifference": 0.04500000000000004,
+          "countsSumExpected": 1000,
+          "countsSumActual": 1000,
+          "status": "有差异"
+        },
+        "reverseCumulative": {
+          "expectedCount": 18,
+          "actualCount": 18,
+          "comparedCount": 18,
+          "exactBinCount": 0,
+          "exactFrequencyCount": 3,
+          "maxBoundaryDifference": 0.6589894394007132,
+          "maxValueDifference": 0.044999999999999984,
+          "countsSumExpected": 1000,
+          "countsSumActual": 1000,
+          "status": "有差异"
+        }
+      },
+      "status": "有差异",
+      "rootCauses": [
+        "ALG/STAT",
+        "DIR",
+        "BIN"
+      ],
+      "interpretation": "当前跨流曲线差异受逐试验序列未对齐影响，不能单独判定 DIR/BIN；产品自身方向合同仍由 self-consistency 与单元测试覆盖。",
+      "nextAction": "在同一输入下采集 Oracle 正向/反向曲线点列、端点和游标读数，并先完成逐试验输入对齐。"
+    },
+    {
+      "comparisonId": "EX-CELL-PHONE-GFX-003-STATISTICS",
+      "functionId": "GFX-003",
+      "view": "Statistics / Percentiles",
+      "expectedEvidenceLevel": "Oracle Statistics/Percentiles 官方结构化统计",
+      "actualEvidenceLevel": "本产品真实运行 statistics/percentiles",
+      "expected": {
+        "statistics": {
+          "trials": 1000,
+          "mean": 0.503007122935046,
+          "median": 1.635395823078067,
+          "mode": "#NUM!",
+          "standardDeviation": 4.394701308267738,
+          "variance": 19.313399588890167,
+          "skewness": -1.336606056866369,
+          "kurtosis": 5.13112102644603,
+          "coefficientOfVariation": 8.736857010343433,
+          "minimum": -23.585453297568698,
+          "maximum": 7.416171173121853,
+          "range": 31.00162447069055,
+          "meanStandardError": 0.13897265770247816,
+          "baseCase": 4.609999999999999
+        },
+        "percentiles": {
+          "p0": -23.585453297568698,
+          "p1": -13.662209804329272,
+          "p5": -8.820363713082315,
+          "p10": -5.76641957043536,
+          "p25": -1.4750988592360343,
+          "p50": 1.630782291953167,
+          "p75": 3.521206932322798,
+          "p90": 5.025758314627858,
+          "p95": 5.61044588345576,
+          "p99": 6.649584070219099,
+          "p100": 7.416171173121853
+        }
+      },
+      "actual": {
+        "statistics": {
+          "count": 1000,
+          "mean": 0.4860162048082228,
+          "median": 1.6315701364592492,
+          "variance": 22.21355416864943,
+          "standardDeviation": 4.713125732319204,
+          "coefficientOfVariation": 9.697466227857479,
+          "range": 31.61783176842524,
+          "skewness": -1.5921947955376454,
+          "kurtosis": 6.075453892796213,
+          "meanStandardError": 0.14904212212877752,
+          "minimum": -24.24444273696941,
+          "maximum": 7.3733890314558295,
+          "percentiles": {
+            "p10": -6.147351222113265,
+            "p25": -1.1761704485971478,
+            "p50": 1.6312875461410528,
+            "p75": 3.799756983244542,
+            "p90": 5.038588590587047
+          }
+        },
+        "percentiles": {
+          "p10": -6.147351222113265,
+          "p25": -1.1761704485971478,
+          "p50": 1.6312875461410528,
+          "p75": 3.799756983244542,
+          "p90": 5.038588590587047
+        }
+      },
+      "metrics": {
+        "statistics": {
+          "mean": {
+            "actual": 0.4860162048082228,
+            "expected": 0.503007122935046,
+            "difference": -0.01699091812682324,
+            "withinTolerance": false
+          },
+          "median": {
+            "actual": 1.6315701364592492,
+            "expected": 1.635395823078067,
+            "difference": -0.0038256866188177696,
+            "withinTolerance": false
+          },
+          "standardDeviation": {
+            "actual": 4.713125732319204,
+            "expected": 4.394701308267738,
+            "difference": 0.3184244240514662,
+            "withinTolerance": false
+          },
+          "variance": {
+            "actual": 22.21355416864943,
+            "expected": 19.313399588890167,
+            "difference": 2.9001545797592634,
+            "withinTolerance": false
+          },
+          "skewness": {
+            "actual": -1.5921947955376454,
+            "expected": -1.336606056866369,
+            "difference": -0.2555887386712765,
+            "withinTolerance": false
+          },
+          "kurtosis": {
+            "actual": 6.075453892796213,
+            "expected": 5.13112102644603,
+            "difference": 0.9443328663501838,
+            "withinTolerance": false
+          },
+          "coefficientOfVariation": {
+            "actual": 9.697466227857479,
+            "expected": 8.736857010343433,
+            "difference": 0.9606092175140457,
+            "withinTolerance": false
+          },
+          "meanStandardError": {
+            "actual": 0.14904212212877752,
+            "expected": 0.13897265770247816,
+            "difference": 0.010069464426299357,
+            "withinTolerance": false
+          },
+          "minimum": {
+            "actual": -24.24444273696941,
+            "expected": -23.585453297568698,
+            "difference": -0.6589894394007132,
+            "withinTolerance": false
+          },
+          "maximum": {
+            "actual": 7.3733890314558295,
+            "expected": 7.416171173121853,
+            "difference": -0.042782141666023676,
+            "withinTolerance": false
+          },
+          "range": {
+            "actual": 31.61783176842524,
+            "expected": 31.00162447069055,
+            "difference": 0.6162072977346895,
+            "withinTolerance": false
+          }
+        },
+        "percentiles": {
+          "p0": {
+            "actual": null,
+            "expected": -23.585453297568698,
+            "difference": null,
+            "withinTolerance": false
+          },
+          "p1": {
+            "actual": null,
+            "expected": -13.662209804329272,
+            "difference": null,
+            "withinTolerance": false
+          },
+          "p5": {
+            "actual": null,
+            "expected": -8.820363713082315,
+            "difference": null,
+            "withinTolerance": false
+          },
+          "p10": {
+            "actual": -6.147351222113265,
+            "expected": -5.76641957043536,
+            "difference": -0.3809316516779049,
+            "withinTolerance": false
+          },
+          "p25": {
+            "actual": -1.1761704485971478,
+            "expected": -1.4750988592360343,
+            "difference": 0.29892841063888653,
+            "withinTolerance": false
+          },
+          "p50": {
+            "actual": 1.6312875461410528,
+            "expected": 1.630782291953167,
+            "difference": 0.0005052541878858285,
+            "withinTolerance": false
+          },
+          "p75": {
+            "actual": 3.799756983244542,
+            "expected": 3.521206932322798,
+            "difference": 0.27855005092174423,
+            "withinTolerance": false
+          },
+          "p90": {
+            "actual": 5.038588590587047,
+            "expected": 5.025758314627858,
+            "difference": 0.012830275959188953,
+            "withinTolerance": false
+          },
+          "p95": {
+            "actual": null,
+            "expected": 5.61044588345576,
+            "difference": null,
+            "withinTolerance": false
+          },
+          "p99": {
+            "actual": null,
+            "expected": 6.649584070219099,
+            "difference": null,
+            "withinTolerance": false
+          },
+          "p100": {
+            "actual": null,
+            "expected": 7.416171173121853,
+            "difference": null,
+            "withinTolerance": false
+          }
+        }
+      },
+      "status": "有差异",
+      "rootCauses": [
+        "ALG/STAT",
+        "DIR"
+      ],
+      "interpretation": "Statistics/Percentiles 的跨流数值差异仍受 Oracle 抽样序列差异影响；当前不能据此判定产品统计实现错误。",
+      "nextAction": "取得 Oracle 与产品各两次固定输入结果，逐字段核对样本口径、百分位方向、精度和错误标记。"
+    }
+  ],
+  "rendering": {
+    "status": "待复验",
+    "referenceChartBinsCaptured": false,
+    "referenceSvgCaptured": false,
+    "productSvgSnapshotCaptured": true,
+    "productSvgSnapshot": {
+      "manifestPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json",
+      "sourceTrialStream": "productRun.trialValues",
+      "lineage": {
+        "runId": "run-cbbe27710dfb9276-0001",
+        "modelHash": "fnv1a64:dcc3a7d672fc334b",
+        "resultVersion": "1.1.0",
+        "engineVersion": "0.2.0",
+        "seed": 999,
+        "requestedTrials": 1000,
+        "completedTrials": 1000,
+        "calculationErrors": 0
+      },
+      "snapshots": [
+        {
+          "view": "frequency",
+          "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-charts\\frequency.svg",
+          "sha256": "2d9b42f75f76a355da2010a11cf110475a0243848d4d545a48a3630cfec34010",
+          "elementCounts": {
+            "rect": 18,
+            "polyline": 0,
+            "path": 2,
+            "text": 2
+          },
+          "data": {
+            "totalTrials": 1000,
+            "displayedTrials": 972,
+            "belowRangeCount": 28,
+            "aboveRangeCount": 0,
+            "binCount": 18,
+            "bins": [
+              {
+                "index": 0,
+                "minimum": -11.768110699221706,
+                "maximum": -10.40654104321838,
+                "count": 14,
+                "value": 14,
+                "cumulativeProbability": 0.042,
+                "reverseCumulativeProbability": 0.972
+              },
+              {
+                "index": 1,
+                "minimum": -10.40654104321838,
+                "maximum": -9.044971387215055,
+                "count": 11,
+                "value": 11,
+                "cumulativeProbability": 0.053,
+                "reverseCumulativeProbability": 0.958
+              },
+              {
+                "index": 2,
+                "minimum": -9.044971387215055,
+                "maximum": -7.68340173121173,
+                "count": 21,
+                "value": 21,
+                "cumulativeProbability": 0.074,
+                "reverseCumulativeProbability": 0.947
+              },
+              {
+                "index": 3,
+                "minimum": -7.68340173121173,
+                "maximum": -6.3218320752084045,
+                "count": 23,
+                "value": 23,
+                "cumulativeProbability": 0.097,
+                "reverseCumulativeProbability": 0.926
+              },
+              {
+                "index": 4,
+                "minimum": -6.3218320752084045,
+                "maximum": -4.960262419205079,
+                "count": 28,
+                "value": 28,
+                "cumulativeProbability": 0.125,
+                "reverseCumulativeProbability": 0.903
+              },
+              {
+                "index": 5,
+                "minimum": -4.960262419205079,
+                "maximum": -3.598692763201754,
+                "count": 30,
+                "value": 30,
+                "cumulativeProbability": 0.155,
+                "reverseCumulativeProbability": 0.875
+              },
+              {
+                "index": 6,
+                "minimum": -3.598692763201754,
+                "maximum": -2.2371231071984283,
+                "count": 44,
+                "value": 44,
+                "cumulativeProbability": 0.199,
+                "reverseCumulativeProbability": 0.845
+              },
+              {
+                "index": 7,
+                "minimum": -2.2371231071984283,
+                "maximum": -0.8755534511951026,
+                "count": 75,
+                "value": 75,
+                "cumulativeProbability": 0.274,
+                "reverseCumulativeProbability": 0.801
+              },
+              {
+                "index": 8,
+                "minimum": -0.8755534511951026,
+                "maximum": 0.48601620480822305,
+                "count": 106,
+                "value": 106,
+                "cumulativeProbability": 0.38,
+                "reverseCumulativeProbability": 0.726
+              },
+              {
+                "index": 9,
+                "minimum": 0.48601620480822305,
+                "maximum": 1.8475858608115487,
+                "count": 138,
+                "value": 138,
+                "cumulativeProbability": 0.518,
+                "reverseCumulativeProbability": 0.62
+              },
+              {
+                "index": 10,
+                "minimum": 1.8475858608115487,
+                "maximum": 3.2091555168148744,
+                "count": 163,
+                "value": 163,
+                "cumulativeProbability": 0.681,
+                "reverseCumulativeProbability": 0.482
+              },
+              {
+                "index": 11,
+                "minimum": 3.2091555168148744,
+                "maximum": 4.570725172818198,
+                "count": 165,
+                "value": 165,
+                "cumulativeProbability": 0.846,
+                "reverseCumulativeProbability": 0.319
+              },
+              {
+                "index": 12,
+                "minimum": 4.570725172818198,
+                "maximum": 5.932294828821524,
+                "count": 124,
+                "value": 124,
+                "cumulativeProbability": 0.97,
+                "reverseCumulativeProbability": 0.154
+              },
+              {
+                "index": 13,
+                "minimum": 5.932294828821524,
+                "maximum": 7.29386448482485,
+                "count": 29,
+                "value": 29,
+                "cumulativeProbability": 0.999,
+                "reverseCumulativeProbability": 0.03
+              },
+              {
+                "index": 14,
+                "minimum": 7.29386448482485,
+                "maximum": 8.655434140828175,
+                "count": 1,
+                "value": 1,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0.001
+              },
+              {
+                "index": 15,
+                "minimum": 8.655434140828175,
+                "maximum": 10.017003796831501,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 16,
+                "minimum": 10.017003796831501,
+                "maximum": 11.378573452834827,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 17,
+                "minimum": 11.378573452834827,
+                "maximum": 12.740143108838152,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              }
+            ]
+          }
+        },
+        {
+          "view": "probability",
+          "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-charts\\probability.svg",
+          "sha256": "6026c176fcc3dbb88e85efa2f9b61dad2c9ebd8ef9d17bda7dbc19466e8c39ed",
+          "elementCounts": {
+            "rect": 18,
+            "polyline": 0,
+            "path": 2,
+            "text": 2
+          },
+          "data": {
+            "totalTrials": 1000,
+            "displayedTrials": 972,
+            "belowRangeCount": 28,
+            "aboveRangeCount": 0,
+            "binCount": 18,
+            "bins": [
+              {
+                "index": 0,
+                "minimum": -11.768110699221706,
+                "maximum": -10.40654104321838,
+                "count": 14,
+                "value": 0.014,
+                "cumulativeProbability": 0.042,
+                "reverseCumulativeProbability": 0.972
+              },
+              {
+                "index": 1,
+                "minimum": -10.40654104321838,
+                "maximum": -9.044971387215055,
+                "count": 11,
+                "value": 0.011,
+                "cumulativeProbability": 0.053,
+                "reverseCumulativeProbability": 0.958
+              },
+              {
+                "index": 2,
+                "minimum": -9.044971387215055,
+                "maximum": -7.68340173121173,
+                "count": 21,
+                "value": 0.021,
+                "cumulativeProbability": 0.074,
+                "reverseCumulativeProbability": 0.947
+              },
+              {
+                "index": 3,
+                "minimum": -7.68340173121173,
+                "maximum": -6.3218320752084045,
+                "count": 23,
+                "value": 0.023,
+                "cumulativeProbability": 0.097,
+                "reverseCumulativeProbability": 0.926
+              },
+              {
+                "index": 4,
+                "minimum": -6.3218320752084045,
+                "maximum": -4.960262419205079,
+                "count": 28,
+                "value": 0.028,
+                "cumulativeProbability": 0.125,
+                "reverseCumulativeProbability": 0.903
+              },
+              {
+                "index": 5,
+                "minimum": -4.960262419205079,
+                "maximum": -3.598692763201754,
+                "count": 30,
+                "value": 0.03,
+                "cumulativeProbability": 0.155,
+                "reverseCumulativeProbability": 0.875
+              },
+              {
+                "index": 6,
+                "minimum": -3.598692763201754,
+                "maximum": -2.2371231071984283,
+                "count": 44,
+                "value": 0.044,
+                "cumulativeProbability": 0.199,
+                "reverseCumulativeProbability": 0.845
+              },
+              {
+                "index": 7,
+                "minimum": -2.2371231071984283,
+                "maximum": -0.8755534511951026,
+                "count": 75,
+                "value": 0.075,
+                "cumulativeProbability": 0.274,
+                "reverseCumulativeProbability": 0.801
+              },
+              {
+                "index": 8,
+                "minimum": -0.8755534511951026,
+                "maximum": 0.48601620480822305,
+                "count": 106,
+                "value": 0.106,
+                "cumulativeProbability": 0.38,
+                "reverseCumulativeProbability": 0.726
+              },
+              {
+                "index": 9,
+                "minimum": 0.48601620480822305,
+                "maximum": 1.8475858608115487,
+                "count": 138,
+                "value": 0.138,
+                "cumulativeProbability": 0.518,
+                "reverseCumulativeProbability": 0.62
+              },
+              {
+                "index": 10,
+                "minimum": 1.8475858608115487,
+                "maximum": 3.2091555168148744,
+                "count": 163,
+                "value": 0.163,
+                "cumulativeProbability": 0.681,
+                "reverseCumulativeProbability": 0.482
+              },
+              {
+                "index": 11,
+                "minimum": 3.2091555168148744,
+                "maximum": 4.570725172818198,
+                "count": 165,
+                "value": 0.165,
+                "cumulativeProbability": 0.846,
+                "reverseCumulativeProbability": 0.319
+              },
+              {
+                "index": 12,
+                "minimum": 4.570725172818198,
+                "maximum": 5.932294828821524,
+                "count": 124,
+                "value": 0.124,
+                "cumulativeProbability": 0.97,
+                "reverseCumulativeProbability": 0.154
+              },
+              {
+                "index": 13,
+                "minimum": 5.932294828821524,
+                "maximum": 7.29386448482485,
+                "count": 29,
+                "value": 0.029,
+                "cumulativeProbability": 0.999,
+                "reverseCumulativeProbability": 0.03
+              },
+              {
+                "index": 14,
+                "minimum": 7.29386448482485,
+                "maximum": 8.655434140828175,
+                "count": 1,
+                "value": 0.001,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0.001
+              },
+              {
+                "index": 15,
+                "minimum": 8.655434140828175,
+                "maximum": 10.017003796831501,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 16,
+                "minimum": 10.017003796831501,
+                "maximum": 11.378573452834827,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 17,
+                "minimum": 11.378573452834827,
+                "maximum": 12.740143108838152,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              }
+            ]
+          }
+        },
+        {
+          "view": "cumulative",
+          "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-charts\\cumulative.svg",
+          "sha256": "c35ea41d7e49ec7cba7329daa09de359eaa632513c4949f1730db7f88d7575f2",
+          "elementCounts": {
+            "rect": 0,
+            "polyline": 1,
+            "path": 2,
+            "text": 2
+          },
+          "data": {
+            "totalTrials": 1000,
+            "displayedTrials": 972,
+            "belowRangeCount": 28,
+            "aboveRangeCount": 0,
+            "binCount": 18,
+            "bins": [
+              {
+                "index": 0,
+                "minimum": -11.768110699221706,
+                "maximum": -10.40654104321838,
+                "count": 14,
+                "value": 0.042,
+                "cumulativeProbability": 0.042,
+                "reverseCumulativeProbability": 0.972
+              },
+              {
+                "index": 1,
+                "minimum": -10.40654104321838,
+                "maximum": -9.044971387215055,
+                "count": 11,
+                "value": 0.053,
+                "cumulativeProbability": 0.053,
+                "reverseCumulativeProbability": 0.958
+              },
+              {
+                "index": 2,
+                "minimum": -9.044971387215055,
+                "maximum": -7.68340173121173,
+                "count": 21,
+                "value": 0.074,
+                "cumulativeProbability": 0.074,
+                "reverseCumulativeProbability": 0.947
+              },
+              {
+                "index": 3,
+                "minimum": -7.68340173121173,
+                "maximum": -6.3218320752084045,
+                "count": 23,
+                "value": 0.097,
+                "cumulativeProbability": 0.097,
+                "reverseCumulativeProbability": 0.926
+              },
+              {
+                "index": 4,
+                "minimum": -6.3218320752084045,
+                "maximum": -4.960262419205079,
+                "count": 28,
+                "value": 0.125,
+                "cumulativeProbability": 0.125,
+                "reverseCumulativeProbability": 0.903
+              },
+              {
+                "index": 5,
+                "minimum": -4.960262419205079,
+                "maximum": -3.598692763201754,
+                "count": 30,
+                "value": 0.155,
+                "cumulativeProbability": 0.155,
+                "reverseCumulativeProbability": 0.875
+              },
+              {
+                "index": 6,
+                "minimum": -3.598692763201754,
+                "maximum": -2.2371231071984283,
+                "count": 44,
+                "value": 0.199,
+                "cumulativeProbability": 0.199,
+                "reverseCumulativeProbability": 0.845
+              },
+              {
+                "index": 7,
+                "minimum": -2.2371231071984283,
+                "maximum": -0.8755534511951026,
+                "count": 75,
+                "value": 0.274,
+                "cumulativeProbability": 0.274,
+                "reverseCumulativeProbability": 0.801
+              },
+              {
+                "index": 8,
+                "minimum": -0.8755534511951026,
+                "maximum": 0.48601620480822305,
+                "count": 106,
+                "value": 0.38,
+                "cumulativeProbability": 0.38,
+                "reverseCumulativeProbability": 0.726
+              },
+              {
+                "index": 9,
+                "minimum": 0.48601620480822305,
+                "maximum": 1.8475858608115487,
+                "count": 138,
+                "value": 0.518,
+                "cumulativeProbability": 0.518,
+                "reverseCumulativeProbability": 0.62
+              },
+              {
+                "index": 10,
+                "minimum": 1.8475858608115487,
+                "maximum": 3.2091555168148744,
+                "count": 163,
+                "value": 0.681,
+                "cumulativeProbability": 0.681,
+                "reverseCumulativeProbability": 0.482
+              },
+              {
+                "index": 11,
+                "minimum": 3.2091555168148744,
+                "maximum": 4.570725172818198,
+                "count": 165,
+                "value": 0.846,
+                "cumulativeProbability": 0.846,
+                "reverseCumulativeProbability": 0.319
+              },
+              {
+                "index": 12,
+                "minimum": 4.570725172818198,
+                "maximum": 5.932294828821524,
+                "count": 124,
+                "value": 0.97,
+                "cumulativeProbability": 0.97,
+                "reverseCumulativeProbability": 0.154
+              },
+              {
+                "index": 13,
+                "minimum": 5.932294828821524,
+                "maximum": 7.29386448482485,
+                "count": 29,
+                "value": 0.999,
+                "cumulativeProbability": 0.999,
+                "reverseCumulativeProbability": 0.03
+              },
+              {
+                "index": 14,
+                "minimum": 7.29386448482485,
+                "maximum": 8.655434140828175,
+                "count": 1,
+                "value": 1,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0.001
+              },
+              {
+                "index": 15,
+                "minimum": 8.655434140828175,
+                "maximum": 10.017003796831501,
+                "count": 0,
+                "value": 1,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 16,
+                "minimum": 10.017003796831501,
+                "maximum": 11.378573452834827,
+                "count": 0,
+                "value": 1,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 17,
+                "minimum": 11.378573452834827,
+                "maximum": 12.740143108838152,
+                "count": 0,
+                "value": 1,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              }
+            ]
+          }
+        },
+        {
+          "view": "reverse-cumulative",
+          "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-charts\\reverse-cumulative.svg",
+          "sha256": "12d143aa4331393eed0fd5bb6326f9a3f31edfb655f2f9290822d811608a6158",
+          "elementCounts": {
+            "rect": 0,
+            "polyline": 1,
+            "path": 2,
+            "text": 2
+          },
+          "data": {
+            "totalTrials": 1000,
+            "displayedTrials": 972,
+            "belowRangeCount": 28,
+            "aboveRangeCount": 0,
+            "binCount": 18,
+            "bins": [
+              {
+                "index": 0,
+                "minimum": -11.768110699221706,
+                "maximum": -10.40654104321838,
+                "count": 14,
+                "value": 0.972,
+                "cumulativeProbability": 0.042,
+                "reverseCumulativeProbability": 0.972
+              },
+              {
+                "index": 1,
+                "minimum": -10.40654104321838,
+                "maximum": -9.044971387215055,
+                "count": 11,
+                "value": 0.958,
+                "cumulativeProbability": 0.053,
+                "reverseCumulativeProbability": 0.958
+              },
+              {
+                "index": 2,
+                "minimum": -9.044971387215055,
+                "maximum": -7.68340173121173,
+                "count": 21,
+                "value": 0.947,
+                "cumulativeProbability": 0.074,
+                "reverseCumulativeProbability": 0.947
+              },
+              {
+                "index": 3,
+                "minimum": -7.68340173121173,
+                "maximum": -6.3218320752084045,
+                "count": 23,
+                "value": 0.926,
+                "cumulativeProbability": 0.097,
+                "reverseCumulativeProbability": 0.926
+              },
+              {
+                "index": 4,
+                "minimum": -6.3218320752084045,
+                "maximum": -4.960262419205079,
+                "count": 28,
+                "value": 0.903,
+                "cumulativeProbability": 0.125,
+                "reverseCumulativeProbability": 0.903
+              },
+              {
+                "index": 5,
+                "minimum": -4.960262419205079,
+                "maximum": -3.598692763201754,
+                "count": 30,
+                "value": 0.875,
+                "cumulativeProbability": 0.155,
+                "reverseCumulativeProbability": 0.875
+              },
+              {
+                "index": 6,
+                "minimum": -3.598692763201754,
+                "maximum": -2.2371231071984283,
+                "count": 44,
+                "value": 0.845,
+                "cumulativeProbability": 0.199,
+                "reverseCumulativeProbability": 0.845
+              },
+              {
+                "index": 7,
+                "minimum": -2.2371231071984283,
+                "maximum": -0.8755534511951026,
+                "count": 75,
+                "value": 0.801,
+                "cumulativeProbability": 0.274,
+                "reverseCumulativeProbability": 0.801
+              },
+              {
+                "index": 8,
+                "minimum": -0.8755534511951026,
+                "maximum": 0.48601620480822305,
+                "count": 106,
+                "value": 0.726,
+                "cumulativeProbability": 0.38,
+                "reverseCumulativeProbability": 0.726
+              },
+              {
+                "index": 9,
+                "minimum": 0.48601620480822305,
+                "maximum": 1.8475858608115487,
+                "count": 138,
+                "value": 0.62,
+                "cumulativeProbability": 0.518,
+                "reverseCumulativeProbability": 0.62
+              },
+              {
+                "index": 10,
+                "minimum": 1.8475858608115487,
+                "maximum": 3.2091555168148744,
+                "count": 163,
+                "value": 0.482,
+                "cumulativeProbability": 0.681,
+                "reverseCumulativeProbability": 0.482
+              },
+              {
+                "index": 11,
+                "minimum": 3.2091555168148744,
+                "maximum": 4.570725172818198,
+                "count": 165,
+                "value": 0.319,
+                "cumulativeProbability": 0.846,
+                "reverseCumulativeProbability": 0.319
+              },
+              {
+                "index": 12,
+                "minimum": 4.570725172818198,
+                "maximum": 5.932294828821524,
+                "count": 124,
+                "value": 0.154,
+                "cumulativeProbability": 0.97,
+                "reverseCumulativeProbability": 0.154
+              },
+              {
+                "index": 13,
+                "minimum": 5.932294828821524,
+                "maximum": 7.29386448482485,
+                "count": 29,
+                "value": 0.03,
+                "cumulativeProbability": 0.999,
+                "reverseCumulativeProbability": 0.03
+              },
+              {
+                "index": 14,
+                "minimum": 7.29386448482485,
+                "maximum": 8.655434140828175,
+                "count": 1,
+                "value": 0.001,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0.001
+              },
+              {
+                "index": 15,
+                "minimum": 8.655434140828175,
+                "maximum": 10.017003796831501,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 16,
+                "minimum": 10.017003796831501,
+                "maximum": 11.378573452834827,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              },
+              {
+                "index": 17,
+                "minimum": 11.378573452834827,
+                "maximum": 12.740143108838152,
+                "count": 0,
+                "value": 0,
+                "cumulativeProbability": 1,
+                "reverseCumulativeProbability": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "derivedDataComparisonComplete": false,
+    "productSelfConsistencyComplete": true,
+    "diagnostic": "产品 SVG 已由当前真实运行 trialValues 生成并绑定谱系；产品自身分箱可重建，但 Oracle 官方 Chart Bins/SVG 和逐试验序列仍未对齐，产品侧快照不能替代 Oracle 参考证据。"
+  },
+  "safety": {
+    "workbookReadOnly": true,
+    "macrosExecuted": false,
+    "workbookWritten": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false
+  }
+}

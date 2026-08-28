@@ -1,0 +1,965 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-devkit-public-assumption-query",
+  "capturedAt": "2026-08-14T09:16:53.4813315Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "devKitPath": "C:\\Program Files\\Oracle\\Crystal Ball\\CBDevKit.xla",
+    "crystalBallBinaryPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBAddIn.dll"
+  },
+  "request": {
+    "assumptionReferences": [
+      "Model!D4",
+      "Model!D5",
+      "Model!D6",
+      "Model!D7",
+      "Model!D8",
+      "Model!D9",
+      "Model!D10",
+      "Model!D11",
+      "Model!D12",
+      "Model!D13",
+      "Model!D14",
+      "Model!D15"
+    ],
+    "forecastReference": "Model!F15",
+    "percentiles": [
+      0.0,
+      1.0,
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      75.0,
+      90.0,
+      95.0,
+      99.0,
+      100.0
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "dataCount": 1
+  },
+  "run": {
+    "status": "completed",
+    "completedTrials": 1000,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true
+  },
+  "assumptionPercentiles": {
+    "Model!D4": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.01652695748081682",
+        "5": "-0.0028970725390294605",
+        "10": "0.00436896868910799",
+        "25": "0.016510204996078366",
+        "50": "0.03",
+        "75": "0.04348979500392163",
+        "90": "0.055631031310892004",
+        "95": "0.06289707253902944",
+        "99": "0.07652695748081681",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D4",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D5": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.021526957480816816",
+        "5": "-0.007897072539029458",
+        "10": "-0.0006310313108920072",
+        "25": "0.011510204996078367",
+        "50": "0.025",
+        "75": "0.038489795003921634",
+        "90": "0.050631031310892013",
+        "95": "0.05789707253902945",
+        "99": "0.07152695748081682",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D5",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D6": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.011526957480816814",
+        "5": "0.002102927460970544",
+        "10": "0.009368968689107995",
+        "25": "0.02151020499607837",
+        "50": "0.035",
+        "75": "0.048489795003921636",
+        "90": "0.06063103131089201",
+        "95": "0.06789707253902945",
+        "99": "0.08152695748081681",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D6",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D7": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.011526957480816814",
+        "5": "0.002102927460970544",
+        "10": "0.009368968689107995",
+        "25": "0.02151020499607837",
+        "50": "0.035",
+        "75": "0.048489795003921636",
+        "90": "0.06063103131089201",
+        "95": "0.06789707253902945",
+        "99": "0.08152695748081681",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D7",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D8": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.01652695748081682",
+        "5": "-0.0028970725390294605",
+        "10": "0.00436896868910799",
+        "25": "0.016510204996078366",
+        "50": "0.03",
+        "75": "0.04348979500392163",
+        "90": "0.055631031310892004",
+        "95": "0.06289707253902944",
+        "99": "0.07652695748081681",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D8",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D9": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.006526957480816817",
+        "5": "0.0071029274609705415",
+        "10": "0.014368968689107992",
+        "25": "0.026510204996078368",
+        "50": "0.04",
+        "75": "0.053489795003921634",
+        "90": "0.06563103131089201",
+        "95": "0.07289707253902944",
+        "99": "0.08652695748081682",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D9",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D10": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.0015269574808168193",
+        "5": "0.012102927460970539",
+        "10": "0.01936896868910799",
+        "25": "0.031510204996078366",
+        "50": "0.045",
+        "75": "0.05848979500392163",
+        "90": "0.070631031310892",
+        "95": "0.07789707253902944",
+        "99": "0.09152695748081682",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D10",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D11": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.014790436221225216",
+        "5": "0.005654391191455818",
+        "10": "0.016553453033661993",
+        "25": "0.03476530749411755",
+        "50": "0.055",
+        "75": "0.07523469250588245",
+        "90": "0.093446546966338",
+        "95": "0.10434560880854415",
+        "99": "0.12479043622122521",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D11",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D12": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.024790436221225218",
+        "5": "-0.004345608808544184",
+        "10": "0.006553453033661991",
+        "25": "0.02476530749411755",
+        "50": "0.045",
+        "75": "0.06523469250588244",
+        "90": "0.083446546966338",
+        "95": "0.09434560880854416",
+        "99": "0.11479043622122521",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D12",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D13": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.019790436221225213",
+        "5": "0.0006543911914558206",
+        "10": "0.011553453033661995",
+        "25": "0.029765307494117554",
+        "50": "0.05",
+        "75": "0.07023469250588245",
+        "90": "0.08844654696633801",
+        "95": "0.09934560880854416",
+        "99": "0.11979043622122522",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D13",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D14": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.014790436221225216",
+        "5": "0.005654391191455818",
+        "10": "0.016553453033661993",
+        "25": "0.03476530749411755",
+        "50": "0.055",
+        "75": "0.07523469250588245",
+        "90": "0.093446546966338",
+        "95": "0.10434560880854415",
+        "99": "0.12479043622122521",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D14",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D15": {
+      "values": {
+        "0": "-1.11E+307",
+        "1": "-0.038053914961633635",
+        "5": "-0.010794145078058918",
+        "10": "0.003737937378215983",
+        "25": "0.02802040999215673",
+        "50": "0.055",
+        "75": "0.08197959000784327",
+        "90": "0.10626206262178402",
+        "95": "0.12079414507805888",
+        "99": "0.14805391496163364",
+        "100": "1.11E+307"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumPercent",
+        "reference": "Model!D15",
+        "requestedCount": 11,
+        "valueCount": 11,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionStatistics": {
+    "Model!D4": {
+      "values": {
+        "1": "1000",
+        "2": "0.029533851727226765",
+        "3": "0.029121041862279536",
+        "4": "#NUM!",
+        "5": "0.02085933895294017",
+        "6": "0.00043511202155364714",
+        "7": "-0.039161876543102776",
+        "8": "2.898167268021039",
+        "9": "0.7062857613560203",
+        "10": "-0.037727544419201314",
+        "11": "0.08739027466361435",
+        "12": "0.12511781908281566",
+        "13": "0.0006596302157676276",
+        "14": "0.03",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D4",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D5": {
+      "values": {
+        "1": "1000",
+        "2": "0.025649065341947337",
+        "3": "0.025145149855642025",
+        "4": "#NUM!",
+        "5": "0.019988627759128054",
+        "6": "0.00039954523969298466",
+        "7": "-0.09826140478123842",
+        "8": "3.076802215537061",
+        "9": "0.7793121305842667",
+        "10": "-0.04489362679044336",
+        "11": "0.08876417180921722",
+        "12": "0.1336577985996606",
+        "13": "0.0006320959102011218",
+        "14": "0.025",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D5",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D6": {
+      "values": {
+        "1": "1000",
+        "2": "0.03504261893165135",
+        "3": "0.03534575616799884",
+        "4": "#NUM!",
+        "5": "0.019152915407835803",
+        "6": "0.0003668341686197141",
+        "7": "-0.10540521524652674",
+        "8": "2.7886177605036937",
+        "9": "0.5465606165221977",
+        "10": "-0.02268527413498194",
+        "11": "0.09524125510113854",
+        "12": "0.11792652923612049",
+        "13": "0.000605668365212939",
+        "14": "0.035",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D6",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D7": {
+      "values": {
+        "1": "1000",
+        "2": "0.035174541025067174",
+        "3": "0.03530970467113542",
+        "4": "#NUM!",
+        "5": "0.020181987856715586",
+        "6": "0.0004073126338486154",
+        "7": "-0.05532909700088265",
+        "8": "2.8728477514945667",
+        "9": "0.573766914039699",
+        "10": "-0.03336027085401762",
+        "11": "0.09308806339128049",
+        "12": "0.1264483342452981",
+        "13": "0.000638210493370812",
+        "14": "0.035",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D7",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D8": {
+      "values": {
+        "1": "1000",
+        "2": "0.030754864777646957",
+        "3": "0.030395126903195548",
+        "4": "#NUM!",
+        "5": "0.020644424993599475",
+        "6": "0.0004261922833163547",
+        "7": "0.051687326678628354",
+        "8": "2.7164082871938295",
+        "9": "0.6712572187475236",
+        "10": "-0.02654792140400783",
+        "11": "0.09835818166725109",
+        "12": "0.12490610307125892",
+        "13": "0.0006528340396428136",
+        "14": "0.03",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D8",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D9": {
+      "values": {
+        "1": "1000",
+        "2": "0.040027286260658615",
+        "3": "0.03955425174164446",
+        "4": "#NUM!",
+        "5": "0.019830463481596044",
+        "6": "0.0003932472818949143",
+        "7": "-0.036304747551897686",
+        "8": "2.993702388143711",
+        "9": "0.4954236305818887",
+        "10": "-0.029465932506464947",
+        "11": "0.10465924666177276",
+        "12": "0.1341251791682377",
+        "13": "0.0006270943165863602",
+        "14": "0.04",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D9",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D10": {
+      "values": {
+        "1": "1000",
+        "2": "0.04532553056316859",
+        "3": "0.04571054371951273",
+        "4": "#NUM!",
+        "5": "0.020009539836201944",
+        "6": "0.00040038168445655247",
+        "7": "-0.09443302923705234",
+        "8": "3.0359264393963983",
+        "9": "0.44146289271375116",
+        "10": "-0.028151132002455836",
+        "11": "0.09960689127590602",
+        "12": "0.12775802327836186",
+        "13": "0.0006327572081427066",
+        "14": "0.045",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D10",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D11": {
+      "values": {
+        "1": "1000",
+        "2": "0.05611452234247333",
+        "3": "0.056166823985988205",
+        "4": "#NUM!",
+        "5": "0.030597473157277174",
+        "6": "0.0009362053636102972",
+        "7": "0.008511405510628876",
+        "8": "3.055742413554997",
+        "9": "0.5452683526474182",
+        "10": "-0.07089852198086322",
+        "11": "0.18075120603313968",
+        "12": "0.25164972801400287",
+        "13": "0.0009675770582285925",
+        "14": "0.055",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D11",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D12": {
+      "values": {
+        "1": "1000",
+        "2": "0.045727390854657594",
+        "3": "0.0462542870221162",
+        "4": "#NUM!",
+        "5": "0.03076809043789147",
+        "6": "0.0009466753891942686",
+        "7": "0.035744402601863186",
+        "8": "2.9652716774202035",
+        "9": "0.6728590864868373",
+        "10": "-0.04021342064859497",
+        "11": "0.1501101534965092",
+        "12": "0.19032357414510415",
+        "13": "0.0009729724503778452",
+        "14": "0.045",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D12",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D13": {
+      "values": {
+        "1": "1000",
+        "2": "0.05080846619252437",
+        "3": "0.05076834950998857",
+        "4": "#NUM!",
+        "5": "0.030190511464518652",
+        "6": "0.0009114669824892321",
+        "7": "0.027028805977991552",
+        "8": "2.978730835829572",
+        "9": "0.5942023785980906",
+        "10": "-0.05149310627653707",
+        "11": "0.15407854137430588",
+        "12": "0.20557164765084296",
+        "13": "0.0009547077995330467",
+        "14": "0.05",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D13",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D14": {
+      "values": {
+        "1": "1000",
+        "2": "0.05443758541561654",
+        "3": "0.05416440032138903",
+        "4": "#NUM!",
+        "5": "0.030587906399533824",
+        "6": "0.0009356200179066423",
+        "7": "-0.07790700523779961",
+        "8": "2.9159368866237667",
+        "9": "0.5618894770222314",
+        "10": "-0.03773664889239161",
+        "11": "0.1526901937389186",
+        "12": "0.1904268426313102",
+        "13": "0.0009672745307856721",
+        "14": "0.055",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D14",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D15": {
+      "values": {
+        "1": "1000",
+        "2": "0.055299949294181666",
+        "3": "0.05519252343875692",
+        "4": "#NUM!",
+        "5": "0.03846898775127348",
+        "6": "0.0014798630186076288",
+        "7": "0.001513574266431558",
+        "8": "3.0276552763546842",
+        "9": "0.6956423693379581",
+        "10": "-0.0733434230160597",
+        "11": "0.17045416851828743",
+        "12": "0.24379759153434713",
+        "13": "0.0012164962057514314",
+        "14": "0.055",
+        "15": "0",
+        "16": "0",
+        "17": "0",
+        "18": "0",
+        "19": "0",
+        "20": "0"
+      },
+      "errors": {},
+      "diagnostics": {
+        "macro": "GetAssumStat",
+        "reference": "Model!D15",
+        "requestedCount": 20,
+        "valueCount": 20,
+        "errorCount": 0,
+        "status": "raw-values-available",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "assumptionData": {
+    "Model!D4": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D4",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D5": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D5",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D6": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D6",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D7": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D7",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D8": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D8",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D9": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D9",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D10": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D10",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D11": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D11",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D12": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D12",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D13": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D13",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D14": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D14",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    },
+    "Model!D15": {
+      "values": {},
+      "errors": {
+        "1": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+      },
+      "diagnostics": {
+        "macro": "GetAssumData",
+        "reference": "Model!D15",
+        "requestedCount": 1,
+        "valueCount": 0,
+        "errorCount": 1,
+        "status": "unavailable",
+        "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。"
+      }
+    }
+  },
+  "diagnostics": {
+    "publicPercentile": {
+      "status": "raw-values-available",
+      "message": "GetAssumPercent 为公开 DevKit 宏；返回值可与可见参数表的理论分位独立核对。"
+    },
+    "publicStatistics": {
+      "status": "raw-values-available",
+      "message": "GetAssumStat 返回原始统计索引值；本证据不猜测索引编号含义。"
+    },
+    "publicTrialData": {
+      "status": "unavailable-or-partial",
+      "message": "GetAssumData 返回原始试验序列；只记录公开宏值，不从私有 CB_DATA_ 推断参数。"
+    },
+    "externalBlocker": null
+  },
+  "execution": {
+    "durationMs": 9915
+  }
+}

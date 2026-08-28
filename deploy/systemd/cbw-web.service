@@ -1,0 +1,22 @@
+[Unit]
+Description=CBW 风险分析平台 Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cbw
+Environment=CBW_WEB_HOST=0.0.0.0
+Environment=CBW_WEB_PORT=5173
+ExecStart=/usr/bin/node /opt/cbw/deploy/static-server.mjs
+Restart=on-failure
+RestartSec=5s
+User=cbw
+Group=cbw
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

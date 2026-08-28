@@ -1,0 +1,28 @@
+# syntax=docker/dockerfile:1
+# 可通过构建参数替换为内网镜像仓库中的同版本基础镜像，便于离线构建。
+ARG NODE_IMAGE=node:22-bookworm-slim
+
+FROM ${NODE_IMAGE} AS build
+WORKDIR /opt/cbw
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm run build
+
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /opt/cbw
+ENV NODE_ENV=production
+ENV CBW_API_HOST=0.0.0.0
+ENV CBW_API_PORT=8787
+ENV CBW_WORKER_ENABLED=true
+COPY --from=build /opt/cbw/package.json /opt/cbw/pnpm-lock.yaml ./
+# API 当前以 TypeScript 入口启动，运行时需要锁定的 tsx 执行器；
+# 发布流水线仍应在离线构建阶段生成并审计依赖清单后再打包。
+RUN corepack enable && pnpm install --frozen-lockfile
+COPY --from=build /opt/cbw/dist ./dist
+COPY --from=build /opt/cbw/server ./server
+COPY --from=build /opt/cbw/src ./src
+EXPOSE 8787
+USER node
+CMD ["pnpm", "exec", "tsx", "server/index.ts"]

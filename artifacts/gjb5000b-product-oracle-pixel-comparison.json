@@ -1,0 +1,374 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-product-oracle-same-sequence-pixel-comparison",
+  "status": "strict-pixel-parity-blocked",
+  "generatedAt": "2026-08-27T10:39:27.077Z",
+  "sources": {
+    "browserEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-same-sequence-evidence.json",
+      "sha256": "E9D1AE6E38CD952EF20279A2C573C44CC154B52D00773825143B13F514BFF8D8"
+    },
+    "oraclePixelEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-pixel-conformance.json",
+      "sha256": "7E5E28A87B8C79E8C6C1286EA9FB5BC447569464766A45D72BEA46A61237B727"
+    },
+    "oracleWindowEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4"
+    },
+    "replaySha256": "44AF552DECE8BAA0A9E0D03C6BCB126DDF2E3DBAF41D399DA3F20FED06F177F6",
+    "runId": "run-a8252f2452728156-0002",
+    "modelHash": "fnv1a64:24ac34d508b5ac92",
+    "completedTrials": 1000
+  },
+  "comparisons": [
+    {
+      "name": "frequency-column",
+      "product": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible\\frequency-column.png",
+        "sha256": "E5991B467CA158EBC61AA1D1B31B383393C35C5A971B5B705F19ECEDAAF28297",
+        "byteLength": 22570,
+        "width": 674,
+        "height": 364,
+        "deviceScale": 1,
+        "renderProfile": "oracle-crystal-ball-11.1",
+        "valueLabelFormat": "percentage"
+      },
+      "productRepeat": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible-repeat\\frequency-column.png",
+        "sha256": "E5991B467CA158EBC61AA1D1B31B383393C35C5A971B5B705F19ECEDAAF28297",
+        "byteLength": 22570,
+        "pixels": {
+          "status": "matched",
+          "width": 674,
+          "height": 364,
+          "pixelCount": 245336,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-window-charts\\run-a\\frequency-column.png",
+        "screenshotSha256": "EEE8A33F2376341A62CB79009371E432894EDC7E2B7FDBE2096D1D69690C0990",
+        "contentBounds": {
+          "left": 16,
+          "top": 79,
+          "width": 674,
+          "height": 364
+        },
+        "width": 674,
+        "height": 364
+      },
+      "strictCrossRendererPixels": {
+        "status": "different",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 35478,
+        "exactPixelRatio": 0.8553901588026217,
+        "meanAbsoluteChannelError": 6.009996494603319,
+        "rootMeanSquareChannelError": 27.398512065684173,
+        "maximumChannelError": 242,
+        "diagnostic": "35478 个像素存在 RGBA 差异。"
+      }
+    },
+    {
+      "name": "frequency-area",
+      "product": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible\\frequency-area.png",
+        "sha256": "28BFF32F4FAFD3E1418A7FBD37BF1BC9556CF77680F112859B0A1B32A04869C8",
+        "byteLength": 33346,
+        "width": 674,
+        "height": 364,
+        "deviceScale": 1,
+        "renderProfile": "oracle-crystal-ball-11.1",
+        "valueLabelFormat": "percentage"
+      },
+      "productRepeat": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible-repeat\\frequency-area.png",
+        "sha256": "28BFF32F4FAFD3E1418A7FBD37BF1BC9556CF77680F112859B0A1B32A04869C8",
+        "byteLength": 33346,
+        "pixels": {
+          "status": "matched",
+          "width": 674,
+          "height": 364,
+          "pixelCount": 245336,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-window-charts\\run-a\\frequency-area.png",
+        "screenshotSha256": "60D7D77E6D272FA38D1684228D199820D5CBB15448D23B6BAEFE4520C16D08B5",
+        "contentBounds": {
+          "left": 16,
+          "top": 79,
+          "width": 674,
+          "height": 364
+        },
+        "width": 674,
+        "height": 364
+      },
+      "strictCrossRendererPixels": {
+        "status": "different",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 19426,
+        "exactPixelRatio": 0.9208187954478756,
+        "meanAbsoluteChannelError": 4.3739116966119935,
+        "rootMeanSquareChannelError": 23.869025491851875,
+        "maximumChannelError": 240,
+        "diagnostic": "19426 个像素存在 RGBA 差异。"
+      }
+    },
+    {
+      "name": "frequency-outline",
+      "product": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible\\frequency-outline.png",
+        "sha256": "CA74A81F3D152FE7A5C1E74EE426C39DC6AFFBB01917B66214395C8947E70F77",
+        "byteLength": 38189,
+        "width": 674,
+        "height": 364,
+        "deviceScale": 1,
+        "renderProfile": "oracle-crystal-ball-11.1",
+        "valueLabelFormat": "percentage"
+      },
+      "productRepeat": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible-repeat\\frequency-outline.png",
+        "sha256": "CA74A81F3D152FE7A5C1E74EE426C39DC6AFFBB01917B66214395C8947E70F77",
+        "byteLength": 38189,
+        "pixels": {
+          "status": "matched",
+          "width": 674,
+          "height": 364,
+          "pixelCount": 245336,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-window-charts\\run-a\\frequency-outline.png",
+        "screenshotSha256": "6619BDD231CE0DD0AD6B637FC77A310A6DFCB0CCB73DD3C1D8D3448C17F95F8E",
+        "contentBounds": {
+          "left": 16,
+          "top": 79,
+          "width": 674,
+          "height": 364
+        },
+        "width": 674,
+        "height": 364
+      },
+      "strictCrossRendererPixels": {
+        "status": "different",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 22221,
+        "exactPixelRatio": 0.9094262562363452,
+        "meanAbsoluteChannelError": 4.729318159585222,
+        "rootMeanSquareChannelError": 23.846455300473814,
+        "maximumChannelError": 255,
+        "diagnostic": "22221 个像素存在 RGBA 差异。"
+      }
+    },
+    {
+      "name": "cumulative-outline",
+      "product": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible\\cumulative-outline.png",
+        "sha256": "BD934C604046FFF79C335F42D1FF0E9B19B9ECE73E32CF6260FD400501E6959E",
+        "byteLength": 32047,
+        "width": 674,
+        "height": 364,
+        "deviceScale": 1,
+        "renderProfile": "oracle-crystal-ball-11.1",
+        "valueLabelFormat": "percentage"
+      },
+      "productRepeat": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible-repeat\\cumulative-outline.png",
+        "sha256": "BD934C604046FFF79C335F42D1FF0E9B19B9ECE73E32CF6260FD400501E6959E",
+        "byteLength": 32047,
+        "pixels": {
+          "status": "matched",
+          "width": 674,
+          "height": 364,
+          "pixelCount": 245336,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-window-charts\\run-a\\cumulative-outline.png",
+        "screenshotSha256": "AFB93C8D63EED6F4DFC8F8D7E8AF4FEC973D73630F607AA8A4E06BF00FEF8D59",
+        "contentBounds": {
+          "left": 16,
+          "top": 79,
+          "width": 674,
+          "height": 364
+        },
+        "width": 674,
+        "height": 364
+      },
+      "strictCrossRendererPixels": {
+        "status": "different",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 31876,
+        "exactPixelRatio": 0.8700720644340822,
+        "meanAbsoluteChannelError": 8.859996086999054,
+        "rootMeanSquareChannelError": 36.1124442625075,
+        "maximumChannelError": 255,
+        "diagnostic": "31876 个像素存在 RGBA 差异。"
+      }
+    },
+    {
+      "name": "reverse-cumulative-outline",
+      "product": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible\\reverse-cumulative-outline.png",
+        "sha256": "915D45987361D57ADF64234265ABBFA514594E52D4464C1958C4BEC2A63838D3",
+        "byteLength": 32594,
+        "width": 674,
+        "height": 364,
+        "deviceScale": 1,
+        "renderProfile": "oracle-crystal-ball-11.1",
+        "valueLabelFormat": "percentage"
+      },
+      "productRepeat": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-product-browser-charts-compatible-repeat\\reverse-cumulative-outline.png",
+        "sha256": "915D45987361D57ADF64234265ABBFA514594E52D4464C1958C4BEC2A63838D3",
+        "byteLength": 32594,
+        "pixels": {
+          "status": "matched",
+          "width": 674,
+          "height": 364,
+          "pixelCount": 245336,
+          "differingPixels": 0,
+          "exactPixelRatio": 1,
+          "meanAbsoluteChannelError": 0,
+          "rootMeanSquareChannelError": 0,
+          "maximumChannelError": 0,
+          "diagnostic": "RGBA 像素逐值一致。"
+        }
+      },
+      "oracle": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-window-charts\\run-a\\reverse-cumulative-outline.png",
+        "screenshotSha256": "45E7370429AF135B4A554CB5738E2E108B4B3C3C340B480AF753DD13E0FAB23F",
+        "contentBounds": {
+          "left": 16,
+          "top": 79,
+          "width": 674,
+          "height": 364
+        },
+        "width": 674,
+        "height": 364
+      },
+      "strictCrossRendererPixels": {
+        "status": "different",
+        "width": 674,
+        "height": 364,
+        "pixelCount": 245336,
+        "differingPixels": 32225,
+        "exactPixelRatio": 0.8686495255486354,
+        "meanAbsoluteChannelError": 9.249449734242019,
+        "rootMeanSquareChannelError": 37.420152216769175,
+        "maximumChannelError": 255,
+        "diagnostic": "32225 个像素存在 RGBA 差异。"
+      }
+    }
+  ],
+  "diagnosedRenderingDifferences": [
+    {
+      "code": "GFX-VIEWPORT-001",
+      "severity": "resolved",
+      "oracle": "Forecast 内容区为 674×364。",
+      "product": "Crystal Ball 11.1 兼容配置 SVG/PNG 已固定为 674×364。",
+      "solution": "已实现显式兼容渲染配置与浏览器原生 674×364 PNG 取证。"
+    },
+    {
+      "code": "GFX-AXIS-Y-001",
+      "severity": "resolved",
+      "oracle": "频数右轴使用 nice ceiling 48，并按 4 递增显示。",
+      "product": "兼容配置右轴已使用 0–48、步长 4，左概率轴使用 0.00–0.04、步长 0.01。",
+      "solution": "已实现独立 nice-number 频数轴；柱高继续由同一 50 箱 count 映射。"
+    },
+    {
+      "code": "GFX-AXIS-X-001",
+      "severity": "resolved",
+      "oracle": "该缺陷密度预测以百分数显示 4.00%/5.00%/6.00%/7.00%/8.00%。",
+      "product": "兼容配置显式选择百分比后显示 4.00%/5.00%/6.00%/7.00%/8.00%。",
+      "solution": "已保留底层数值不变，并以显式百分比标签格式生成坐标轴。"
+    },
+    {
+      "code": "GFX-LABEL-001",
+      "severity": "resolved",
+      "oracle": "均值标注为“平均值 = 6.07%”。",
+      "product": "兼容配置已显示“平均值 = 6.07%”。",
+      "solution": "已使用兼容标签词汇与显式百分比格式，统计值未改变。"
+    },
+    {
+      "code": "GFX-BACKGROUND-COLOR-002",
+      "severity": "resolved",
+      "oracle": "内容区外框为不透明浅灰，绘图区为浅象牙色，柱形/曲线使用 Oracle 调色板。",
+      "product": "兼容 PNG 已使用不透明 #F0F0F0 画布、#FFFFF2 绘图区及 Oracle 蓝/灰调色板。",
+      "solution": "已固化全画布背景、绘图区、柱形、曲线、网格和边框颜色，默认产品主题不受影响。"
+    },
+    {
+      "code": "GFX-INNER-PLOT-003",
+      "severity": "resolved",
+      "oracle": "外框为 57/32/571/300，数据区为 72/41/540/291，基线 332。",
+      "product": "兼容配置已将频率图 50 箱映射到该内层数据区，并为累计图保留独立双轴几何。",
+      "solution": "已按 Oracle 像素边界分离外框与数据区，并校验最大频数 47 映射到 y≈47.0625。"
+    },
+    {
+      "code": "GFX-CUMULATIVE-AXIS-004",
+      "severity": "resolved",
+      "oracle": "累积/反向累积左轴为 0.00–1.00、步长 0.10，右轴为 0–1000、步长 100，并使用独立窄双轴框 x=57..612、数据纵向范围 y=46..333。",
+      "product": "兼容配置已使用相同双轴范围、11 条网格、51 个有限曲线点和独立累计图几何。",
+      "solution": "已按完整试验分母生成概率轴与累计频数轴，保留正反累计逐点互补，并避免复用频率图宽度。"
+    },
+    {
+      "code": "GFX-TYPOGRAPHY-LAYOUT-002",
+      "severity": "blocking",
+      "oracle": "使用 Oracle Forecast 窗口字体度量、标签位置与边距。",
+      "product": "左纵轴标题已按 Oracle 字形掩码平移 5px；其余浏览器字体栅格、刻度标签、均值框与边距仍不同。",
+      "solution": "继续绑定可再发行字体文件、字号、字重、文本锚点和标签边距，再以五图重复 RGBA 指标回归。"
+    }
+  ],
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  },
+  "acceptance": {
+    "productSameSequencePixelEvidenceAvailable": true,
+    "productPixelsRepeatable": true,
+    "oraclePixelGoldenAvailable": true,
+    "sameTrialSequenceBound": true,
+    "sameBinCountsBound": true,
+    "viewportComparable": true,
+    "strictCrossRendererPixelParity": false
+  },
+  "diagnostics": [
+    "产品五类图的浏览器原生 PNG 已重复捕获，逐图 RGBA 像素一致。",
+    "Oracle 与产品使用同一 1000 条 external-sequence、50 个柱箱和统计结果。",
+    "兼容配置与 Oracle 内容区均为 674×364，严格比较已进入逐像素 different 状态，不再是尺寸不可比。",
+    "背景、调色板、绘图区和坐标轴合同已对齐；现阶段差异集中在字体度量、文本抗锯齿和剩余标签布局，不得通过缩放、插值或截图裁剪伪造逐像素一致。"
+  ]
+}

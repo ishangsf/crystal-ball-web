@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "inventory-public-trial-input-evidence",
+  "status": "captured-public-trial-sequences",
+  "generatedAt": "2026-08-27T15:30:39.4975803Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\inventory-public-trial-values-raw-a.json",
+      "sha256": "2385F722EE716FB3DE147FE3134771AA321115540F01653E212EC4907C68CA35"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\inventory-public-trial-values-raw-b.json",
+      "sha256": "29C266054C5E7A709E566FBE03AA8B8F51E58F61710E2DD452B4EE2C10CBB841"
+    },
+    "oracleWorkbook": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+      "sha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83"
+    },
+    "forecastReference": "Model!P6"
+  },
+  "request": {
+    "sheetName": "Model",
+    "assumptionReferences": [
+      "Model!G11",
+      "Model!G12",
+      "Model!G13",
+      "Model!G14",
+      "Model!G15",
+      "Model!G16",
+      "Model!G17",
+      "Model!G18",
+      "Model!G19",
+      "Model!G20",
+      "Model!G21",
+      "Model!G22",
+      "Model!G23",
+      "Model!G24",
+      "Model!G25",
+      "Model!G26",
+      "Model!G27",
+      "Model!G28",
+      "Model!G29",
+      "Model!G30",
+      "Model!G31",
+      "Model!G32",
+      "Model!G33",
+      "Model!G34",
+      "Model!G35",
+      "Model!G36",
+      "Model!G37",
+      "Model!G38",
+      "Model!G39",
+      "Model!G40",
+      "Model!G41",
+      "Model!G42",
+      "Model!G43",
+      "Model!G44",
+      "Model!G45",
+      "Model!G46",
+      "Model!G47",
+      "Model!G48",
+      "Model!G49",
+      "Model!G50",
+      "Model!G51",
+      "Model!G52",
+      "Model!G53",
+      "Model!G54",
+      "Model!G55",
+      "Model!G56",
+      "Model!G57",
+      "Model!G58",
+      "Model!G59",
+      "Model!G60",
+      "Model!G61",
+      "Model!G62"
+    ],
+    "forecastReference": "Model!P6",
+    "expectedReferences": [
+      "Model!G11",
+      "Model!G12",
+      "Model!G13",
+      "Model!G14",
+      "Model!G15",
+      "Model!G16",
+      "Model!G17",
+      "Model!G18",
+      "Model!G19",
+      "Model!G20",
+      "Model!G21",
+      "Model!G22",
+      "Model!G23",
+      "Model!G24",
+      "Model!G25",
+      "Model!G26",
+      "Model!G27",
+      "Model!G28",
+      "Model!G29",
+      "Model!G30",
+      "Model!G31",
+      "Model!G32",
+      "Model!G33",
+      "Model!G34",
+      "Model!G35",
+      "Model!G36",
+      "Model!G37",
+      "Model!G38",
+      "Model!G39",
+      "Model!G40",
+      "Model!G41",
+      "Model!G42",
+      "Model!G43",
+      "Model!G44",
+      "Model!G45",
+      "Model!G46",
+      "Model!G47",
+      "Model!G48",
+      "Model!G49",
+      "Model!G50",
+      "Model!G51",
+      "Model!G52",
+      "Model!G53",
+      "Model!G54",
+      "Model!G55",
+      "Model!G56",
+      "Model!G57",
+      "Model!G58",
+      "Model!G59",
+      "Model!G60",
+      "Model!G61",
+      "Model!G62",
+      "Model!P6"
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "security": {
+    "sourceReadOnly": true,
+    "macrosDisabled": true,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadRead": false,
+    "processExited": true,
+    "forcedTermination": false
+  },
+  "repeat": {
+    "exact": true,
+    "objectIs": true,
+    "jointSha256": "61A58AEF2320C4BDCD60287016D4F5CD9E60E931376AA56423B0445CF114377D"
+  },
+  "sequences": {
+    "columns": {
+      "Model!G11": {
+        "sha256": "6D117E42ABB538DA0603F360D29ED99595D630AD163DB7DC546F542DA5C1B543",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 133,
+          "mean": 99.913
+        }
+      },
+      "Model!G12": {
+        "sha256": "21BF6A7B6B61DEE07DDA358DD13AC6E68DC7FBBA8FE843DE1896C9199B30981D",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 69,
+          "maximum": 128,
+          "mean": 99.766
+        }
+      },
+      "Model!G13": {
+        "sha256": "16955E0974AAC15446410AF8CF0AB02D667A9117ECBB8383677FA4838BCEE4BA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 66,
+          "maximum": 130,
+          "mean": 100.266
+        }
+      },
+      "Model!G14": {
+        "sha256": "70F146574F66C994B0F614D0032D0FE0B6AD61F5141A92715E677E453A7ADA02",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 68,
+          "maximum": 128,
+          "mean": 100.507
+        }
+      },
+      "Model!G15": {
+        "sha256": "CB8102B8C46B52254DE49A0EB09CD746CE80D2D78F4503DD55E0E211FA16223F",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 66,
+          "maximum": 135,
+          "mean": 100.388
+        }
+      },
+      "Model!G16": {
+        "sha256": "2E90F93886814ACC3000BC8467A05300AFEE734FBEE5F0C436434F4B2D34024E",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 133,
+          "mean": 100.638
+        }
+      },
+      "Model!G17": {
+        "sha256": "98413C5024C5B0CF4B497D0E9E879F3B1DCF1684904EE78080151942C5C55FCA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 66,
+          "maximum": 133,
+          "mean": 100.028
+        }
+      },
+      "Model!G18": {
+        "sha256": "FA2123F58CEEDED23A1BA0C1152BFAEBC34951874483479CFFCD196F1239BB0F",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 69,
+          "maximum": 134,
+          "mean": 99.774
+        }
+      },
+      "Model!G19": {
+        "sha256": "A2676A63D685034E53FF69E85CFCC0BBF8FE1837774A21926C012C8DE52D294E",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 141,
+          "mean": 100.387
+        }
+      },
+      "Model!G20": {
+        "sha256": "4AF930C1CB4D3B7C90FA8805E7CDFC5033D4A228B56E0892FBE01D2D33350663",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 73,
+          "maximum": 135,
+          "mean": 100.612
+        }
+      },
+      "Model!G21": {
+        "sha256": "FA7AF57624D045FC39A512A2C8EB912428759F1573A69DBDD8A48B447974003C",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 68,
+          "maximum": 130,
+          "mean": 100.183
+        }
+      },
+      "Model!G22": {
+        "sha256": "EDB82D40A091157E891F5BCCD81A7882B0788281AD12550D1803473F2A481678",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 132,
+          "mean": 100.108
+        }
+      },
+      "Model!G23": {
+        "sha256": "160A7AF3B5917C5A0C7D04B97FB62BCDCFACF3A753707F1761E3595E3CE8FE8D",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 131,
+          "mean": 99.711
+        }
+      },
+      "Model!G24": {
+        "sha256": "0B8D04E8934A106734E9AC5144D81DCB603AA9434B284D9854F185C8C3E4BC44",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 65,
+          "maximum": 133,
+          "mean": 99.882
+        }
+      },
+      "Model!G25": {
+        "sha256": "B0946FE0D83C3DA6B8D3FCB4E119A79678342BB7A34DE437C514FE03339E5DA6",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 68,
+          "maximum": 131,
+          "mean": 100.331
+        }
+      },
+      "Model!G26": {
+        "sha256": "A7F5CBAD7AAB3AAAFA46DB8600B09C520D479D6DD0AD8947F566960B51ACDBCA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 68,
+          "maximum": 145,
+          "mean": 100.147
+        }
+      },
+      "Model!G27": {
+        "sha256": "892644EA3A1682F6E452BB8CC0648A60C2DFF7EAD4C3EE5C73E015CDAB6944CE",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 69,
+          "maximum": 135,
+          "mean": 100.145
+        }
+      },
+      "Model!G28": {
+        "sha256": "2540C0EB49F20D5286CFF33D361368AA1B15FFEEA0E40B612E1B05CDDBB59465",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 133,
+          "mean": 100.114
+        }
+      },
+      "Model!G29": {
+        "sha256": "D564BA519BFC70463A1BF2AF55C70590468DFE3DCD6EEEBDF951706409D0AF16",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 65,
+          "maximum": 131,
+          "mean": 99.579
+        }
+      },
+      "Model!G30": {
+        "sha256": "9D5640699584E84FB4A191C798311A5A306E3F1A535B2B78C121B4109B3BE3D2",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 72,
+          "maximum": 127,
+          "mean": 99.981
+        }
+      },
+      "Model!G31": {
+        "sha256": "0149CF1FB86BC3D108B13E4F6E56A5894ADDAD11DE200D64BC0CC072C9D72FC3",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 134,
+          "mean": 100.309
+        }
+      },
+      "Model!G32": {
+        "sha256": "44162718D3087A262545131B95E8BB93521CD5828F421DCF9616DDA0A1D5E6FB",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 132,
+          "mean": 99.972
+        }
+      },
+      "Model!G33": {
+        "sha256": "A5116877F857BFBF11E0FC1D3AA11F3CED09B69CC179EBF6961BE39421EB9BCA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 140,
+          "mean": 100.324
+        }
+      },
+      "Model!G34": {
+        "sha256": "DE13A9B118E5502EAD919EBE35510746EF402112C579AE5C9237F9EF83AD50D3",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 68,
+          "maximum": 129,
+          "mean": 100.06
+        }
+      },
+      "Model!G35": {
+        "sha256": "D4CBD3C74CC6AA740278161620A88B324585E99CDCD261C92060FD9F54A090FB",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 64,
+          "maximum": 130,
+          "mean": 99.731
+        }
+      },
+      "Model!G36": {
+        "sha256": "491FF15A08312C1A907B59483C8D2A8F6FF256A3C26342250706123D133B8EFD",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 134,
+          "mean": 99.581
+        }
+      },
+      "Model!G37": {
+        "sha256": "EEBED830C26CF08B57A8BB3FAB9EA21D9FC16FC1DF178C061E7AF37F751C2AE8",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 131,
+          "mean": 100.023
+        }
+      },
+      "Model!G38": {
+        "sha256": "8378FE108DAA3EB365A0A916E3977A3EAE90003454B97D3BBEB1F8337F18AB86",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 137,
+          "mean": 100.396
+        }
+      },
+      "Model!G39": {
+        "sha256": "A1E341AE88CAA61B7CD94D45C67376AE4BAB277F49607B77EFEEE610384D613C",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 69,
+          "maximum": 137,
+          "mean": 99.894
+        }
+      },
+      "Model!G40": {
+        "sha256": "26E49454A53C4660E5DF36C7682166F463406D70857A236BCFDA8AFBD97F87F2",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 136,
+          "mean": 99.802
+        }
+      },
+      "Model!G41": {
+        "sha256": "B1BF816EA55012460225F140C02F2E81FBC58B7B0818B728501F8BD2587A3087",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 72,
+          "maximum": 135,
+          "mean": 100.081
+        }
+      },
+      "Model!G42": {
+        "sha256": "2671F769BC4124130710D12E1FCE1E4CD7DEDC74E7B5E27065B856495F3099CE",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 65,
+          "maximum": 127,
+          "mean": 99.999
+        }
+      },
+      "Model!G43": {
+        "sha256": "A20D38814F91F2F85CCF8687420AF12C9444AFB70EA115A982F132AE54244359",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 66,
+          "maximum": 136,
+          "mean": 100.133
+        }
+      },
+      "Model!G44": {
+        "sha256": "F94D471F25639FC0260BCFCDF732B4B83393E2EDA46C1B27BCC281AA14A5A29D",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 64,
+          "maximum": 132,
+          "mean": 99.285
+        }
+      },
+      "Model!G45": {
+        "sha256": "256B1F0B003D2A484CB5E0B397C275D289332BC68FF8831B2CCB18980D3F92AB",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 64,
+          "maximum": 131,
+          "mean": 100.154
+        }
+      },
+      "Model!G46": {
+        "sha256": "BA71C52D06A680451CB5582AC5043F1972F28D5D51CBDA6E3D5D478A502E4134",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 69,
+          "maximum": 128,
+          "mean": 100.136
+        }
+      },
+      "Model!G47": {
+        "sha256": "B3A40AEB327F4CFF6F693B568D8F5D112B5B883BF41EB3610AC11E22507A08BD",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 66,
+          "maximum": 130,
+          "mean": 100.235
+        }
+      },
+      "Model!G48": {
+        "sha256": "D3FAFFE1AFC694AB81A572F52721DF98ECA2D77FE8856F1159B7CD26F798B83D",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 128,
+          "mean": 99.626
+        }
+      },
+      "Model!G49": {
+        "sha256": "7866FF2163ECDC7135E5456F719BA940A51C5A493C7E514DAD3093AE4B8A22D3",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 64,
+          "maximum": 131,
+          "mean": 99.764
+        }
+      },
+      "Model!G50": {
+        "sha256": "9ACD179FA670AC59383C152BEB7C29DA525EFA26D5BC47BD631EDBA496A45817",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 61,
+          "maximum": 133,
+          "mean": 100.187
+        }
+      },
+      "Model!G51": {
+        "sha256": "B66A96B3009D5F28AF8E7E01FE1ED1EBC48987E50C1060F5550D4CAC94D79952",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 72,
+          "maximum": 132,
+          "mean": 100.121
+        }
+      },
+      "Model!G52": {
+        "sha256": "27A1485F1284A811A4072DC6885AE0392B2EBD355811A7718ABA73B3D22C58EA",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 73,
+          "maximum": 131,
+          "mean": 99.801
+        }
+      },
+      "Model!G53": {
+        "sha256": "48968951A7FF037F9F947B4FE9C3C8FB9399808975434F4F71BC041637FD7C40",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 132,
+          "mean": 99.881
+        }
+      },
+      "Model!G54": {
+        "sha256": "70C18CB626886FC3D47674123E0D5E03199CD3350E1BF07AE441917814F85A58",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 130,
+          "mean": 100.108
+        }
+      },
+      "Model!G55": {
+        "sha256": "93E1664CA53EA702B40A0F9625176FBF88169B3C2ECF01FAD96B08526A3D1BAB",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 131,
+          "mean": 99.879
+        }
+      },
+      "Model!G56": {
+        "sha256": "03B30804720E86B8000BE76B4247E3BF21D22BBCA2C4B9543A8AAB6CA1541CBE",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 71,
+          "maximum": 134,
+          "mean": 99.964
+        }
+      },
+      "Model!G57": {
+        "sha256": "C9F206194AE3C98D88E406664F6CEF8EB47F25EFF600F5E655CAEB00D298E143",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 134,
+          "mean": 99.989
+        }
+      },
+      "Model!G58": {
+        "sha256": "3A6CE188276DDAA2ED69B89099B315717CA4A2826B830C841A2D515DAC50A695",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 129,
+          "mean": 100.078
+        }
+      },
+      "Model!G59": {
+        "sha256": "CA29C3E9BE499B2978F97FEDD5AA148A883840C3D916A783D2F7CC8DE2CCEC7B",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 73,
+          "maximum": 132,
+          "mean": 100.431
+        }
+      },
+      "Model!G60": {
+        "sha256": "00B461CC281367B45DCD8C7178A5DFE30AEE36AD9248E86F63C11FAAFE953C58",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 131,
+          "mean": 100.217
+        }
+      },
+      "Model!G61": {
+        "sha256": "71F89E174734B910B6F949E26A7707F9BD02CE95BCB4D6D9378A2A6976DB84A1",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 67,
+          "maximum": 133,
+          "mean": 100.148
+        }
+      },
+      "Model!G62": {
+        "sha256": "F7A4CA0957EF27DDFDF7F5A146B8A9C162F4F038F75F496E9C416CEB2445E855",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 70,
+          "maximum": 136,
+          "mean": 99.877
+        }
+      },
+      "Model!P6": {
+        "sha256": "EDC90F8EF01B0FEE895A950F511CADDCC8DB6B68AE05D0667A06CB873B06D104",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 11712.800000000005,
+          "maximum": 43147,
+          "mean": 25407.04099999999
+        }
+      }
+    },
+    "jointSha256": "61A58AEF2320C4BDCD60287016D4F5CD9E60E931376AA56423B0445CF114377D",
+    "trialCount": 1000
+  },
+  "formulaReplay": {
+    "status": "ready",
+    "visibleFormulaConfirmed": true,
+    "target": {
+      "reference": "Model!P6",
+      "formula": "=SUM(P11:P62)"
+    },
+    "replayedTrialCount": 1000,
+    "exactMatchCount": 1000,
+    "sequenceSha256": "EDC90F8EF01B0FEE895A950F511CADDCC8DB6B68AE05D0667A06CB873B06D104",
+    "firstDifference": null,
+    "maxAbsoluteDifference": 0,
+    "diagnostics": [
+      "使用标准工作簿可见 P11:P62 行级公式和 P6=SUM(P11:P62)，注入公开 G11:G62 后逐条重算；1000/1000 条与 Oracle P6 Object.is 一致。"
+    ]
+  },
+  "correlationContract": {
+    "status": "unresolved",
+    "diagnostics": [
+      "公开证据未包含可验证的联合相关性/抽样顺序合同。"
+    ]
+  },
+  "lineage": {
+    "executionMode": "public-trial-values-capture",
+    "oracleProductionDependency": false,
+    "autonomousProductRunCreated": false,
+    "productRunId": null,
+    "oracleParityClaimed": false
+  },
+  "diagnostics": [
+    "A/B 两次公开 Trial Values 的 53 个流逐值和联合 SHA 一致。",
+    "公式回放只证明可见模型的 external-sequence 语义，不代表自主 RNG 或完整 Oracle parity。"
+  ]
+}

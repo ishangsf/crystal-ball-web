@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-sales-projection-readonly-input-inventory",
+  "status": "待复验（预登记）",
+  "capturedAt": "2026-08-13T08:37:14.1252363Z",
+  "scope": {
+    "queueId": "Q-002",
+    "recordId": "EX-SALES-PROJECTION-GFX-002",
+    "productRunGenerated": false,
+    "staticReferenceUsedAsProductResult": false,
+    "q001BlockerPreserved": true
+  },
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+    "workbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "fileSizeBytes": 70302,
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "crystalBallVersionFromReference": "11.1.4323.0",
+    "detectedVersionMarkers": [
+      "11.1.2.4.000",
+      "11.1.3833.0",
+      "7.0.0.0"
+    ],
+    "sourceIntegrity": "hash matches live workbook and artifacts/crystal-ball-reference-sales-projection.json"
+  },
+  "worksheets": [
+    {
+      "name": "Description",
+      "state": "visible",
+      "usedCellCount": 16,
+      "role": "documentation"
+    },
+    {
+      "name": "Model",
+      "state": "visible",
+      "usedCellCount": 67,
+      "role": "simulation model",
+      "active": true
+    },
+    {
+      "name": "CB_DATA_",
+      "state": "hidden",
+      "role": "Oracle private storage",
+      "readPolicy": "structure-only; payload not decoded or mapped"
+    }
+  ],
+  "forecastTarget": {
+    "reference": "Model!F15",
+    "name": "Ending Sales Year 3 - Q4",
+    "units": "dollars",
+    "formula": "=C15+C15*D15",
+    "cachedBaseCase": 19899925.165339798,
+    "referenceEvidence": "artifacts/crystal-ball-reference-sales-projection.json",
+    "referenceEvidenceId": "EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW",
+    "referenceRun": {
+      "trials": 1000,
+      "seed": 999,
+      "samplingMethod": "monte-carlo",
+      "percentileDirection": "below",
+      "mean": 19973759.387169525,
+      "standardDeviation": 1703643.8507947794,
+      "minimum": 15203963.752433391,
+      "maximum": 25640238.02180256,
+      "p10": 17788003.280774247,
+      "p50": 19875604.57080459,
+      "p90": 22211871.751078323,
+      "trialCount": 1000
+    }
+  },
+  "visibleParameterRows": [
+    { "quarter": "Year 1 - Q1", "growthCell": "Model!D4", "growth": 0.03, "stdDevCell": "Model!E4", "stdDev": 0.02, "startingSalesCell": "Model!C4", "startingSales": 12200000, "endingSalesCell": "Model!F4", "endingSales": 12566000, "endingSalesFormula": "=C4+C4*D4" },
+    { "quarter": "Year 1 - Q2", "growthCell": "Model!D5", "growth": 0.025, "stdDevCell": "Model!E5", "stdDev": 0.02, "startingSalesCell": "Model!C5", "startingSales": 12566000, "startingSalesFormula": "=F4", "endingSalesCell": "Model!F5", "endingSales": 12880150, "endingSalesFormula": "=C5+C5*D5" },
+    { "quarter": "Year 1 - Q3", "growthCell": "Model!D6", "growth": 0.035, "stdDevCell": "Model!E6", "stdDev": 0.02, "startingSalesCell": "Model!C6", "startingSales": 12880150, "startingSalesFormula": "=F5", "endingSalesCell": "Model!F6", "endingSales": 13330955.25, "endingSalesFormula": "=C6+C6*D6" },
+    { "quarter": "Year 1 - Q4", "growthCell": "Model!D7", "growth": 0.035, "stdDevCell": "Model!E7", "stdDev": 0.02, "startingSalesCell": "Model!C7", "startingSales": 13330955.25, "startingSalesFormula": "=F6", "endingSalesCell": "Model!F7", "endingSales": 13797538.68375, "endingSalesFormula": "=C7+C7*D7" },
+    { "quarter": "Year 2 - Q1", "growthCell": "Model!D8", "growth": 0.03, "stdDevCell": "Model!E8", "stdDev": 0.02, "startingSalesCell": "Model!C8", "startingSales": 13797538.68375, "startingSalesFormula": "=F7", "endingSalesCell": "Model!F8", "endingSales": 14211464.8442625, "endingSalesFormula": "=C8+C8*D8" },
+    { "quarter": "Year 2 - Q2", "growthCell": "Model!D9", "growth": 0.04, "stdDevCell": "Model!E9", "stdDev": 0.02, "startingSalesCell": "Model!C9", "startingSales": 14211464.8442625, "startingSalesFormula": "=F8", "endingSalesCell": "Model!F9", "endingSales": 14779923.438033, "endingSalesFormula": "=C9+C9*D9" },
+    { "quarter": "Year 2 - Q3", "growthCell": "Model!D10", "growth": 0.045, "stdDevCell": "Model!E10", "stdDev": 0.02, "startingSalesCell": "Model!C10", "startingSales": 14779923.438033, "startingSalesFormula": "=F9", "endingSalesCell": "Model!F10", "endingSales": 15445019.992744485, "endingSalesFormula": "=C10+C10*D10" },
+    { "quarter": "Year 2 - Q4", "growthCell": "Model!D11", "growth": 0.055, "stdDevCell": "Model!E11", "stdDev": 0.03, "startingSalesCell": "Model!C11", "startingSales": 15445019.992744485, "startingSalesFormula": "=F10", "endingSalesCell": "Model!F11", "endingSales": 16294496.092345431, "endingSalesFormula": "=C11+C11*D11" },
+    { "quarter": "Year 3 - Q1", "growthCell": "Model!D12", "growth": 0.045, "stdDevCell": "Model!E12", "stdDev": 0.03, "startingSalesCell": "Model!C12", "startingSales": 16294496.092345431, "startingSalesFormula": "=F11", "endingSalesCell": "Model!F12", "endingSales": 17027748.416500974, "endingSalesFormula": "=C12+C12*D12" },
+    { "quarter": "Year 3 - Q2", "growthCell": "Model!D13", "growth": 0.05, "stdDevCell": "Model!E13", "stdDev": 0.03, "startingSalesCell": "Model!C13", "startingSales": 17027748.416500974, "startingSalesFormula": "=F12", "endingSalesCell": "Model!F13", "endingSales": 17879135.837326024, "endingSalesFormula": "=C13+C13*D13" },
+    { "quarter": "Year 3 - Q3", "growthCell": "Model!D14", "growth": 0.055, "stdDevCell": "Model!E14", "stdDev": 0.03, "startingSalesCell": "Model!C14", "startingSales": 17879135.837326024, "startingSalesFormula": "=F13", "endingSalesCell": "Model!F14", "endingSales": 18862488.308378953, "endingSalesFormula": "=C14+C14*D14" },
+    { "quarter": "Year 3 - Q4", "growthCell": "Model!D15", "growth": 0.055, "stdDevCell": "Model!E15", "stdDev": 0.04, "startingSalesCell": "Model!C15", "startingSales": 18862488.308378953, "startingSalesFormula": "=F14", "endingSalesCell": "Model!F15", "endingSales": 19899925.165339798, "endingSalesFormula": "=C15+C15*D15" }
+  ],
+  "objectCandidates": {
+    "source": "CB_* defined names plus visible Model labels/formulas; candidate semantics are not executable",
+    "assumptionCandidates": [
+      { "reference": "Model!D4", "label": "Growth Year 1 - Q1", "visibleValue": 0.03, "stdDevReference": "Model!E4", "stdDev": 0.02 },
+      { "reference": "Model!D5", "label": "Growth Year 1 - Q2", "visibleValue": 0.025, "stdDevReference": "Model!E5", "stdDev": 0.02 },
+      { "reference": "Model!D6", "label": "Growth Year 1 - Q3", "visibleValue": 0.035, "stdDevReference": "Model!E6", "stdDev": 0.02 },
+      { "reference": "Model!D7", "label": "Growth Year 1 - Q4", "visibleValue": 0.035, "stdDevReference": "Model!E7", "stdDev": 0.02 },
+      { "reference": "Model!D8", "label": "Growth Year 2 - Q1", "visibleValue": 0.03, "stdDevReference": "Model!E8", "stdDev": 0.02 },
+      { "reference": "Model!D9", "label": "Growth Year 2 - Q2", "visibleValue": 0.04, "stdDevReference": "Model!E9", "stdDev": 0.02 },
+      { "reference": "Model!D10", "label": "Growth Year 2 - Q3", "visibleValue": 0.045, "stdDevReference": "Model!E10", "stdDev": 0.02 },
+      { "reference": "Model!D11", "label": "Growth Year 2 - Q4", "visibleValue": 0.055, "stdDevReference": "Model!E11", "stdDev": 0.03 },
+      { "reference": "Model!D12", "label": "Growth Year 3 - Q1", "visibleValue": 0.045, "stdDevReference": "Model!E12", "stdDev": 0.03 },
+      { "reference": "Model!D13", "label": "Growth Year 3 - Q2", "visibleValue": 0.05, "stdDevReference": "Model!E13", "stdDev": 0.03 },
+      { "reference": "Model!D14", "label": "Growth Year 3 - Q3", "visibleValue": 0.055, "stdDevReference": "Model!E14", "stdDev": 0.03 },
+      { "reference": "Model!D15", "label": "Growth Year 3 - Q4", "visibleValue": 0.055, "stdDevReference": "Model!E15", "stdDev": 0.04 }
+    ],
+    "forecastCandidates": [
+      { "reference": "Model!F4", "label": "Year 1 - Q1", "formula": "=C4+C4*D4", "visibleValue": 12566000 },
+      { "reference": "Model!F5", "label": "Year 1 - Q2", "formula": "=C5+C5*D5", "visibleValue": 12880150 },
+      { "reference": "Model!F6", "label": "Year 1 - Q3", "formula": "=C6+C6*D6", "visibleValue": 13330955.25 },
+      { "reference": "Model!F7", "label": "Year 1 - Q4", "formula": "=C7+C7*D7", "visibleValue": 13797538.68375 },
+      { "reference": "Model!F8", "label": "Year 2 - Q1", "formula": "=C8+C8*D8", "visibleValue": 14211464.8442625 },
+      { "reference": "Model!F9", "label": "Year 2 - Q2", "formula": "=C9+C9*D9", "visibleValue": 14779923.438033 },
+      { "reference": "Model!F10", "label": "Year 2 - Q3", "formula": "=C10+C10*D10", "visibleValue": 15445019.992744485 },
+      { "reference": "Model!F11", "label": "Year 2 - Q4", "formula": "=C11+C11*D11", "visibleValue": 16294496.092345431 },
+      { "reference": "Model!F12", "label": "Year 3 - Q1", "formula": "=C12+C12*D12", "visibleValue": 17027748.416500974 },
+      { "reference": "Model!F13", "label": "Year 3 - Q2", "formula": "=C13+C13*D13", "visibleValue": 17879135.837326024 },
+      { "reference": "Model!F14", "label": "Year 3 - Q3", "formula": "=C14+C14*D14", "visibleValue": 18862488.308378953 },
+      { "reference": "Model!F15", "label": "Year 3 - Q4", "formula": "=C15+C15*D15", "visibleValue": 19899925.165339798 }
+    ],
+    "candidateCounts": {
+      "cbObjectReferences": 24,
+      "visibleGrowthAssumptionCandidates": 12,
+      "visibleForecastCandidates": 12,
+      "allRequireManualConfirmation": true,
+      "resolvedDistributionCandidates": 0
+    }
+  },
+  "privateStructure": {
+    "hiddenDataSheet": "CB_DATA_",
+    "dataSheetPolicy": "payload retained only as structural evidence; no decoding or semantic mapping",
+    "dataBlocks": [
+      { "cell": "A27", "encodedCharacters": 4054, "decodedBytes": 4054, "prefix": "8710DEC5B6C6C175", "entropy": 7.9437 },
+      { "cell": "B27", "encodedCharacters": 4072, "decodedBytes": 4072, "prefix": "8710DEC5B5C6C15D", "entropy": 7.9516 },
+      { "cell": "B30", "encodedCharacters": 18242, "decodedBytes": 18242, "prefix": "8710DEDB97C9415C", "entropy": 7.9767 }
+    ],
+    "definedNameCounts": {
+      "CBObjectReferences": 24,
+      "CBCRCorrelationReferences": 48,
+      "CBBlockMetadata": 5,
+      "CBxMetadata": 6,
+      "CBWorkbookPriority": 1,
+      "totalDefinedNames": 84
+    },
+    "cbBlockMetadata": [
+      { "scope": "Model", "name": "CB_Block_00000000000000000000000000000000", "rawFormula": "=\"'7.0.0.0\"" },
+      { "scope": "CB_DATA_", "name": "CB_Block_00000000000000000000000000000001", "rawFormula": "=\"'635302423645072393\"" },
+      { "scope": "Model", "name": "CB_Block_00000000000000000000000000000001", "rawFormula": "=\"'635302423645682428\"" },
+      { "scope": "Model", "name": "CB_Block_00000000000000000000000000000003", "rawFormula": "=\"'11.1.3833.0\"" },
+      { "scope": "Model", "name": "CB_BlockExt_00000000000000000000000000000003", "rawFormula": "=\"'11.1.2.4.000\"" }
+    ],
+    "objectReferences": [
+      { "name": "CB_1e18fe06e9db4925971ace32bb15dcfa", "target": "Model!$D$12" },
+      { "name": "CB_289b51bfcb8c4ec4952d57517cc8fc63", "target": "Model!$D$9" },
+      { "name": "CB_35eacff2a3984441920804704e974a2a", "target": "Model!$D$14" },
+      { "name": "CB_3bbdfbef41cc40d0ad1032dbc0e812dc", "target": "Model!$F$15" },
+      { "name": "CB_3c5b9308dbda4c45b625a59d8a1e8039", "target": "Model!$D$6" },
+      { "name": "CB_3d9331f0b9824b2ebef3d134233d8de9", "target": "Model!$F$9" },
+      { "name": "CB_48c621426ab74e74a35a348fe746e45f", "target": "Model!$D$11" },
+      { "name": "CB_510bac206d364b208aa623798df6d7ed", "target": "Model!$F$11" },
+      { "name": "CB_581fb5885cbb46eabb732734eba40b9d", "target": "Model!$F$12" },
+      { "name": "CB_654ad145e87f4c2c8ec5499ec52c11b5", "target": "Model!$D$7" },
+      { "name": "CB_7331a7c722404577a01d63a7b1aeff54", "target": "Model!$F$6" },
+      { "name": "CB_760f0dd76576401cba5a34d89db54935", "target": "Model!$F$10" },
+      { "name": "CB_788d2a55207d465fbd9841dd15175051", "target": "Model!$D$15" },
+      { "name": "CB_7ddc797243924a32904046e757c5b177", "target": "Model!$F$8" },
+      { "name": "CB_8a3a304fe4ea43e6ac20fd760d535d8f", "target": "Model!$F$14" },
+      { "name": "CB_a49b0e61aa454c7ab8a6b8c5106d13fa", "target": "Model!$F$13" },
+      { "name": "CB_a6fa01fefae14126ad296d8534181007", "target": "Model!$D$8" },
+      { "name": "CB_a9606a806a13457683ac207b97516f7f", "target": "Model!$D$10" },
+      { "name": "CB_d06bc4e1c5ab482b8b38913fcafeb307", "target": "Model!$D$13" },
+      { "name": "CB_d1e50811e07c482787d2f4dba9b244d0", "target": "Model!$F$5" },
+      { "name": "CB_d49eb584f5444a77844bc4c54e46cec0", "target": "Model!$F$4" },
+      { "name": "CB_d7db1372f8c149f5ad8bbfc776521113", "target": "Model!$F$7" },
+      { "name": "CB_d9f8ed0fd19d41ebb7a051a708955b3f", "target": "Model!$D$5" },
+      { "name": "CB_dba04f69b60343929b91bc5391d4c58c", "target": "Model!$D$4" }
+    ],
+    "correlationReferences": [
+      { "name": "CBCR_03bb45d2a449443fb30462615079801c", "target": "Model!$D$14" },
+      { "name": "CBCR_16e366896bda4fa0aa26fe3b14c44abe", "target": "Model!$E$11" },
+      { "name": "CBCR_25dee97a0f9e4c28aaa408119af74d65", "target": "Model!$D$9" },
+      { "name": "CBCR_262e631f02934d6193898bf82aa89f9b", "target": "Model!$D$3&\" \"&Model!$B$10" },
+      { "name": "CBCR_2d3f4be9e88d40188aa7f54c06cbe74e", "target": "Model!$D$8" },
+      { "name": "CBCR_3199d3c181e9422e97ca5519fb640237", "target": "Model!$D$3&\" \"&Model!$B$7" },
+      { "name": "CBCR_35c03fe5baa0405a871e34d44ea6d560", "target": "Model!$E$12" },
+      { "name": "CBCR_3d1033139e5545adae554cd12537fa2c", "target": "Model!$E$15" },
+      { "name": "CBCR_4462de0ed2a64713a801ef6fe393897f", "target": "Model!$E$13" },
+      { "name": "CBCR_46161fa684d64d188289383f51de3661", "target": "Model!$E$6" },
+      { "name": "CBCR_49b316b5d9cb44a1aacf6cc6570bb635", "target": "Model!$D$11" },
+      { "name": "CBCR_4ab080ac3c094d218c8c413f57ff8fa5", "target": "Model!$D$13" },
+      { "name": "CBCR_4e1ac505700641d79eee404205801cb1", "target": "Model!$D$3&\" \"&Model!$B$12" },
+      { "name": "CBCR_5ada63bca6434f39aaca92d0d5ac69a2", "target": "Model!$E$9" },
+      { "name": "CBCR_609220a7e36f4f2db1f9485f0c6b680f", "target": "Model!$D$3&\" \"&Model!$B$15" },
+      { "name": "CBCR_67c600b33da84d90b0077db3b5c14d39", "target": "Model!$E$8" },
+      { "name": "CBCR_763c990e47044f2697fca2ef44dc8f9c", "target": "Model!$F$3&\" \"&Model!$B$4" },
+      { "name": "CBCR_7a3be636fb4b415dbe4f22be9df6602d", "target": "Model!$F$3&\" \"&Model!$B$10" },
+      { "name": "CBCR_7c3382bc3c654333bdfbf2e71a265446", "target": "Model!$F$3&\" \"&Model!$B$7" },
+      { "name": "CBCR_7d7ea464fe8248b1a2b15ff3190d9cc2", "target": "Model!$D$4" },
+      { "name": "CBCR_7e02dd4304504fc38c521a1725450a8d", "target": "Model!$F$3&\" \"&Model!$B$6" },
+      { "name": "CBCR_8450372308114bd5b0a1f00e96f95958", "target": "Model!$D$3&\" \"&Model!$B$6" },
+      { "name": "CBCR_84c1106cbedc4bd1abf6d2ac4b748994", "target": "Model!$D$7" },
+      { "name": "CBCR_854b78ee897d4501a69497ab40347668", "target": "Model!$D$3&\" \"&Model!$B$14" },
+      { "name": "CBCR_8a0e0b35817a48da834087f37c05e810", "target": "Model!$D$3&\" \"&Model!$B$8" },
+      { "name": "CBCR_94c4d45aaabc4ea5963c7d2cfc5ff002", "target": "Model!$E$14" },
+      { "name": "CBCR_99172915e28c430dbad0f9815578b559", "target": "Model!$D$3&\" \"&Model!$B$13" },
+      { "name": "CBCR_9950f5e9753c4c2f8bf4f9e0f4614393", "target": "Model!$E$7" },
+      { "name": "CBCR_99d5fdf46b004443b54a05a0517b07ff", "target": "Model!$F$3&\" \"&Model!$B$8" },
+      { "name": "CBCR_9a75a44864604a59baf98a1e1748bbca", "target": "Model!$F$3&\" \"&Model!$B$5" },
+      { "name": "CBCR_a07cbf82edaf4433ab3d02d6e603a94b", "target": "Model!$D$15" },
+      { "name": "CBCR_a36ef8c0c94a42a2ba6c55e34aaa523e", "target": "Model!$F$3&\" \"&Model!$B$11" },
+      { "name": "CBCR_a8d87c9ea6d74d068bf6cca4d3fef293", "target": "Model!$D$3&\" \"&Model!$B$11" },
+      { "name": "CBCR_aab948ad9cc046d380b520971704c8a2", "target": "Model!$F$3&\" \"&Model!$B$9" },
+      { "name": "CBCR_ae30ed3cd76b4e75998eaef649bdd895", "target": "Model!$F$3&\" \"&Model!$B$14" },
+      { "name": "CBCR_ae8ccacd6fd844ff8d125785cb1f8e19", "target": "Model!$F$3&\" \"&Model!$B$12" },
+      { "name": "CBCR_b0f1837e789b4503897faec9411b5cb5", "target": "Model!$E$10" },
+      { "name": "CBCR_b68ebd36daa24362b0f46b6b5fddca15", "target": "Model!$D$6" },
+      { "name": "CBCR_b6b54869852143118936ffe8b5cd50b8", "target": "Model!$E$5" },
+      { "name": "CBCR_b9d9a78aa4674cf5b06a2829c1473df9", "target": "Model!$D$3&\" \"&Model!$B$5" },
+      { "name": "CBCR_bd1bb271b4c345d39eed0fa42f9aaa27", "target": "Model!$D$3&\" \"&Model!$B$4" },
+      { "name": "CBCR_ce8b40bfab6f4700a822cb1c433b7e14", "target": "Model!$D$12" },
+      { "name": "CBCR_d858a49179db4f0888d75356fbf50e67", "target": "Model!$E$4" },
+      { "name": "CBCR_de22336f1cc941b49694f841de1394b3", "target": "Model!$F$3&\" \"&Model!$B$13" },
+      { "name": "CBCR_e058151ed8fa46e5afef204da9884aba", "target": "Model!$D$3&\" \"&Model!$B$9" },
+      { "name": "CBCR_ef29a6fb86174845a14f118a5f7defcf", "target": "Model!$F$3&\" \"&Model!$B$15" },
+      { "name": "CBCR_f0b722b906f54b1d969ea4c5ff801631", "target": "Model!$D$10" },
+      { "name": "CBCR_f56eea1e55c54ffaa60895b479898ed4", "target": "Model!$D$5" }
+    ]
+  },
+  "devKitReadOnlyQuery": {
+    "script": "scripts/query-crystal-ball-objects.ps1",
+    "capturedAt": "2026-08-13T08:37:14.1252363Z",
+    "workbookReadOnly": true,
+    "workbookMacrosDisabled": true,
+    "externalLinksUpdated": false,
+    "getAssum": {
+      "status": "raw-values-available",
+      "references": "Model!D4:D15",
+      "nonNullIndexes": [1, 2, 3, 6, 7, 10],
+      "errorCountPerReference": 0,
+      "semanticMapping": "raw indexes only; no distribution or parameter interpretation"
+    },
+    "getFore": {
+      "status": "raw-values-available",
+      "reference": "Model!F15",
+      "nonNullIndexes": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "semanticMapping": "raw indexes only; no forecast field interpretation"
+    },
+    "getForeStat": {
+      "status": "raw-values-available",
+      "reference": "Model!F15",
+      "queriedIndexes": "1..40",
+      "semanticMapping": "raw indexes only; reference trial statistics are taken from the separately captured reference artifact"
+    },
+    "publicTypeQueries": {
+      "GetAssumTypes": "unavailable",
+      "GetForeTypes": "unavailable",
+      "GetForeStatTypes": "unavailable"
+    },
+    "externalBlocker": "Public DevKit type macros are unavailable and GetAssum raw indexes do not establish distribution parameters, correlation groups, or trial-input ordering. Manual confirmation or an official public contract is required before execution."
+  },
+  "humanConfirmationItems": [
+    "Confirm that Model!D4:D15 are twelve Crystal Ball growth assumptions and that Model!E4:E15 are their standard-deviation parameter references.",
+    "Confirm each assumption distribution family and parameter linkage; visible values alone do not establish Oracle distribution semantics.",
+    "Confirm the 48 CBCR_* references and their correlation groups/order; current evidence only records targets and does not infer correlation coefficients.",
+    "Confirm that Model!F4:F15 are forecast objects and that Model!F15 is the required Q-002 forecast target.",
+    "Confirm Oracle random-number generation, assumption trial ordering, and any shared-random-number behavior before product parity execution.",
+    "Confirm Chart Bins, Cumulative, Reverse Cumulative, Statistics, Percentiles, and current run lineage against a fresh product run after Q-001 exits."
+  ],
+  "blockers": [
+    {
+      "id": "Q002-INPUT-001",
+      "category": "INPUT",
+      "severity": "high",
+      "status": "open",
+      "description": "All twelve assumption distribution candidates remain unresolved; no private CB_DATA_ payload or raw DevKit index was interpreted."
+    },
+    {
+      "id": "Q002-INPUT-002",
+      "category": "INPUT",
+      "severity": "high",
+      "status": "open",
+      "description": "Correlation metadata contains 48 CBCR_* references, but the public query does not expose a defensible coefficient/group/order contract."
+    },
+    {
+      "id": "Q002-ENV-001",
+      "category": "ENV",
+      "severity": "medium",
+      "status": "open",
+      "description": "GetAssumTypes/GetForeTypes/GetForeStatTypes are unavailable through Excel.Run in the installed DevKit environment."
+    },
+    {
+      "id": "Q002-LINEAGE-001",
+      "category": "LINEAGE",
+      "severity": "high",
+      "status": "open",
+      "description": "No product import/runId or product chart/table evidence has been generated; Q-002 remains pre-registered and cannot be marked passed."
+    },
+    {
+      "id": "Q001-GATE-001",
+      "category": "GATE",
+      "severity": "high",
+      "status": "open",
+      "description": "Q-001 Cell Phone Oracle RNG/per-trial-input contract remains unresolved; this inventory does not bypass that gate."
+    }
+  ],
+  "nextAction": "After Q-001 exit criteria and manual object confirmation, obtain a documented distribution/correlation contract, then bind a fresh product import and run to the Sales Projection reference before comparing graphics or statistics."
+}

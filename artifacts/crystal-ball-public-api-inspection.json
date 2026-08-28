@@ -1,0 +1,3506 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "crystal-ball-public-api-reflection",
+  "capturedAt": "2026-08-14T02:46:05.8041546Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "root": "C:\\Program Files\\Oracle\\Crystal Ball",
+    "reflectionOnly": true,
+    "workbookOpened": false,
+    "macrosExecuted": false,
+    "workbookWritten": false,
+    "privatePayloadRead": false
+  },
+  "assemblies": {
+    "CBCOMDevKit": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\CBCOMDevKit.dll",
+      "status": "loaded",
+      "fullName": "CBCOMDevKit, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998",
+      "version": "11.1.4323.0"
+    },
+    "DevKit": {
+      "path": "C:\\Program Files\\Oracle\\Crystal Ball\\Bin\\DevKit.dll",
+      "status": "loaded",
+      "fullName": "DevKit, Version=11.1.4323.0, Culture=neutral, PublicKeyToken=eb03ba481455f998",
+      "version": "11.1.4323.0"
+    }
+  },
+  "surfaces": {
+    "CBCOMDevKit": {
+      "Decisioneering.CB.CBCOMDevKit.Simulation.Assumption": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "VarType",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CellAddress",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "DisplayName",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "Exists",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CellExists",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Cell",
+            "type": "Excel.Range",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "VCell",
+            "type": "Decisioneering.Utils.VSS.VRange",
+            "canRead": true,
+            "canWrite": false
+          }
+        ],
+        "methods": [
+          {
+            "name": "ToString",
+            "returnType": "System.String",
+            "parameters": []
+          }
+        ]
+      },
+      "Decisioneering.CB.CBCOMDevKit.Simulation.Forecast": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "Statistics",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.ForecastStatistics",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "VarType",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CellAddress",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "DisplayName",
+            "type": "System.String",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "Exists",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CellExists",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Cell",
+            "type": "Excel.Range",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "VCell",
+            "type": "Decisioneering.Utils.VSS.VRange",
+            "canRead": true,
+            "canWrite": false
+          }
+        ],
+        "methods": [
+          {
+            "name": "ToString",
+            "returnType": "System.String",
+            "parameters": []
+          }
+        ]
+      },
+      "Decisioneering.CB.CBCOMDevKit.Simulation.ForecastStatistics": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "Min",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Max",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Range",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Mean",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "StdDev",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CutCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "RawCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "ErrorCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "FilteredCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Median",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Mode",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "StdErr",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CoeffOfVariability",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Skewness",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Kurtosis",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "Variance",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "ThirdMoment",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "FourthMoment",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "FirstSum",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "SecondSum",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "ThirdSum",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "FourthSum",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": false
+          }
+        ],
+        "methods": []
+      },
+      "Decisioneering.CB.CBCOMDevKit.Simulation.SimRuntime": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "EventHandledByVBA",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "EventsAreDisabled",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ThrowErrors",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "LastResult",
+            "type": "Decisioneering.CB.CBCOMDevKit.MRWrapper",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "TrialsRun",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "TurboNotSupported",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "UseCBFunctions",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "EnableBlockWrites",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "HasDynamicAsmParms",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "IsRunning",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CBAddinInitialized",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "SimSetup",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.SimSetup",
+            "canRead": true,
+            "canWrite": false
+          }
+        ],
+        "methods": [
+          {
+            "name": "Dispose",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "SetTurboNotSupported",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "workbookName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "RunSimulation",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "RunSimulationTrials",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "MaxTrials",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Asynchronous",
+                "type": "System.Object"
+              },
+              {
+                "name": "HideForecasts",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeHost",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeAllSheets",
+                "type": "System.Object"
+              },
+              {
+                "name": "StatusString",
+                "type": "System.Object"
+              },
+              {
+                "name": "ShowControlPanel",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SingleStep",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "DumpSimTree",
+            "returnType": "System.String",
+            "parameters": []
+          },
+          {
+            "name": "Reset",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "MarkAsDelayedWrite",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "vCell",
+                "type": "Decisioneering.Utils.VSS.VRange"
+              },
+              {
+                "name": "isDelayedWrite",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "WriteDelayedValues",
+            "returnType": "System.Void",
+            "parameters": []
+          }
+        ]
+      },
+      "Decisioneering.CB.CBCOMDevKit.Simulation.SimSetup": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "SimRunOptions",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.SimRunOptions",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "CapabilityMetricsOptions",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.CapabilityMetricsOptions",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "ThrowErrors",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "LastResult",
+            "type": "Decisioneering.CB.CBCOMDevKit.MRWrapper",
+            "canRead": true,
+            "canWrite": false
+          }
+        ],
+        "methods": [
+          {
+            "name": "DefineAssumption",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Assumption",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.Object"
+              },
+              {
+                "name": "distributionType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "parm1",
+                "type": "System.Object"
+              },
+              {
+                "name": "parm2",
+                "type": "System.Object"
+              },
+              {
+                "name": "parm3",
+                "type": "System.Object"
+              },
+              {
+                "name": "parm4",
+                "type": "System.Object"
+              },
+              {
+                "name": "lowCutoff",
+                "type": "System.Object"
+              },
+              {
+                "name": "highCutoff",
+                "type": "System.Object"
+              },
+              {
+                "name": "dynamic",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineDecisionVar",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Optimization.Decision",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.String"
+              },
+              {
+                "name": "min",
+                "type": "System.Double"
+              },
+              {
+                "name": "max",
+                "type": "System.Double"
+              },
+              {
+                "name": "stepSize",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "DefineDecisionVar",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Optimization.Decision",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.String"
+              },
+              {
+                "name": "min",
+                "type": "System.Double"
+              },
+              {
+                "name": "max",
+                "type": "System.Double"
+              },
+              {
+                "name": "stepSize",
+                "type": "System.Double"
+              },
+              {
+                "name": "decisionVarType",
+                "type": "Decisioneering.CB.CBCOMDevKit.Optimization.OptDecisionType"
+              },
+              {
+                "name": "customData",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DefineForecast",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Forecast",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DefineForecast",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Forecast",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.String"
+              },
+              {
+                "name": "units",
+                "type": "System.String"
+              },
+              {
+                "name": "autoDisplay",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "displayWhileRunning",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "DefineForecast",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Forecast",
+            "parameters": [
+              {
+                "name": "name",
+                "type": "System.String"
+              },
+              {
+                "name": "units",
+                "type": "System.String"
+              },
+              {
+                "name": "autoDisplay",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "displayWhileRunning",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "LSL",
+                "type": "System.Double"
+              },
+              {
+                "name": "USL",
+                "type": "System.Double"
+              },
+              {
+                "name": "Target",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "GetAssumption",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Assumption",
+            "parameters": [
+              {
+                "name": "excelCell",
+                "type": "Excel.Range"
+              }
+            ]
+          },
+          {
+            "name": "GetForecast",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.Forecast",
+            "parameters": [
+              {
+                "name": "excelCell",
+                "type": "Excel.Range"
+              }
+            ]
+          },
+          {
+            "name": "GetDecisionVar",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Optimization.Decision",
+            "parameters": [
+              {
+                "name": "excelCell",
+                "type": "Excel.Range"
+              }
+            ]
+          },
+          {
+            "name": "Remove",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "cbVar",
+                "type": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVar"
+              }
+            ]
+          },
+          {
+            "name": "CanBeVarType",
+            "returnType": "System.Boolean",
+            "parameters": [
+              {
+                "name": "vCell",
+                "type": "Decisioneering.Utils.VSS.VRange"
+              },
+              {
+                "name": "supportedType",
+                "type": "System.Type"
+              },
+              {
+                "name": "whyNot",
+                "type": "System.Exception&"
+              }
+            ]
+          },
+          {
+            "name": "WriteWorksheetData",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "vWorksheet",
+                "type": "Decisioneering.Utils.VSS.VWorksheet"
+              },
+              {
+                "name": "forceWrite",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "RestoreSheetVarBackground",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "worksheet",
+                "type": "Excel.Worksheet"
+              },
+              {
+                "name": "restore",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "SelectAssumptions",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "SelectForecasts",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "SelectDecisionVariables",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "Select",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "SelectSome",
+            "returnType": "System.Void",
+            "parameters": []
+          },
+          {
+            "name": "GetCBVar",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVar",
+            "parameters": [
+              {
+                "name": "excelCell",
+                "type": "Excel.Range"
+              },
+              {
+                "name": "syncCBData",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "GetCBVarList",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVarEnumerator",
+            "parameters": [
+              {
+                "name": "cbVarType",
+                "type": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVarType"
+              },
+              {
+                "name": "syncCBData",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "GetCBVarList",
+            "returnType": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVarEnumerator",
+            "parameters": [
+              {
+                "name": "excelWorksheet",
+                "type": "System.Object"
+              },
+              {
+                "name": "cbVarType",
+                "type": "Decisioneering.CB.CBCOMDevKit.Simulation.CBVarType"
+              },
+              {
+                "name": "syncCBData",
+                "type": "System.Boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "Decisioneering.CB.CBCOMDevKit.Simulation.SimRunOptions": {
+        "status": "available",
+        "properties": [
+          {
+            "name": "MaxTrials",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "StopOnError",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "UseSameRandoms",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "SamplingMethod",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.SamplingMethodType",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "SampleSize",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "CorrelationsOff",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "MinimizeHost",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "MinimizeSheets",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "HideForecasts",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "RunMode",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.RunModeType",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "RandomSeed",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PrecisionControl",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PrecisionConfidence",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ReversePercentiles",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "FormatPercentiles",
+            "type": "Decisioneering.CB.CBCOMDevKit.Simulation.FormatPercentilesType",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "SaveAssumptionValues",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "LeaveControlPanelOpenOnReset",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "RunUserMacros",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ShowControlPanel",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "MultiSimulationRescan",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ExtremeSpeedMultiAutoDownshift",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ExtremeSpeedAutoDownshift",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "SheetRefreshSecs",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "ChartRefreshSecs",
+            "type": "System.Double",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PSIRunThreadingEnabled",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PSIRunThreadingAutomatic",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PSIRunThreadCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "PSIThreadFeatureAvailable",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": false
+          },
+          {
+            "name": "GVRunSettingsLinkedToPSI",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "GVRunThreadingEnabled",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "GVRunThreadingAutomatic",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "GVRunThreadCount",
+            "type": "System.Int32",
+            "canRead": true,
+            "canWrite": true
+          },
+          {
+            "name": "GVRevertAlgorithm",
+            "type": "System.Boolean",
+            "canRead": true,
+            "canWrite": true
+          }
+        ],
+        "methods": [
+          {
+            "name": "SetTestOption",
+            "returnType": "System.Void",
+            "parameters": [
+              {
+                "name": "testOptionType",
+                "type": "Decisioneering.CB.CBCOMDevKit.Simulation.TestOptionType"
+              },
+              {
+                "name": "value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetTestOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "testOptionType",
+                "type": "Decisioneering.CB.CBCOMDevKit.Simulation.TestOptionType"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "DevKit": {
+      "Decisioneering.CB.CBDevKit.CBDevKit": {
+        "status": "available",
+        "properties": [],
+        "methods": [
+          {
+            "name": "MacroResult",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CBLoaded",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "Burst",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "AlertOnObsolete",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aTurnOn",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "AlertOnMacroResultError",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aTurnOn",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "AlertOnArgumentError",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aTurnOn",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "AutoDownshift",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aTurnOn",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetRandStartIndex",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aStartIndex",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "RuntimeExtract",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aEnabled",
+                "type": "System.Object"
+              },
+              {
+                "name": "aPath",
+                "type": "System.Object"
+              },
+              {
+                "name": "aPeriod",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "IPCCommandMode",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aEnabled",
+                "type": "System.Object"
+              },
+              {
+                "name": "aIpcID",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineAssum",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "DefineDecVar",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "DefineFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SelectAssum",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "OpenSelection",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SelectDecVar",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SelectFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "PasteData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ClearData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Run",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "StopSimul",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "RunRun",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "RunStop",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Reset",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ResetPart2",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ResetPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SingleStep",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ForeWindows",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "AsmWindowsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "ForeWindowsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "RunPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "OpenTrend",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CreateRpt",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ActivateCB",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ShowGeneralPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "AboutBox",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Help",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "HelpIndex",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "HelpProcedures",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "HelpCommands",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "HelpGlossary",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "HelpMessages",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "EditCopy",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "FormatPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ChartPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "RangePrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewStatistics",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewPercentiles",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewFrequency",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewCumulative",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewInverse",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ViewDifference",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CellPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "AssumPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "PrefItem",
+                "type": "Decisioneering.CB.CBDevKit.AssumPrefsNDTypes"
+              },
+              {
+                "name": "OnOff",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "StandAloneChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SaveAssumptions",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SaveForecasts",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SaveXML",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "FileName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "PasteTrendChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "PasteSensitivityChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "PasteOverlayChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "AssistantBounce",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SelectSome",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Select",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Freeze",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "FreezeAssum",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ResetND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "OpenOverlay",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "OpenSensitiv",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ExtractData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ExtractDataPart2",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SaveResults",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "RestoreResults",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "RestoreRunPart3",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "IsCBObject",
+            "returnType": "System.Boolean",
+            "parameters": [
+              {
+                "name": "AnObject",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "HaltOnCancel",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Halt",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "ExtractDataND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineAssumND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "DistType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Parm1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Parm2",
+                "type": "System.Object"
+              },
+              {
+                "name": "Parm3",
+                "type": "System.Object"
+              },
+              {
+                "name": "LowCutoff",
+                "type": "System.Object"
+              },
+              {
+                "name": "HighCutoff",
+                "type": "System.Object"
+              },
+              {
+                "name": "NameOf",
+                "type": "System.Object"
+              },
+              {
+                "name": "Dynamic",
+                "type": "System.Object"
+              },
+              {
+                "name": "Parm4",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineAssumFromForeND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "ForeDistType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "NameOf",
+                "type": "System.Object"
+              },
+              {
+                "name": "UseParmRef",
+                "type": "System.Object"
+              },
+              {
+                "name": "ParmRefFillDown",
+                "type": "System.Object"
+              },
+              {
+                "name": "ParmRefLabel",
+                "type": "System.Object"
+              },
+              {
+                "name": "TruncateCustom",
+                "type": "System.Object"
+              },
+              {
+                "name": "SequentialCustom",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineDecVarND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Min",
+                "type": "System.Object"
+              },
+              {
+                "name": "Max",
+                "type": "System.Object"
+              },
+              {
+                "name": "StepSize",
+                "type": "System.Object"
+              },
+              {
+                "name": "NameOf",
+                "type": "System.Object"
+              },
+              {
+                "name": "type",
+                "type": "System.Object"
+              },
+              {
+                "name": "customData",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DefineForeWithValues",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "forecastName",
+                "type": "System.String"
+              },
+              {
+                "name": "units",
+                "type": "System.String"
+              },
+              {
+                "name": "displayAuto",
+                "type": "System.Object"
+              },
+              {
+                "name": "displayWhileRunning",
+                "type": "System.Object"
+              },
+              {
+                "name": "cell",
+                "type": "System.Object"
+              },
+              {
+                "name": "baseValue",
+                "type": "System.Double"
+              },
+              {
+                "name": "values",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineForeND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "FName",
+                "type": "System.Object"
+              },
+              {
+                "name": "Units",
+                "type": "System.Object"
+              },
+              {
+                "name": "DisplayAuto",
+                "type": "System.Object"
+              },
+              {
+                "name": "DisplayWhileRunning",
+                "type": "System.Object"
+              },
+              {
+                "name": "WindowSize",
+                "type": "System.Object"
+              },
+              {
+                "name": "LSL",
+                "type": "System.Object"
+              },
+              {
+                "name": "USL",
+                "type": "System.Object"
+              },
+              {
+                "name": "Target",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "FreezeND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.FreezeNDTypes"
+              },
+              {
+                "name": "Frozen",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "FreezeAssumND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.FreezeAssumNDTypes"
+              },
+              {
+                "name": "Frozen",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "ClearDataND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyDataND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "DataType",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "CorrelateND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Coefficient",
+                "type": "System.Object"
+              },
+              {
+                "name": "SecondAsm",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "CorrelateMatrixND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "MatrixLocation",
+                "type": "System.Object"
+              },
+              {
+                "name": "LowerTriangular",
+                "type": "System.Object"
+              },
+              {
+                "name": "AssumSelectionType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "AssumSelectionRange",
+                "type": "System.Object"
+              },
+              {
+                "name": "FormatMatrix",
+                "type": "System.Object"
+              },
+              {
+                "name": "AddNames",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineCorrelationMatrix",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "DefineCorrelationMatrixND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CheckData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CheckDataND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "Simulation",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Iterations",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Asynchronous",
+                "type": "System.Object"
+              },
+              {
+                "name": "HideForecasts",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeHost",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeAllSheets",
+                "type": "System.Object"
+              },
+              {
+                "name": "StatusString",
+                "type": "System.Object"
+              },
+              {
+                "name": "ShowControlPanel",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SimulationActiveWorkbook",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Iterations",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Asynchronous",
+                "type": "System.Object"
+              },
+              {
+                "name": "HideForecasts",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeHost",
+                "type": "System.Object"
+              },
+              {
+                "name": "MinimizeAllSheets",
+                "type": "System.Object"
+              },
+              {
+                "name": "StatusString",
+                "type": "System.Object"
+              },
+              {
+                "name": "ShowControlPanel",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "OpenFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CloseFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CloseTrend",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CloseSensitiv",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CloseOverlay",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyTrend",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopySensitiv",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyOverlay",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyRangeMin",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyRangeMax",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CopyCertainty",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetAsmSensitivityChartGroup",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "assumReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetAsmSensitivityChartGroup",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "assumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "groupName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "SetView",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "View",
+                "type": "Decisioneering.CB.CBDevKit.SetViewTypes"
+              },
+              {
+                "name": "All",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetRange",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Min",
+                "type": "System.Object"
+              },
+              {
+                "name": "Max",
+                "type": "System.Object"
+              },
+              {
+                "name": "Certainty",
+                "type": "System.Object"
+              },
+              {
+                "name": "All",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "CellPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index1",
+                "type": "System.Int16"
+              },
+              {
+                "name": "Index2",
+                "type": "System.Int16"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              },
+              {
+                "name": "DoNotApply",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "Level",
+                "type": "System.Int16"
+              }
+            ]
+          },
+          {
+            "name": "RunPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.RunPrefsNDTypes"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "RangePrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.RangePrefsNDTypes"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              },
+              {
+                "name": "All",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetExcel2007ForegroundMode",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Enabled",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "GetExcel2007ForegroundMode",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "ChartPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.ChartPrefsNDTypes"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              },
+              {
+                "name": "All",
+                "type": "System.Object"
+              },
+              {
+                "name": "SeriesAxisIndex",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value3",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "FormatPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.FormatPrefsNDTypes"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              },
+              {
+                "name": "All",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "TrendPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "TrendPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.TrendPrefsNDTypes"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value3",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value4",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value5",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value6",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value7",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetTrendPrefs",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aIndex",
+                "type": "Decisioneering.CB.CBDevKit.TrendPrefsNDTypes"
+              }
+            ]
+          },
+          {
+            "name": "OverlayPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "OverlayPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.OverlayPrefsNDTypes"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetOverlayPrefs",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aIndex",
+                "type": "Decisioneering.CB.CBDevKit.OverlayPrefsNDTypes"
+              }
+            ]
+          },
+          {
+            "name": "SensPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SensPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.SensPrefsNDTypes"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "MinimizeSheets",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "MinimizeThem",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "SaveResultsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "FileName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "RestoreResultsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "FileName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "CreateRptND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetRptPrefsND",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "StartMultiSimul",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Rescan",
+                "type": "System.Object"
+              },
+              {
+                "name": "SaveAssumValues",
+                "type": "System.Object"
+              },
+              {
+                "name": "MultiAutoDownshift",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "StopMultiSimul",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SetForeTrial",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "ResampleFore",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "SetForeData",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "DataReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "Iterations",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "EnumAssum",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "EnumCorrelation",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Assum1Str",
+                "type": "System.Object&"
+              },
+              {
+                "name": "Assum2Str",
+                "type": "System.Object&"
+              },
+              {
+                "name": "CorrValue",
+                "type": "System.Object&"
+              }
+            ]
+          },
+          {
+            "name": "EnumChart",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "EnumDecVar",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "EnumFore",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "GetDataType",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "GetForeStat",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetAssumStat",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Theoretical",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "GetAssumStatND",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetForeData",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetForeDataRange",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "DestRangeReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetForePercent",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Percent",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetRunPrefs",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.RunPrefsNDTypes"
+              }
+            ]
+          },
+          {
+            "name": "GetAssumPercent",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Percent",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetVersion",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "versionType",
+                "type": "Decisioneering.CB.CBDevKit.VersionTypes"
+              },
+              {
+                "name": "index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetWorksheetVersion",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aExcelWorksheet",
+                "type": "System.Object"
+              },
+              {
+                "name": "versionType",
+                "type": "Decisioneering.CB.CBDevKit.VersionTypes"
+              },
+              {
+                "name": "index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetAssum",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "ParmNumber",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetCorrelation",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Column",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Row",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "GetCorrelationByRef",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "AssumReference2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "CalculateSpearman",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "dataSeries1",
+                "type": "System.Object"
+              },
+              {
+                "name": "dataSeries2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetFore",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "PasteForeChart",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DefineAltParms",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "DistType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Parm1",
+                "type": "System.Double"
+              },
+              {
+                "name": "Parm2",
+                "type": "System.Double"
+              },
+              {
+                "name": "Parm3",
+                "type": "System.Double"
+              },
+              {
+                "name": "Parm4",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "ResampleFore2",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetDecVar",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "DecVarReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "SetAssum",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "AssumReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetFore",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "SetDecVar",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "DecVarReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetCertainty",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "Fit",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Dist",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Criterion",
+                "type": "System.Int32"
+              },
+              {
+                "name": "pValue",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "DistBestFit",
+                "type": "System.Object&"
+              },
+              {
+                "name": "CriterionBestFit",
+                "type": "System.Object&"
+              }
+            ]
+          },
+          {
+            "name": "GetFitParm",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "SetFitRange",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "RangeReference",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "LockFitParm",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Dist",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Use",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "ParameterIndex",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "GetLockFitParm",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Dist",
+                "type": "System.Int32"
+              },
+              {
+                "name": "ParameterIndex",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "SetFitFilter",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "UseFilter",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "FilterInside",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "LowerBound",
+                "type": "System.Double"
+              },
+              {
+                "name": "UpperBound",
+                "type": "System.Double"
+              }
+            ]
+          },
+          {
+            "name": "GetFitFilter",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "SimResult",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "SetObjective",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "ForeReference",
+                "type": "System.Object"
+              },
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "PercValue",
+                "type": "System.Double"
+              },
+              {
+                "name": "Best",
+                "type": "System.Double"
+              },
+              {
+                "name": "IsMax",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "WorksheetProtection",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aPassword",
+                "type": "System.String"
+              },
+              {
+                "name": "aTurnOn",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "GetCBWorkbookPriority",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "SetCBWorkbookPriority",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aPriority",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "TestingToggleBlockWrites",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "TestingToggleInternalCalcs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "TestingLog",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "isOn",
+                "type": "System.Boolean"
+              },
+              {
+                "name": "category",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "TestingResetUserPreferences",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "TestingTimerStart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "caption",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "TestingTimerStop",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "caption",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "TestingRunUnitTests",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "assemblyList",
+                "type": "System.String"
+              },
+              {
+                "name": "fixtureList",
+                "type": "System.String"
+              },
+              {
+                "name": "categoryList",
+                "type": "System.String"
+              },
+              {
+                "name": "testList",
+                "type": "System.String"
+              },
+              {
+                "name": "logFolder",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "SelectChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "aChartName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "CreateChart",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "aChartName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DeleteChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "aChartName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "OpenChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "aChartName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "CloseChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "aType",
+                "type": "System.Int32"
+              },
+              {
+                "name": "aChartName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "CloseAllCharts",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "UseCacheOnly",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "turnOn",
+                "type": "System.Boolean"
+              }
+            ]
+          },
+          {
+            "name": "RuntimeMode",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "CBCheckMultiWorkbooks",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "GetDevVersion",
+            "returnType": "System.Object",
+            "parameters": []
+          },
+          {
+            "name": "SetDevVersion",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "devVersion",
+                "type": "System.Single"
+              }
+            ]
+          },
+          {
+            "name": "DumpStorageInfo",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "TestPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "PrefName",
+                "type": "System.String"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetTestPrefs",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "PrefName",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "WriteLogEntry",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "LogEntry",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DecisionTableND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Index2",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "CopyScatter",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "PasteScatterChart",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ScatterPrefs",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "ScatterPrefsND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "Decisioneering.CB.CBDevKit.ScatterPrefsNDTypes"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "GetDecisionTableOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Index1",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "DecisionTable",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "BootstrapND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Index2",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "Bootstrap",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetBootstrapOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Index1",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "BatchFitND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value3",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value4",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "BatchFit",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetBatchFitOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DESElementClicked",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "elementIdentifier",
+                "type": "System.String"
+              }
+            ]
+          },
+          {
+            "name": "DataAnalysisND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "DataAnalysis",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetDataAnalysisOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              }
+            ]
+          },
+          {
+            "name": "TwoDSimulationND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "TwoDSimulation",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetTwoDSimulationOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Index2",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioAnalysisND",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value1",
+                "type": "System.Object"
+              },
+              {
+                "name": "Value2",
+                "type": "System.Object"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioAnalysis",
+            "returnType": "Decisioneering.CB.CBDevKit.COMMacroResult",
+            "parameters": []
+          },
+          {
+            "name": "GetScenarioAnalysisOption",
+            "returnType": "System.Object",
+            "parameters": [
+              {
+                "name": "Index",
+                "type": "System.Int32"
+              },
+              {
+                "name": "Value",
+                "type": "System.Object"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "enums": {
+    "CBCOMDevKit": {
+      "Decisioneering.CB.CBCOMDevKit.Simulation.DistributionTypes": {
+        "status": "available",
+        "values": {
+          "Normal": 0,
+          "Triangular": 1,
+          "Poisson": 2,
+          "Binomial": 3,
+          "LogNormal": 4,
+          "Uniform": 5,
+          "Exponential": 6,
+          "Geometric": 7,
+          "Weibull": 8,
+          "Beta": 9,
+          "Hypergeometric": 10,
+          "Custom": 11,
+          "Gamma": 12,
+          "Logistic": 13,
+          "Pareto": 14,
+          "ExtremeValue": 15,
+          "NegBinomial": 16,
+          "HypergeometricSuccess": 17,
+          "MinExtreme": 18,
+          "MaxExtreme": 19,
+          "StudentsT": 20,
+          "YesNo": 21,
+          "DiscreteUniform": 22,
+          "BetaPert": 23,
+          "AutoSelectDist": 50
+        }
+      }
+    }
+  },
+  "crossChecks": {
+    "source": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-object-query-cell-phone-v2.json",
+    "privatePayloadInterpreted": false,
+    "values": [
+      {
+        "reference": "Model!D11",
+        "observedTypeCode": "0",
+        "expectedType": "Normal",
+        "expectedTypeCode": 0,
+        "status": "matched"
+      },
+      {
+        "reference": "Model!D12",
+        "observedTypeCode": "1",
+        "expectedType": "Triangular",
+        "expectedTypeCode": 1,
+        "status": "matched"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "API-DISTRIBUTION-TYPES",
+      "status": "available",
+      "message": "公开 DistributionTypes 枚举明确给出 Normal=0、Triangular=1；可用于解释 GetAssum 原始类型码，但不包含参数或 RNG 合同。"
+    },
+    {
+      "id": "API-ASSUMPTION-TRIAL-VALUES",
+      "status": "not-exposed",
+      "message": "CBCOMDevKit.Simulation.Assumption 未公开逐试验值属性；当前只看到对象标识、单元格和 VSS 引用。"
+    },
+    {
+      "id": "API-FORECAST-AGGREGATES",
+      "status": "available",
+      "message": "ForecastStatistics 公开聚合统计字段，但没有逐试验序列或分箱集合属性。"
+    },
+    {
+      "id": "API-SAVE-ASSUMPTION-VALUES",
+      "status": "configuration-only",
+      "message": "SimRunOptions.SaveAssumptionValues 只表示运行配置，不构成只读逐试验值读取接口。"
+    },
+    {
+      "id": "API-ASSUM-DATA",
+      "status": "not-in-managed-surface",
+      "message": "托管 DevKit 类型表面未发现 GetAssumData 方法；工作簿 XLA 宏调用失败时不能据此解释私有数据。"
+    },
+    {
+      "id": "API-CHART-BINS",
+      "status": "export-command-only",
+      "message": "DevKit 暴露 ExtractDataND 命令以及 cbExtChartBins 枚举，但未暴露可直接读取的 Chart Bins 属性；调用导出命令前需另行确认写入副作用。"
+    }
+  ],
+  "conclusion": "公开托管类型表面不足以取得 Oracle 假设逐试验输入或直接读取 Chart Bins；继续保持 Q-001 阻塞，不猜测 RNG/CB_DATA_，不执行导出命令。"
+}

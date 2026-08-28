@@ -1,0 +1,975 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-08-25T01:11:26.286Z",
+  "sourceRoot": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples",
+  "validationArtifact": "artifacts/oracle-examples-validation.json",
+  "manifestHash": "6ad09eb4da7ca92f34ada68bff3df5eb3e6587eecb5e499968f8c573cbdb1c16",
+  "recordCount": 9,
+  "comparisonCount": 20,
+  "statusEnum": [
+    "未开始",
+    "进行中",
+    "有差异",
+    "待复验",
+    "已通过"
+  ],
+  "rootCauseCategories": [
+    "ALG/STAT",
+    "BIN",
+    "DIR",
+    "TREND",
+    "RENDER",
+    "INPUT",
+    "LINEAGE",
+    "ENV"
+  ],
+  "referenceRunPolicy": "Oracle 参考运行只读、禁宏、固定种子；参考已采集不等于本产品已通过。",
+  "nextActions": [
+    "在 Crystal Ball 中按每条记录的文件、工作表、区域、种子、试验数和运行偏好完成参考运行，并导出 Statistics、Percentiles、Chart Bins、Sensitivity 或 Trend 证据。",
+    "在本产品中使用同一输入和运行配置生成真实 SimulationResult，固定 runId、模型哈希、引擎版本和随机种子；保存结构化 SVG/表格断言及快照路径。",
+    "逐项比较数值黄金、分箱边界、累积方向、区间带期间聚合、标签/坐标和空/错误状态；按根因分类记录修复提交，不得通过放宽容差关闭差异。",
+    "修复后分别重新运行 Crystal Ball 和本产品至少两次，确认结果和图形断言一致，再将对应条目从待复验改为已通过。"
+  ],
+  "records": [
+    {
+      "recordId": "EX-CELL-PHONE-GFX-001",
+      "example": "Cell Phone.xlsx",
+      "relativePath": "Cell Phone.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx",
+      "sourceExists": true,
+      "sha256": "125d43557e4f6901c67b74a49662acfdf523d535164c79636c9c9719e14e1610",
+      "validationStatus": "matched",
+      "status": "有差异",
+      "referenceRun": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-cell-phone.json",
+        "evidenceId": "EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW",
+        "capturedAt": "2026-08-13T06:01:02.4262705Z",
+        "crystalBallVersion": "11.1.4323.0",
+        "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+        "workbookReadOnly": true,
+        "workbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "forecastReference": "Model!D15",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below",
+        "statistics": {
+          "mean": 0.503007122935046,
+          "standardDeviation": 4.394701308267738,
+          "median": 1.635395823078067,
+          "p10": -5.76641957043536,
+          "p50": 1.630782291953167,
+          "p90": 5.025758314627858,
+          "minimum": -23.585453297568698,
+          "maximum": 7.416171173121853
+        }
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 3,
+        "correlationCount": 5,
+        "dataBlockCount": 3
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 5 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-CELL-PHONE-GFX-001-FREQUENCY",
+          "functionId": "GFX-001",
+          "view": "Frequency / Chart Bins",
+          "rootCauses": [
+            "BIN",
+            "ALG/STAT",
+            "INPUT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：逐箱边界、频数、概率、宽度、单位、空/溢出箱和轴标签。 已采集参考证据 artifacts/crystal-ball-reference-cell-phone.json（EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW）。",
+          "actual": "本产品真实运行已绑定 runId run-cbbe27710dfb9276-0001（模型哈希 fnv1a64:dcc3a7d672fc334b、1000 次、seed 999、0 个计算错误），状态为 有差异，差异分类 ALG/STAT；统计、序列和结果谱系证据见 artifacts/product-cell-phone-comparison.json；GFX-001/GFX-002/GFX-003 结构化证据见 artifacts/cell-phone-gfx-evidence.json；产品 SVG 快照见 C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json。",
+          "openItems": [
+            "尚未完成逐箱数值和图形快照对照",
+            "Crystal Ball 图形结构/快照尚未逐项完成",
+            "算法/统计差异尚未关闭",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有派生结构化比较",
+            "Oracle 图形结构/参考快照尚未逐项完成",
+            "产品 SVG 结构快照已采集：C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有产品侧快照和派生结构化比较"
+          ],
+          "nextAction": "导出 Crystal Ball Chart Bins 与本产品同配置分箱 CSV/SVG，逐箱比较后补充差异证据。",
+          "status": "有差异"
+        },
+        {
+          "comparisonId": "EX-CELL-PHONE-GFX-001-PROBABILITY",
+          "functionId": "GFX-001",
+          "view": "Probability",
+          "rootCauses": [
+            "BIN",
+            "ALG/STAT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：概率轴、总和、游标读数和分箱几何。 已采集参考证据 artifacts/crystal-ball-reference-cell-phone.json（EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW）。",
+          "actual": "本产品真实运行已绑定 runId run-cbbe27710dfb9276-0001（模型哈希 fnv1a64:dcc3a7d672fc334b、1000 次、seed 999、0 个计算错误），状态为 有差异，差异分类 ALG/STAT；统计、序列和结果谱系证据见 artifacts/product-cell-phone-comparison.json；GFX-001/GFX-002/GFX-003 结构化证据见 artifacts/cell-phone-gfx-evidence.json；产品 SVG 快照见 C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json。",
+          "openItems": [
+            "缺少同一输入/种子/试验数的概率黄金",
+            "Crystal Ball 图形结构/快照尚未逐项完成",
+            "算法/统计差异尚未关闭",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有派生结构化比较",
+            "Oracle 图形结构/参考快照尚未逐项完成",
+            "产品 SVG 结构快照已采集：C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有产品侧快照和派生结构化比较"
+          ],
+          "nextAction": "用相同试验配置采集概率 SVG 结构断言和游标读数，标记已解释的 BIN/RENDER 差异。",
+          "status": "有差异"
+        },
+        {
+          "comparisonId": "EX-CELL-PHONE-GFX-003-STATISTICS",
+          "functionId": "GFX-003",
+          "view": "Statistics",
+          "rootCauses": [
+            "ALG/STAT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：均值、中位数、标准差、极值、有效/总试验数、精度和错误状态。 已采集参考证据 artifacts/crystal-ball-reference-cell-phone.json（EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW）。",
+          "actual": "本产品真实运行已绑定 runId run-cbbe27710dfb9276-0001（模型哈希 fnv1a64:dcc3a7d672fc334b、1000 次、seed 999、0 个计算错误），状态为 有差异，差异分类 ALG/STAT；统计、序列和结果谱系证据见 artifacts/product-cell-phone-comparison.json；GFX-001/GFX-002/GFX-003 结构化证据见 artifacts/cell-phone-gfx-evidence.json；产品 SVG 快照见 C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json。",
+          "openItems": [
+            "字段值/精度尚未逐项核对",
+            "Crystal Ball 图形结构/快照尚未逐项完成",
+            "算法/统计差异尚未关闭",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有派生结构化比较",
+            "Oracle 图形结构/参考快照尚未逐项完成",
+            "产品 SVG 结构快照已采集：C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有产品侧快照和派生结构化比较"
+          ],
+          "nextAction": "导出参考 Statistics 表并与本产品表格逐字段比较，固定输入重复两次。",
+          "status": "有差异"
+        },
+        {
+          "comparisonId": "EX-CELL-PHONE-GFX-003-PERCENTILES",
+          "functionId": "GFX-003",
+          "view": "Percentiles",
+          "rootCauses": [
+            "ALG/STAT",
+            "DIR",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：P10/P25/P50/P75/P90 命名、方向、插值和精度。 已采集参考证据 artifacts/crystal-ball-reference-cell-phone.json（EX-CELL-PHONE-MODEL-D15-1000-SEED-999-BELOW）。",
+          "actual": "本产品真实运行已绑定 runId run-cbbe27710dfb9276-0001（模型哈希 fnv1a64:dcc3a7d672fc334b、1000 次、seed 999、0 个计算错误），状态为 有差异，差异分类 ALG/STAT；统计、序列和结果谱系证据见 artifacts/product-cell-phone-comparison.json；GFX-001/GFX-002/GFX-003 结构化证据见 artifacts/cell-phone-gfx-evidence.json；产品 SVG 快照见 C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json。",
+          "openItems": [
+            "百分位方向和显示精度未对标",
+            "Crystal Ball 图形结构/快照尚未逐项完成",
+            "算法/统计差异尚未关闭",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有派生结构化比较",
+            "Oracle 图形结构/参考快照尚未逐项完成",
+            "产品 SVG 结构快照已采集：C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json",
+            "Oracle 官方 Chart Bins/SVG 尚未直接采集；当前仅有产品侧快照和派生结构化比较"
+          ],
+          "nextAction": "按参考偏好分别导出 Above/Below 百分位结果，验证方向和插值口径。",
+          "status": "有差异"
+        }
+      ],
+      "productRun": {
+        "evidence": "artifacts/product-cell-phone-comparison.json",
+        "status": "有差异",
+        "differenceCategory": "ALG/STAT",
+        "runId": "run-cbbe27710dfb9276-0001",
+        "modelHash": "fnv1a64:dcc3a7d672fc334b",
+        "engineVersion": "0.2.0",
+        "resultVersion": "1.1.0",
+        "completedTrials": 1000,
+        "calculationErrors": 0,
+        "requestedTrials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "oracleWorkbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+        "forecastReference": "Model!D15",
+        "bindingStatus": "aligned",
+        "bindingDiagnostic": "产品运行、GFX 和 SVG 谱系一致。",
+        "statistics": {
+          "count": 1000,
+          "mean": 0.4860162048082228,
+          "median": 1.6315701364592492,
+          "variance": 22.21355416864943,
+          "standardDeviation": 4.713125732319204,
+          "coefficientOfVariation": 9.697466227857479,
+          "range": 31.61783176842524,
+          "skewness": -1.5921947955376454,
+          "kurtosis": 6.075453892796213,
+          "meanStandardError": 0.14904212212877752,
+          "minimum": -24.24444273696941,
+          "maximum": 7.3733890314558295,
+          "percentiles": {
+            "p10": -6.147351222113265,
+            "p25": -1.1761704485971478,
+            "p50": 1.6312875461410528,
+            "p75": 3.799756983244542,
+            "p90": 5.038588590587047
+          }
+        },
+        "percentiles": {
+          "p10": -6.147351222113265,
+          "p25": -1.1761704485971478,
+          "p50": 1.6312875461410528,
+          "p75": 3.799756983244542,
+          "p90": 5.038588590587047
+        },
+        "formulaEvaluation": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "expectedSequenceAvailable": true,
+          "lengthMatches": true,
+          "withinTolerance": true,
+          "matches": true,
+          "tolerance": 1e-12,
+          "maxAbsoluteDifference": 0,
+          "maxDifferenceIndex": null,
+          "meanAbsoluteDifference": 0,
+          "exactMatchCount": 1000,
+          "firstMismatch": null,
+          "pearsonCorrelation": 1,
+          "rankCorrelation": 1
+        },
+        "repeatability": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "expectedSequenceAvailable": true,
+          "lengthMatches": true,
+          "withinTolerance": true,
+          "matches": true,
+          "tolerance": 1e-12,
+          "maxAbsoluteDifference": 0,
+          "maxDifferenceIndex": null,
+          "meanAbsoluteDifference": 0,
+          "exactMatchCount": 1000,
+          "firstMismatch": null,
+          "pearsonCorrelation": 1,
+          "rankCorrelation": 1
+        },
+        "oracleSequence": {
+          "actualCount": 1000,
+          "expectedCount": 1000,
+          "comparedCount": 1000,
+          "expectedSequenceAvailable": true,
+          "lengthMatches": true,
+          "withinTolerance": false,
+          "matches": false,
+          "tolerance": 1e-12,
+          "maxAbsoluteDifference": 25.605478175892692,
+          "maxDifferenceIndex": 788,
+          "meanAbsoluteDifference": 4.708216758962759,
+          "exactMatchCount": 0,
+          "firstMismatch": {
+            "index": 0,
+            "actual": 2.558302462299821,
+            "expected": -11.435171075821941,
+            "difference": 13.993473538121762
+          },
+          "pearsonCorrelation": 0.03518140388924471,
+          "rankCorrelation": 0.013300945300945301
+        },
+        "differences": {
+          "statistics": {
+            "mean": -0.01699091812682324,
+            "standardDeviation": 0.3184244240514662,
+            "median": -0.0038256866188177696,
+            "minimum": -0.6589894394007132,
+            "maximum": -0.042782141666023676
+          },
+          "percentiles": {
+            "p10": -0.3809316516779049,
+            "p50": 0.0005052541878858285,
+            "p90": 0.012830275959188953
+          },
+          "maxAbsoluteTrialDifference": 25.605478175892692
+        },
+        "rootCauseAssessment": "公式重算与产品引擎重复运行一致；输出分布在双样本 KS 检验下相容，但逐试验序列仍未对齐，无法从预测输出单独识别 Crystal Ball 随机数/抽样实现。",
+        "nextAction": "公式与可见参数已独立核对；需取得 Oracle 假设逐试验值或官方随机数/抽样合同后才能证明 ALG 修复，不得用静态参考序列替代自主引擎。",
+        "gfxEvidence": "artifacts/cell-phone-gfx-evidence.json",
+        "productSvgSnapshot": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\cell-phone-product-svg-snapshot.json"
+      }
+    },
+    {
+      "recordId": "EX-SALES-PROJECTION-GFX-002",
+      "example": "Sales Projection.xlsx",
+      "relativePath": "Sales Projection.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+      "sourceExists": true,
+      "sha256": "d8fde790846eb3b651bd8c19bec20ca8e826f5b7c4d3f4f9a9f768472765734e",
+      "validationStatus": "matched",
+      "status": "待复验",
+      "referenceRun": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-sales-projection.json",
+        "evidenceId": "EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW",
+        "capturedAt": "2026-08-13T06:04:47.2839827Z",
+        "crystalBallVersion": "11.1.4323.0",
+        "workbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+        "workbookReadOnly": true,
+        "workbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "forecastReference": "Model!F15",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below",
+        "statistics": {
+          "mean": 19973759.387169525,
+          "standardDeviation": 1703643.8507947794,
+          "median": 19875789.54174428,
+          "p10": 17788003.280774247,
+          "p50": 19875604.57080459,
+          "p90": 22211871.751078323,
+          "minimum": 15203963.752433391,
+          "maximum": 25640238.02180256
+        }
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 24,
+        "correlationCount": 48,
+        "dataBlockCount": 3
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 48 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-SALES-PROJECTION-GFX-001-FREQUENCY",
+          "functionId": "GFX-001",
+          "view": "Frequency / Chart Bins",
+          "rootCauses": [
+            "BIN",
+            "ALG/STAT",
+            "INPUT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：销售预测逐箱边界、频数、概率、默认 2.6σ 显示范围、显示/总试验数、分箱提取范围和轴单位。 已采集参考证据 artifacts/crystal-ball-reference-sales-projection.json（EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定示例 runId 或逐箱黄金；产品通用回归已证明预测图使用 2.6σ 自动范围，极端值保留在统计和概率分母，显示/总试验数分离，并可提取当前显示或完整范围。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "示例分箱密度、边界、单位和离散值规则未逐项核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "同配置导出两端当前/完整范围 Chart Bins，比较边界、宽度、频数、尾部和显示试验数。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-SALES-PROJECTION-GFX-002-CUMULATIVE",
+          "functionId": "GFX-002",
+          "view": "Cumulative",
+          "rootCauses": [
+            "DIR",
+            "ALG/STAT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：P(X≤x) 单调曲线、端点、百分位方向和游标。 已采集参考证据 artifacts/crystal-ball-reference-sales-projection.json（EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考曲线；通用回归已证明累积单调和终点为 1。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "端点与百分位线尚未对标",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "采集参考/产品 CDF SVG 点列，逐点核验方向、端点和游标。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-SALES-PROJECTION-GFX-002-REVERSE",
+          "functionId": "GFX-002",
+          "view": "Reverse Cumulative",
+          "rootCauses": [
+            "DIR",
+            "ALG/STAT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：P(X≥x) 单调反向曲线、端点和 Above 方向。 已采集参考证据 artifacts/crystal-ball-reference-sales-projection.json（EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考曲线；通用回归已证明反向累积单调和起点为 1。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "闭区间端点语义未与参考核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "固定同一输入复验反向 CDF，确认方向、标签和尾部读数。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-SALES-PROJECTION-GFX-003-STATISTICS",
+          "functionId": "GFX-003",
+          "view": "Statistics",
+          "rootCauses": [
+            "ALG/STAT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：Statistics 字段、试验计数、错误状态和精度。 已采集参考证据 artifacts/crystal-ball-reference-sales-projection.json（EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考表；产品侧已按 Oracle Statistical Guide 实现样本方差/标准差、众数、偏度、Pearson 峰度、变异系数、均值标准误和极差，并以结果合同 1.1.0 阻断旧口径。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "字段值、顺序和显示精度尚未逐项核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "逐字段比对参考 CSV 与产品 1.1.0 Statistics 表，固定输入重复两次。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-SALES-PROJECTION-GFX-003-PERCENTILES",
+          "functionId": "GFX-003",
+          "view": "Percentiles",
+          "rootCauses": [
+            "ALG/STAT",
+            "DIR",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：百分位标签、Above/Below 方向、插值和精度。 已采集参考证据 artifacts/crystal-ball-reference-sales-projection.json（EX-SALES-PROJECTION-MODEL-F15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考百分位结果；仅有固定数组 percentile 回归。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "显示口径未对标",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "按 Crystal Ball 偏好导出 P10/P50/P90，核对方向与格式化精度。",
+          "status": "待复验"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-ROI-GFX-003",
+      "example": "Return on Investment.xlsx",
+      "relativePath": "Return on Investment.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Return on Investment.xlsx",
+      "sourceExists": true,
+      "sha256": "a4a0997608a7ee4aef3913191d32454c25561a7372b62d9ddd8ae0c1c4dae398",
+      "validationStatus": "matched",
+      "status": "待复验",
+      "referenceRun": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-roi-irr.json",
+        "evidenceId": "EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW",
+        "capturedAt": "2026-08-13T06:05:12.0801250Z",
+        "crystalBallVersion": "11.1.4323.0",
+        "workbookSha256": "A4A0997608A7EE4AEF3913191D32454C25561A7372B62D9DDD8AE0C1C4DAE398",
+        "workbookReadOnly": true,
+        "workbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "forecastReference": "ROI Model!D15",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below",
+        "statistics": {
+          "mean": 0.509092582300868,
+          "standardDeviation": 0.07471113624750687,
+          "median": 0.5118983698731865,
+          "p10": 0.408473406184043,
+          "p50": 0.511851353125634,
+          "p90": 0.604648296590858,
+          "minimum": 0.26432155262032675,
+          "maximum": 0.7088793304805084
+        }
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 31,
+        "correlationCount": 100,
+        "dataBlockCount": 4
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 100 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-ROI-GFX-002-DIRECTION",
+          "functionId": "GFX-002",
+          "view": "Cumulative / Reverse Cumulative / Percentile Direction",
+          "rootCauses": [
+            "DIR",
+            "ALG/STAT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：ROI 概率尾部、累积/反向累积方向、端点和游标读数。 已采集参考证据 artifacts/crystal-ball-reference-roi-irr.json（EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考运行；本产品通用闭区间 below/above 语义已有测试。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "ROI 具体尾部数值和标签未对标",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "在两种百分位方向下导出参考与产品曲线/尾部摘要，记录 DIR 差异。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-ROI-GFX-003-STATISTICS",
+          "functionId": "GFX-003",
+          "view": "Statistics / Percentiles",
+          "rootCauses": [
+            "ALG/STAT",
+            "DIR",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：ROI Statistics/Percentiles 字段、精度和错误标记。 已采集参考证据 artifacts/crystal-ball-reference-roi-irr.json（EX-RETURN-ON-INVESTMENT-ROI MODEL-D15-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考表或 runId；产品统计表仅有通用结构证据。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "IRR/百分位字段未逐项核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "导出参考表和产品提取结果，核对字段顺序、数值精度和谱系。",
+          "status": "待复验"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-INVENTORY-GFX-004",
+      "example": "Inventory System.xlsx",
+      "relativePath": "Inventory System.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Inventory System.xlsx",
+      "sourceExists": true,
+      "sha256": "4693266336b77bc99c2daeddfbcb8608edf7ac951842470ba3915f2571986b83",
+      "validationStatus": "matched",
+      "status": "待复验",
+      "referenceRun": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-inventory-weeks.json",
+        "evidenceId": "EX-INVENTORY-SYSTEM-MODEL-P6-1000-SEED-999-BELOW",
+        "capturedAt": "2026-08-13T06:05:34.4348336Z",
+        "crystalBallVersion": "11.1.4323.0",
+        "workbookSha256": "4693266336B77BC99C2DAEDDFBCB8608EDF7AC951842470BA3915F2571986B83",
+        "workbookReadOnly": true,
+        "workbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "forecastReference": "Model!P6",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below",
+        "statistics": {
+          "mean": 25407.04099999999,
+          "standardDeviation": 4758.887524094887,
+          "median": 25283,
+          "p10": 19233.6,
+          "p50": 25279.6,
+          "p90": 31595.199999999993,
+          "minimum": 11712.800000000005,
+          "maximum": 43147
+        }
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 55,
+        "correlationCount": 1,
+        "dataBlockCount": 6
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 1 个相关性引用，当前仅登记引用关系，参数仍需人工复核。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-INVENTORY-GFX-001-BINS",
+          "functionId": "GFX-001",
+          "view": "Frequency / Probability / Chart Bins",
+          "rootCauses": [
+            "BIN",
+            "ALG/STAT",
+            "INPUT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：库存需求/缺货结果分箱、概率守恒、单位和溢出箱。 已采集参考证据 artifacts/crystal-ball-reference-inventory-weeks.json（EX-INVENTORY-SYSTEM-MODEL-P6-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考分箱结果；公式验证 matched，未证明 Crystal Ball 私有对象映射。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "库存单位、边界和概率尚未逐箱核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "固定库存模型与抽样配置导出 Chart Bins，逐箱比较并保存快照。",
+          "status": "待复验"
+        },
+        {
+          "comparisonId": "EX-INVENTORY-GFX-004-TREND",
+          "functionId": "GFX-004",
+          "view": "Trend Median / P10-P90 Band",
+          "rootCauses": [
+            "TREND",
+            "ALG/STAT",
+            "INPUT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：期间聚合、中位数、下/上确定性界限、带宽、缺失期间和图例。 已采集参考证据 artifacts/crystal-ball-reference-inventory-weeks.json（EX-INVENTORY-SYSTEM-MODEL-P6-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考 Trend 结果或 runId；产品趋势带结构尚未在该示例上核验。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "期间/单位/带宽未对标",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "以真实期间序列运行 Trend，逐期间导出中位数带点列并核对缺失期间。",
+          "status": "待复验"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-CRITICAL-PATH-GFX-004",
+      "example": "Critical Path.xlsx",
+      "relativePath": "Critical Path.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Critical Path.xlsx",
+      "sourceExists": true,
+      "sha256": "a8ce6b22a01ea7cc73c3f3f045bdf0396505a664384bad9747c2721dc0b66e04",
+      "validationStatus": "matched",
+      "status": "待复验",
+      "referenceRun": {
+        "status": "captured",
+        "evidence": "artifacts/crystal-ball-reference-critical-path-start-fs.json",
+        "evidenceId": "EX-CRITICAL-PATH-MODEL-U4-1000-SEED-999-BELOW",
+        "capturedAt": "2026-08-13T06:05:59.0851398Z",
+        "crystalBallVersion": "11.1.4323.0",
+        "workbookSha256": "A8CE6B22A01EA7CC73C3F3F045BDF0396505A664384BAD9747C2721DC0B66E04",
+        "workbookReadOnly": true,
+        "workbookMacrosDisabled": true,
+        "externalLinksUpdated": false,
+        "forecastReference": "Model!U4",
+        "trials": 1000,
+        "seed": 999,
+        "samplingMethod": "monte-carlo",
+        "percentileDirection": "below",
+        "statistics": {
+          "mean": 0.379,
+          "standardDeviation": 0.48538087580228584,
+          "median": 0,
+          "p10": 0,
+          "p50": 0,
+          "p90": 1,
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 41,
+        "correlationCount": 100,
+        "dataBlockCount": 5
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 100 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-CRITICAL-PATH-GFX-004-TREND",
+          "functionId": "GFX-004",
+          "view": "Trend Median / P10-P90 Band",
+          "rootCauses": [
+            "TREND",
+            "ALG/STAT",
+            "INPUT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：关键路径期间顺序、P10-P90 区间带、中位数、带宽和单位。 已采集参考证据 artifacts/crystal-ball-reference-critical-path-start-fs.json（EX-CRITICAL-PATH-MODEL-U4-1000-SEED-999-BELOW）。 产品侧仍需绑定同一输入、种子和试验数的真实 runId。",
+          "actual": "未绑定参考 Trend 结果；公式兼容验证 matched 不能替代运行结果对标。 参考运行已具备，但本产品真实导入—运行—结果尚未完成逐项绑定。",
+          "openItems": [
+            "关键路径期间和单位尚未核对",
+            "本产品真实 runId、结构化图形断言和快照尚未绑定"
+          ],
+          "nextAction": "用同一关键路径输入和种子运行两端，导出期间级 Trend 数据、SVG 点列和快照。",
+          "status": "待复验"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-PREDICTOR-BAKERY-GFX-004",
+      "example": "CB Predictor Examples/Bakery.xlsx",
+      "relativePath": "CB Predictor Examples/Bakery.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Bakery.xlsx",
+      "sourceExists": true,
+      "sha256": "c81da7b73e9d70edb73e8ab05dd02101a0a2cd1c111376770792677a42f4edb2",
+      "validationStatus": "matched",
+      "status": "未开始",
+      "referenceRun": {
+        "status": "not-run",
+        "evidence": "未运行 Crystal Ball Predictor 参考结果。"
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 6,
+        "correlationCount": 4,
+        "dataBlockCount": 10
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 4 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-PREDICTOR-BAKERY-GFX-004-TREND",
+          "functionId": "GFX-004",
+          "view": "Predictor Trend Median / Interval Band",
+          "rootCauses": [
+            "TREND",
+            "ALG/STAT",
+            "INPUT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball Predictor 参考运行：历史/预测期间、方法、预测中位数、区间带、单位和缺失期间。",
+          "actual": "未绑定 Predictor 参考结果；公式验证 matched 仅覆盖工作簿公式，不覆盖 Predictor 算法输出。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "方法选择、期间和区间带未对标"
+          ],
+          "nextAction": "在 Predictor 中记录方法/窗口/置信度，导出预测区间与产品 Trend 结构，重复两次复验。",
+          "status": "未开始"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-PREDICTOR-SHAMPOO-GFX-002",
+      "example": "CB Predictor Examples/Shampoo Sales.xlsx",
+      "relativePath": "CB Predictor Examples/Shampoo Sales.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Shampoo Sales.xlsx",
+      "sourceExists": true,
+      "sha256": "3d5ecf001ba6703eb73fcebe82da67c07495ee1c1fdef5772ac938e2f91e1ffd",
+      "validationStatus": "no-formulas",
+      "status": "未开始",
+      "referenceRun": {
+        "status": "not-run",
+        "evidence": "未运行 Crystal Ball Predictor 参考结果；源工作簿没有可验证公式。"
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 0,
+        "correlationCount": 2,
+        "dataBlockCount": 3
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 2 个相关性引用，当前仅登记引用关系，参数仍需人工复核。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-PREDICTOR-SHAMPOO-GFX-002-CUMULATIVE",
+          "functionId": "GFX-002",
+          "view": "Cumulative / Reverse Cumulative",
+          "rootCauses": [
+            "DIR",
+            "ALG/STAT",
+            "INPUT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball Predictor 参考运行：销售序列累积/反向累积解释、端点、方向和游标。",
+          "actual": "未绑定 Predictor 参考曲线；源文件 no-formulas 只说明未发现 OOXML 公式。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "时间序列数据和累积方向未核对"
+          ],
+          "nextAction": "确认 Predictor 输入区域与单位，导出双方向曲线和端点读数后比较。",
+          "status": "未开始"
+        },
+        {
+          "comparisonId": "EX-PREDICTOR-SHAMPOO-GFX-003-PERCENTILES",
+          "functionId": "GFX-003",
+          "view": "Percentiles",
+          "rootCauses": [
+            "ALG/STAT",
+            "DIR",
+            "INPUT",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball Predictor 参考运行：Percentiles 字段、方向、置信度和精度。",
+          "actual": "未绑定参考百分位表；无公式验证结果可替代 Predictor 运行。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "百分位字段和方法口径未对标"
+          ],
+          "nextAction": "导出参考 Percentiles 和产品表，固定预测方法与窗口后重复两次。",
+          "status": "未开始"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-PREDICTOR-TOLEDO-GFX-004",
+      "example": "CB Predictor Examples/Toledo Gas.xlsm",
+      "relativePath": "CB Predictor Examples/Toledo Gas.xlsm",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\CB Predictor Examples\\Toledo Gas.xlsm",
+      "sourceExists": true,
+      "sha256": "55a46e4e0350ee2c52ca3dafc2973f77f0fd51d32977fad79516b3b43b55962a",
+      "validationStatus": "no-formulas",
+      "status": "未开始",
+      "referenceRun": {
+        "status": "not-run",
+        "evidence": "未运行 Crystal Ball Predictor 参考结果；源文件含 VBA，验证器不执行宏。"
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 0,
+        "correlationCount": 1,
+        "dataBlockCount": 3
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "工作簿包含 VBA；只读导入器不会执行宏。",
+        "发现 1 个相关性引用，当前仅登记引用关系，参数仍需人工复核。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-PREDICTOR-TOLEDO-GFX-004-TREND",
+          "functionId": "GFX-004",
+          "view": "Predictor Trend Interval Band",
+          "rootCauses": [
+            "TREND",
+            "ALG/STAT",
+            "INPUT",
+            "RENDER",
+            "LINEAGE",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball Predictor 参考运行：Toledo Gas 预测期间、方法、区间带、单位和缺失数据处理。",
+          "actual": "未绑定参考结果；no-formulas 与 VBA 警告意味着尚未得到 Predictor 数值证据。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "VBA/私有数据对输入映射的影响未确认"
+          ],
+          "nextAction": "在不执行宏的前提下先人工确认输入区域，再记录 Predictor 参考和产品 runId、区间带快照。",
+          "status": "未开始"
+        },
+        {
+          "comparisonId": "EX-PREDICTOR-TOLEDO-GFX-005-LINEAGE",
+          "functionId": "GFX-005",
+          "view": "Method / Result Lineage and Empty/Error State",
+          "rootCauses": [
+            "LINEAGE",
+            "INPUT",
+            "RENDER",
+            "ENV"
+          ],
+          "expected": "待 Crystal Ball 参考运行：方法、配置、种子/版本谱系，以及无结果、错误、取消和重置状态。",
+          "actual": "未绑定参考 runId；仅记录 sourceType=xlsm、VBA 存在和只读限制。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "结果谱系和失败状态未对标"
+          ],
+          "nextAction": "分别验证空结果、错误、取消、重置和成功路径，保存同一 runId 谱系证据后复验。",
+          "status": "未开始"
+        }
+      ]
+    },
+    {
+      "recordId": "EX-FUTURA-OPTQUEST-GFX-005",
+      "example": "Futura with OptQuest.xlsx",
+      "relativePath": "Futura with OptQuest.xlsx",
+      "sourcePath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Futura with OptQuest.xlsx",
+      "sourceExists": true,
+      "sha256": "a07ac9f5f4c7dd6817065e2b05129f46148b1afe47ea14cf86f91174f64b4481",
+      "validationStatus": "matched",
+      "status": "未开始",
+      "referenceRun": {
+        "status": "not-run",
+        "evidence": "未运行 Crystal Ball/OptQuest 参考结果；不得使用静态最优解。"
+      },
+      "differenceCounts": {
+        "privateFunction": 0,
+        "numeric": 0,
+        "text": 0,
+        "unsupportedFormula": 0,
+        "totalFormula": 0
+      },
+      "oracleMetadata": {
+        "objectCount": 5,
+        "correlationCount": 1,
+        "dataBlockCount": 4
+      },
+      "validationWarnings": [
+        "私有数据块仅完成结构识别，尚未映射为开放模型对象。",
+        "发现 1 个相关性引用，当前仅登记引用关系，参数仍需人工复核。",
+        "已生成只读语义候选；导入开放模型前必须人工确认。"
+      ],
+      "comparisons": [
+        {
+          "comparisonId": "EX-FUTURA-OPTQUEST-GFX-005-EMPTY",
+          "functionId": "GFX-005",
+          "view": "OptQuest Run / Empty Result State",
+          "rootCauses": [
+            "LINEAGE",
+            "INPUT",
+            "RENDER",
+            "ENV"
+          ],
+          "expected": "Crystal Ball 参考结果未运行时只能预期不可用/空状态；不得伪造最优解或成功数值。",
+          "actual": "本产品当前只记录兼容验证 matched，未绑定 OptQuest runId；应保持空状态或禁用入口。",
+          "openItems": [
+            "未运行 Crystal Ball 参考结果",
+            "OptQuest 结果/空状态交互尚未对标"
+          ],
+          "nextAction": "验证无结果时入口禁用、空状态和错误提示；只有真实 OptQuest 运行与双次复验完成后才可更新状态。",
+          "status": "未开始"
+        }
+      ]
+    }
+  ]
+}

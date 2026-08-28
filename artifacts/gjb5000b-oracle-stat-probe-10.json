@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-public-devkit-run",
+  "status": "completed",
+  "capturedAt": "2026-08-26T02:53:09.2828291Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "crystalBallVersion": "11.1.4323.0",
+    "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\tmp\\gjb5000b-oracle-devkit-run\\GJB5000B_质量目标与缺陷密度量化.oracle-1000.xlsx",
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "disposableDerivedWorkbook": true,
+    "workbookReadOnly": false,
+    "sourceWorkbookModified": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadPersisted": false,
+    "automationSecurity": 3,
+    "externalLinksUpdated": false
+  },
+  "runConfiguration": {
+    "trials": 10,
+    "seed": 999,
+    "useSameRandomNumbers": true,
+    "samplingMethod": "monte-carlo",
+    "latinHypercubeSampleSize": null,
+    "percentileDirection": "below",
+    "precisionControl": false,
+    "runUserMacros": false,
+    "skipForecastTrialValues": false
+  },
+  "numericEncoding": {
+    "version": "binary64-hex-v1",
+    "format": "IEEE-754 binary64 unsigned 64-bit bit pattern",
+    "hexPrefix": "0x",
+    "byteOrder": "big-endian",
+    "finiteOnly": true,
+    "fields": {
+      "forecastStatistics": "forecasts[*].numericEncoding.statistics",
+      "forecastPercentiles": "forecasts[*].numericEncoding.percentiles",
+      "forecastTrialValues": "forecasts[*].numericEncoding.trialValues",
+      "trialMatrix": "trialMatrix.worksheets[*].numericEncoding.rows and trialMatrix.*.valuesBinary64",
+      "graphicalBins": "graphicalAnalysis.worksheets[*].numericEncoding.rows"
+    }
+  },
+  "cleanup": {
+    "isolatedExcelProcessId": 50320,
+    "isolatedExcelProcessStartTime": "2026-08-26T02:53:09.3055928Z",
+    "isolatedExcelProcessStartTimeTicks": 639233095893055928,
+    "quitRequested": true,
+    "forcedTermination": false,
+    "processExited": true
+  },
+  "definitionAudit": {
+    "assumptions": [
+      {
+        "reference": "项目策划模拟!C5",
+        "name": "需求评审有效缺陷数",
+        "defineResult": null,
+        "mean": 18.0,
+        "standardDeviation": 3.0
+      },
+      {
+        "reference": "项目策划模拟!C6",
+        "name": "配置项发现缺陷数",
+        "defineResult": null,
+        "mean": 24.0,
+        "standardDeviation": 4.8
+      },
+      {
+        "reference": "项目策划模拟!C7",
+        "name": "三方测试发现缺陷数",
+        "defineResult": null,
+        "mean": 12.0,
+        "standardDeviation": 2.4
+      }
+    ],
+    "forecasts": [
+      {
+        "reference": "项目策划模拟!C13",
+        "name": "需求评审缺陷密度",
+        "defineResult": null
+      },
+      {
+        "reference": "项目策划模拟!C14",
+        "name": "配置项缺陷密度",
+        "defineResult": null
+      },
+      {
+        "reference": "项目策划模拟!C15",
+        "name": "三方测试缺陷密度",
+        "defineResult": null
+      }
+    ]
+  },
+  "runAudit": {
+    "resetResult": null,
+    "runResult": null,
+    "lastCompletionQueryError": null
+  },
+  "graphicalAnalysis": {
+    "status": "not-requested",
+    "chartBins": 50,
+    "chartPreferences": [],
+    "forecastSettings": [],
+    "extractCommands": [],
+    "worksheets": [],
+    "screenshots": [],
+    "sourceWorkbookSaved": false,
+    "extractionWorkbookSaved": false,
+    "displayedRangeExtraction": {
+      "status": "not-requested",
+      "chartBins": 50,
+      "entireChartRange": false,
+      "extractCommands": [],
+      "worksheets": [],
+      "totalCounts": [],
+      "sourceWorkbookSaved": false,
+      "extractionWorkbookSaved": false
+    }
+  },
+  "trialMatrix": {
+    "status": "not-requested",
+    "executionMode": "external-sequence",
+    "extractCommands": [],
+    "worksheets": [],
+    "trialIndexes": [],
+    "assumptions": {},
+    "forecasts": {},
+    "sourceWorkbookSaved": false,
+    "extractionWorkbookSaved": false
+  },
+  "forecasts": {
+    "项目策划模拟!C15": {
+      "name": "三方测试缺陷密度",
+      "reference": "项目策划模拟!C15",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.019562583976473334,
+        "median": 0.01995547046855478,
+        "mode": "#NUM!",
+        "standardDeviation": 0.0038914598802543693,
+        "variance": 1.5143459999629349E-05,
+        "skewness": -0.8278074890568047,
+        "kurtosis": 3.3989938214386686,
+        "coefficientOfVariation": 0.19892361279749024,
+        "minimum": 0.010598447524139402,
+        "maximum": 0.025514771846203047,
+        "range": 0.014916324322063645,
+        "meanStandardError": 0.0012305876644769908,
+        "baseCase": 0.019200000000000002
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 1,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 5,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 10,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 25,
+          "value": 0.017946825773814
+        },
+        {
+          "level": 50,
+          "value": 0.019243712375408
+        },
+        {
+          "level": 75,
+          "value": 0.021391791805595
+        },
+        {
+          "level": 90,
+          "value": 0.022137623977963
+        },
+        {
+          "level": 95,
+          "value": 0.023826197912083
+        },
+        {
+          "level": 99,
+          "value": 0.025177057059379
+        },
+        {
+          "level": 100,
+          "value": 0.025514771846203
+        }
+      ],
+      "trialValuesStatus": "completed",
+      "trialValues": [
+        0.017820955737290617,
+        0.02133154244105703,
+        0.0206672285617014,
+        0.018072695810337793,
+        0.02145204117013251,
+        0.018786820320499997,
+        0.022137623977963372,
+        0.025514771846203047,
+        0.010598447524139402,
+        0.019243712375408166
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10,
+      "numericEncoding": {
+        "statistics": {
+          "trials": "0x4024000000000000",
+          "mean": "0x3F940836C99DE856",
+          "median": "0x3F946F34F427AA90",
+          "mode": null,
+          "standardDeviation": "0x3F6FE0FB9D6BA1A0",
+          "variance": "0x3EEFC2154B56DC8B",
+          "skewness": "0xBFEA7D66219C4057",
+          "kurtosis": "0x400B3123AC3314C7",
+          "coefficientOfVariation": "0x3FC9765435AF068F",
+          "minimum": "0x3F85B4A38C0951FC",
+          "maximum": "0x3F9A208B5A93CED1",
+          "range": "0x3F8E8C73291E4BA6",
+          "meanStandardError": "0x3F5429757185C538",
+          "baseCase": "0x3F93A92A30553262"
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "valueHex": "0x3F85B4A38C095114"
+          },
+          {
+            "level": 1,
+            "valueHex": "0x3F85B4A38C095114"
+          },
+          {
+            "level": 5,
+            "valueHex": "0x3F85B4A38C095114"
+          },
+          {
+            "level": 10,
+            "valueHex": "0x3F85B4A38C095114"
+          },
+          {
+            "level": 25,
+            "valueHex": "0x3F9260A7170FE9FC"
+          },
+          {
+            "level": 50,
+            "valueHex": "0x3F93B49FAD395A1E"
+          },
+          {
+            "level": 75,
+            "valueHex": "0x3F95E7BAD8D4DC38"
+          },
+          {
+            "level": 90,
+            "valueHex": "0x3F96AB3ECBFC6995"
+          },
+          {
+            "level": 95,
+            "valueHex": "0x3F9865E513481C2C"
+          },
+          {
+            "level": 99,
+            "valueHex": "0x3F99C803B2B7DE3F"
+          },
+          {
+            "level": 100,
+            "valueHex": "0x3F9A208B5A93CEC3"
+          }
+        ],
+        "trialValues": [
+          "0x3F923FA8184CEE08",
+          "0x3F95D7EF94A15B97",
+          "0x3F9529CA3B15FAD3",
+          "0x3F9281A615D2E667",
+          "0x3F95F7861D085C54",
+          "0x3F933CDA2B7D5010",
+          "0x3F96AB3ECBFC6A00",
+          "0x3F9A208B5A93CED1",
+          "0x3F85B4A38C0951FC",
+          "0x3F93B49FAD395A4E"
+        ]
+      }
+    },
+    "项目策划模拟!C13": {
+      "name": "需求评审缺陷密度",
+      "reference": "项目策划模拟!C13",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.061256593204653945,
+        "median": 0.0644523501163134,
+        "mode": "#NUM!",
+        "standardDeviation": 0.011588636432565217,
+        "variance": 0.0001342964943661779,
+        "skewness": -0.5934277448454804,
+        "kurtosis": 2.428733083701012,
+        "coefficientOfVariation": 0.18918186314815783,
+        "minimum": 0.037921132722922475,
+        "maximum": 0.0789108700208036,
+        "range": 0.04098973729788113,
+        "meanStandardError": 0.003664648610251437,
+        "baseCase": 0.060000000000000005
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 1,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 5,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 10,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 25,
+          "value": 0.052091071149765
+        },
+        {
+          "level": 50,
+          "value": 0.063239839529512
+        },
+        {
+          "level": 75,
+          "value": 0.066633925629393
+        },
+        {
+          "level": 90,
+          "value": 0.068682182575018
+        },
+        {
+          "level": 95,
+          "value": 0.073796526297911
+        },
+        {
+          "level": 99,
+          "value": 0.077888001276225
+        },
+        {
+          "level": 100,
+          "value": 0.078910870020804
+        }
+      ],
+      "trialValuesStatus": "completed",
+      "trialValues": [
+        0.0789108700208036,
+        0.06696270018231691,
+        0.06323983952951219,
+        0.05696813532124031,
+        0.06630515107646918,
+        0.0656648607031146,
+        0.037921132722922475,
+        0.04721400697828873,
+        0.06868218257501751,
+        0.06069705293685393
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10,
+      "numericEncoding": {
+        "statistics": {
+          "trials": "0x4024000000000000",
+          "mean": "0x3FAF5D0630F4EC32",
+          "median": "0x3FB07FF2FFE6605C",
+          "mode": null,
+          "standardDeviation": "0x3F87BBC873DD646F",
+          "variance": "0x3F219A3E1A4015D9",
+          "skewness": "0xBFE2FD5C2E94CFD7",
+          "kurtosis": "0x40036E0B9C69AC31",
+          "coefficientOfVariation": "0x3FC8371C7D9BDD1E",
+          "minimum": "0x3FA36A6611BE9499",
+          "maximum": "0x3FB43380B609CB4C",
+          "range": "0x3FA4FC9B5A5501FF",
+          "meanStandardError": "0x3F6E05533DD5E85B",
+          "baseCase": "0x3FAEB851EB851EB9"
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "valueHex": "0x3FA36A6611BE9455"
+          },
+          {
+            "level": 1,
+            "valueHex": "0x3FA36A6611BE9455"
+          },
+          {
+            "level": 5,
+            "valueHex": "0x3FA36A6611BE9455"
+          },
+          {
+            "level": 10,
+            "valueHex": "0x3FA36A6611BE9455"
+          },
+          {
+            "level": 25,
+            "valueHex": "0x3FAAABAE4E00F275"
+          },
+          {
+            "level": 50,
+            "valueHex": "0x3FB0307C72956303"
+          },
+          {
+            "level": 75,
+            "valueHex": "0x3FB10EEBC361E0FB"
+          },
+          {
+            "level": 90,
+            "valueHex": "0x3FB19527CFFA4437"
+          },
+          {
+            "level": 95,
+            "valueHex": "0x3FB2E454430207D0"
+          },
+          {
+            "level": 99,
+            "valueHex": "0x3FB3F077D23B70FA"
+          },
+          {
+            "level": 100,
+            "valueHex": "0x3FB43380B609CB69"
+          }
+        ],
+        "trialValues": [
+          "0x3FB43380B609CB4C",
+          "0x3FB12477AF55BC4B",
+          "0x3FB0307C72956311",
+          "0x3FAD2AED6C3CD73B",
+          "0x3FB0F95FD76E05B1",
+          "0x3FB0CF698D375DA7",
+          "0x3FA36A6611BE9499",
+          "0x3FA82C6F2FC50D24",
+          "0x3FB19527CFFA4414",
+          "0x3FAF13AF22A79CD4"
+        ]
+      }
+    },
+    "项目策划模拟!C14": {
+      "name": "配置项缺陷密度",
+      "reference": "项目策划模拟!C14",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.31226699426975485,
+        "median": 0.30191810087975174,
+        "mode": "#NUM!",
+        "standardDeviation": 0.05559452122610209,
+        "variance": 0.0030907507903595154,
+        "skewness": 0.0008013924350704472,
+        "kurtosis": 1.3248981617819742,
+        "coefficientOfVariation": 0.17803521424386023,
+        "minimum": 0.22971689992733915,
+        "maximum": 0.38465680212165504,
+        "range": 0.1549399021943159,
+        "meanStandardError": 0.017580531250105943,
+        "baseCase": 0.32000000000000006
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 1,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 5,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 10,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 25,
+          "value": 0.256809013533018
+        },
+        {
+          "level": 50,
+          "value": 0.297854777212941
+        },
+        {
+          "level": 75,
+          "value": 0.357150018818016
+        },
+        {
+          "level": 90,
+          "value": 0.382222953853264
+        },
+        {
+          "level": 95,
+          "value": 0.38343987798746
+        },
+        {
+          "level": 99,
+          "value": 0.384413417294816
+        },
+        {
+          "level": 100,
+          "value": 0.384656802121655
+        }
+      ],
+      "trialValuesStatus": "completed",
+      "trialValues": [
+        0.29785477721294107,
+        0.38222295385326416,
+        0.3643578801344665,
+        0.29431902033371865,
+        0.25409656537164,
+        0.25952146169439644,
+        0.3059814245465624,
+        0.38465680212165504,
+        0.22971689992733915,
+        0.3499421575015655
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10,
+      "numericEncoding": {
+        "statistics": {
+          "trials": "0x4024000000000000",
+          "mean": "0x3FD3FC2EB4009073",
+          "median": "0x3FD352A04C565567",
+          "mode": null,
+          "standardDeviation": "0x3FAC76E295017A50",
+          "variance": "0x3F6951C63211DC5C",
+          "skewness": "0x3F4A42912662C667",
+          "kurtosis": "0x3FF532C86A362542",
+          "coefficientOfVariation": "0x3FC6C9DB9F5B5B9B",
+          "minimum": "0x3FCD675D064361F1",
+          "maximum": "0x3FD89E379052F911",
+          "range": "0x3FC3D5121A629031",
+          "meanStandardError": "0x3F9200A17B0FE21F",
+          "baseCase": "0x3FD47AE147AE147C"
+        },
+        "percentiles": [
+          {
+            "level": 0,
+            "valueHex": "0x3FCD675D064361EC"
+          },
+          {
+            "level": 1,
+            "valueHex": "0x3FCD675D064361EC"
+          },
+          {
+            "level": 5,
+            "valueHex": "0x3FCD675D064361EC"
+          },
+          {
+            "level": 10,
+            "valueHex": "0x3FCD675D064361EC"
+          },
+          {
+            "level": 25,
+            "valueHex": "0x3FD06F8F129C4F32"
+          },
+          {
+            "level": 50,
+            "valueHex": "0x3FD3100D7BC5908D"
+          },
+          {
+            "level": 75,
+            "valueHex": "0x3FD6DB8BC0A5B4DA"
+          },
+          {
+            "level": 90,
+            "valueHex": "0x3FD8765743A52368"
+          },
+          {
+            "level": 95,
+            "valueHex": "0x3FD88A4769FC0E45"
+          },
+          {
+            "level": 99,
+            "valueHex": "0x3FD89A3ABBDB3081"
+          },
+          {
+            "level": 100,
+            "valueHex": "0x3FD89E379052F910"
+          }
+        ],
+        "trialValues": [
+          "0x3FD3100D7BC5908E",
+          "0x3FD8765743A5236B",
+          "0x3FD751A3B6CDEA3D",
+          "0x3FD2D61F71BB2423",
+          "0x3FD0431E3D930403",
+          "0x3FD09BFFE7A59A69",
+          "0x3FD395331CE71A40",
+          "0x3FD89E379052F911",
+          "0x3FCD675D064361F1",
+          "0x3FD66573CA7D7F77"
+        ]
+      }
+    }
+  },
+  "diagnostics": [
+    "Oracle 统计字段 项目策划模拟!C13.mode 返回非数值状态 #NUM!；保留原值且不生成 binary64 位型。",
+    "Oracle 统计字段 项目策划模拟!C14.mode 返回非数值状态 #NUM!；保留原值且不生成 binary64 位型。",
+    "Oracle 统计字段 项目策划模拟!C15.mode 返回非数值状态 #NUM!；保留原值且不生成 binary64 位型。",
+    "Oracle public DevKit simulation completed in disposable derived workbook; workbook was closed without saving."
+  ]
+}

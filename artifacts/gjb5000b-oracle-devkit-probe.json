@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-public-devkit-probe",
+  "status": "defined",
+  "capturedAt": "2026-08-25T03:24:21.1588830Z",
+  "source": {
+    "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\tmp\\gjb5000b-oracle\\GJB5000B_质量目标与缺陷密度量化.xlsx",
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "disposableDerivedWorkbook": true,
+    "sourceWorkbookModified": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadPersisted": false,
+    "automationSecurity": 3,
+    "externalLinksUpdated": false
+  },
+  "definitions": [
+    {
+      "kind": "assumption",
+      "address": "C5",
+      "name": "需求评审有效缺陷数",
+      "distribution": "Normal",
+      "mean": 18.0,
+      "standardDeviation": 3.0,
+      "macroResult": ""
+    },
+    {
+      "kind": "assumption",
+      "address": "C6",
+      "name": "配置项发现缺陷数",
+      "distribution": "Normal",
+      "mean": 24.0,
+      "standardDeviation": 4.8,
+      "macroResult": ""
+    },
+    {
+      "kind": "assumption",
+      "address": "C7",
+      "name": "三方测试发现缺陷数",
+      "distribution": "Normal",
+      "mean": 12.0,
+      "standardDeviation": 2.4,
+      "macroResult": ""
+    },
+    {
+      "kind": "forecast",
+      "address": "C13",
+      "name": "需求评审缺陷密度",
+      "macroResult": ""
+    },
+    {
+      "kind": "forecast",
+      "address": "C14",
+      "name": "配置项缺陷密度",
+      "macroResult": ""
+    },
+    {
+      "kind": "forecast",
+      "address": "C15",
+      "name": "三方测试缺陷密度",
+      "macroResult": ""
+    }
+  ],
+  "diagnostics": [
+    "DevKitName=CBDevKit.xla; CBLoadedRaw=True; CBLoadedBool=True",
+    "公开 SimSetup.DefineAssumption/DefineForecast 在隔离衍生工作簿内存态完成；尚未运行模拟。"
+  ]
+}

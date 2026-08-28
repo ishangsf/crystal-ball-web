@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.1.0",
+  "evidenceType": "gjb5000b-oracle-binary64-refresh-gate",
+  "status": "recovered-and-captured",
+  "capturedAt": "2026-08-26T02:45:15.9570852Z",
+  "objective": "使用 Oracle Crystal Ball 11.1 重新捕获同配置 A/B 运行的 IEEE-754 binary64 位模式及七类图形证据",
+  "previousBlocker": {
+    "code": "oracle-license-expired",
+    "observedAt": "2026-08-26T01:10:44.000Z",
+    "observedDialog": "许可证已过期。",
+    "credentialsEnteredByAutomation": false,
+    "activationAttemptedByAutomation": false,
+    "bypassAttempted": false
+  },
+  "recovery": {
+    "licenseAvailable": true,
+    "publicDevKitRunCompleted": true,
+    "runAStatus": "completed",
+    "runBStatus": "completed",
+    "configurationIdentical": true,
+    "trialValuesBinary64Repeatable": true,
+    "statisticsBinary64Repeatable": true,
+    "percentilesBinary64Repeatable": true,
+    "trialMatrixBinary64Repeatable": true,
+    "chartBinsBinary64Repeatable": true,
+    "oracleChartCanvasPixelsRepeatable": true,
+    "oracleAnalysisTablePixelsRepeatable": true,
+    "oracleFullWindowPixelsRepeatable": false
+  },
+  "inputs": [
+    {
+      "role": "run-a",
+      "path": "tmp/gjb5000b-oracle-devkit-run/GJB5000B_质量目标与缺陷密度量化.oracle-1000.xlsx",
+      "sha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D"
+    },
+    {
+      "role": "run-b",
+      "path": "tmp/gjb5000b-oracle-devkit-run/GJB5000B_质量目标与缺陷密度量化.oracle-1000-repeat.xlsx",
+      "sha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D"
+    }
+  ],
+  "outputs": {
+    "runA": {
+      "path": "artifacts/gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "D092E9EE1CF7520E128EF2E3EC4E217EC8DF527A083654C624B8832BFECA75D4"
+    },
+    "runB": {
+      "path": "artifacts/gjb5000b-oracle-binary64-run-b.json",
+      "sha256": "1BBCDBD4C1AB6488623A0CE5D1E6A684861A4DC3B774AD092E982EA4899D7552"
+    },
+    "numericConformance": {
+      "path": "artifacts/gjb5000b-oracle-numeric-conformance.json",
+      "sha256": "639EEF50E468B9D38134BCF6405062FA8F2927B1B48AC3512A879C395D04CBF1"
+    },
+    "oraclePixelConformance": {
+      "path": "artifacts/gjb5000b-oracle-pixel-conformance.json",
+      "sha256": "7E5E28A87B8C79E8C6C1286EA9FB5BC447569464766A45D72BEA46A61237B727"
+    },
+    "productPixelComparison": {
+      "path": "artifacts/gjb5000b-product-oracle-pixel-comparison.json",
+      "sha256": "3D5A6FE08E42C16DC8B5585CD9CE18A748A9BA8A5D3C5E5AFEF35DC0BEC433DC"
+    }
+  },
+  "numericAcceptance": {
+    "trialValuesBitExact": true,
+    "percentilesBitExact": true,
+    "chartBinBoundariesBitExact": true,
+    "statisticsBitExact": false,
+    "strictOracleNumericParity": false
+  },
+  "pixelAcceptance": {
+    "sameSequenceProductPixelsRepeatable": true,
+    "oracleChartCanvasPixelGoldenAvailable": true,
+    "viewportComparable": true,
+    "strictCrossRendererPixelParity": false
+  },
+  "safety": {
+    "sourceWorkbookModified": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadPersisted": false,
+    "credentialsRecorded": false,
+    "isolatedExcelProcessesCleaned": true
+  },
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  },
+  "remainingWork": [
+    "识别 Oracle Statistics 的通用聚合顺序并消除剩余 ULP 差异",
+    "继续校准浏览器字体度量、文本布局和抗锯齿，严格跨渲染器 RGBA 仍未通过"
+  ]
+}

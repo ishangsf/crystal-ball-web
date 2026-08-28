@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "sales-projection-public-trial-input-evidence",
+  "status": "captured-public-trial-sequences",
+  "generatedAt": "2026-08-27T11:01:53.7016790Z",
+  "sources": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-values-sales-projection-a.json",
+      "sha256": "B68C26E297E203101F8F5B2B6A170B8527727733CDF7612261B0D1B22E94A515",
+      "generatedAt": "2026-08-27T11:01:53.7016790Z",
+      "extractionSheetName": "SalesProjectionTrialValuesA"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-trial-values-sales-projection-b.json",
+      "sha256": "7B419E3D851DF173DAE7FF3336138CB6A6E9B4269EE2B488F1DDD5D697E9E9AD",
+      "generatedAt": "2026-08-27T11:02:25.6631840Z",
+      "extractionSheetName": "SalesProjectionTrialValuesB"
+    },
+    "visibleFormulaEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\sales-projection-input-contract-investigation.json",
+      "sha256": "11555EB9FA35C298E932F69BF0E24641DE2BE8325709EFCF3CCEABA9509BCCF5"
+    },
+    "workbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E"
+  },
+  "request": {
+    "sheetName": "Model",
+    "forecastReference": "Model!F15",
+    "assumptionReferences": [
+      "Model!D4",
+      "Model!D5",
+      "Model!D6",
+      "Model!D7",
+      "Model!D8",
+      "Model!D9",
+      "Model!D10",
+      "Model!D11",
+      "Model!D12",
+      "Model!D13",
+      "Model!D14",
+      "Model!D15"
+    ],
+    "expectedReferences": [
+      "Model!D4",
+      "Model!D5",
+      "Model!D6",
+      "Model!D7",
+      "Model!D8",
+      "Model!D9",
+      "Model!D10",
+      "Model!D11",
+      "Model!D12",
+      "Model!D13",
+      "Model!D14",
+      "Model!D15",
+      "Model!F15"
+    ],
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "captures": [
+    {
+      "label": "A",
+      "inputArtifactSha256": "B68C26E297E203101F8F5B2B6A170B8527727733CDF7612261B0D1B22E94A515",
+      "sourceWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+      "sourceWorkbookReadOnly": true,
+      "sourceWorkbookWritten": false,
+      "sourceWorkbookMacrosDisabled": true,
+      "privateOraclePayloadRead": false,
+      "privateOraclePayloadInterpreted": false,
+      "trials": 1000,
+      "seed": 999,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true,
+      "assumptionSequenceHashes": {
+        "Model!D4": "EC1F3EF6A41854019B28CBB9EF310A403E693A3E07C8698E12AF23D5B3EE7C51",
+        "Model!D5": "F0B7E6A3379BD7B678441926386380ACF07FF1A9FF30DF9CF333C75AFE956B0F",
+        "Model!D6": "D8CF007942F312BBEF8459194A50F60A0000F198B2F42707D01B906D1DEE3544",
+        "Model!D7": "55C3D54DABD66E6EE4AAE79509A9286F10F31D2612FB42B4A1F52DF460E13001",
+        "Model!D8": "EBDE5AA92FF955AB291C131DFA4E09B2433BED0C8C296AC5B636517E94A44447",
+        "Model!D9": "1FB12098A097ACC4695F6AB9348D547FA05E8233B6EA4990EA99366C1FBF0694",
+        "Model!D10": "E9DA43A6371950DDA087945725AE02B2D179C9ECE3471B6C5CF6269BA070079A",
+        "Model!D11": "2B66DFCA6D35E5140E75FB464F41DD14126BAAA836093318E61EE8A0F66B2D72",
+        "Model!D12": "46ECDD170FF57E89B8374DA4328CBBBA7C476D2F42DCF304B5056E65598B8AF2",
+        "Model!D13": "B973FA27EFF7E9ED4E87899E5BF62E47C50CE92AE77FE7A49ED79C846CE05316",
+        "Model!D14": "E4F834BE1D034171B9DEDB76DDD92C1E80EBBA60261C1D869A09E79E11A04F77",
+        "Model!D15": "D7E1B07376491EC6A9F110199DF366D4BF77E3C022E1830A904F5B77B784276F"
+      },
+      "forecastSequenceHash": "93E0AFBF0FD9DF229473C2BDC9C1898FBD0BD88FBB315C30605DF982CA6CAA88",
+      "combinedSequenceHash": "BF20469C359E7B634A207D58B742EB176AE32780AD82718B993226219C8683FF",
+      "processExited": true,
+      "forcedTermination": false
+    },
+    {
+      "label": "B",
+      "inputArtifactSha256": "7B419E3D851DF173DAE7FF3336138CB6A6E9B4269EE2B488F1DDD5D697E9E9AD",
+      "sourceWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+      "sourceWorkbookReadOnly": true,
+      "sourceWorkbookWritten": false,
+      "sourceWorkbookMacrosDisabled": true,
+      "privateOraclePayloadRead": false,
+      "privateOraclePayloadInterpreted": false,
+      "trials": 1000,
+      "seed": 999,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true,
+      "assumptionSequenceHashes": {
+        "Model!D4": "EC1F3EF6A41854019B28CBB9EF310A403E693A3E07C8698E12AF23D5B3EE7C51",
+        "Model!D5": "F0B7E6A3379BD7B678441926386380ACF07FF1A9FF30DF9CF333C75AFE956B0F",
+        "Model!D6": "D8CF007942F312BBEF8459194A50F60A0000F198B2F42707D01B906D1DEE3544",
+        "Model!D7": "55C3D54DABD66E6EE4AAE79509A9286F10F31D2612FB42B4A1F52DF460E13001",
+        "Model!D8": "EBDE5AA92FF955AB291C131DFA4E09B2433BED0C8C296AC5B636517E94A44447",
+        "Model!D9": "1FB12098A097ACC4695F6AB9348D547FA05E8233B6EA4990EA99366C1FBF0694",
+        "Model!D10": "E9DA43A6371950DDA087945725AE02B2D179C9ECE3471B6C5CF6269BA070079A",
+        "Model!D11": "2B66DFCA6D35E5140E75FB464F41DD14126BAAA836093318E61EE8A0F66B2D72",
+        "Model!D12": "46ECDD170FF57E89B8374DA4328CBBBA7C476D2F42DCF304B5056E65598B8AF2",
+        "Model!D13": "B973FA27EFF7E9ED4E87899E5BF62E47C50CE92AE77FE7A49ED79C846CE05316",
+        "Model!D14": "E4F834BE1D034171B9DEDB76DDD92C1E80EBBA60261C1D869A09E79E11A04F77",
+        "Model!D15": "D7E1B07376491EC6A9F110199DF366D4BF77E3C022E1830A904F5B77B784276F"
+      },
+      "forecastSequenceHash": "93E0AFBF0FD9DF229473C2BDC9C1898FBD0BD88FBB315C30605DF982CA6CAA88",
+      "combinedSequenceHash": "BF20469C359E7B634A207D58B742EB176AE32780AD82718B993226219C8683FF",
+      "processExited": true,
+      "forcedTermination": false
+    }
+  ],
+  "repeat": {
+    "runs": [
+      "A",
+      "B"
+    ],
+    "sourceSha256Equal": true,
+    "configurationEqual": true,
+    "columnsObjectIsExact": true,
+    "jointSha256": "BF20469C359E7B634A207D58B742EB176AE32780AD82718B993226219C8683FF",
+    "exact": true
+  },
+  "sequences": {
+    "columns": {
+      "Model!D4": {
+        "column": 13,
+        "sha256": "EC1F3EF6A41854019B28CBB9EF310A403E693A3E07C8698E12AF23D5B3EE7C51",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.037727544419201314,
+          "maximum": 0.08739027466361435,
+          "mean": 0.029533851727226765
+        }
+      },
+      "Model!D5": {
+        "column": 14,
+        "sha256": "F0B7E6A3379BD7B678441926386380ACF07FF1A9FF30DF9CF333C75AFE956B0F",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.04489362679044336,
+          "maximum": 0.08876417180921722,
+          "mean": 0.025649065341947337
+        }
+      },
+      "Model!D6": {
+        "column": 15,
+        "sha256": "D8CF007942F312BBEF8459194A50F60A0000F198B2F42707D01B906D1DEE3544",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.02268527413498194,
+          "maximum": 0.09524125510113854,
+          "mean": 0.03504261893165135
+        }
+      },
+      "Model!D7": {
+        "column": 16,
+        "sha256": "55C3D54DABD66E6EE4AAE79509A9286F10F31D2612FB42B4A1F52DF460E13001",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.03336027085401762,
+          "maximum": 0.09308806339128049,
+          "mean": 0.035174541025067174
+        }
+      },
+      "Model!D8": {
+        "column": 17,
+        "sha256": "EBDE5AA92FF955AB291C131DFA4E09B2433BED0C8C296AC5B636517E94A44447",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.02654792140400783,
+          "maximum": 0.09835818166725109,
+          "mean": 0.030754864777646957
+        }
+      },
+      "Model!D9": {
+        "column": 18,
+        "sha256": "1FB12098A097ACC4695F6AB9348D547FA05E8233B6EA4990EA99366C1FBF0694",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.029465932506464947,
+          "maximum": 0.10465924666177276,
+          "mean": 0.040027286260658615
+        }
+      },
+      "Model!D10": {
+        "column": 19,
+        "sha256": "E9DA43A6371950DDA087945725AE02B2D179C9ECE3471B6C5CF6269BA070079A",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.028151132002455836,
+          "maximum": 0.09960689127590602,
+          "mean": 0.04532553056316859
+        }
+      },
+      "Model!D11": {
+        "column": 20,
+        "sha256": "2B66DFCA6D35E5140E75FB464F41DD14126BAAA836093318E61EE8A0F66B2D72",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.07089852198086322,
+          "maximum": 0.18075120603313968,
+          "mean": 0.05611452234247333
+        }
+      },
+      "Model!D12": {
+        "column": 21,
+        "sha256": "46ECDD170FF57E89B8374DA4328CBBBA7C476D2F42DCF304B5056E65598B8AF2",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.04021342064859497,
+          "maximum": 0.1501101534965092,
+          "mean": 0.045727390854657594
+        }
+      },
+      "Model!D13": {
+        "column": 22,
+        "sha256": "B973FA27EFF7E9ED4E87899E5BF62E47C50CE92AE77FE7A49ED79C846CE05316",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.05149310627653707,
+          "maximum": 0.15407854137430588,
+          "mean": 0.05080846619252437
+        }
+      },
+      "Model!D14": {
+        "column": 23,
+        "sha256": "E4F834BE1D034171B9DEDB76DDD92C1E80EBBA60261C1D869A09E79E11A04F77",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.03773664889239161,
+          "maximum": 0.1526901937389186,
+          "mean": 0.05443758541561654
+        }
+      },
+      "Model!D15": {
+        "column": 24,
+        "sha256": "D7E1B07376491EC6A9F110199DF366D4BF77E3C022E1830A904F5B77B784276F",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": -0.0733434230160597,
+          "maximum": 0.17045416851828743,
+          "mean": 0.055299949294181666
+        }
+      },
+      "Model!F15": {
+        "column": 12,
+        "sha256": "93E0AFBF0FD9DF229473C2BDC9C1898FBD0BD88FBB315C30605DF982CA6CAA88",
+        "summary": {
+          "count": 1000,
+          "finiteCount": 1000,
+          "minimum": 15203963.752433391,
+          "maximum": 25640238.02180256,
+          "mean": 19973759.387169525
+        }
+      }
+    },
+    "jointSha256": "BF20469C359E7B634A207D58B742EB176AE32780AD82718B993226219C8683FF",
+    "trialCount": 1000
+  },
+  "formulaReplay": {
+    "status": "ready",
+    "visibleFormulaConfirmed": true,
+    "source": {
+      "investigationPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\sales-projection-input-contract-investigation.json",
+      "standardWorkbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Sales Projection.xlsx",
+      "standardWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+      "baseCell": "Model!C4",
+      "baseValue": 12200000
+    },
+    "target": {
+      "reference": "Model!F15",
+      "formula": "=C15+C15*D15"
+    },
+    "replayedTrialCount": 1000,
+    "exactMatchCount": 1000,
+    "sequenceSha256": "93E0AFBF0FD9DF229473C2BDC9C1898FBD0BD88FBB315C30605DF982CA6CAA88",
+    "firstDifference": null,
+    "maxAbsoluteDifference": 0,
+    "missing": [],
+    "diagnostics": [
+      "使用标准 XLSX 可见 Model!C4=12200000 与公开 D4:D15 逐季执行 C+C*D，F15 1000/1000 条与公开 Trial Values Object.is 一致。"
+    ]
+  },
+  "correlationContract": {
+    "status": "blocked-public-api-noncoefficient-values",
+    "evidencePath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-public-correlation-sales-projection.json",
+    "evidenceSha256": "D1CBE9FEE5F362CB6D21B5C07380A5888FD16224C89B308CF23F2D25A22C74C1",
+    "capturedAt": "2026-08-27T13:30:20.7900708Z",
+    "oracleVersion": "11.1.4323.0",
+    "sourceWorkbookSha256": "D8FDE790846EB3B651BD8C19BEC20CA8E826F5B7C4D3F4F9A9F768472765734E",
+    "security": {
+      "workbookReadOnly": true,
+      "workbookMacrosDisabled": true,
+      "externalLinksUpdated": false,
+      "sourceWorkbookWritten": false,
+      "privatePayloadRead": false,
+      "privatePayloadInterpreted": false,
+      "processExited": true,
+      "forcedTermination": false
+    },
+    "publicReturns": {
+      "pairCount": 78,
+      "successfulPairCount": 78,
+      "repeatMatchedPairCount": 78,
+      "finiteRangePairCount": 0,
+      "validDiagonalPairCount": 0,
+      "symmetricPairCount": 0,
+      "nonCoefficientValueCount": 288,
+      "matrixProbeCount": 144,
+      "enumerationCount": 2,
+      "interpretation": "公共 GetCorrelationByRef/GetCorrelation 返回值未通过有限相关系数、对角线或对称性合同（当前观测到状态值 2）；EnumCorrelation 返回状态值且未填充输出参数，不得解释为相关矩阵。"
+    },
+    "diagnostics": [
+      "公共 GetCorrelationByRef/GetCorrelation 返回状态值超出 [-1,1]，EnumCorrelation 未填充相关字段；原始返回仅作审计证据。",
+      "不得由边际 Trial Values 或可见公式推断联合相关性、分组、顺序或自主 RNG。"
+    ],
+    "recoveryCondition": "取得公开且文档化的相关系数/分组/顺序返回合同，并在隔离只读 A/B 运行中通过范围、对角线、对称性和重复性校验后重建。"
+  },
+  "autonomousRngAlgorithm": {
+    "status": "unresolved",
+    "diagnostics": [
+      "公开证据未披露 RNG 家族、seed 扩展、抽样顺序或逆分布变换。"
+    ]
+  },
+  "lineage": {
+    "executionMode": "public-trial-values-capture",
+    "oracleProductionDependency": false,
+    "autonomousProductRunCreated": false,
+    "productRunId": null,
+    "productModelHash": null,
+    "oracleParityClaimed": false
+  },
+  "diagnostics": [
+    "两次固定 1000/999/Monte Carlo/same/below 公开提取的 13 列逐值及联合 SHA-256 完全一致。",
+    "标准 XLSX 可见基值与递推公式已完成 1000 条 F15 external-sequence 回放；公开相关性 API 返回非系数状态值，联合相关性合同 blocked，不升级为自主产品或 Oracle parity。"
+  ]
+}

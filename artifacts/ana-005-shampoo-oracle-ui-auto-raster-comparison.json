@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "oracle-vs-autonomous-predictor-native-raster-comparison",
+  "generatedAt": "2026-08-26T17:01:55.0530413Z",
+  "oracle": {
+    "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-20260826.png",
+    "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+    "byteLength": 16642,
+    "width": 546,
+    "height": 326
+  },
+  "product": {
+    "path": "artifacts/Shampoo-Sales-product-ui-auto-chart-20260827.png",
+    "sha256": "992050D96DD9E884799E3735CDC3B6CDEE7AC74F6DBFE8D2EB4A960280B1AC44",
+    "byteLength": 29737,
+    "width": 546,
+    "height": 326
+  },
+  "comparison": {
+    "exactPixelMatch": false,
+    "status": "different-not-pixel-identical",
+    "differentPixelCount": 103225,
+    "differentPixelRatio": 0.5799287624440999,
+    "meanAbsoluteChannelError": 15.633959939174662,
+    "rootMeanSquaredChannelError": 35.48052906490128,
+    "luminanceCorrelation": 0.5349424450185334,
+    "differenceAmplification": 4,
+    "differenceRaster": "artifacts/Shampoo-Sales-product-vs-oracle-chart-difference-20260827.png"
+  },
+  "interpretation": {
+    "numericGeometryAligned": true,
+    "pixelParityClaimed": false,
+    "autonomousRuntimeDependencyOnOracle": false,
+    "remainingDifferences": [
+      "Font metrics, antialiasing, and host scaling differ between the browser and Excel rendering stacks.",
+      "The product uses autonomous SVG rendering; the Oracle image is a native Excel/Crystal Ball raster.",
+      "Further pixel convergence requires reproducing Oracle font, layout, draw order, and rasterization without substituting the Oracle runtime."
+    ]
+  }
+}

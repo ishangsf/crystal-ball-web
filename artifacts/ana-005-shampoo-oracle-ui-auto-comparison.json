@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "autonomous-product-vs-oracle-predictor-ui-automatic-comparison",
+  "generatedAt": "2026-08-26T19:25:33.807Z",
+  "oracleEvidence": {
+    "path": "artifacts/ana-005-shampoo-oracle-ui-auto-evidence.json",
+    "capturedAt": "2026-08-26T23:54:00+08:00",
+    "status": "oracle-ui-auto-numeric-raster-and-exact-repeat-captured",
+    "nativeReport": {
+      "path": "artifacts/Shampoo-Sales-auto-ui-report-20260826.xlsx",
+      "sha256": "A72DA451FA068315E31F6C661FD5820E8ED6F6F6331B755F0D5DF152C442083D",
+      "byteLength": 31567,
+      "sheet": "报表",
+      "usedRange": "A1:J91",
+      "embeddedChartEntry": "xl/media/image1.png"
+    },
+    "chartRaster": {
+      "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-20260826.png",
+      "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+      "byteLength": 16642,
+      "width": 546,
+      "height": 326,
+      "pixelFormat": "24bpp-rgb",
+      "series": [
+        "fitted",
+        "history",
+        "forecast",
+        "lower-2.5-percentile",
+        "upper-97.5-percentile"
+      ],
+      "productDerived": false,
+      "oracleRasterGold": true
+    },
+    "repeatVerification": {
+      "artifact": "artifacts/ana-005-shampoo-oracle-ui-auto-repeat-evidence.json",
+      "status": "matched-at-oracle-binary64-and-chart-byte-level",
+      "sameSourceHash": true,
+      "sameWizardConfiguration": true,
+      "sameBestMethodAtDisplayedPrecision": true,
+      "sameStatisticsAtDisplayedPrecision": true,
+      "sameParameterValuesAtDisplayedPrecision": true,
+      "exactSecondNativeReportAvailable": true,
+      "sameReportValuesExcludingCreationTimestamp": true,
+      "exactBinary64RepeatClaimed": true,
+      "sameEmbeddedChartBytes": true,
+      "pixelRepeatClaimed": true,
+      "nativeReport": {
+        "path": "artifacts/Shampoo-Sales-auto-ui-report-repeat-20260827.xlsx",
+        "sha256": "7907A5DA0A4B975AAD4AF00F336D6C397CFDD648D7486555C0BA85E46078DE2F",
+        "byteLength": 31568,
+        "sheet": "报表",
+        "usedRange": "A1:J91"
+      },
+      "oracleChartRaster": {
+        "path": "artifacts/Shampoo-Sales-auto-ui-report-chart-repeat-20260827.png",
+        "sha256": "485806AE2DCE331D6A3D2F30E78A8819F6098C78F5D9A8DF572D5AAE81661DDB",
+        "byteLength": 16642,
+        "width": 546,
+        "height": 326
+      },
+      "screenshot": {
+        "path": "artifacts/Shampoo-Sales-auto-ui-result-repeat-20260827.jpg",
+        "sha256": "F62EC168B4014692E21E8D8F0C9236DAEAB7604BC22EBFCC2E07C2E05260E534",
+        "byteLength": 76653,
+        "width": 836,
+        "height": 534
+      }
+    }
+  },
+  "productRun": {
+    "runId": "predictor-9b06704934ab8db2-0001",
+    "modelHash": "fnv1a64:1dd8b676db3cd318",
+    "resultVersion": "1.0.0",
+    "engineVersion": "0.2.0",
+    "selectedMethod": "holt",
+    "metrics": {
+      "mae": 6524.490378802596,
+      "rmse": 8738.807257320806,
+      "mape": 19.584216619155278,
+      "observations": 38
+    },
+    "forecasts": [
+      {
+        "period": 40,
+        "value": 48608.29759772573,
+        "lower": 31480.584925667245,
+        "upper": 65736.01026978422
+      },
+      {
+        "period": 41,
+        "value": 48976.95235486181,
+        "lower": 29506.908739313323,
+        "upper": 68446.9959704103
+      },
+      {
+        "period": 42,
+        "value": 49345.607111997895,
+        "lower": 28316.71416851494,
+        "upper": 70374.50005548085
+      },
+      {
+        "period": 43,
+        "value": 49714.26186913398,
+        "lower": 27622.54450305345,
+        "upper": 71805.97923521452
+      },
+      {
+        "period": 44,
+        "value": 50082.91662627007,
+        "lower": 26513.154466447082,
+        "upper": 73652.67878609305
+      },
+      {
+        "period": 45,
+        "value": 50451.571383406146,
+        "lower": 26511.56066466589,
+        "upper": 74391.5821021464
+      },
+      {
+        "period": 46,
+        "value": 50820.22614054223,
+        "lower": 25521.423062223024,
+        "upper": 76119.02921886144
+      },
+      {
+        "period": 47,
+        "value": 51188.88089767832,
+        "lower": 24567.31461837116,
+        "upper": 77810.44717698547
+      },
+      {
+        "period": 48,
+        "value": 51557.535654814405,
+        "lower": 21994.973027177148,
+        "upper": 81120.09828245165
+      },
+      {
+        "period": 49,
+        "value": 51926.19041195048,
+        "lower": 20631.36062701136,
+        "upper": 83221.02019688961
+      },
+      {
+        "period": 50,
+        "value": 52294.84516908657,
+        "lower": 19592.36555700714,
+        "upper": 84997.324781166
+      },
+      {
+        "period": 51,
+        "value": 52663.499926222656,
+        "lower": 19072.75711569997,
+        "upper": 86254.24273674533
+      }
+    ],
+    "productDerived": true,
+    "oracleGoldenResult": false,
+    "autonomousRuntimeDependencyOnOracle": false
+  },
+  "comparison": {
+    "methodSelectionMatched": true,
+    "exactNumericMatch": false,
+    "engineeringTolerance": {
+      "rmse": 1e-9,
+      "forecast": 0.001,
+      "lower": 0.001,
+      "upper": 0.001
+    },
+    "engineeringToleranceMatch": true,
+    "differences": {
+      "rmseAbsolute": 0,
+      "forecastMaximumAbsolute": 0.0003959829846280627,
+      "lowerMaximumAbsolute": 0.0004837395317736082,
+      "upperMaximumAbsolute": 0.0003082264302065596
+    },
+    "status": "matched-within-engineering-tolerance"
+  },
+  "graphComparison": {
+    "oracleRasterAvailable": true,
+    "productRasterAvailable": true,
+    "rasterComparisonPath": "artifacts/ana-005-shampoo-oracle-ui-auto-raster-comparison.json",
+    "productRaster": {
+      "path": "artifacts/Shampoo-Sales-product-ui-auto-chart-20260827.png",
+      "sha256": "992050D96DD9E884799E3735CDC3B6CDEE7AC74F6DBFE8D2EB4A960280B1AC44",
+      "byteLength": 29737,
+      "width": 546,
+      "height": 326
+    },
+    "pixelComparisonStatus": "different-not-pixel-identical",
+    "exactPixelMatch": false,
+    "metrics": {
+      "exactPixelMatch": false,
+      "status": "different-not-pixel-identical",
+      "differentPixelCount": 103225,
+      "differentPixelRatio": 0.5799287624440999,
+      "meanAbsoluteChannelError": 15.633959939174662,
+      "rootMeanSquaredChannelError": 35.48052906490128,
+      "luminanceCorrelation": 0.5349424450185334,
+      "differenceAmplification": 4,
+      "differenceRaster": "artifacts/Shampoo-Sales-product-vs-oracle-chart-difference-20260827.png"
+    },
+    "numericGeometryAligned": true,
+    "pixelParityClaimed": false,
+    "autonomousRuntimeDependencyOnOracle": false
+  }
+}

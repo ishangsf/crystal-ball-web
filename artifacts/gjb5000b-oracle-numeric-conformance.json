@@ -1,0 +1,3356 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-numeric-conformance",
+  "status": "different",
+  "generatedAt": "2026-08-26T02:44:23.038Z",
+  "sources": {
+    "oracleRun": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "d092e9ee1cf7520e128ef2e3ec4e217ec8df527a083654c624b8832bfeca75d4"
+    },
+    "externalSequenceConformance": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-conformance.json",
+      "sha256": "06e3b403b047b950804d59e47f3421f4538061e33d78bcd35f5b8e7a77381101"
+    },
+    "graphicalEvidence": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\gjb5000b-oracle-binary64-run-a.json",
+      "sha256": "d092e9ee1cf7520e128ef2e3ec4e217ec8df527a083654c624b8832bfeca75d4"
+    }
+  },
+  "modelIdentity": {
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D"
+  },
+  "runConfiguration": {
+    "requestedTrials": 1000,
+    "samplingMethod": "monte-carlo",
+    "seed": 999,
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "executionMode": "external-sequence",
+  "compatibilityKernel": {
+    "version": "crystal-ball-11.1-numeric-v2",
+    "rules": {
+      "mean": "left-to-right-finite-sum-divided-by-count",
+      "variance": "two-pass-sample-variance-n-minus-one",
+      "standardDeviation": "sqrt-sample-variance",
+      "moments": "two-pass-central-moments-divided-by-count-and-sample-standard-deviation",
+      "median": "linear-middle-observation-average",
+      "percentiles": "nearest-rank-ceil-count-probability-rounded-to-15-decimal-places",
+      "histogram": "padded-observed-extrema-0.01-percent-with-sequential-boundaries-and-clamped-index",
+      "displayRange": "mean-plus-minus-2.8-sample-standard-deviations-clamped-to-extrema"
+    }
+  },
+  "numericEncoding": {
+    "version": "binary64-hex-v1",
+    "available": true,
+    "strictValueComparison": "Object.is on decoded IEEE-754 binary64; missing encoding is unavailable"
+  },
+  "acceptance": {
+    "oracleNumericEncodingAvailable": true,
+    "strictOracleNumericParity": false,
+    "statisticsBitExact": false,
+    "percentilesBitExact": true,
+    "trialValuesBitExact": true,
+    "chartBinBoundariesBitExact": true
+  },
+  "forecasts": [
+    {
+      "productId": "gjb-dd-f1",
+      "reference": "项目策划模拟!C13",
+      "status": "different",
+      "candidateStatistics": {
+        "count": 1000,
+        "mean": 0.0607373497272865,
+        "median": 0.06111987968052811,
+        "variance": 0.00010535180690592558,
+        "standardDeviation": 0.01026410283005415,
+        "coefficientOfVariation": 0.16899161514521863,
+        "minimum": 0.029803032196924147,
+        "maximum": 0.08804361356662457,
+        "range": 0.05824058136970042,
+        "skewness": -0.12643593215879023,
+        "kurtosis": 2.7720799374543685,
+        "meanStandardError": 0.0003245794308115128,
+        "percentiles": {
+          "p10": 0.047069491535906,
+          "p25": 0.05371289420476,
+          "p50": 0.061117392033071,
+          "p75": 0.068096687740436,
+          "p90": 0.073808502276782
+        }
+      },
+      "statistics": {
+        "bitExact": false,
+        "fields": {
+          "mean": {
+            "available": true,
+            "oracleValue": 0.0607373497272865,
+            "actual": 0.0607373497272865,
+            "expectedHex": "0x3faf18f74572e5df",
+            "actualHex": "0x3faf18f74572e5df",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "median": {
+            "available": true,
+            "oracleValue": 0.06111987968052811,
+            "actual": 0.06111987968052811,
+            "expectedHex": "0x3faf4b1ad8ba057e",
+            "actualHex": "0x3faf4b1ad8ba057e",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "variance": {
+            "available": true,
+            "oracleValue": 0.00010535180690592538,
+            "actual": 0.00010535180690592558,
+            "expectedHex": "0x3f1b9e0a42cd1560",
+            "actualHex": "0x3f1b9e0a42cd156f",
+            "bitExact": false,
+            "ulpDistance": 15
+          },
+          "standardDeviation": {
+            "available": true,
+            "oracleValue": 0.010264102830054139,
+            "actual": 0.01026410283005415,
+            "expectedHex": "0x3f8505588fd2aa23",
+            "actualHex": "0x3f8505588fd2aa29",
+            "bitExact": false,
+            "ulpDistance": 6
+          },
+          "skewness": {
+            "available": true,
+            "oracleValue": -0.12643593215879204,
+            "actual": -0.12643593215879023,
+            "expectedHex": "0xbfc02f0d78d4a509",
+            "actualHex": "0xbfc02f0d78d4a4c8",
+            "bitExact": false,
+            "ulpDistance": 65
+          },
+          "kurtosis": {
+            "available": true,
+            "oracleValue": 2.772079937454382,
+            "actual": 2.7720799374543685,
+            "expectedHex": "0x40062d383f0a1d47",
+            "actualHex": "0x40062d383f0a1d29",
+            "bitExact": false,
+            "ulpDistance": 30
+          },
+          "coefficientOfVariation": {
+            "available": true,
+            "oracleValue": 0.16899161514521846,
+            "actual": 0.16899161514521863,
+            "expectedHex": "0x3fc5a1846a2c6841",
+            "actualHex": "0x3fc5a1846a2c6847",
+            "bitExact": false,
+            "ulpDistance": 6
+          },
+          "minimum": {
+            "available": true,
+            "oracleValue": 0.029803032196924147,
+            "actual": 0.029803032196924147,
+            "expectedHex": "0x3f9e84afa26e009f",
+            "actualHex": "0x3f9e84afa26e009f",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "maximum": {
+            "available": true,
+            "oracleValue": 0.08804361356662457,
+            "actual": 0.08804361356662457,
+            "expectedHex": "0x3fb68a06b8e3eba6",
+            "actualHex": "0x3fb68a06b8e3eba6",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "range": {
+            "available": true,
+            "oracleValue": 0.05824058136970042,
+            "actual": 0.05824058136970042,
+            "expectedHex": "0x3fadd1b5a090d6fc",
+            "actualHex": "0x3fadd1b5a090d6fc",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "meanStandardError": {
+            "available": true,
+            "oracleValue": 0.0003245794308115124,
+            "actual": 0.0003245794308115128,
+            "expectedHex": "0x3f35458a0a506dae",
+            "actualHex": "0x3f35458a0a506db5",
+            "bitExact": false,
+            "ulpDistance": 7
+          }
+        }
+      },
+      "percentiles": {
+        "bitExact": true,
+        "fields": [
+          {
+            "level": 10,
+            "available": true,
+            "oracleValue": 0.047069491535906,
+            "actual": 0.047069491535906,
+            "expectedHex": "0x3fa8197e0d92771f",
+            "actualHex": "0x3fa8197e0d92771f",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 25,
+            "available": true,
+            "oracleValue": 0.05371289420476,
+            "actual": 0.05371289420476,
+            "expectedHex": "0x3fab8041a7f74580",
+            "actualHex": "0x3fab8041a7f74580",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 50,
+            "available": true,
+            "oracleValue": 0.061117392033071,
+            "actual": 0.061117392033071,
+            "expectedHex": "0x3faf4ac75fff6962",
+            "actualHex": "0x3faf4ac75fff6962",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 75,
+            "available": true,
+            "oracleValue": 0.068096687740436,
+            "actual": 0.068096687740436,
+            "expectedHex": "0x3fb16ec8d6cfa409",
+            "actualHex": "0x3fb16ec8d6cfa409",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 90,
+            "available": true,
+            "oracleValue": 0.073808502276782,
+            "actual": 0.073808502276782,
+            "expectedHex": "0x3fb2e51d2f720d9d",
+            "actualHex": "0x3fb2e51d2f720d9d",
+            "bitExact": true,
+            "ulpDistance": 0
+          }
+        ]
+      },
+      "trialValues": {
+        "available": true,
+        "bitExact": true,
+        "exactMatches": 1000
+      },
+      "chartBins": {
+        "available": true,
+        "bitExact": true,
+        "comparisons": [
+          {
+            "index": 0,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9e8328c9df6ec3",
+              "actualHex": "0x3f9e8328c9df6ec3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9fb4919b848770",
+              "actualHex": "0x3f9fb4919b848770",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 1,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9fb4919b848770",
+              "actualHex": "0x3f9fb4919b848770",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa072fd3694d00e",
+              "actualHex": "0x3fa072fd3694d00e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 2,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa072fd3694d00e",
+              "actualHex": "0x3fa072fd3694d00e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa10bb19f675c64",
+              "actualHex": "0x3fa10bb19f675c64",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 3,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa10bb19f675c64",
+              "actualHex": "0x3fa10bb19f675c64",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa1a4660839e8ba",
+              "actualHex": "0x3fa1a4660839e8ba",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 4,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa1a4660839e8ba",
+              "actualHex": "0x3fa1a4660839e8ba",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa23d1a710c7510",
+              "actualHex": "0x3fa23d1a710c7510",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 5,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa23d1a710c7510",
+              "actualHex": "0x3fa23d1a710c7510",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa2d5ced9df0166",
+              "actualHex": "0x3fa2d5ced9df0166",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 6,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa2d5ced9df0166",
+              "actualHex": "0x3fa2d5ced9df0166",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa36e8342b18dbc",
+              "actualHex": "0x3fa36e8342b18dbc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 7,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa36e8342b18dbc",
+              "actualHex": "0x3fa36e8342b18dbc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa40737ab841a12",
+              "actualHex": "0x3fa40737ab841a12",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 8,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa40737ab841a12",
+              "actualHex": "0x3fa40737ab841a12",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa49fec1456a668",
+              "actualHex": "0x3fa49fec1456a668",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 9,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa49fec1456a668",
+              "actualHex": "0x3fa49fec1456a668",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa538a07d2932be",
+              "actualHex": "0x3fa538a07d2932be",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 10,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa538a07d2932be",
+              "actualHex": "0x3fa538a07d2932be",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa5d154e5fbbf14",
+              "actualHex": "0x3fa5d154e5fbbf14",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 11,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa5d154e5fbbf14",
+              "actualHex": "0x3fa5d154e5fbbf14",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa66a094ece4b6a",
+              "actualHex": "0x3fa66a094ece4b6a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 12,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa66a094ece4b6a",
+              "actualHex": "0x3fa66a094ece4b6a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa702bdb7a0d7c0",
+              "actualHex": "0x3fa702bdb7a0d7c0",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 13,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa702bdb7a0d7c0",
+              "actualHex": "0x3fa702bdb7a0d7c0",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa79b7220736416",
+              "actualHex": "0x3fa79b7220736416",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 14,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa79b7220736416",
+              "actualHex": "0x3fa79b7220736416",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa834268945f06c",
+              "actualHex": "0x3fa834268945f06c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 15,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa834268945f06c",
+              "actualHex": "0x3fa834268945f06c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa8ccdaf2187cc2",
+              "actualHex": "0x3fa8ccdaf2187cc2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 16,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa8ccdaf2187cc2",
+              "actualHex": "0x3fa8ccdaf2187cc2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa9658f5aeb0918",
+              "actualHex": "0x3fa9658f5aeb0918",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 17,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa9658f5aeb0918",
+              "actualHex": "0x3fa9658f5aeb0918",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa9fe43c3bd956e",
+              "actualHex": "0x3fa9fe43c3bd956e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 18,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fa9fe43c3bd956e",
+              "actualHex": "0x3fa9fe43c3bd956e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3faa96f82c9021c4",
+              "actualHex": "0x3faa96f82c9021c4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 19,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faa96f82c9021c4",
+              "actualHex": "0x3faa96f82c9021c4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fab2fac9562ae1a",
+              "actualHex": "0x3fab2fac9562ae1a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 20,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fab2fac9562ae1a",
+              "actualHex": "0x3fab2fac9562ae1a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fabc860fe353a70",
+              "actualHex": "0x3fabc860fe353a70",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 21,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fabc860fe353a70",
+              "actualHex": "0x3fabc860fe353a70",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fac61156707c6c6",
+              "actualHex": "0x3fac61156707c6c6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 22,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fac61156707c6c6",
+              "actualHex": "0x3fac61156707c6c6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3facf9c9cfda531c",
+              "actualHex": "0x3facf9c9cfda531c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 23,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3facf9c9cfda531c",
+              "actualHex": "0x3facf9c9cfda531c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fad927e38acdf72",
+              "actualHex": "0x3fad927e38acdf72",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 24,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fad927e38acdf72",
+              "actualHex": "0x3fad927e38acdf72",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fae2b32a17f6bc8",
+              "actualHex": "0x3fae2b32a17f6bc8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 25,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fae2b32a17f6bc8",
+              "actualHex": "0x3fae2b32a17f6bc8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3faec3e70a51f81e",
+              "actualHex": "0x3faec3e70a51f81e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 26,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faec3e70a51f81e",
+              "actualHex": "0x3faec3e70a51f81e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3faf5c9b73248474",
+              "actualHex": "0x3faf5c9b73248474",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 27,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faf5c9b73248474",
+              "actualHex": "0x3faf5c9b73248474",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3faff54fdbf710ca",
+              "actualHex": "0x3faff54fdbf710ca",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 28,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faff54fdbf710ca",
+              "actualHex": "0x3faff54fdbf710ca",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb047022264ce90",
+              "actualHex": "0x3fb047022264ce90",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 29,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb047022264ce90",
+              "actualHex": "0x3fb047022264ce90",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb0935c56ce14bb",
+              "actualHex": "0x3fb0935c56ce14bb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 30,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb0935c56ce14bb",
+              "actualHex": "0x3fb0935c56ce14bb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb0dfb68b375ae6",
+              "actualHex": "0x3fb0dfb68b375ae6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 31,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb0dfb68b375ae6",
+              "actualHex": "0x3fb0dfb68b375ae6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb12c10bfa0a111",
+              "actualHex": "0x3fb12c10bfa0a111",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 32,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb12c10bfa0a111",
+              "actualHex": "0x3fb12c10bfa0a111",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb1786af409e73c",
+              "actualHex": "0x3fb1786af409e73c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 33,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb1786af409e73c",
+              "actualHex": "0x3fb1786af409e73c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb1c4c528732d67",
+              "actualHex": "0x3fb1c4c528732d67",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 34,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb1c4c528732d67",
+              "actualHex": "0x3fb1c4c528732d67",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb2111f5cdc7392",
+              "actualHex": "0x3fb2111f5cdc7392",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 35,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb2111f5cdc7392",
+              "actualHex": "0x3fb2111f5cdc7392",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb25d799145b9bd",
+              "actualHex": "0x3fb25d799145b9bd",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 36,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb25d799145b9bd",
+              "actualHex": "0x3fb25d799145b9bd",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb2a9d3c5aeffe8",
+              "actualHex": "0x3fb2a9d3c5aeffe8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 37,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb2a9d3c5aeffe8",
+              "actualHex": "0x3fb2a9d3c5aeffe8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb2f62dfa184613",
+              "actualHex": "0x3fb2f62dfa184613",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 38,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb2f62dfa184613",
+              "actualHex": "0x3fb2f62dfa184613",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb342882e818c3e",
+              "actualHex": "0x3fb342882e818c3e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 39,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb342882e818c3e",
+              "actualHex": "0x3fb342882e818c3e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb38ee262ead269",
+              "actualHex": "0x3fb38ee262ead269",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 40,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb38ee262ead269",
+              "actualHex": "0x3fb38ee262ead269",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb3db3c97541894",
+              "actualHex": "0x3fb3db3c97541894",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 41,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb3db3c97541894",
+              "actualHex": "0x3fb3db3c97541894",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb42796cbbd5ebf",
+              "actualHex": "0x3fb42796cbbd5ebf",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 42,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb42796cbbd5ebf",
+              "actualHex": "0x3fb42796cbbd5ebf",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb473f10026a4ea",
+              "actualHex": "0x3fb473f10026a4ea",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 43,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb473f10026a4ea",
+              "actualHex": "0x3fb473f10026a4ea",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb4c04b348feb15",
+              "actualHex": "0x3fb4c04b348feb15",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 44,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb4c04b348feb15",
+              "actualHex": "0x3fb4c04b348feb15",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb50ca568f93140",
+              "actualHex": "0x3fb50ca568f93140",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 45,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb50ca568f93140",
+              "actualHex": "0x3fb50ca568f93140",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb558ff9d62776b",
+              "actualHex": "0x3fb558ff9d62776b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 46,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb558ff9d62776b",
+              "actualHex": "0x3fb558ff9d62776b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb5a559d1cbbd96",
+              "actualHex": "0x3fb5a559d1cbbd96",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 47,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb5a559d1cbbd96",
+              "actualHex": "0x3fb5a559d1cbbd96",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb5f1b4063503c1",
+              "actualHex": "0x3fb5f1b4063503c1",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 48,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb5f1b4063503c1",
+              "actualHex": "0x3fb5f1b4063503c1",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb63e0e3a9e49ec",
+              "actualHex": "0x3fb63e0e3a9e49ec",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 49,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb63e0e3a9e49ec",
+              "actualHex": "0x3fb63e0e3a9e49ec",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb68a686f079017",
+              "actualHex": "0x3fb68a686f079017",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          }
+        ]
+      },
+      "diagnostic": "候选规则/证据仍存在差异或缺少精确编码；不得宣称 parity。"
+    },
+    {
+      "productId": "gjb-dd-f2",
+      "reference": "项目策划模拟!C14",
+      "status": "different",
+      "candidateStatistics": {
+        "count": 1000,
+        "mean": 0.31992421160274026,
+        "median": 0.31707348728856,
+        "variance": 0.0039286110964818766,
+        "standardDeviation": 0.06267863349245799,
+        "coefficientOfVariation": 0.19591713043052827,
+        "minimum": 0.05141648644082518,
+        "maximum": 0.5348795166157813,
+        "range": 0.48346303017495607,
+        "skewness": -0.03248184222546443,
+        "kurtosis": 3.176642005291322,
+        "meanStandardError": 0.0019820724246308145,
+        "percentiles": {
+          "p10": 0.241225899146368,
+          "p25": 0.276334215240497,
+          "p50": 0.317008036390404,
+          "p75": 0.363243313287668,
+          "p90": 0.402178937484256
+        }
+      },
+      "statistics": {
+        "bitExact": false,
+        "fields": {
+          "mean": {
+            "available": true,
+            "oracleValue": 0.31992421160274026,
+            "actual": 0.31992421160274026,
+            "expectedHex": "0x3fd479a366821213",
+            "actualHex": "0x3fd479a366821213",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "median": {
+            "available": true,
+            "oracleValue": 0.31707348728856,
+            "actual": 0.31707348728856,
+            "expectedHex": "0x3fd44aee9895507a",
+            "actualHex": "0x3fd44aee9895507a",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "variance": {
+            "available": true,
+            "oracleValue": 0.0039286110964818766,
+            "actual": 0.0039286110964818766,
+            "expectedHex": "0x3f70177282d97760",
+            "actualHex": "0x3f70177282d97760",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "standardDeviation": {
+            "available": true,
+            "oracleValue": 0.06267863349245799,
+            "actual": 0.06267863349245799,
+            "expectedHex": "0x3fb00bb4f902115b",
+            "actualHex": "0x3fb00bb4f902115b",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "skewness": {
+            "available": true,
+            "oracleValue": -0.032481842225466594,
+            "actual": -0.03248184222546443,
+            "expectedHex": "0xbfa0a175c424f8d3",
+            "actualHex": "0xbfa0a175c424f79b",
+            "bitExact": false,
+            "ulpDistance": 312
+          },
+          "kurtosis": {
+            "available": true,
+            "oracleValue": 3.176642005291329,
+            "actual": 3.176642005291322,
+            "expectedHex": "0x400969c3489e9be3",
+            "actualHex": "0x400969c3489e9bd3",
+            "bitExact": false,
+            "ulpDistance": 16
+          },
+          "coefficientOfVariation": {
+            "available": true,
+            "oracleValue": 0.19591713043052825,
+            "actual": 0.19591713043052827,
+            "expectedHex": "0x3fc913d001f66fbf",
+            "actualHex": "0x3fc913d001f66fc0",
+            "bitExact": false,
+            "ulpDistance": 1
+          },
+          "minimum": {
+            "available": true,
+            "oracleValue": 0.05141648644082518,
+            "actual": 0.05141648644082518,
+            "expectedHex": "0x3faa5342ff7a260e",
+            "actualHex": "0x3faa5342ff7a260e",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "maximum": {
+            "available": true,
+            "oracleValue": 0.5348795166157813,
+            "actual": 0.5348795166157813,
+            "expectedHex": "0x3fe11dbba5e5483f",
+            "actualHex": "0x3fe11dbba5e5483f",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "range": {
+            "available": true,
+            "oracleValue": 0.48346303017495607,
+            "actual": 0.48346303017495607,
+            "expectedHex": "0x3fdef10eebdb4bbc",
+            "actualHex": "0x3fdef10eebdb4bbc",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "meanStandardError": {
+            "available": true,
+            "oracleValue": 0.0019820724246308145,
+            "actual": 0.0019820724246308145,
+            "expectedHex": "0x3f603cb507bf3958",
+            "actualHex": "0x3f603cb507bf3958",
+            "bitExact": true,
+            "ulpDistance": 0
+          }
+        }
+      },
+      "percentiles": {
+        "bitExact": true,
+        "fields": [
+          {
+            "level": 10,
+            "available": true,
+            "oracleValue": 0.241225899146368,
+            "actual": 0.241225899146368,
+            "expectedHex": "0x3fcee07d81e4137e",
+            "actualHex": "0x3fcee07d81e4137e",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 25,
+            "available": true,
+            "oracleValue": 0.276334215240497,
+            "actual": 0.276334215240497,
+            "expectedHex": "0x3fd1af75b44e5213",
+            "actualHex": "0x3fd1af75b44e5213",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 50,
+            "available": true,
+            "oracleValue": 0.317008036390404,
+            "actual": 0.317008036390404,
+            "expectedHex": "0x3fd449dc13376bf0",
+            "actualHex": "0x3fd449dc13376bf0",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 75,
+            "available": true,
+            "oracleValue": 0.363243313287668,
+            "actual": 0.363243313287668,
+            "expectedHex": "0x3fd73f60e1c3eaf8",
+            "actualHex": "0x3fd73f60e1c3eaf8",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 90,
+            "available": true,
+            "oracleValue": 0.402178937484256,
+            "actual": 0.402178937484256,
+            "expectedHex": "0x3fd9bd4cb9e8a255",
+            "actualHex": "0x3fd9bd4cb9e8a255",
+            "bitExact": true,
+            "ulpDistance": 0
+          }
+        ]
+      },
+      "trialValues": {
+        "available": true,
+        "bitExact": true,
+        "exactMatches": 1000
+      },
+      "chartBins": {
+        "available": true,
+        "bitExact": true,
+        "comparisons": [
+          {
+            "index": 0,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faa4cecc3e57e43",
+              "actualHex": "0x3faa4cecc3e57e43",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3faf408c33b25de4",
+              "actualHex": "0x3faf408c33b25de4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 1,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3faf408c33b25de4",
+              "actualHex": "0x3faf408c33b25de4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb21a15d1bf9ec3",
+              "actualHex": "0x3fb21a15d1bf9ec3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 2,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb21a15d1bf9ec3",
+              "actualHex": "0x3fb21a15d1bf9ec3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb493e589a60e94",
+              "actualHex": "0x3fb493e589a60e94",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 3,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb493e589a60e94",
+              "actualHex": "0x3fb493e589a60e94",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb70db5418c7e65",
+              "actualHex": "0x3fb70db5418c7e65",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 4,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb70db5418c7e65",
+              "actualHex": "0x3fb70db5418c7e65",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fb98784f972ee36",
+              "actualHex": "0x3fb98784f972ee36",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 5,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fb98784f972ee36",
+              "actualHex": "0x3fb98784f972ee36",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fbc0154b1595e07",
+              "actualHex": "0x3fbc0154b1595e07",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 6,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fbc0154b1595e07",
+              "actualHex": "0x3fbc0154b1595e07",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fbe7b24693fcdd8",
+              "actualHex": "0x3fbe7b24693fcdd8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 7,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fbe7b24693fcdd8",
+              "actualHex": "0x3fbe7b24693fcdd8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc07a7a10931ed4",
+              "actualHex": "0x3fc07a7a10931ed4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 8,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc07a7a10931ed4",
+              "actualHex": "0x3fc07a7a10931ed4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc1b761ec8656bc",
+              "actualHex": "0x3fc1b761ec8656bc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 9,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc1b761ec8656bc",
+              "actualHex": "0x3fc1b761ec8656bc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc2f449c8798ea4",
+              "actualHex": "0x3fc2f449c8798ea4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 10,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc2f449c8798ea4",
+              "actualHex": "0x3fc2f449c8798ea4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc43131a46cc68c",
+              "actualHex": "0x3fc43131a46cc68c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 11,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc43131a46cc68c",
+              "actualHex": "0x3fc43131a46cc68c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc56e19805ffe74",
+              "actualHex": "0x3fc56e19805ffe74",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 12,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc56e19805ffe74",
+              "actualHex": "0x3fc56e19805ffe74",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc6ab015c53365c",
+              "actualHex": "0x3fc6ab015c53365c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 13,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc6ab015c53365c",
+              "actualHex": "0x3fc6ab015c53365c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc7e7e938466e44",
+              "actualHex": "0x3fc7e7e938466e44",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 14,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc7e7e938466e44",
+              "actualHex": "0x3fc7e7e938466e44",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fc924d11439a62c",
+              "actualHex": "0x3fc924d11439a62c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 15,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fc924d11439a62c",
+              "actualHex": "0x3fc924d11439a62c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fca61b8f02cde14",
+              "actualHex": "0x3fca61b8f02cde14",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 16,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fca61b8f02cde14",
+              "actualHex": "0x3fca61b8f02cde14",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fcb9ea0cc2015fc",
+              "actualHex": "0x3fcb9ea0cc2015fc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 17,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fcb9ea0cc2015fc",
+              "actualHex": "0x3fcb9ea0cc2015fc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fccdb88a8134de4",
+              "actualHex": "0x3fccdb88a8134de4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 18,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fccdb88a8134de4",
+              "actualHex": "0x3fccdb88a8134de4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fce1870840685cc",
+              "actualHex": "0x3fce1870840685cc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 19,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fce1870840685cc",
+              "actualHex": "0x3fce1870840685cc",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fcf55585ff9bdb4",
+              "actualHex": "0x3fcf55585ff9bdb4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 20,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fcf55585ff9bdb4",
+              "actualHex": "0x3fcf55585ff9bdb4",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd049201df67ace",
+              "actualHex": "0x3fd049201df67ace",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 21,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd049201df67ace",
+              "actualHex": "0x3fd049201df67ace",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd0e7940bf016c2",
+              "actualHex": "0x3fd0e7940bf016c2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 22,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd0e7940bf016c2",
+              "actualHex": "0x3fd0e7940bf016c2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd18607f9e9b2b6",
+              "actualHex": "0x3fd18607f9e9b2b6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 23,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd18607f9e9b2b6",
+              "actualHex": "0x3fd18607f9e9b2b6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd2247be7e34eaa",
+              "actualHex": "0x3fd2247be7e34eaa",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 24,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd2247be7e34eaa",
+              "actualHex": "0x3fd2247be7e34eaa",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd2c2efd5dcea9e",
+              "actualHex": "0x3fd2c2efd5dcea9e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 25,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd2c2efd5dcea9e",
+              "actualHex": "0x3fd2c2efd5dcea9e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd36163c3d68692",
+              "actualHex": "0x3fd36163c3d68692",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 26,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd36163c3d68692",
+              "actualHex": "0x3fd36163c3d68692",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd3ffd7b1d02286",
+              "actualHex": "0x3fd3ffd7b1d02286",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 27,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd3ffd7b1d02286",
+              "actualHex": "0x3fd3ffd7b1d02286",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd49e4b9fc9be7a",
+              "actualHex": "0x3fd49e4b9fc9be7a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 28,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd49e4b9fc9be7a",
+              "actualHex": "0x3fd49e4b9fc9be7a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd53cbf8dc35a6e",
+              "actualHex": "0x3fd53cbf8dc35a6e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 29,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd53cbf8dc35a6e",
+              "actualHex": "0x3fd53cbf8dc35a6e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd5db337bbcf662",
+              "actualHex": "0x3fd5db337bbcf662",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 30,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd5db337bbcf662",
+              "actualHex": "0x3fd5db337bbcf662",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd679a769b69256",
+              "actualHex": "0x3fd679a769b69256",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 31,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd679a769b69256",
+              "actualHex": "0x3fd679a769b69256",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd7181b57b02e4a",
+              "actualHex": "0x3fd7181b57b02e4a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 32,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd7181b57b02e4a",
+              "actualHex": "0x3fd7181b57b02e4a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd7b68f45a9ca3e",
+              "actualHex": "0x3fd7b68f45a9ca3e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 33,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd7b68f45a9ca3e",
+              "actualHex": "0x3fd7b68f45a9ca3e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd8550333a36632",
+              "actualHex": "0x3fd8550333a36632",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 34,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd8550333a36632",
+              "actualHex": "0x3fd8550333a36632",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd8f377219d0226",
+              "actualHex": "0x3fd8f377219d0226",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 35,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd8f377219d0226",
+              "actualHex": "0x3fd8f377219d0226",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fd991eb0f969e1a",
+              "actualHex": "0x3fd991eb0f969e1a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 36,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fd991eb0f969e1a",
+              "actualHex": "0x3fd991eb0f969e1a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fda305efd903a0e",
+              "actualHex": "0x3fda305efd903a0e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 37,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fda305efd903a0e",
+              "actualHex": "0x3fda305efd903a0e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdaced2eb89d602",
+              "actualHex": "0x3fdaced2eb89d602",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 38,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdaced2eb89d602",
+              "actualHex": "0x3fdaced2eb89d602",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdb6d46d98371f6",
+              "actualHex": "0x3fdb6d46d98371f6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 39,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdb6d46d98371f6",
+              "actualHex": "0x3fdb6d46d98371f6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdc0bbac77d0dea",
+              "actualHex": "0x3fdc0bbac77d0dea",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 40,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdc0bbac77d0dea",
+              "actualHex": "0x3fdc0bbac77d0dea",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdcaa2eb576a9de",
+              "actualHex": "0x3fdcaa2eb576a9de",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 41,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdcaa2eb576a9de",
+              "actualHex": "0x3fdcaa2eb576a9de",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdd48a2a37045d2",
+              "actualHex": "0x3fdd48a2a37045d2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 42,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdd48a2a37045d2",
+              "actualHex": "0x3fdd48a2a37045d2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdde7169169e1c6",
+              "actualHex": "0x3fdde7169169e1c6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 43,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdde7169169e1c6",
+              "actualHex": "0x3fdde7169169e1c6",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fde858a7f637dba",
+              "actualHex": "0x3fde858a7f637dba",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 44,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fde858a7f637dba",
+              "actualHex": "0x3fde858a7f637dba",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdf23fe6d5d19ae",
+              "actualHex": "0x3fdf23fe6d5d19ae",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 45,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdf23fe6d5d19ae",
+              "actualHex": "0x3fdf23fe6d5d19ae",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fdfc2725b56b5a2",
+              "actualHex": "0x3fdfc2725b56b5a2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 46,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fdfc2725b56b5a2",
+              "actualHex": "0x3fdfc2725b56b5a2",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fe0307324a828cb",
+              "actualHex": "0x3fe0307324a828cb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 47,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fe0307324a828cb",
+              "actualHex": "0x3fe0307324a828cb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fe07fad1ba4f6c5",
+              "actualHex": "0x3fe07fad1ba4f6c5",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 48,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fe07fad1ba4f6c5",
+              "actualHex": "0x3fe07fad1ba4f6c5",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fe0cee712a1c4bf",
+              "actualHex": "0x3fe0cee712a1c4bf",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 49,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3fe0cee712a1c4bf",
+              "actualHex": "0x3fe0cee712a1c4bf",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fe11e21099e92b9",
+              "actualHex": "0x3fe11e21099e92b9",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          }
+        ]
+      },
+      "diagnostic": "候选规则/证据仍存在差异或缺少精确编码；不得宣称 parity。"
+    },
+    {
+      "productId": "gjb-dd-f3",
+      "reference": "项目策划模拟!C15",
+      "status": "different",
+      "candidateStatistics": {
+        "count": 1000,
+        "mean": 0.019279007352893864,
+        "median": 0.019416925031155656,
+        "variance": 0.000013546372712836313,
+        "standardDeviation": 0.0036805397311856737,
+        "coefficientOfVariation": 0.19090919277196128,
+        "minimum": 0.008124427366083466,
+        "maximum": 0.03161457535906037,
+        "range": 0.023490147992976905,
+        "skewness": -0.024187814252295155,
+        "kurtosis": 2.9505114417692075,
+        "meanStandardError": 0.00011638888569290588,
+        "percentiles": {
+          "p10": 0.014430132642241,
+          "p25": 0.016683939536178,
+          "p50": 0.019415571671451,
+          "p75": 0.021896313548964,
+          "p90": 0.023781422600559
+        }
+      },
+      "statistics": {
+        "bitExact": false,
+        "fields": {
+          "mean": {
+            "available": true,
+            "oracleValue": 0.019279007352893864,
+            "actual": 0.019279007352893864,
+            "expectedHex": "0x3f93bde04851f177",
+            "actualHex": "0x3f93bde04851f177",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "median": {
+            "available": true,
+            "oracleValue": 0.019416925031155656,
+            "actual": 0.019416925031155656,
+            "expectedHex": "0x3f93e207c7fda45e",
+            "actualHex": "0x3f93e207c7fda45e",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "variance": {
+            "available": true,
+            "oracleValue": 0.000013546372712836289,
+            "actual": 0.000013546372712836313,
+            "expectedHex": "0x3eec68a749fb80b3",
+            "actualHex": "0x3eec68a749fb80c1",
+            "bitExact": false,
+            "ulpDistance": 14
+          },
+          "standardDeviation": {
+            "available": true,
+            "oracleValue": 0.0036805397311856706,
+            "actual": 0.0036805397311856737,
+            "expectedHex": "0x3f6e26a6b8ddc42f",
+            "actualHex": "0x3f6e26a6b8ddc436",
+            "bitExact": false,
+            "ulpDistance": 7
+          },
+          "skewness": {
+            "available": true,
+            "oracleValue": -0.024187814252295176,
+            "actual": -0.024187814252295155,
+            "expectedHex": "0xbf98c4b0bcb389d5",
+            "actualHex": "0xbf98c4b0bcb389cf",
+            "bitExact": false,
+            "ulpDistance": 6
+          },
+          "kurtosis": {
+            "available": true,
+            "oracleValue": 2.9505114417692133,
+            "actual": 2.9505114417692075,
+            "expectedHex": "0x40079aa5be26fb0b",
+            "actualHex": "0x40079aa5be26fafe",
+            "bitExact": false,
+            "ulpDistance": 13
+          },
+          "coefficientOfVariation": {
+            "available": true,
+            "oracleValue": 0.1909091927719611,
+            "actual": 0.19090919277196128,
+            "expectedHex": "0x3fc86fb661bb0cf2",
+            "actualHex": "0x3fc86fb661bb0cf8",
+            "bitExact": false,
+            "ulpDistance": 6
+          },
+          "minimum": {
+            "available": true,
+            "oracleValue": 0.008124427366083466,
+            "actual": 0.008124427366083466,
+            "expectedHex": "0x3f80a38a2eb03e14",
+            "actualHex": "0x3f80a38a2eb03e14",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "maximum": {
+            "available": true,
+            "oracleValue": 0.03161457535906037,
+            "actual": 0.03161457535906037,
+            "expectedHex": "0x3fa02fc91e7cf998",
+            "actualHex": "0x3fa02fc91e7cf998",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "range": {
+            "available": true,
+            "oracleValue": 0.023490147992976905,
+            "actual": 0.023490147992976905,
+            "expectedHex": "0x3f980dcd25a1d426",
+            "actualHex": "0x3f980dcd25a1d426",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          "meanStandardError": {
+            "available": true,
+            "oracleValue": 0.00011638888569290577,
+            "actual": 0.00011638888569290588,
+            "expectedHex": "0x3f1e82b9d4a728d0",
+            "actualHex": "0x3f1e82b9d4a728d8",
+            "bitExact": false,
+            "ulpDistance": 8
+          }
+        }
+      },
+      "percentiles": {
+        "bitExact": true,
+        "fields": [
+          {
+            "level": 10,
+            "available": true,
+            "oracleValue": 0.014430132642241,
+            "actual": 0.014430132642241,
+            "expectedHex": "0x3f8d8d8b9e33f3b3",
+            "actualHex": "0x3f8d8d8b9e33f3b3",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 25,
+            "available": true,
+            "oracleValue": 0.016683939536178,
+            "actual": 0.016683939536178,
+            "expectedHex": "0x3f9115983ab48ec8",
+            "actualHex": "0x3f9115983ab48ec8",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 50,
+            "available": true,
+            "oracleValue": 0.019415571671451,
+            "actual": 0.019415571671451,
+            "expectedHex": "0x3f93e1acf572b6f8",
+            "actualHex": "0x3f93e1acf572b6f8",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 75,
+            "available": true,
+            "oracleValue": 0.021896313548964,
+            "actual": 0.021896313548964,
+            "expectedHex": "0x3f966bfcba620f74",
+            "actualHex": "0x3f966bfcba620f74",
+            "bitExact": true,
+            "ulpDistance": 0
+          },
+          {
+            "level": 90,
+            "available": true,
+            "oracleValue": 0.023781422600559,
+            "actual": 0.023781422600559,
+            "expectedHex": "0x3f985a2841497a73",
+            "actualHex": "0x3f985a2841497a73",
+            "bitExact": true,
+            "ulpDistance": 0
+          }
+        ]
+      },
+      "trialValues": {
+        "available": true,
+        "bitExact": true,
+        "exactMatches": 1000
+      },
+      "chartBins": {
+        "available": true,
+        "bitExact": true,
+        "comparisons": [
+          {
+            "index": 0,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f80a24ee7278ead",
+              "actualHex": "0x3f80a24ee7278ead",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8198ab6666b2a8",
+              "actualHex": "0x3f8198ab6666b2a8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 1,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8198ab6666b2a8",
+              "actualHex": "0x3f8198ab6666b2a8",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f828f07e5a5d6a3",
+              "actualHex": "0x3f828f07e5a5d6a3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 2,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f828f07e5a5d6a3",
+              "actualHex": "0x3f828f07e5a5d6a3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f83856464e4fa9e",
+              "actualHex": "0x3f83856464e4fa9e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 3,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f83856464e4fa9e",
+              "actualHex": "0x3f83856464e4fa9e",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f847bc0e4241e99",
+              "actualHex": "0x3f847bc0e4241e99",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 4,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f847bc0e4241e99",
+              "actualHex": "0x3f847bc0e4241e99",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f85721d63634294",
+              "actualHex": "0x3f85721d63634294",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 5,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f85721d63634294",
+              "actualHex": "0x3f85721d63634294",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f866879e2a2668f",
+              "actualHex": "0x3f866879e2a2668f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 6,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f866879e2a2668f",
+              "actualHex": "0x3f866879e2a2668f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f875ed661e18a8a",
+              "actualHex": "0x3f875ed661e18a8a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 7,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f875ed661e18a8a",
+              "actualHex": "0x3f875ed661e18a8a",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f885532e120ae85",
+              "actualHex": "0x3f885532e120ae85",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 8,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f885532e120ae85",
+              "actualHex": "0x3f885532e120ae85",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f894b8f605fd280",
+              "actualHex": "0x3f894b8f605fd280",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 9,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f894b8f605fd280",
+              "actualHex": "0x3f894b8f605fd280",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8a41ebdf9ef67b",
+              "actualHex": "0x3f8a41ebdf9ef67b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 10,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8a41ebdf9ef67b",
+              "actualHex": "0x3f8a41ebdf9ef67b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8b38485ede1a76",
+              "actualHex": "0x3f8b38485ede1a76",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 11,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8b38485ede1a76",
+              "actualHex": "0x3f8b38485ede1a76",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8c2ea4de1d3e71",
+              "actualHex": "0x3f8c2ea4de1d3e71",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 12,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8c2ea4de1d3e71",
+              "actualHex": "0x3f8c2ea4de1d3e71",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8d25015d5c626c",
+              "actualHex": "0x3f8d25015d5c626c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 13,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8d25015d5c626c",
+              "actualHex": "0x3f8d25015d5c626c",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8e1b5ddc9b8667",
+              "actualHex": "0x3f8e1b5ddc9b8667",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 14,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8e1b5ddc9b8667",
+              "actualHex": "0x3f8e1b5ddc9b8667",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f8f11ba5bdaaa62",
+              "actualHex": "0x3f8f11ba5bdaaa62",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 15,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f8f11ba5bdaaa62",
+              "actualHex": "0x3f8f11ba5bdaaa62",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f90040b6d8ce72f",
+              "actualHex": "0x3f90040b6d8ce72f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 16,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f90040b6d8ce72f",
+              "actualHex": "0x3f90040b6d8ce72f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f907f39ad2c792d",
+              "actualHex": "0x3f907f39ad2c792d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 17,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f907f39ad2c792d",
+              "actualHex": "0x3f907f39ad2c792d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f90fa67eccc0b2b",
+              "actualHex": "0x3f90fa67eccc0b2b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 18,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f90fa67eccc0b2b",
+              "actualHex": "0x3f90fa67eccc0b2b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9175962c6b9d29",
+              "actualHex": "0x3f9175962c6b9d29",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 19,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9175962c6b9d29",
+              "actualHex": "0x3f9175962c6b9d29",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f91f0c46c0b2f27",
+              "actualHex": "0x3f91f0c46c0b2f27",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 20,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f91f0c46c0b2f27",
+              "actualHex": "0x3f91f0c46c0b2f27",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f926bf2abaac125",
+              "actualHex": "0x3f926bf2abaac125",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 21,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f926bf2abaac125",
+              "actualHex": "0x3f926bf2abaac125",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f92e720eb4a5323",
+              "actualHex": "0x3f92e720eb4a5323",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 22,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f92e720eb4a5323",
+              "actualHex": "0x3f92e720eb4a5323",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f93624f2ae9e521",
+              "actualHex": "0x3f93624f2ae9e521",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 23,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f93624f2ae9e521",
+              "actualHex": "0x3f93624f2ae9e521",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f93dd7d6a89771f",
+              "actualHex": "0x3f93dd7d6a89771f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 24,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f93dd7d6a89771f",
+              "actualHex": "0x3f93dd7d6a89771f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9458abaa29091d",
+              "actualHex": "0x3f9458abaa29091d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 25,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9458abaa29091d",
+              "actualHex": "0x3f9458abaa29091d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f94d3d9e9c89b1b",
+              "actualHex": "0x3f94d3d9e9c89b1b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 26,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f94d3d9e9c89b1b",
+              "actualHex": "0x3f94d3d9e9c89b1b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f954f0829682d19",
+              "actualHex": "0x3f954f0829682d19",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 27,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f954f0829682d19",
+              "actualHex": "0x3f954f0829682d19",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f95ca366907bf17",
+              "actualHex": "0x3f95ca366907bf17",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 28,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f95ca366907bf17",
+              "actualHex": "0x3f95ca366907bf17",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f964564a8a75115",
+              "actualHex": "0x3f964564a8a75115",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 29,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f964564a8a75115",
+              "actualHex": "0x3f964564a8a75115",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f96c092e846e313",
+              "actualHex": "0x3f96c092e846e313",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 30,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f96c092e846e313",
+              "actualHex": "0x3f96c092e846e313",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f973bc127e67511",
+              "actualHex": "0x3f973bc127e67511",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 31,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f973bc127e67511",
+              "actualHex": "0x3f973bc127e67511",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f97b6ef6786070f",
+              "actualHex": "0x3f97b6ef6786070f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 32,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f97b6ef6786070f",
+              "actualHex": "0x3f97b6ef6786070f",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f98321da725990d",
+              "actualHex": "0x3f98321da725990d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 33,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f98321da725990d",
+              "actualHex": "0x3f98321da725990d",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f98ad4be6c52b0b",
+              "actualHex": "0x3f98ad4be6c52b0b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 34,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f98ad4be6c52b0b",
+              "actualHex": "0x3f98ad4be6c52b0b",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f99287a2664bd09",
+              "actualHex": "0x3f99287a2664bd09",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 35,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f99287a2664bd09",
+              "actualHex": "0x3f99287a2664bd09",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f99a3a866044f07",
+              "actualHex": "0x3f99a3a866044f07",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 36,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f99a3a866044f07",
+              "actualHex": "0x3f99a3a866044f07",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9a1ed6a5a3e105",
+              "actualHex": "0x3f9a1ed6a5a3e105",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 37,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9a1ed6a5a3e105",
+              "actualHex": "0x3f9a1ed6a5a3e105",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9a9a04e5437303",
+              "actualHex": "0x3f9a9a04e5437303",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 38,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9a9a04e5437303",
+              "actualHex": "0x3f9a9a04e5437303",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9b153324e30501",
+              "actualHex": "0x3f9b153324e30501",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 39,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9b153324e30501",
+              "actualHex": "0x3f9b153324e30501",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9b9061648296ff",
+              "actualHex": "0x3f9b9061648296ff",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 40,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9b9061648296ff",
+              "actualHex": "0x3f9b9061648296ff",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9c0b8fa42228fd",
+              "actualHex": "0x3f9c0b8fa42228fd",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 41,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9c0b8fa42228fd",
+              "actualHex": "0x3f9c0b8fa42228fd",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9c86bde3c1bafb",
+              "actualHex": "0x3f9c86bde3c1bafb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 42,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9c86bde3c1bafb",
+              "actualHex": "0x3f9c86bde3c1bafb",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9d01ec23614cf9",
+              "actualHex": "0x3f9d01ec23614cf9",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 43,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9d01ec23614cf9",
+              "actualHex": "0x3f9d01ec23614cf9",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9d7d1a6300def7",
+              "actualHex": "0x3f9d7d1a6300def7",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 44,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9d7d1a6300def7",
+              "actualHex": "0x3f9d7d1a6300def7",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9df848a2a070f5",
+              "actualHex": "0x3f9df848a2a070f5",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 45,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9df848a2a070f5",
+              "actualHex": "0x3f9df848a2a070f5",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9e7376e24002f3",
+              "actualHex": "0x3f9e7376e24002f3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 46,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9e7376e24002f3",
+              "actualHex": "0x3f9e7376e24002f3",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9eeea521df94f1",
+              "actualHex": "0x3f9eeea521df94f1",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 47,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9eeea521df94f1",
+              "actualHex": "0x3f9eeea521df94f1",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9f69d3617f26ef",
+              "actualHex": "0x3f9f69d3617f26ef",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 48,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9f69d3617f26ef",
+              "actualHex": "0x3f9f69d3617f26ef",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3f9fe501a11eb8ed",
+              "actualHex": "0x3f9fe501a11eb8ed",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          },
+          {
+            "index": 49,
+            "available": true,
+            "minimum": {
+              "expectedHex": "0x3f9fe501a11eb8ed",
+              "actualHex": "0x3f9fe501a11eb8ed",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "maximum": {
+              "expectedHex": "0x3fa03017f05f2575",
+              "actualHex": "0x3fa03017f05f2575",
+              "bitExact": true,
+              "ulpDistance": 0
+            },
+            "countsExact": true,
+            "bitExact": true
+          }
+        ]
+      },
+      "diagnostic": "候选规则/证据仍存在差异或缺少精确编码；不得宣称 parity。"
+    }
+  ],
+  "diagnostics": [],
+  "runtimeDependency": {
+    "oracleRequiredByProduction": false,
+    "oracleRequiredToReplayCommittedEvidence": false,
+    "oracleRequiredToRegenerateGoldenEvidence": true
+  }
+}

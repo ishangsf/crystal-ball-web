@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "loan-process-oracle-chart-content-golden",
+  "status": "completed",
+  "generatedAt": "2026-08-27T22:34:49.3217490Z",
+  "sourceRuns": {
+    "baseline": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-graphical-reference-a.json",
+      "evidenceId": "EX-LOAN-PROCESS-GFX-BASELINE-MODEL-C26-1000-SEED-999-BELOW",
+      "workbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19"
+    },
+    "repeat": {
+      "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-graphical-reference-b.json",
+      "evidenceId": "EX-LOAN-PROCESS-GFX-REPEAT-MODEL-C26-1000-SEED-999-BELOW",
+      "workbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+      "repeatOf": "EX-LOAN-PROCESS-GFX-BASELINE-MODEL-C26-1000-SEED-999-BELOW",
+      "comparisonStatus": "matched"
+    }
+  },
+  "source": {
+    "workbookSha256": "6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19",
+    "forecastReference": "Model!C26",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "percentileDirection": "below"
+  },
+  "window": {
+    "captureMode": "oracle-forecast-window-print-window",
+    "captureApi": "PrintWindow/PW_RENDERFULLCONTENT",
+    "width": 841,
+    "height": 489,
+    "wholeWindowEqual": false
+  },
+  "cropRules": {
+    "chartViews": [
+      "frequency-column",
+      "frequency-area",
+      "frequency-outline",
+      "cumulative-outline",
+      "reverse-cumulative-outline"
+    ],
+    "chart": {
+      "left": 0,
+      "top": 47,
+      "width": 841,
+      "height": 406
+    },
+    "excludedViews": [
+      "statistics-table",
+      "percentiles-table"
+    ]
+  },
+  "views": {
+    "frequency-column": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-a\\frequency-column.png",
+        "sha256": "B55EA776291D965D2A751EC18E2B90982217D73874E4E6C9AF2A8F526B4466B5"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-b\\frequency-column.png",
+        "sha256": "0A9923950F6D109FB6AE97EE88822A7A7C9D0CDF1E49119E686CF393FFCFBD8C"
+      },
+      "crop": {
+        "left": 0,
+        "top": 47,
+        "width": 841,
+        "height": 406
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden\\frequency-column.png",
+      "croppedSha256A": "1791AE02AFEAFA63F7DD76CDD667738F158B8153E27B7E8AFC05CAD64D27EFFA",
+      "croppedSha256B": "1791AE02AFEAFA63F7DD76CDD667738F158B8153E27B7E8AFC05CAD64D27EFFA",
+      "croppedByteLengthA": 20748,
+      "croppedByteLengthB": 20748,
+      "imageBytesEqual": false,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-area": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-a\\frequency-area.png",
+        "sha256": "EC5B995AE04C9B9670F2E877B556BEB41DFF7A90684D6CDC9CAC2BB8B1299485"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-b\\frequency-area.png",
+        "sha256": "144D8F9DF0DEBF900F609D537B7379D3041B0684F7AED8D498C657B867197735"
+      },
+      "crop": {
+        "left": 0,
+        "top": 47,
+        "width": 841,
+        "height": 406
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden\\frequency-area.png",
+      "croppedSha256A": "28CCF8BF0607EF88A9FA6E166174AEDDE883FA76657F95AAEF3AAB82672EBA97",
+      "croppedSha256B": "28CCF8BF0607EF88A9FA6E166174AEDDE883FA76657F95AAEF3AAB82672EBA97",
+      "croppedByteLengthA": 30056,
+      "croppedByteLengthB": 30056,
+      "imageBytesEqual": false,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "frequency-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-a\\frequency-outline.png",
+        "sha256": "6248AAFB9575C728E5172CC19F6BC559E5C3AE7A825A9A36659AB95A0615440E"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-b\\frequency-outline.png",
+        "sha256": "6248AAFB9575C728E5172CC19F6BC559E5C3AE7A825A9A36659AB95A0615440E"
+      },
+      "crop": {
+        "left": 0,
+        "top": 47,
+        "width": 841,
+        "height": 406
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden\\frequency-outline.png",
+      "croppedSha256A": "EFFA448E2B8577978037836C8ED33DAC61FF0C8297822412304CF1954DA6C597",
+      "croppedSha256B": "EFFA448E2B8577978037836C8ED33DAC61FF0C8297822412304CF1954DA6C597",
+      "croppedByteLengthA": 33332,
+      "croppedByteLengthB": 33332,
+      "imageBytesEqual": true,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-a\\cumulative-outline.png",
+        "sha256": "21A0DCED88E0C53170CBDCAE945F0C3B2F76C5A2283753B40E8B507E063E9E0D"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-b\\cumulative-outline.png",
+        "sha256": "21A0DCED88E0C53170CBDCAE945F0C3B2F76C5A2283753B40E8B507E063E9E0D"
+      },
+      "crop": {
+        "left": 0,
+        "top": 47,
+        "width": 841,
+        "height": 406
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden\\cumulative-outline.png",
+      "croppedSha256A": "7EB6F13DA97B8EC529867697846DC4E049BDD6C89344D69823AD818D7E93F382",
+      "croppedSha256B": "7EB6F13DA97B8EC529867697846DC4E049BDD6C89344D69823AD818D7E93F382",
+      "croppedByteLengthA": 23384,
+      "croppedByteLengthB": 23384,
+      "imageBytesEqual": true,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    },
+    "reverse-cumulative-outline": {
+      "sourceA": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-a\\reverse-cumulative-outline.png",
+        "sha256": "988B82D6C1E7E228676085D8F3E97D60A5E00328A98746ED7ACBC543D97ED5D8"
+      },
+      "sourceB": {
+        "path": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\crystal-ball-loan-process-native-charts\\run-b\\reverse-cumulative-outline.png",
+        "sha256": "988B82D6C1E7E228676085D8F3E97D60A5E00328A98746ED7ACBC543D97ED5D8"
+      },
+      "crop": {
+        "left": 0,
+        "top": 47,
+        "width": 841,
+        "height": 406
+      },
+      "goldenPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\artifacts\\loan-process-oracle-chart-golden\\reverse-cumulative-outline.png",
+      "croppedSha256A": "A008FAE2F09FD67C02ACD24DB4D85AFAD9077C53B38AB4E0AD78CEFE2946AE47",
+      "croppedSha256B": "A008FAE2F09FD67C02ACD24DB4D85AFAD9077C53B38AB4E0AD78CEFE2946AE47",
+      "croppedByteLengthA": 24368,
+      "croppedByteLengthB": 24368,
+      "imageBytesEqual": true,
+      "wholeWindowEqual": false,
+      "stableContentEqual": true
+    }
+  },
+  "stableContentEqual": true,
+  "semantics": {
+    "excluded": "窗口标题栏、焦点/布局抖动和底部窗口控件",
+    "preserved": "五种 Forecast 图形内容区域",
+    "noOracleParityClaim": true,
+    "productPixelParityClaimed": false,
+    "fullParityClaimed": false
+  }
+}

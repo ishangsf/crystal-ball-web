@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.1.0",
+  "evidenceType": "cell-phone-input-random-contract-investigation",
+  "generatedAt": "2026-08-28T02:20:27.608Z",
+  "status": "blocked",
+  "scope": {
+    "oracleInteraction": false,
+    "macrosExecuted": false,
+    "workbookOpened": false,
+    "workbookWritten": false,
+    "privateOraclePayloadRead": false,
+    "privateOraclePayloadInterpreted": false,
+    "sourceArtifacts": [
+      "artifacts/crystal-ball-reference-cell-phone.json",
+      "artifacts/crystal-ball-public-assumption-query-cell-phone.json",
+      "artifacts/cell-phone-assumption-crosscheck.json",
+      "artifacts/cell-phone-rng-investigation.json",
+      "artifacts/product-cell-phone-comparison.json"
+    ],
+    "publicForecastCaptureScript": "scripts/capture-crystal-ball-reference.ps1",
+    "publicDocumentationPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Docs\\en\\crystal_ball_users_guide\\rp_sampling_tab.htm"
+  },
+  "publicEvidenceCapability": {
+    "getForeData": {
+      "repositoryCaptureUsesPublicMacro": true,
+      "referenceArtifact": "artifacts/crystal-ball-reference-cell-phone.json",
+      "artifactEmbedsMacroName": false,
+      "forecastReference": "Model!D15",
+      "trialCount": 1000,
+      "sequenceDigestSha256": "0172084d9a892190d21389c5c03397aaaa1cb6ffa1031fa4d53976f2edaddd37",
+      "conclusion": "仓库公开采集脚本使用 GetForeData 获取预测逐试验值；当前参考工件本身未嵌入宏名称，因此脚本与工件的采集谱系仍需同时保留。"
+    },
+    "getAssumPercent": {
+      "source": "artifacts/cell-phone-assumption-crosscheck.json",
+      "d11DefinitionMatched": true,
+      "d12DefinitionMatched": true,
+      "matchedOrSentinelCount": 22,
+      "conclusion": "公开 GetAssumPercent 只确认 D11/D12 边际分布定义；它不提供逐试验随机数、抽样顺序、相关性或变换实现。"
+    }
+  },
+  "confirmedRunContract": {
+    "workbookSha256": "125D43557E4F6901C67B74A49662ACFDF523D535164C79636C9C9719E14E1610",
+    "forecastReference": "Model!D15",
+    "trials": 1000,
+    "seed": 999,
+    "samplingMethod": "monte-carlo",
+    "useSameRandomNumbers": true,
+    "productArtifactAgrees": true,
+    "publicReadOnlyRun": {
+      "status": "completed",
+      "completedTrials": 1000,
+      "samplingMethod": "monte-carlo",
+      "useSameRandomNumbers": true
+    },
+    "guideEvidence": {
+      "sameSequenceStatementPresent": true,
+      "initialSeedMeaningStatementPresent": true,
+      "generatorFamilyNamedInSamplingGuide": null
+    }
+  },
+  "partialInputContract": {
+    "status": "distribution-definitions-crosschecked-not-trial-stream-confirmed",
+    "source": "artifacts/cell-phone-assumption-crosscheck.json",
+    "d11": {
+      "reference": "Model!D11",
+      "candidate": "Normal(mean=400, standardDeviation=20)",
+      "publicDistributionCheck": true
+    },
+    "d12": {
+      "reference": "Model!D12",
+      "candidate": "Triangular(minimum=0.1, likeliest=0.3, maximum=0.4)",
+      "publicDistributionCheck": true
+    },
+    "manualConfirmationRequired": true,
+    "limit": "The public distribution check validates the visible candidate definitions. It does not identify per-trial assumption values, draw ordering, correlation, or RNG implementation."
+  },
+  "publicTrialInputAccess": {
+    "macro": "GetAssumData",
+    "d11": {
+      "macro": "GetAssumData",
+      "reference": "Model!D11",
+      "requestedCount": 1000,
+      "valueCount": 0,
+      "errorCount": 1000,
+      "status": "unavailable",
+      "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。",
+      "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+    },
+    "d12": {
+      "macro": "GetAssumData",
+      "reference": "Model!D12",
+      "requestedCount": 1000,
+      "valueCount": 0,
+      "errorCount": 1000,
+      "status": "unavailable",
+      "semanticMapping": "只记录公开 DevKit 宏返回值；未将任何未声明索引解释为分布参数。",
+      "firstError": "无法运行“'CBDevKit.xla'!GetAssumData”宏。可能是因为该宏在此工作簿中不可用，或者所有的宏都被禁用。"
+    },
+    "conclusion": "A completed public read-only run exposed no D11 or D12 trial values, so no per-trial input contract was extracted."
+  },
+  "forecastOnlyIdentifiability": {
+    "status": "not-identifiable",
+    "conditionalFormula": "For D11 > 400, D15 = 155.01 + D11 * (0.08 * D12 - 0.4).",
+    "construction": "For each observed D15 value y and any chosen D12 rate r in the shown support, D11 = (155.01 - y) / (0.4 - 0.08 * r). Two distinct rates within the visible triangular support yield two distinct valid high-branch D11 values for every captured forecast.",
+    "witnesses": [
+      {
+        "rate": 0.392,
+        "rateInsideTriangularSupport": true,
+        "trialCount": 1000,
+        "minutesMinimum": 400.3738846215227,
+        "minutesMaximum": 484.47117322474145,
+        "minutesAtOrBelow400": 0,
+        "maxRoundTripError": 1.4210854715202004e-14,
+        "witnessDigestSha256": "a4831101c323f5d6bb7e12a07ed1466c3e4631193adf59acf4e92515b15ff95d",
+        "representativeTrials": [
+          {
+            "index": 0,
+            "forecast": -11.435171075821941,
+            "minutes": 451.51142327425646,
+            "rate": 0.392,
+            "replay": -11.435171075821927,
+            "absoluteError": 1.4210854715202004e-14
+          },
+          {
+            "index": 500,
+            "forecast": 6.649584070219099,
+            "minutes": 402.4533852261851,
+            "rate": 0.392,
+            "replay": 6.649584070219106,
+            "absoluteError": 7.105427357601002e-15
+          },
+          {
+            "index": 999,
+            "forecast": -1.8233449475505168,
+            "minutes": 425.43767618150633,
+            "rate": 0.392,
+            "replay": -1.8233449475505097,
+            "absoluteError": 7.105427357601002e-15
+          }
+        ]
+      },
+      {
+        "rate": 0.398,
+        "rateInsideTriangularSupport": true,
+        "trialCount": 1000,
+        "minutesMinimum": 400.8958844710944,
+        "minutesMaximum": 485.10281751838517,
+        "minutesAtOrBelow400": 0,
+        "maxRoundTripError": 1.4210854715202004e-14,
+        "witnessDigestSha256": "99a160f9f0dc22380876b20156aaa629fc4bb21b440d9576049661270cfe142f",
+        "representativeTrials": [
+          {
+            "index": 0,
+            "forecast": -11.435171075821941,
+            "minutes": 452.1000952733102,
+            "rate": 0.398,
+            "replay": -11.435171075821927,
+            "absoluteError": 1.4210854715202004e-14
+          },
+          {
+            "index": 500,
+            "forecast": 6.649584070219099,
+            "minutes": 402.97809628906145,
+            "rate": 0.398,
+            "replay": 6.649584070219106,
+            "absoluteError": 7.105427357601002e-15
+          },
+          {
+            "index": 999,
+            "forecast": -1.8233449475505168,
+            "minutes": 425.9923537254196,
+            "rate": 0.398,
+            "replay": -1.8233449475505097,
+            "absoluteError": 7.105427357601002e-15
+          }
+        ]
+      }
+    ],
+    "conclusion": "These are mathematical witnesses, not asserted Oracle inputs. They prove that the D15 sequence alone cannot distinguish an Oracle RNG stream from alternative D11/D12 input streams."
+  },
+  "rngElimination": {
+    "source": "artifacts/cell-phone-rng-investigation.json",
+    "candidateCount": 90,
+    "oracleExactMatchCount": 0,
+    "formulaExactTrialCount": 1000,
+    "repeatabilityExactTrialCount": 1000,
+    "conclusion": "The tested candidates eliminate only those explicit candidates. They do not establish an Oracle generator or justify changing the product RNG."
+  },
+  "sequenceLocalization": {
+    "oracleForecast": {
+      "source": "公开 GetForeData 参考序列",
+      "trialCount": 1000,
+      "digestSha256": "0172084d9a892190d21389c5c03397aaaa1cb6ffa1031fa4d53976f2edaddd37"
+    },
+    "productForecast": {
+      "source": "artifacts/product-cell-phone-comparison.json",
+      "trialCount": 1000,
+      "digestSha256": "066e8fa4d72802f40734e9e7eac13a8aafbbf4e3dc98f39248abcfce85159ada"
+    },
+    "comparisons": {
+      "productFormulaReplayExactTrials": 1000,
+      "productRepeatabilityExactTrials": 1000,
+      "oracleSequenceExactTrials": 0,
+      "oracleSequencePearsonCorrelation": 0.03518140388924471,
+      "oracleSequenceRankCorrelation": 0.013300945300945301,
+      "outputDistributionStatus": "compatible-at-95%",
+      "outputDistributionCompatibleAt95": true,
+      "outputDistributionKsStatistic": 0.039000000000000035,
+      "outputDistributionKsCriticalValue95": 0.060821048987994286
+    },
+    "excludedByCurrentEvidence": [
+      "产品公式重算错误：1000/1000 个产品试验由可见公式精确回放。",
+      "产品固定种子运行不确定：相同配置重复运行 1000/1000 个试验精确一致。",
+      "仅由边际分布参数映射错误解释全部差异：公开 GetAssumPercent 与 D11/D12 可见候选定义逐项一致。"
+    ],
+    "unresolvedCauses": [
+      "Oracle 随机数生成器族及 seed-to-state 展开规则。",
+      "假设单元格的抽样次序与每个分布消耗随机数的数量。",
+      "正态与三角分布的随机数到样本变换实现。",
+      "未由公开逐试验输入暴露的相关性或运行时抽样偏好。"
+    ],
+    "conclusion": "现有证据把差异定位到“Oracle 假设逐试验流或其运行时抽样合同”这一边界，但 GetForeData 只有预测输出、GetAssumPercent 只有边际定义，无法在该边界内唯一归因。输出分布相容也不能替代逐试验一致。"
+  },
+  "blockers": [
+    {
+      "id": "Q001-INPUT-001",
+      "category": "INPUT",
+      "evidence": "GetAssumData is unavailable for Model!D11 and Model!D12 in the completed public read-only query (0 values and 1000 errors for each reference)."
+    },
+    {
+      "id": "Q001-RNG-004",
+      "category": "ALG/STAT",
+      "evidence": "The installed sampling guide confirms repeatability and seed intent but does not name a generator family, seed expansion, draw ordering, or inverse-distribution transform."
+    },
+    {
+      "id": "Q001-IDENT-001",
+      "category": "INPUT",
+      "evidence": "The forecast-only sequence is underdetermined by two sampled assumptions; the attached high-branch witnesses replay every captured D15 value with distinct valid input pairs."
+    },
+    {
+      "id": "Q001-PROV-001",
+      "category": "LINEAGE",
+      "evidence": "GetForeData 存在于公开采集脚本，但历史参考 JSON 未直接记录宏名称；必须共同保留采集脚本和参考工件才能审计来源。"
+    }
+  ],
+  "nextVerification": {
+    "requiredExternalEvidence": "Obtain a documented, supported Oracle public export of D11/D12 trial values or an official generator and distribution-sampling contract. Do not infer either from CB_DATA_ or forecast values.",
+    "reproduceBlocker": "pwsh -NoProfile -STA -File scripts/query-crystal-ball-public-assumptions.ps1 -WorkbookPath \"C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Cell Phone.xlsx\" -AssumptionReference Model!D11,Model!D12 -ForecastReference Model!D15 -Trials 1000 -Seed 999 -DataCount 1000 -TimeoutSeconds 60 -OutputPath artifacts/crystal-ball-public-assumption-query-cell-phone.json",
+    "rebuildEvidence": "pnpm exec tsx scripts/build-cell-phone-input-contract-evidence.ts"
+  }
+}

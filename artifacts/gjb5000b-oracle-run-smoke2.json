@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-public-devkit-run",
+  "status": "completed",
+  "capturedAt": "2026-08-25T06:08:44.9047173Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "crystalBallVersion": "11.1.4323.0",
+    "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\tmp\\gjb5000b-oracle-devkit-run\\GJB5000B_质量目标与缺陷密度量化.devkit-smoke2.xlsx",
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "disposableDerivedWorkbook": true,
+    "workbookReadOnly": false,
+    "sourceWorkbookModified": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadPersisted": false,
+    "automationSecurity": 3,
+    "externalLinksUpdated": false
+  },
+  "runConfiguration": {
+    "trials": 10,
+    "seed": 999,
+    "useSameRandomNumbers": true,
+    "samplingMethod": "monte-carlo",
+    "latinHypercubeSampleSize": null,
+    "percentileDirection": "below",
+    "precisionControl": false,
+    "runUserMacros": false
+  },
+  "definitionAudit": {
+    "assumptions": [
+      {
+        "reference": "项目策划模拟!C5",
+        "name": "需求评审有效缺陷数",
+        "defineResult": null,
+        "mean": 18.0,
+        "standardDeviation": 3.0
+      },
+      {
+        "reference": "项目策划模拟!C6",
+        "name": "配置项发现缺陷数",
+        "defineResult": null,
+        "mean": 24.0,
+        "standardDeviation": 4.8
+      },
+      {
+        "reference": "项目策划模拟!C7",
+        "name": "三方测试发现缺陷数",
+        "defineResult": null,
+        "mean": 12.0,
+        "standardDeviation": 2.4
+      }
+    ],
+    "forecasts": [
+      {
+        "reference": "项目策划模拟!C13",
+        "name": "需求评审缺陷密度",
+        "defineResult": null
+      },
+      {
+        "reference": "项目策划模拟!C14",
+        "name": "配置项缺陷密度",
+        "defineResult": null
+      },
+      {
+        "reference": "项目策划模拟!C15",
+        "name": "三方测试缺陷密度",
+        "defineResult": null
+      }
+    ]
+  },
+  "runAudit": {
+    "resetResult": null,
+    "runResult": null,
+    "lastCompletionQueryError": null
+  },
+  "forecasts": {
+    "项目策划模拟!C15": {
+      "name": "三方测试缺陷密度",
+      "reference": "项目策划模拟!C15",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.019562583976473334,
+        "median": 0.01995547046855478,
+        "mode": "#NUM!",
+        "standardDeviation": 0.0038914598802543693,
+        "variance": 1.5143459999629349E-05,
+        "skewness": -0.8278074890568047,
+        "kurtosis": 3.3989938214386686,
+        "coefficientOfVariation": 0.19892361279749024,
+        "minimum": 0.010598447524139402,
+        "maximum": 0.025514771846203047,
+        "range": 0.014916324322063645,
+        "meanStandardError": 0.0012305876644769908,
+        "baseCase": 0.019200000000000002
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 1,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 5,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 10,
+          "value": 0.010598447524139
+        },
+        {
+          "level": 25,
+          "value": 0.017946825773814
+        },
+        {
+          "level": 50,
+          "value": 0.019243712375408
+        },
+        {
+          "level": 75,
+          "value": 0.021391791805595
+        },
+        {
+          "level": 90,
+          "value": 0.022137623977963
+        },
+        {
+          "level": 95,
+          "value": 0.023826197912083
+        },
+        {
+          "level": 99,
+          "value": 0.025177057059379
+        },
+        {
+          "level": 100,
+          "value": 0.025514771846203
+        }
+      ],
+      "trialValues": [
+        0.017820955737290617,
+        0.02133154244105703,
+        0.0206672285617014,
+        0.018072695810337793,
+        0.02145204117013251,
+        0.018786820320499997,
+        0.022137623977963372,
+        0.025514771846203047,
+        0.010598447524139402,
+        0.019243712375408166
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10
+    },
+    "项目策划模拟!C14": {
+      "name": "配置项缺陷密度",
+      "reference": "项目策划模拟!C14",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.31226699426975485,
+        "median": 0.30191810087975174,
+        "mode": "#NUM!",
+        "standardDeviation": 0.05559452122610209,
+        "variance": 0.0030907507903595154,
+        "skewness": 0.0008013924350704472,
+        "kurtosis": 1.3248981617819742,
+        "coefficientOfVariation": 0.17803521424386023,
+        "minimum": 0.22971689992733915,
+        "maximum": 0.38465680212165504,
+        "range": 0.1549399021943159,
+        "meanStandardError": 0.017580531250105943,
+        "baseCase": 0.32000000000000006
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 1,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 5,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 10,
+          "value": 0.229716899927339
+        },
+        {
+          "level": 25,
+          "value": 0.256809013533018
+        },
+        {
+          "level": 50,
+          "value": 0.297854777212941
+        },
+        {
+          "level": 75,
+          "value": 0.357150018818016
+        },
+        {
+          "level": 90,
+          "value": 0.382222953853264
+        },
+        {
+          "level": 95,
+          "value": 0.38343987798746
+        },
+        {
+          "level": 99,
+          "value": 0.384413417294816
+        },
+        {
+          "level": 100,
+          "value": 0.384656802121655
+        }
+      ],
+      "trialValues": [
+        0.29785477721294107,
+        0.38222295385326416,
+        0.3643578801344665,
+        0.29431902033371865,
+        0.25409656537164,
+        0.25952146169439644,
+        0.3059814245465624,
+        0.38465680212165504,
+        0.22971689992733915,
+        0.3499421575015655
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10
+    },
+    "项目策划模拟!C13": {
+      "name": "需求评审缺陷密度",
+      "reference": "项目策划模拟!C13",
+      "statistics": {
+        "trials": 10,
+        "mean": 0.061256593204653945,
+        "median": 0.0644523501163134,
+        "mode": "#NUM!",
+        "standardDeviation": 0.011588636432565217,
+        "variance": 0.0001342964943661779,
+        "skewness": -0.5934277448454804,
+        "kurtosis": 2.428733083701012,
+        "coefficientOfVariation": 0.18918186314815783,
+        "minimum": 0.037921132722922475,
+        "maximum": 0.0789108700208036,
+        "range": 0.04098973729788113,
+        "meanStandardError": 0.003664648610251437,
+        "baseCase": 0.060000000000000005
+      },
+      "percentiles": [
+        {
+          "level": 0,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 1,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 5,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 10,
+          "value": 0.037921132722922
+        },
+        {
+          "level": 25,
+          "value": 0.052091071149765
+        },
+        {
+          "level": 50,
+          "value": 0.063239839529512
+        },
+        {
+          "level": 75,
+          "value": 0.066633925629393
+        },
+        {
+          "level": 90,
+          "value": 0.068682182575018
+        },
+        {
+          "level": 95,
+          "value": 0.073796526297911
+        },
+        {
+          "level": 99,
+          "value": 0.077888001276225
+        },
+        {
+          "level": 100,
+          "value": 0.078910870020804
+        }
+      ],
+      "trialValues": [
+        0.0789108700208036,
+        0.06696270018231691,
+        0.06323983952951219,
+        0.05696813532124031,
+        0.06630515107646918,
+        0.0656648607031146,
+        0.037921132722922475,
+        0.04721400697828873,
+        0.06868218257501751,
+        0.06069705293685393
+      ],
+      "finiteCount": 10,
+      "sampleCount": 10
+    }
+  },
+  "diagnostics": [
+    "Oracle public DevKit simulation completed in disposable derived workbook; workbook was closed without saving."
+  ]
+}

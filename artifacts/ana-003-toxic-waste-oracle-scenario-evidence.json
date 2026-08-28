@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "ana-003-toxic-waste-oracle-scenario-evidence",
+  "status": "blocked",
+  "parityStatus": "oracle-scenario-output-golden-missing",
+  "capturedAt": "2026-08-25T00:00:00.000Z",
+  "source": {
+    "workbook": "Toxic Waste Site.xlsx",
+    "workbookPath": "C:\\Program Files\\Oracle\\Crystal Ball\\Examples\\Toxic Waste Site.xlsx",
+    "relativePath": "Toxic Waste Site.xlsx",
+    "byteLength": 47131,
+    "sha256": "86B5A629AA784B47A18DE41F9E0A4A3ECD5E4251807938F54683999BBAA74BE0",
+    "readOnly": true,
+    "macrosExecuted": false,
+    "externalLinksUpdated": false,
+    "sourceWorkbookWritten": false,
+    "privatePayloadRead": false,
+    "privatePayloadInterpreted": false,
+    "privatePayloadImported": false
+  },
+  "visibleWorkbook": {
+    "sheets": ["Description", "Model"],
+    "descriptionCells": ["Description!B38", "Description!B39", "Description!B41", "Description!B43"],
+    "descriptionContract": {
+      "toolMention": "Using the Scenario Analysis Tool",
+      "workflowMentionsSimulationSortAndMatch": true,
+      "forecastName": "Risk Assessment",
+      "forecastAddress": "Model!C9",
+      "percentileRange": { "lower": 95, "upper": 100 },
+      "maximumTrials": 1000,
+      "showOnlyTargetForecast": true,
+      "createsNewWorkbook": true
+    },
+    "formulaContract": {
+      "forecastAddress": "Model!C9",
+      "formula": "=Concentration*Volume*CPF/(Body_Weight*Conv_Factor)",
+      "cachedBaseCase": 0.00008571428571428571,
+      "recalculatedValue": 0.00008571428571428571,
+      "recalculationDiagnostics": []
+    },
+    "assumptions": [
+      {
+        "address": "Model!C4",
+        "name": "Body Weight",
+        "group": "variability",
+        "distribution": { "type": "normal", "mean": 70, "standardDeviation": 10 },
+        "parameterCells": ["Model!G4", "Model!H4"]
+      },
+      {
+        "address": "Model!C5",
+        "name": "Volume of Water per Day",
+        "group": "variability",
+        "distribution": { "type": "normal", "mean": 2, "standardDeviation": 1 },
+        "parameterCells": ["Model!G5", "Model!H5"]
+      },
+      {
+        "address": "Model!C6",
+        "name": "Concentration of Contaminant",
+        "group": "uncertainty",
+        "distribution": { "type": "triangular", "minimum": 80, "likeliest": 110, "maximum": 120 },
+        "parameterCells": ["Model!G6", "Model!H6", "Model!I6"]
+      },
+      {
+        "address": "Model!C7",
+        "name": "Cancer Potency Factor",
+        "group": "uncertainty",
+        "distribution": {
+          "type": "lognormal",
+          "location": 0,
+          "logMean": -3.559238155148895,
+          "logStandardDeviation": 0.32459284597450133
+        },
+        "visibleArithmeticParameters": { "location": 0, "mean": 0.03, "standardDeviation": 0.01 },
+        "parameterCells": ["Model!G7", "Model!H7", "Model!I7"]
+      }
+    ]
+  },
+  "scenarioConfiguration": {
+    "source": "Description!B41",
+    "tool": "Scenario Analysis",
+    "targetForecast": { "name": "Risk Assessment", "address": "Model!C9" },
+    "rangeOfForecastResultsPercentile": { "lower": 95, "upper": 100 },
+    "showOnlyTargetForecast": true,
+    "maximumTrials": 1000,
+    "oracleRunCaptured": false,
+    "randomSeed": null,
+    "samplingMethod": null,
+    "groupingAndOrderingContract": null
+  },
+  "oracleOutputEvidence": {
+    "status": "blocked",
+    "scenarioResultWorkbook": null,
+    "publicExport": null,
+    "trialInputStreams": null,
+    "sortedMatchedRows": null,
+    "probabilityDenominatorAndOrdering": null,
+    "statistics": null,
+    "percentiles": null,
+    "chartBins": null,
+    "svgOrSnapshot": null,
+    "missing": [
+      "受支持的 Oracle Scenario Analysis 结果工作簿或公开导出",
+      "目标预测与四个假设的逐试验配对数据",
+      "情景分组、排序、边界和概率分母合同",
+      "情景 Statistics/Percentiles 数值黄金",
+      "情景 Chart Bins/SVG 或截图黄金",
+      "随机种子、抽样顺序和 RNG 合同"
+    ]
+  },
+  "productReplayBoundary": {
+    "autonomousScenarioMayRun": true,
+    "productModelReplay": false,
+    "productRunId": null,
+    "oracleParityAllowed": false,
+    "productValuesAreOracleGolden": false,
+    "diagnostic": "只有可见输入和工具说明，不能用产品自主样本、静态值或二维仿真替代 Oracle 情景输出黄金。"
+  },
+  "nextVerification": "取得受支持的 Oracle 情景结果导出、逐试验配对、随机数/抽样合同及图形黄金后，以相同配置完成两次复验，绑定 runId/modelHash，再比较分组、排序、概率、统计和图形。"
+}

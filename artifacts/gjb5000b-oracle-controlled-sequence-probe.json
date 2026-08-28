@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceType": "gjb5000b-oracle-controlled-sequence-probe",
+  "status": "blocked",
+  "capturedAt": "2026-08-27T13:13:26.5090150Z",
+  "source": {
+    "product": "Oracle Crystal Ball",
+    "crystalBallVersion": "11.1.4323.0",
+    "workbookPath": "C:\\Users\\feng2\\Documents\\ChatGPT\\Crystal Ball WebIntegration\\tmp\\gjb5000b-oracle-devkit-run\\GJB5000B_质量目标与缺陷密度量化.oracle-1000.xlsx",
+    "workbookSha256": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "disposableDerivedWorkbook": true,
+    "sourceWorkbookSha256After": "0E1B0FF23F11CABE806EE8F59FE30F532437C857A6065E0EEE9C160D2B81764D",
+    "sourceWorkbookModified": false,
+    "sourceWorkbookVbaExecuted": false,
+    "privatePayloadPersisted": false,
+    "automationSecurity": 3,
+    "externalLinksUpdated": false,
+    "workbookReadOnly": true
+  },
+  "controlledSequence": {
+    "requested": [
+      {
+        "reference": "项目策划模拟!C5",
+        "values": [
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0
+        ]
+      },
+      {
+        "reference": "项目策划模拟!C6",
+        "values": [
+          20.0,
+          21.0,
+          22.0,
+          23.0,
+          24.0
+        ]
+      },
+      {
+        "reference": "项目策划模拟!C7",
+        "values": [
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0
+        ]
+      }
+    ],
+    "permutationPlan": [
+      "original",
+      "reverse",
+      "middle-out"
+    ],
+    "applicationMethod": "public-DevKit-SetAssum-or-SetForeData-only",
+    "status": "blocked-before-definition"
+  },
+  "publicApi": {
+    "requiredMethods": [
+      "DefineAssumND",
+      "DefineForeND",
+      "SetAssum",
+      "SetForeData",
+      "GetForeStat",
+      "GetForeData"
+    ],
+    "privatePayloadRead": false,
+    "sourceVbaExecuted": false
+  },
+  "execution": {
+    "overallTimeoutSeconds": 30,
+    "cbLoadedObservations": [
+      {
+        "utc": "2026-08-27T13:13:33.1834100Z",
+        "loaded": true,
+        "diagnostic": "CBLoaded=true"
+      }
+    ]
+  },
+  "cleanup": {
+    "isolatedExcelProcessId": 63668,
+    "quitRequested": true,
+    "forcedTermination": false,
+    "processExited": true,
+    "isolatedExcelProcessStartTime": "2026-08-27T13:13:26.5326060Z",
+    "isolatedExcelProcessStartTimeTicks": 639234332065326060
+  },
+  "diagnostics": [
+    "AutomationSecurity=3；未尝试降低宏安全级别。",
+    "CBLoaded=True; DevKit=CBDevKit.xla; utc=2026-08-27T13:13:33.1834100Z",
+    "CBLoaded 已成功，但 SetAssum/SetForeData 的公开签名与受控序列合同未确认；未定义对象、未注入序列、未读取统计结果。",
+    "System.Management.Automation.RuntimeException: 受控序列探针因缺少可确认的公开 SetAssum/SetForeData 合同而 fail-closed。"
+  ]
+}
