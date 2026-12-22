@@ -37,6 +37,47 @@ final result: passed
 
 ---
 
+# Design QA: Crystal Ball ribbon density and hierarchy
+
+- Source visual truth: `C:\Users\feng2\AppData\Local\Temp\codex-clipboard-f877ebaf-90e3-40c2-81aa-4660d76485dc.png`
+- Browser-rendered implementation: `C:\Users\feng2\Documents\ChatGPT\Crystal Ball WebIntegration\artifacts\product-design\ribbon-density-implementation-final.png`
+- Focused implementation crop: `C:\Users\feng2\Documents\ChatGPT\Crystal Ball WebIntegration\artifacts\product-design\ribbon-density-implementation-crop.png`
+- Combined comparison: `C:\Users\feng2\Documents\ChatGPT\Crystal Ball WebIntegration\artifacts\product-design\ribbon-density-design-qa-comparison.png`
+- Source pixels: `1214 x 132`; implementation full capture: `1215 x 914`; focused implementation crop: `1214 x 132`.
+- CSS viewport and density: `1215 x 914` CSS pixels at device scale 1. The implementation was cropped from y=34 through y=166 to align the tab-and-ribbon region with the supplied source; neither ribbon was rescaled.
+- State: desktop GJB 5000B workbook, Crystal Ball tab active, server mode idle, disabled run controls visible.
+
+## Full-view comparison evidence
+
+The equal-size combined comparison shows the original ribbon at left and the revised ribbon at right. The original five groups used generic widths that were narrower than their child commands, so the four-command Definition group and five-command Run group painted into adjacent groups. The revised layout keeps all five groups in the same order and retains the existing Office-style shell, while giving each group a width based on its command count.
+
+## Focused region comparison evidence
+
+The ribbon is the supplied source's complete visible subject, so the normalized `1214 x 132` crop is also the focused comparison. Browser geometry at the target viewport recorded a `1215 px` ribbon client width and scroll width, group widths `266 / 306 / 218 / 318 / 80`, and no command with `scrollWidth > clientWidth`. The command labels, two-line supporting copy, group captions, separators, disabled states, and split affordance were inspected at native resolution.
+
+## Required fidelity surfaces
+
+- Fonts and typography: the existing Segoe UI / Microsoft YaHei stack is retained. Primary labels use 12 px semibold text, supporting copy uses 10 px at 12 px line height with a two-line clamp, and group captions remain 11 px. “时间序列预测” is visually shortened to “时间序列” to avoid ellipsis, while its accessible name remains `时间序列预测，预测工作流`.
+- Spacing and layout rhythm: the ribbon grows from 92 to 98 px to give two-line descriptions sufficient height. Definition, Run, Analysis, Tools, and Help use independent 4/5/3/4/1-column grids. Below the target width the ribbon scrolls horizontally rather than overlapping persistent commands.
+- Colors and visual tokens: the existing white/soft-grey shell and teal command accent are preserved. Disabled commands now use a restrained neutral surface and consistent muted label/icon contrast; hover and focus-visible behavior remains tied to existing tokens.
+- Image quality and asset fidelity: no raster asset or replacement icon was introduced. Existing Lucide vector icons remain sharp, are decorative to assistive technology, and inherit the existing teal/disabled colors.
+- Copy and content: every command, group, action, tooltip, and full accessible label is retained. Only the visible time-series label is shortened because its supporting line already communicates “预测工作流”.
+
+## Findings and comparison history
+
+1. P1 — Definition and Run child commands exceeded their generic group widths, visibly colliding with neighboring labels and making targets hard to distinguish. Fixed with command-count-specific grid tracks and fixed flex bases; post-fix browser geometry reports no button overflow.
+2. P2 — single-line supporting copy and the long time-series title clipped at the 1214 px target width. Fixed with a reserved two-line description area and a shorter visible title backed by the unchanged accessible name.
+3. P2 — command hierarchy was weak because primary and supporting labels had similar weight, while disabled controls looked like faded live controls. Fixed with semibold primary labels, smaller muted supporting copy, and a quiet disabled surface.
+4. Post-fix interaction evidence: More Tools opened and closed from the revised ribbon; the shortened Time Series entry opened the Time Series Predictor dialog through its full accessible name. Browser logs contained zero errors and zero warnings.
+5. Automated evidence: 63 tests passed across the ribbon contract, application, and chart/predictor regressions; ESLint and the production TypeScript/Vite build passed. Vite retains the repository's existing large-chunk advisory.
+6. Remaining P3: the extra 6 px ribbon height slightly reduces the workbook's vertical canvas, an intentional trade-off for legible two-line status copy. Very narrow viewports use horizontal scrolling rather than a collapsed command menu.
+
+## Final result
+
+final result: passed
+
+---
+
 # Design QA: control-panel minimal console redesign
 
 - Selected visual truth: `C:\Users\feng2\Documents\ChatGPT\Crystal Ball WebIntegration\artifacts\product-design\control-panel-minimal-console.png`

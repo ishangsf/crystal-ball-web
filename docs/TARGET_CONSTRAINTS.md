@@ -134,6 +134,8 @@
 - 未完成真实计算或计算失败时，结果区只能显示明确的空状态、诊断和可恢复操作，不能显示看似有效的数值或图形。
 - 固定模型、配置和种子必须产生可重复的试验序列、统计量、分箱、百分位、排序和图形数据。
 - 开放模型仿真快照必须绑定完整的 `RuntimeModel.sourceIdentity`/source hash：至少覆盖工作表列表与活动工作表、所有工作表单元格值、公式文本及公式元数据、定义名称和对象结构。公式变化、非对象源单元格变化、跨表源单元格变化、定义名称变化或对象结构变化都必须使旧快照失效并显示诊断，不得恢复陈旧结果。
+- 生产界面启动仿真默认走同源 `/api/v1` 服务端任务，使用不可变项目/模型版本以及创建、查询、SSE、取消、重试和结果接口；浏览器内计算只能通过用户显式 `offline` 选择启用。网络、认证、任务执行或结果谱系失败必须显示诊断，严禁静默回退 offline。
+- 服务端结果必须通过 OpenModel 来源身份、模型哈希、运行配置、`runId`、引擎/结果版本和完成状态审计后才可展示、保存或导出；审计失败不得使用缓存或客户端重算结果替代。
 
 ### 3.2 Crystal Ball 对标
 
@@ -169,6 +171,7 @@
 - Inventory 的严格布局 profile 为 `654×362`；browser 证据 SHA `4EAAA62B05791BD985A10E90B1A97E30918A7D429A579F42FA7FD47064A4D3B2`，五图 A/B 重复 exact，相对 Oracle 的 column/area/outline/cumulative/reverse ratios 为 `.778963285856692/.835288999273489/.828294220014530/.793392130028554/.792036257962052`，状态 `strict-pixel-parity-different`。频率、累计与反向累计图的均值标记都必须为线+绘图区内有界白底蓝边框+文本；统计量/百分位数表格隐藏。该结果不得扩张为自主 RNG、pixel/full parity 或多期间 Trend parity，生产 replay 无 Oracle 依赖。
 - Loan Process 源 SHA `6505C0B26C66515BDD97123CA9A5D3AFBB018A246660FD9336034A7CD1955F19` 的公开对象合同固定为 5 assumptions `Model!C14/C16/C18/C20/C24` + Forecast `Model!C26`；`Model!C22=16` 是确定性常量，不是 public assumption object。C18 为 `piecewise-uniform-mixture`：80% `Uniform[16,32]` + 20% `Uniform[32,48]`。A/B Trial Values、可见公式与 external-sequence 均 1000/1000 exact；最终 replay SHA `89DCF944C86C3C71FD2C9E986ED3973C644A1E1B4AAA15AE4225DB0B60A26B92`。`contentLayout` 固定 `841×406` header/title/axes、`hours`、legend，频数柱采用 3D 并恢复均值方块；外置 certainty `-∞/96` 为 `0.714063900449553→71.41%`。最终 browser raster SHA `9219A964CBDA059CB7D30E3A86EDF9AA3C5F11DEF7D7CDC54CAE7876C758473A` 五图 A/B 可重复，ratios `.7336972757039181/.7740023312617514/.7990868248566391/.7985947997633593/.7863644617304054`，状态 `strict-pixel-parity-different`。3D column 相对平面 strict-pixel 存在 tradeoff；布局、刻度、标题、3D 几何与样式仍有差异。`includeMaximum=[false,true]` 与 `chartCompatibility=partial` 未关闭；退出条件仍是公开上边界样本或官方规则，并关闭渲染差异。自主 RNG、相关性与 full parity 继续阻塞；生产无 Oracle 依赖，禁止私有 payload、VBA 与写回。
 - ANA-002 产品自主合同已闭合：默认使用 Contribution To Variance（CTV），按 Spearman `rankCorrelation²` 对全部有效项归一化至 100%，CTV 显示百分比而条形方向沿用等级相关符号；Rank/CTV 均为有方向的零轴条形。界面必须标注“近似方差贡献”并建议至少 10,000 次试验，低于建议值只提示。目标 Forecast 与全部参与假设必须具有有效、完整且逐位置一致的 `trialIndexes`；任一映射缺失/无效/不一致时 UI 和提取均 fail-closed，不按压缩数组位置伪造数值。提取必须同时提供 Rank Correlation/CTV、定义/方向/排序/归一化、有效配对数、诊断和当前运行谱系；Pearson-only、单指标或脱离真实 `runId` 的结果均不满足门禁。该闭合只证明产品自主合同，Oracle 逐试验输入、RNG/相关性口径、导出和图形黄金仍缺失，P0-5 保持阻塞。
+- P0-5 正式 server 模式只消费 succeeded 持久化任务并复验 OpenModel/task/run 与共享 `trialIndexes`，自主计算 Spearman/CTV、复用原 task/run且无静默回退。App 已集成；12 files/149 tests、UI 1 file/15 tests、全量 283 files/1676 tests及 ESLint/tsc/build 通过。产品 server-first 闭环完成，但 Oracle 输入/RNG/相关性/方法/导出/图形黄金仍 blocked。
 - 阶段接受前必须完成 Oracle Chart Bins/SVG、两个 Example 的逐试验输入/抽样合同、真实运行 `runId` 绑定、至少两次固定配置复验及字段/图形/错误状态差异关闭。禁止用演示、静态截图、预置 JSON、缓存结果、产品派生图形或“看起来一致”替代真实 Oracle 证据。
 
 #### 3.2.2 Sales Projection GFX-001~GFX-003 主线证据门禁
@@ -188,6 +191,7 @@
 - Oracle `CB_DATA_`、`CB_*` 和其他私有数据块只做隔离、只读、版本化、可审计的兼容识别，以降低迁移和人工校验成本。
 - 不执行 VBA、DDE、外部链接或宏，不写回 Oracle 私有格式，不复制 Oracle 程序代码、二进制、受限文档或专有算法。
 - 私有对象无法可靠映射到开放模型时，必须生成逐对象诊断和人工确认清单，不得自动转换为可执行语义。
+- Oracle 只允许用于隔离、只读证据与黄金再生，服务端默认模式和显式 offline 均须保持 `productionOracleDependency=false`。
 
 ### 3.4 产品语言和交互
 
@@ -201,6 +205,7 @@
 - 未经用户明确人工确认，不得切换或调度使用 `gpt-5.6-sol`；模型选择不得以资源调度、阶段切换或自动续跑为理由绕过确认。
 - 未经用户明确授权，不得提交或推送代码；验证、文档更新和本地运行不得隐含提交、推送或发布动作。
 - 每批开发完成后必须运行与变更范围匹配的测试、lint、类型检查、构建和必要的浏览器验收；结果必须记录在交付证据中，不能用意图或静态检查替代运行证据。
+- 本地受控环境可显式配置 trusted headers；生产身份必须经 JWT/BFF 与完整令牌/越权门禁，未完成前不得声称生产登录流可用。PostgreSQL 跨任务、队列、结果和审计的生产事务也必须实测，接口或 SQL 合同不得写成事务闭环已完成。
 
 ## 4. 开发优先级限制
 
@@ -255,9 +260,9 @@
 
 #### P0-4 普通仿真趋势产品合同与 Oracle 边界（2026-08-24）
 
-1. 普通 Simulation Trend 至少选择 2 个不同 Forecast，并按用户选择顺序（未显式重排时按模型顺序）将每个 Forecast 作为一点；每点使用 `lower=min(P10,P90)`、`median=描述统计中位数`、`upper=max(P10,P90)`。全部点必须有限、有序且形成有限带宽，所选 Forecast 单位相同，`values` 与完整共享的 0-based `trialIndexes` 对齐，并绑定当前 `runId`、模型哈希、结果/引擎版本和运行配置。
-2. SVG/界面必须标记 `data-result-origin=simulation`、`data-chart-contract=simulation-trend`、`data-evidence-provenance=product-derived`；单 Forecast、单位不一致、非有限区间、索引不完整或当前运行谱系失效均 fail-closed，不显示趋势 SVG、best-effort 中位数或伪区间。Predictor Trend 是独立的历史实际值/历史拟合值/未来预测区间合同，不与普通仿真的多 Forecast 分布点混用。
-3. `tests/simulation-trend-chart-contract.test.tsx` 已覆盖普通仿真趋势的产品自主合同。Inventory System 和 Critical Path 的公开证据均只有单 Forecast trial sequence，没有多 Forecast 期间结构或 Oracle Trend SVG/快照；P0-4 Oracle gold 继续保持 `blocked`，产品派生图形和截图不得替代 Oracle 黄金或声明 parity。
+1. 普通 Simulation Trend 只允许消费显式 `SimulationSeries.trend` 和/或 `SimulationResult.timeSeries`。每点必须有真实 period label/order 及有限有序的 `lower/median/upper`；没有显式期间元数据时 fail-closed。普通试验索引、Forecast 排列，以及多个 Forecast 各自的聚合 P10/median/P90 永远不能被解释为期间。
+2. 单 Forecast 携带真实期间序列即可渲染；多序列只有在 period labels/order 完全相同且单位兼容时才能组合。双来源并存时，期间、数值、单位和运行谱系元数据必须一致，否则 fail-closed。SVG/界面继续标记 `data-result-origin=simulation`、`data-chart-contract=simulation-trend`、`data-evidence-provenance=product-derived`。Predictor Trend 是独立合同，不得混用。
+3. 当前显式期间实现是产品语义安全修复，最终回归计数待确认；不得再把现有测试描述为证明旧的多 Forecast 聚合时间趋势。Inventory System 和 Critical Path 只有一个 Forecast且没有显式 period trend evidence；单 Forecast 本身并非阻塞，缺少期间数据才是阻塞。两例 Oracle Trend SVG/黄金和产品像素 parity 继续 `blocked`，产品图形不得替代 Oracle 黄金或声明 parity。
 
 本批最新质量门禁为 190 个测试文件、1141 项测试通过；ESLint、app/project tsc、server tsc、build 和 `check:deployment` 均通过，浏览器 5000/5000 次普通仿真为 0 errors，二维仿真 50×200 完成并生成 50 条逐外层累积风险曲线。构建仅保留大于 500KB 的 chunk 警告。上述门禁只证明产品自主实现质量，不改变 P0-1~P0-8 任一 Oracle gold 的 `blocked` 状态。
 
@@ -266,6 +271,7 @@
 1. Oracle 官方 Extract Data 的 `Statistics`、`Percentiles`、`Chart Bins` 是提取类别；`Chart Bins` 和 `Trial Values` 通过向工作表输出数据完成，属于有副作用的 worksheet extraction。公开托管 API 仅确认 `GetForeData`、`GetForeStat`、`GetForePercent` 可直接读取 Forecast 值/统计/百分位，未发现 Chart Bins 或 SVG 的 typed read-only surface。`ExtractDataND(cbExtChartBins=7)` 只能登记为 export-command-only；在批准隔离目标、精确写入范围、源文件不写回和进程清理合同前禁止执行，不能用于解除 GFX-001~003 阻塞。
 2. Sales Projection 的历史产品派生工件必须显式携带 `evidenceProvenance=product-derived`，产品 SVG 必须携带 `data-evidence-provenance=product-derived`，并继续保留其 `productModelReplay=false`、`productRunId=null`；公共 Trial Values/公式重放已有独立证据，但自主 RNG/相关性合同、产品真实运行和 browser RGBA 对比仍缺失。Oracle Chart 已 available，但不得据此把历史产品 SVG 改写为 Oracle 黄金；任一 provenance 字段缺失或被改写为 Oracle 均阻断 P0-2。
 3. Toxic Waste 官方情景合同仅确认 4 个假设、1 个 `Risk Assessment` Forecast、95–100 百分位范围、最多 1000 次试验，以及文档示例 51 行（含端点、按 Forecast 升序）。`Paste Selected Scenario` 及源/目标工作簿粘贴均为禁止写操作；公开表面没有情景结果/匹配全局试验索引 typed read-only API。2026-08-25 的只读工件 `artifacts/ana-003-toxic-waste-oracle-scenario-evidence.json` 已锁定文件长度 47131、SHA-256 `86b5a629aa784b47a18de41f9e0a4a3ecd5e4251807938f54683999bba74be0`、可见公式/分组和安全标志（VBA/外链/写回/私有载荷均为 false）；专项测试 3 项通过。官方行值、Oracle RNG/逐试验输入、匹配索引、Statistics/Percentiles、Chart Bins 和 SVG/图形黄金仍未取得，P0-3 保持 `blocked/oracle-scenario-output-golden-missing`；文档示例行数不得替代数值黄金。
+4. P0-3 产品服务端闭环已完成：默认 server 模式使用 `POST /api/v1/tasks/:taskId/scenarios`，只读取该 `succeeded` 任务的同一持久化 `SimulationResult` 并完整复验 OpenModel 谱系，不创建任务或新 `runId`。任何请求、状态、谱系或分析失败均不得静默回退；显式 `offline` 才能本地调用 `analyzeScenario`。零匹配当前 fail-closed 为 HTTP 400，非有限空统计合同标准化前不得显示空结果成功。监控归一化已完成；专项 13 files/95 tests、全量 281 files/1621 tests、ESLint、TypeScript、production build 与真实本地浏览器 GJB server scenario 5000/5000 smoke 均通过。该完成只指产品服务端闭环，不改变 Oracle Toxic Waste gate；当前连续队列进入 P0-4 GFX-004/ANA-005。
 
 ### 6.1.1 `trialIndexes` 消费门禁（GFX-005/ANA-003/ANA-006）
 
@@ -361,13 +367,17 @@ Sales Projection 的 Oracle Chart Bins/七视图、公共 Trial Values 与公式
 |---|---|---|---|---|
 | P0-1 | ANA-005 Predictor / GFX-004 | Shampoo Oracle UI/BEST、Create Report、趋势图及 A/B 复验证据已取得；产品数值为工程容差匹配，raster 仍不同 | 关闭产品/Oracle 像素差异、自动 ARIMA/SARIMA 隐藏估计合同及剩余 Examples 差异 | 同一文件哈希、区域、配置和运行谱系可追溯；数值容差明确；像素、自主 RNG/相关性与全 parity 差异关闭前保持 blocked |
 | P0-2 | GFX-001~003 | 五例 Oracle Chart evidence 均 available，chart-source `blockedCount=0`；但 Oracle 输入、产品真实运行绑定、同序列 browser RGBA/pixel parity 与剩余 Oracle 绑定仍缺失，51 项产品前端/结构语义审计仅属自主证据 | 保持只读输入/抽样合同调查；取得受支持逐试验输入或官方 RNG/分布/相关性合同后，建立同配置产品真实运行并执行浏览器像素对比 | Oracle 逐试验输入/抽样合同、产品 `runId`/模型哈希/配置/`trialIndexes` 和双次固定配置复验齐全；逐箱、方向、字段/精度、browser RGBA 和错误状态差异关闭 |
-| P0-3 | ANA-003 | 产品情景快照、恢复、全局索引及报告/提取消费闭环已完成；Toxic Waste Oracle 情景输出黄金阻塞 | 只读确认 Toxic Waste 可见分组/配置和公开输出边界，不读取 `CB_DATA_`，并等待受支持 Oracle 情景输出/逐试验合同 | Oracle 分组、RNG/逐试验输入、情景概率/统计、Chart Bins/SVG/快照和双次固定配置复验取得；自主情景结果不得升级为 Oracle parity |
-| P0-4 | GFX-004 / ANA-005 关联趋势证据 | Inventory 与 Critical Path 的公共输入、公式 replay、OpenModel 与单 Forecast browser 图均已完成；两例多期间 Trend 仍阻塞 | 继续取得两例期间结构/Oracle Trend 黄金，并保留 RNG/相关性与 pixel 差异 | 每期间中位数、上下界、带宽、顺序、单位、缺失状态、图例及 SVG/结构断言与真实运行谱系一致；固定配置双次复验完成 |
-| P0-5 | ANA-002 敏感性 | 默认 CTV、Rank/CTV 方向条形、百分比/试验数提示、严格 `trialIndexes` 门禁、提取及产品谱系已闭合；Oracle 逐试验输入/黄金阻塞 | 保持产品合同回归；只读取得 Oracle Example 的假设与 Forecast 逐试验序列、敏感性方法/排序/归一化、导出字段和图形证据 | 同一输入/配置/种子下 Oracle 与产品序列和谱系可追溯；Rank/CTV 数值、方向、排序、有效配对数、字段与图形结构双次复验并关闭差异；不得用产品自主 84.09%/15.91% 解除 Oracle 阻塞 |
-| P0-6 | ANA-007 二维仿真 | 产品已按公开语义实现外层不确定性冻结、内层变异性重采样、逐外层值/索引/统计/分箱、累积风险曲线、统计表、1.4.0 快照及报告/提取；50×200 浏览器闭环完成；Oracle 黄金阻塞 | 保持逐外层确定性重放、资源上限、legacy、篡改和失败门禁；只读取得 Toxic Waste 或获批 Example 的官方分组、运行配置、逐外层/逐内层输出、趋势确定性带规则与图形证据 | 同一输入/配置/种子下 Oracle 与产品逐外层冻结值、内层序列、Statistics/Percentiles/Chart Bins、风险曲线/趋势带和谱系双次复验并关闭差异；不得用产品自主曲线解除 Oracle 阻塞 |
-| P0-7 | ANA-008 Bootstrap | 产品已实现四类统计量的固定种子有放回重采样、百分位法区间、18 箱图形、1.4.0 快照及报告/提取，并以同源确定性重算拒绝样本与全部派生统计的 coherent tamper；Oracle 黄金阻塞 | 保持来源/索引/配置/有限性/失败/不完整/旧版本/一致篡改门禁；只读取得获批 Example 的 Oracle Bootstrap 配置、重采样输出、统计/区间、Chart Bins/SVG 和导出 | 同一文件哈希、来源序列、配置和种子下 Oracle 与产品 Bootstrap 分布、统计量、标准误、置信区间、分箱、图形和谱系双次复验并关闭差异；同步 API 不得伪造协作取消/进度 |
-| P0-8 | ANA-009 数据分析 | 产品已实现连续区域、行对齐质量计数、描述统计、IQR 异常值、直方图、Pearson/Spearman、1.4.0 快照及报告/提取；修复非有限值 sourceHash 碰撞、重开误清除和 coherent tamper；Oracle 黄金阻塞 | 保持当前区域+配置确定性重算、来源变化、旧版本、非有限、失效及图形有限性门禁；补获批 Example 的 Oracle 输入方向/标题、统计、相关、Chart Bins/SVG 与导出证据 | 同一工作簿区域、清洗/标题配置下 Oracle 与产品数据质量、逐列统计、异常值、相关性、直方图/图形和谱系双次复验并关闭差异；同步 API 不得伪造取消/进度 |
-| P0-9 | ANA-010 龙卷风 | 产品已完成当前仿真低/高分位子集影响、全局索引映射、稳定排序、常量假设诊断、异步分块/取消审计、双向零轴图、报告/提取和 1.4.0 快照；`openModel` 的 `highPercentile=1` 恢复/边界规则已修复，8 个专项文件/61 项测试通过；Oracle 分位口径/黄金阻塞 | 保持极端有限值、LHS/above 来源谱系、highPercentile=1 最小高子集、取消终态和快照恢复门禁；只读取得 Oracle 分位选择、逐试验输入、Chart Bins/SVG 与导出黄金 | 同一配置/种子/来源序列下 Oracle 与产品低高子集、目标均值、影响排序、全局映射、图形和谱系双次复验并关闭差异；不得以自主龙卷风图解除 Oracle 阻塞 |
+| P0-3 | ANA-003 | 产品服务端同源情景闭环完成：完整谱系复验、无新任务/runId、无静默回退、监控归一化及浏览器 5000/5000 smoke 通过；零匹配保持 HTTP 400；Toxic Waste Oracle 黄金仍阻塞 | 保持 server/offline 分流与 fail-closed 回归；标准化非有限空统计合同前不支持零匹配空结果；只读等待 Oracle 情景输出/逐试验合同 | 产品专项与全量门禁已通过；Oracle 分组、RNG/逐试验输入、情景概率/统计、Chart Bins/SVG/快照和双次固定配置复验仍须取得，不得升级 Oracle parity |
+| P0-4 | GFX-004 / ANA-005 关联趋势证据 | 显式 `SimulationSeries.trend`/`SimulationResult.timeSeries` 产品语义安全修复已实现、最终回归计数待确认；Inventory/Critical Path 各只有一个 Forecast 且无显式期间证据 | 先回归 period/双来源/单位/fail-closed 合同；再取得两例真实期间结构与 Oracle Trend 黄金，并保留 RNG/相关性与 pixel 差异 | 每期间标签、顺序、中位数、上下界、单位、双来源一致性、缺失状态、图例及 SVG/谱系双次复验；Oracle 像素差异关闭 |
+| P0-5 | ANA-002 敏感性 | 产品 server-first App/endpoint/client、同源 task/run、共享索引、上下文与迟到响应门禁全部通过；Oracle 输入/黄金阻塞 | 保持 server/offline 和 fail-closed 回归；只读取得 Oracle 输入、方法、导出与图形证据 | Oracle 同配置序列、RNG/相关性、Rank/CTV 数值/方向/排序、字段和图形双次复验关闭；不得声明 parity |
+| P0-6 | ANA-007 二维仿真 | 正式 server-first `two-dimensional-simulation` 队列、批次增量、`outer×inner` 进度、取消/重试、专用结果存储/读取和严格谱系门禁已实现；待 Oracle 黄金验收 | 保持版本锁定、完整分组/配置、无部分结果、无浏览器/Oracle 回退和显式 offline 回归；只读取得 Oracle 二维黄金 | 产品 7 files/18 tests、最新 server-first 2D UI 5 项相关门禁已通过；保留既有全量基线。Oracle 分组、RNG、内外层数值/统计/Chart Bins/趋势带/SVG 双次复验仍须取得 |
+| P0-7 | ANA-008 Bootstrap | 正式 server-first `computationKind='bootstrap'` 排队任务、进度/取消/重试、专用持久化、严格谱系与确定性重算已实现；待 Oracle 黄金验收 | 保持只允许当前 succeeded 普通服务端仿真为来源、版本/配置/索引/结果谱系、失败/取消/篡改无部分结果、显式 offline 和无浏览器/Oracle 回退；只读取得 Oracle Bootstrap 黄金 | 导入快照仅可展示/导出，不得作为服务器新 Bootstrap 来源；Oracle RNG/抽样顺序、统计/区间、Chart Bins/SVG、导出和双次黄金仍须取得，不得声明数值或像素 parity |
+| P0-8 | ANA-009 数据分析 | 正式 server-first `computationKind='data-analysis'` 排队任务、版本化 `sheetCells` 区域重建、进度/取消/重试、专用持久化、严格元数据/谱系和确定性重算已实现；待 Oracle 黄金验收 | 保持不信任浏览器数据、workbook/sheet/range/hash/config 完整绑定、无随机性元数据、失败/取消无部分结果、导入快照只读、显式 offline 和无浏览器/Oracle回退；只读取得 Oracle 数据分析黄金 | 全量 298 files/1757 tests、lint/tsc/build/check:deployment 通过，build 仅大 chunk 警告；Oracle 清洗、统计/相关、Chart Bins/SVG、导出和双次黄金仍须取得，不得声明 parity；下一步进入 P0-9 |
+| P0-9 | ANA-010 龙卷风 | 正式 server-first `computation.kind='tornado'` 排队任务、当前普通服务端仿真来源、逐假设进度、取消/重试、专用持久化/读取、严格来源/结果重审已验收；待 Oracle 黄金验证 | 保持只接受同项目/模型当前 adopted succeeded 普通仿真、target/percentiles/sourceTaskId 元数据、无部分结果、导入快照只读、显式 offline 与无浏览器/Oracle回退；只读取得 Oracle 黄金 | 专项 13 files/98 tests、全量 303 files/1794 tests、lint/tsc/build/deployment 通过；Oracle 分位口径、逐试验输入、Chart Bins/SVG、导出和双次复验仍须取得，不得声明 parity |
+| P0-10 | ANA-001 分布拟合服务化 | `computation.kind='distribution-fitting'` server-first 已交付，状态 `ACCEPTED_WITH_RISKS` | 保持只提交版本化区域身份/hash/orientation/header/candidates/config、不提交 values/results；Worker/GET 双重确定性审计、逐序列进度、取消/重试、专用存取、结果隔离、无部分结果、快照非来源、显式 offline 与无本地/Oracle回退 | 新增 server-first 专项 11 files/65 tests；此前 11 files/106 tests、平台 3 files/18 tests 覆盖口径保留；最终全量 307 files/1816 tests、lint/tsc/build/deployment/diff 通过。补真实 PostgreSQL/openGauss 实例集成；Oracle 参数/GOF/排序/Chart/导出黄金仍 blocked，不得声明 parity |
+| P0-11 | ANA-004 优化服务化 | `computation.kind='optimization'` server-first 已交付，状态 `ACCEPTED_WITH_RISKS` | 保持不可变 project/model、严格 definition/config、grid/adaptive 工作单元、Decision+Assumption期望值+可见公式重算、进度/取消/重试、专用存取、持久化前与 GET 确定性复算、无部分 best/Pareto、显式 offline 与无浏览器/Oracle回退 | ANA-004 专项 23 files/124 tests；最终全量 312 files/1837 tests、lint、客户端/服务端 tsc、build、deployment、diff 通过。补真实 PostgreSQL/openGauss 实例集成；Oracle OptQuest 策略/数值/停止条件/Pareto/图形黄金仍 blocked，不得声明 parity |
+| P0-12 | ANA-005 Predictor 服务化 | server-first 已交付，状态 `ACCEPTED_WITH_RISKS` | 保持模型版本→任务→Worker→专属持久化→succeeded-only GET；无 values/results 请求、source/period hash、seed0、auto10/显式1/regression predictors+1、报告/提取谱系、无部分结果、historical快照、显式 offline 与无回退 | 专项 44 files/321 tests、全量 317 files/1868 tests及 lint/三类tsc/build/deployment/diff-check 通过。同步取消不可中途抢占、真实 PostgreSQL/openGauss E2E 和 Oracle 自动优化器/图形黄金仍为风险/阻塞，不得声明 parity |
+| P0-13 | ANA-005 Predictor 协作式取消与真实工作单元进度 | 已交付，状态 `ACCEPTED_WITH_RISKS` | auto 固定 10 槽且 unavailable 计数；显式=1；regression=predictors+1 且内部 auto 不扩张顶层进度；仅在完整候选/预测器/OLS 边界观察取消，未完整单元不推进；取消/失败无部分结果，retry 新 attempt；offline 同步语义不变，无 Oracle 回退 | 专项 12 files/105 tests、testing 4 files/31 tests、全量 318 files/1880 tests及 lint/App、Server、build tsc/production build/deployment/diff-check 通过。单候选/最终 OLS 与 GET/Worker 重审仍同步；真实 PostgreSQL/openGauss E2E、Oracle 自动优化器/图形黄金/full parity 仍阻塞 |
 
 P0 队列的共同限制：Oracle 私有对象、`CB_DATA_`、`CB_*`、`_XLL.CB.*` 和 VBA 不读取、不解释、不执行、不写回；公开聚合值、产品自主结果、KS 相容性、截图或产品派生 SVG 不能替代 Oracle 输入、Chart Bins/SVG 或逐试验黄金。产品自主闭环、快照/报告/提取和浏览器测试通过，只能记录为产品合同，不得写成 `Oracle parity`。
 
@@ -408,7 +418,7 @@ pnpm exec vitest run tests/tornado.test.ts tests/tornado-async-contract.test.ts 
 pnpm exec vitest run tests/standard-xlsx.test.ts tests/model-object-inference.test.ts tests/open-model.test.ts tests/state-and-persistence.test.ts tests/open-model-simulation-results.test.ts tests/open-model-simulation-restore-ui.test.tsx tests/app.test.tsx
 ```
 
-该命令仅验证产品自主导入—建模—运行—保存—重开合同；Oracle 私有对象、私有函数和完整 Examples 运行黄金缺失时，模型/工作簿闭环仍不得标为 Oracle parity。当前下一 Oracle 对标任务为 P0-1：ANA-005 Predictor 的 UI/BEST、报告和趋势 SVG/快照黄金采集；P0-1 若确认外部表面不可取得，则保留阻塞证据并转入 P0-2 的 GFX-001~003 输入/Chart Bins/SVG 只读证据准备。ANA-003 和 GFX-004 的 Oracle 阻塞不得被外围交付冲抵。
+该命令仅验证产品自主导入—建模—运行—保存—重开合同；Oracle 私有对象、私有函数和完整 Examples 运行黄金缺失时，模型/工作簿闭环仍不得标为 Oracle parity。P0-3 产品服务端情景闭环已通过专项、全量和真实浏览器门禁，但不得冲抵 Toxic Waste Oracle 情景输出、逐试验输入、Chart Bins/SVG 与双次固定配置复验缺失。当前连续队列进入 P0-4：GFX-004/ANA-005 趋势证据；自动估计、字体/GDI、跨渲染器 pixel parity、Oracle RNG/相关性及矩统计末位仍保持阻塞。
 
 ## 7. 当前执行指令
 
@@ -420,12 +430,16 @@ pnpm exec vitest run tests/standard-xlsx.test.ts tests/model-object-inference.te
 - 图表工作区的产品 UI 合同已收敛为一个“运行结果谱系”区域；标题仅显示“当前运行结果”，随机种子集中显示于谱系字段。`tests/statistics-chart-regression.test.ts` 覆盖 Forecast/Statistics 视图的唯一性与字段复用。
 - 最新 Cell Phone 产品对标 artifact 为 `artifacts/product-cell-phone-comparison.json`（生成时间 `2026-08-24T09:37:34.111Z`，`runId=run-cbbe27710dfb9276-0001`，`modelHash=fnv1a64:dcc3a7d672fc334b`），状态仍为 `有差异`；`artifacts/cell-phone-gfx-evidence.json` 同源但状态仍为 `有差异`，不得升级为 Oracle parity。
 - 五例已完成的 Oracle A/B chart-source 采集已由重建后的 `artifacts/oracle-chart-trend-evidence-gate.json` 正式绑定为全部 available（`blockedCount=0`）。总体状态仍为 `待复验`：产品真实模型/输入/RNG、同序列 browser RGBA/pixel parity 与其余 Oracle 绑定未闭合。零图形来源阻塞不得解释为 Oracle parity。`artifacts/ana-005-oracle-predictor-evidence-gate.json` 为 `blocked/oracle-predictor-output-golden-missing`；`artifacts/ana-005-shampoo-public-api-release-gate.json` 为 `captured-partial-not-oracle-ui-parity`；`artifacts/ana-003-oracle-example-evidence-gate.json` 为 `blocked/oracle-scenario-output-golden-missing`。产品自洽图形、公开聚合输出和自主算法只记录为产品证据，不能解除 P0-1。
-- P0-6/ANA-007 已完成逐外层冻结值、内层序列、统计/分箱、累积风险曲线、资源上限、legacy 与一致性篡改门禁；Oracle 二维分组、RNG、趋势确定性带构造和 SVG 黄金仍阻塞。
-- P0-7/ANA-008 已完成固定种子有放回重采样、四类统计量、百分位法区间、18 箱图形，以及开放模型/报告/提取/UI 的同源确定性重算；一致篡改无法通过。Oracle Bootstrap RNG、统计/区间、Chart Bins/SVG 和导出黄金仍阻塞；同步内核不伪造协作取消/进度。
-- P0-8/ANA-009 已完成连续区域行对齐、数据质量/描述统计/IQR异常值/直方图/Pearson/Spearman、快照/报告/提取/UI 同源重算；修复 `null` 与 `NaN/±Infinity` 的来源哈希碰撞以及导入恢复被初始 effect 清除。Oracle 数据清洗、统计/相关、Chart Bins/SVG 和导出黄金仍阻塞。
-- P0-9/ANA-010 已完成低/高分位子集影响、稳定排序、全局试验索引、常量假设、异步进度/取消审计、零轴双向图、快照/报告/提取与极端有限值门禁；修复来源配置完整性、极端值排序和末项取消误报，并统一 `openModel` 恢复/边界中的 `highPercentile=1` 最小高子集规则；8 个专项文件、61 项测试通过。Oracle 分位口径、逐试验输入、Chart Bins/SVG 和导出黄金仍阻塞。
+- P0-6/ANA-007 已完成正式服务端独立排队任务、批次增量、进度、取消/重试、专用结果持久化/读取，以及逐外层冻结值、内层序列、统计/分箱、资源上限和谱系门禁；取消、失败或计算错误不保存/显示部分结果，显式 offline 才走本地内核。Oracle 二维数值/图形黄金仍阻塞，产品完成不得写成已对齐。
+- P0-7/ANA-008 已完成正式服务端 `bootstrap` 排队任务、真实进度、取消/重试、专用结果持久化/读取和严格来源/结果谱系；只接受当前 succeeded 普通服务端仿真为来源，导入快照仅可展示/导出。确定性重算可拒绝一致篡改，失败/取消不保存或展示部分结果；显式 offline 才使用本地同步内核。Oracle Bootstrap RNG、统计/区间、Chart Bins/SVG 和导出黄金仍阻塞。
+- P0-8/ANA-009 已完成正式服务端 `data-analysis` 排队任务：服务端从不可变模型 `sheetCells` 重建连续区域并绑定完整元数据，以无随机性合同执行进度、取消/重试、专用持久化/读取和确定性重算；取消/失败不保存或显示部分结果，导入快照仅可展示/导出，显式 offline 才本地执行。Oracle 数据清洗、统计/相关、Chart Bins/SVG 和导出黄金仍阻塞。
+- P0-9/ANA-010 已完成正式服务端 `tornado` 排队任务，只消费当前 adopted succeeded 普通服务端仿真；逐假设进度、取消/重试、专用持久化/读取、来源与确定性结果重审均已闭合，来源篡改时 GET fail-closed，失败/取消无部分结果。导入快照仅展示/导出，显式 offline 保留本地异步行为。Oracle 分位口径、逐试验输入、Chart Bins/SVG 和导出黄金仍阻塞。
+- P0-10/ANA-001 已完成 `distribution-fitting` server-first 产品闭环：只提交原始区域身份/hash/方向/标题/候选/配置，Worker 从锁定版本重建并复算，GET 再审计；逐序列进度、取消/重试、专用持久化、结果隔离和显式 offline 已闭合。状态为 `ACCEPTED_WITH_RISKS`，风险是尚无真实 PostgreSQL/openGauss 实例集成；Oracle 参数、GOF/排序、Chart/导出黄金仍阻塞。
+- P0-11/ANA-004 已按 `ACCEPTED_WITH_RISKS` 完成 `optimization` server-first 产品合同：锁定模型和 definition/config，由服务端重算目标/约束，提供 grid/adaptive 工作单元、进度、取消/重试、专用存取及持久化前/GET 双重确定性审计；失败/取消不显示部分 best/Pareto。ANA-004 专项 23 files/124 tests、全量 312 files/1837 tests 及全部工程门禁通过；真实 PostgreSQL/openGauss 实例集成与 Oracle OptQuest 黄金仍阻塞。
+- P0-12/ANA-005 已按 `ACCEPTED_WITH_RISKS` 完成 Predictor server-first 产品闭环：版本模型、任务、Worker、专属持久化与 succeeded-only GET 全链路复验 source/period 内容身份和结果谱系；报告/提取记录工作单元及执行模式，失败、取消、来源漂移或结果篡改均不持久化/显示部分结果，导入快照仅为 historical。Predictor 专项 44 files/321 tests、全量 317 files/1868 tests 及全部工程门禁通过；同步计算取消、真实 PostgreSQL/openGauss 端到端演练及 Oracle 自动优化器/图形黄金风险继续保留。
+- P0-13/ANA-005 已按 `ACCEPTED_WITH_RISKS` 关闭 Predictor 仅前后检查取消的产品风险：auto 10 槽、显式 1 单元和 regression `predictors+1` 顶层进度均按完整安全单元推进；候选、预测器或 OLS 边界观察取消，取消/失败无部分结果，retry 创建新 attempt，offline 同步数值语义不变。专项 12 files/105 tests、testing 4 files/31 tests、全量 318 files/1880 tests 及全部工程门禁通过；单候选/最终 OLS 和 GET/Worker 重审仍同步，真实数据库与 Oracle parity 风险继续保留。
 
-当前产品主线已完成模型/工作簿导入—建模—运行—保存—重开闭环（`MOD-001`/`MOD-002`/`MOD-003`），并完成 ANA-005 自主 Predictor、ANA-003 情景、P0-6/ANA-007 二维仿真、P0-7/ANA-008 Bootstrap、P0-8/ANA-009 数据分析和 P0-9/ANA-010 龙卷风的产品侧运行、快照、报告/提取与失效门禁。下一项产品核心审计为 P0-10 Oracle Examples 逐功能差异登记与可公开黄金恢复；Oracle 对标主线仍按 P0-1~P0-9 的缺失黄金证据恢复条件推进，任何产品自主闭环不得冲抵：
+当前连续交付队列已按 `ACCEPTED_WITH_RISKS` 完成 P0-13/ANA-005 Predictor 协作式取消与真实工作单元进度合同。既有模型/工作簿导入—建模—运行—保存—重开，以及 ANA-003、ANA-005、ANA-007~010 的产品自主运行、快照、报告/提取与失效门禁仍保持；Oracle 对标主线继续按各项缺失黄金证据恢复条件推进，任何产品自主闭环不得冲抵：
 
 1. `CAL-007` 产品自主公式审计已通过；继续保留 Oracle 私有函数隔离、下游诊断和黄金阻塞。
 2. 保持标准 Excel/开放模型导入、对象推断、配置建模、真实运行、结果保存和重新打开后的模型/来源/运行谱系核验；`RuntimeModel.sourceIdentity`/source hash 的任一组成变化都必须失效旧快照并只显示诊断。
@@ -434,5 +448,6 @@ pnpm exec vitest run tests/standard-xlsx.test.ts tests/model-object-inference.te
 5. 每个阶段完成后继续推进 P0 队列下一项。Shampoo 的 ANA-005/GFX-004 Oracle UI/BEST/报告/趋势 A/B 黄金已取得，但工程容差并非逐值 exact，产品 raster 仍不同；其余 Predictor Examples、自动估计合同、自主 RNG/相关性和完整 parity 仍保持 `blocked` 或 `待复验`。其他 P0 图形、情景、趋势与敏感性门禁同样不得由产品自主结果冲抵。
 6. 2026-08-23 的 ARIMA/区间修复只证明产品算法更接近公开 Predictor 数值；后续虽已取得 Shampoo UI/BEST、报告和趋势黄金，仍不解除 Custom ARIMA 参数、产品/Oracle 像素或完整 Examples parity 阻塞。
 7. 2026-08-23 已将季节 ARIMA 配置页扩展为通用低阶 `SARIMA(p,d,q)(P,D,Q)[s]`：`p/q/P/Q=0..2`、`d/D=0..1`，并以真实内核、结果定义和运行谱系承接选择值；浏览器和 4 项 UI/内核合同测试已通过。该自主增量不解除 Oracle Predictor 方法、参数、报告、趋势图和 SVG 黄金阻塞；下一批继续优先处理 Oracle Examples 可取得的字段/图形证据或核心算法差异。
-8. Shampoo fixed-Holt replay SHA `8588B8AC...F6E4B9` 的数值 exact 与产品 `546×326` repeat matched 已关闭；Oracle/产品 PNG SHA `485806AE...1661DDB`/`48857436...DE0620`，像素差 `30433/177996`、ratio `0.8290242477359042`、MAE `7.696292332411964`、RMSE `29.336124975117247`，故 pixel parity 仍 blocked。可见单位文本可移除但 `data-unit`/明细单位必须保留；恢复要求通用公开 optimizer 合同，以及同字体/GDI 合同或可重放 Oracle 像素证据。生产无 Oracle 依赖且不得读取私有载荷。
+8. Shampoo fixed-Holt replay SHA `8588B8AC...F6E4B9` 的数值 exact 与产品 `546×326` repeat matched 已关闭；Oracle/产品 PNG SHA `485806AE...1661DDB`/`B2C83A05...09CCB`。依据 Oracle 黑色整圈外框的逐像素证据，将产品 `report-2d` 通用外框由灰色改为纯黑后，像素差由 `30433/177996` 降至 `28693/177996`，ratio 从 `0.8290242477359042` 提升到 `0.8387997483089508`，MAE 从 `7.696292332411964` 降到 `6.523232263646374`，RMSE 从 `29.336124975117247` 降到 `25.940674963331304`；产品 A/B 重复 PNG 仍逐字节一致。字体/GDI 抗锯齿、文字和曲线边缘仍不同，故 pixel parity 继续 blocked。可见单位文本可移除但 `data-unit`/明细单位必须保留；恢复要求通用公开 optimizer 合同，以及同字体/GDI 合同或可重放 Oracle 像素证据。生产无 Oracle 依赖且不得读取私有载荷。
 9. Critical Path 的公共输入、公式 exact、external-sequence OpenModel 与 browser A/B 已关闭；replay 必须绑定 SHA `F4508C34...F1AC9`、run/model `run-82a880a3e6472958-0002`/`fnv1a64:5fcb1e7cec9c4df0`、`708×385`/50 bins/2.8σ/includeMaximum。browser SHA 为 `17C50E72AAE1DA0DB1ED21FF72641DD504D322DD2E530E7B3D808103E3FEA174`，Oracle ratios 为 `.6916831755814806/.7007594100814439/.8477181011079317/.8061633281972265/.8071098393132291`。频率、累计与反向累计图的可选均值标记都必须为线+绘图区内有界白蓝框+“平均值/均值”文本并自动左右放置；统计量/百分位数表格隐藏。相关性、RNG/抽样顺序、自主 RNG run 和 pixel/full parity 仍 blocked；生产 replay 无 Oracle 依赖。
+10. P0-2 GJB 同外部序列审计已确认三项预测的 `1000/1000` 值、50 箱、完整分母、上下溢出、概率柱高和正反累计方向一致；median/range/min/max 为 binary64 exact，其余矩统计最大绝对差约 `1.91e-14`。缺少 Oracle 版本化矩累加/舍入及未截断 percentile binary64 合同前不得为末位差异改写通用统计内核。Oracle 兼容画布外圈像素为 `RGB(120,120,120)`，产品通用 `oracle-crystal-ball-11.1` profile 已增加 `#787878` 1px 外框；基于既有同序列 PNG 的离线逐像素替换审计，五图均减少 `1351` 个差异像素且无回退。该数字只作为重采集前的修复投影，必须通过真实浏览器 `DevelopmentAcceptanceRaster` A/B 重建后才可刷新权威 artifact；跨渲染器字体/GDI、字距与文本栅格仍 blocked，生产无 Oracle 依赖。
