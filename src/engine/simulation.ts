@@ -1,11 +1,12 @@
 import { sampleDistribution } from './distributions';
 import { Pcg32 } from './random';
-import { factorCorrelationMatrix } from './correlation';
+import { prepareCorrelation, SAMPLING_VERSION } from './samplingPlan';
 import { sampleCorrelatedAssumptions, sampleLatinHypercube } from './sampling';
 import { addOnlineStatistics, buildHistogram, createOnlineStatistics, summarizeOnline } from './statistics';
 import type { OnlineStatistics } from './statistics';
 import type { PercentileDirection, RuntimeCorrelationDefinition, RuntimeModel, SamplingMethod, SimulationResult, SimulationSeries, SummaryStatistics } from './types';
 import { createSimulationRunId, hashRuntimeModel, SIMULATION_RESULT_VERSION } from './lineage';
+import { assertSimulationBudget } from './resourceBudget';
 
 export const ENGINE_VERSION = '0.2.0';
 
@@ -24,6 +25,7 @@ export type SimulationRun = {
   percentileDirection: PercentileDirection;
   useSameRandomNumbers: boolean;
   correlation?: RuntimeCorrelationDefinition & { effectiveMatrix: number[][]; repaired: boolean };
+  samplingOrder: RuntimeModel['assumptions'];
   plannedAssumptionValues?: Record<string, number[]>;
   assumptionValues: Record<string, number[]>;
   forecastValues: Record<string, number[]>;
@@ -52,15 +54,15 @@ export function createSimulationRun(
     throw new Error('模型至少需要一个预测变量，才能启动仿真计算。');
   }
   const trials = normalizeSimulationTrialCount(requestedTrials);
+  assertSimulationBudget(trials, model.assumptions.length + model.forecasts.length);
   const createdAt = new Date().toISOString();
   const modelHash = hashRuntimeModel(model);
-  const factorization = correlation
-    ? factorCorrelationMatrix(correlation.matrix, { repair: correlation.repair })
-    : undefined;
-  const plannedAssumptionValues = correlation
-    ? sampleCorrelatedAssumptions(model.assumptions, trials, seed, samplingMethod, correlation)
+  const samplingOrder = [...model.assumptions].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const factorization = prepareCorrelation(samplingOrder, correlation);
+  const plannedAssumptionValues = correlation && factorization
+    ? sampleCorrelatedAssumptions(samplingOrder, trials, seed, samplingMethod, correlation)
     : samplingMethod === 'latin-hypercube'
-      ? sampleLatinHypercube(model.assumptions, trials, seed)
+      ? sampleLatinHypercube(samplingOrder, trials, seed)
       : undefined;
   return {
     model,
@@ -82,6 +84,7 @@ export function createSimulationRun(
       effectiveMatrix: factorization.matrix,
       repaired: factorization.repaired,
     } : undefined,
+    samplingOrder,
     plannedAssumptionValues,
     assumptionValues: Object.fromEntries(model.assumptions.map((item) => [item.id, []])),
     forecastValues: Object.fromEntries(model.forecasts.map((item) => [item.id, []])),
@@ -95,7 +98,7 @@ export function advanceSimulation(run: SimulationRun, batchSize: number, stopOnE
   const iterations = Math.min(Math.max(0, Math.floor(batchSize)), run.requestedTrials - run.completedTrials);
   for (let index = 0; index < iterations; index += 1) {
     try {
-      const sampled: Record<string, number> = Object.fromEntries(run.model.assumptions.map((item) => {
+      const sampled: Record<string, number> = Object.fromEntries(run.samplingOrder.map((item) => {
         const planned = run.plannedAssumptionValues?.[item.id]?.[run.completedTrials];
         return [item.id, run.plannedAssumptionValues ? planned ?? Number.NaN : sampleDistribution(item.distribution, run.random)];
       }));
@@ -153,6 +156,8 @@ function emptyStatistics(): SummaryStatistics {
 export function snapshotSimulation(run: SimulationRun): SimulationResult {
   return {
     resultVersion: SIMULATION_RESULT_VERSION,
+    samplingVersion: SAMPLING_VERSION,
+    assumptionOrder: run.samplingOrder.map(a => a.id),
     percentileDirection: run.percentileDirection,
     runId: run.runId,
     modelHash: run.modelHash,
@@ -168,6 +173,8 @@ export function snapshotSimulation(run: SimulationRun): SimulationResult {
     },
     correlation: run.correlation ? {
       ids: [...run.correlation.ids],
+      metric: run.correlation.metric ?? 'latent',
+      requestedMatrix: run.correlation.matrix.map(row => [...row]),
       matrix: run.correlation.effectiveMatrix.map((row) => [...row]),
       repaired: run.correlation.repaired,
     } : undefined,

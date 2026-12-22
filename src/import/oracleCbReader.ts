@@ -1,4 +1,6 @@
-import { unzipSync } from 'fflate';
+import { unzipWorkbookBounded } from '../io/boundedZip';
+
+import { exponentialRateToMean } from '../engine/distributions';
 import type { DistributionDefinition } from '../engine/types';
 
 const textDecoder = new TextDecoder('utf-8');
@@ -456,6 +458,33 @@ function buildVisibleDistributionCandidate(
       diagnostic: null,
     };
   }
+  if (/\bexponential\b/i.test(distributionText)) {
+    // Crystal Ball 指数分布以「率」λ（EXPONENTIAL_RATE）显示，均值 = 1/λ。
+    // 本项目 canonical 形式存均值，此处把可见 rate 转成 mean。
+    const selected = chooseParameters(['rate'], ['F'], ([rate]) => rate > 0);
+    if (!selected) return unresolved('可见指数分布参数不完整或率不大于 0。');
+    parameterCells = selected.parameterCells;
+    evidence.push(...Object.entries(selected.parameterCells).map(([name, address]) => `参数 ${name}：${address}=${selected.parameters[name]}`));
+    const { rate } = selected.parameters;
+    let mean: number;
+    try {
+      mean = exponentialRateToMean(rate);
+    } catch (error) {
+      return unresolved(`可见指数分布率 ${rate} 无法转换为有限均值：${error instanceof Error ? error.message : String(error)}`);
+    }
+    evidence.push(`Crystal Ball 指数率 λ=${rate} 已转换为均值 mean=${mean}（mean = 1/λ）。`);
+    return {
+      status: 'resolved',
+      requiresManualConfirmation: true,
+      distributionType: 'exponential',
+      distribution: { type: 'exponential', mean },
+      parameters: { rate, mean },
+      parameterCells,
+      visibleDistributionText,
+      evidence,
+      diagnostic: null,
+    };
+  }
   return unresolved(`可见分布“${visibleDistributionText}”暂不在开放模型候选范围内。`);
 }
 
@@ -497,7 +526,7 @@ export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognit
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('工作簿超过只读导入器的 50 MB 安全限制。');
   let entries: Record<string, Uint8Array>;
   try {
-    entries = unzipSync(archive);
+    entries = unzipWorkbookBounded(archive);
   } catch {
     throw new Error('文件不是有效的 .xlsx/.xlsm OOXML 工作簿。');
   }

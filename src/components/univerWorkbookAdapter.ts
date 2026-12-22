@@ -1,7 +1,7 @@
 import type { ICellData, IWorkbookData, LocaleType } from '@univerjs/core';
 import type { CellData, CellKind } from '../types';
 
-const MAX_ROWS = 100;
+import { GRID_MAX_ROWS as MAX_ROWS } from './gridLimits';
 
 const kindBackgrounds: Record<Exclude<CellKind, 'normal'>, string> = {
   assumption: '#e7f1fd',
@@ -84,7 +84,7 @@ export function rawUniverCellValue(cell: ICellData | null | undefined) {
 }
 
 function parseGridAddress(address: string, columns: string[]) {
-  const match = /^([A-Z]+)([1-9]\d{0,2})$/.exec(address.toUpperCase());
+  const match = /^([A-Z]+)([1-9]\d{0,3})$/.exec(address.toUpperCase());
   if (!match) return null;
   const column = columns.indexOf(match[1]);
   const row = Number(match[2]) - 1;

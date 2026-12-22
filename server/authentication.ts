@@ -49,6 +49,7 @@ type JwtClaims = {
   iat?: unknown;
   name?: unknown;
   roles?: unknown;
+  organizationId?: unknown;
 };
 
 export class LocalJwksJwtAuthenticator implements RequestAuthenticator {
@@ -127,7 +128,8 @@ export class LocalJwksJwtAuthenticator implements RequestAuthenticator {
     const subject = requireTextClaim(claims.sub, 'sub');
     const roles = readRoles(claims.roles);
     const displayName = claims.name === undefined ? undefined : requireTextClaim(claims.name, 'name');
-    return { id: subject, roles, ...(displayName === undefined ? {} : { displayName }) };
+    const organizationId = claims.organizationId === undefined ? undefined : requireTextClaim(claims.organizationId, 'organizationId');
+    return { id: subject, roles, ...(displayName === undefined ? {} : { displayName }), ...(organizationId === undefined ? {} : { organizationId }) };
   }
 }
 

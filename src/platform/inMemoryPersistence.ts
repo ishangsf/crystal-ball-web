@@ -181,6 +181,11 @@ export class InMemoryPlatformPersistence implements PlatformPersistencePorts {
     const identity = versionedKey(record.entity);
     return this.executeIdempotentWrite(state, context, 'project', 'project.create-version', identity, record, () => {
       if (state.projects.has(identity)) throw persistenceError(`项目版本“${identity}”已存在且不可修改。`);
+      if (context?.expectedProjectHead !== undefined) {
+        const head = finishList([...state.projects.values()].filter((entry) => entry.entity.id === record.entity.id), { newestFirst: true, limit: 1 })[0];
+        if ((head?.entity.version ?? null) !== (context.expectedProjectHead?.version ?? null)
+          || (context.expectedProjectHead && context.expectedProjectHead.id !== record.entity.id)) throw persistenceError('项目版本已被并发更新，请重新读取成员权限后再发布。');
+      }
       const stored = cloneSerializable(record);
       state.projects.set(identity, stored);
       return { disposition: 'created', record: stored };
@@ -215,6 +220,8 @@ export class InMemoryPlatformPersistence implements PlatformPersistencePorts {
     const identity = versionedKey(record.entity);
     return this.executeIdempotentWrite(state, context, 'model', 'model.create-version', identity, record, () => {
       if (state.models.has(identity)) throw persistenceError(`模型版本“${identity}”已存在且不可修改。`);
+      if (context?.expectedModelProjectId !== undefined && (context.expectedModelProjectId !== record.project.id
+        || [...state.models.values()].some((entry) => entry.entity.id === record.entity.id && entry.project.id !== context.expectedModelProjectId))) throw new PlatformDomainError('PERMISSION_DENIED', '模型标识不能跨项目复用。');
       const stored = cloneSerializable(record);
       state.models.set(identity, stored);
       return { disposition: 'created', record: stored };

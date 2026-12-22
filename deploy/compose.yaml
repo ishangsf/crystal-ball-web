@@ -32,6 +32,8 @@ services:
       context: ..
       dockerfile: deploy/Web.Containerfile
     restart: unless-stopped
+    environment:
+      CBW_API_UPSTREAM: http://cbw-api:8787
     ports:
       - "${CBW_WEB_PORT:-5173}:5173"
     depends_on:

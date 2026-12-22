@@ -13,6 +13,17 @@ import { auditPredictorResult } from './predictorResultContract';
 
 export type ReportFormat = 'html' | 'csv';
 
+export type PredictorExecutionLineage =
+  | {
+      executionMode: 'server';
+      taskId: string;
+      modelVersion: string;
+      requestedWorkUnits: number;
+      completedWorkUnits: number;
+      randomSeed: 0;
+    }
+  | { executionMode: 'offline' | 'snapshot' };
+
 export type ReportInput = {
   result: SimulationResult;
   workbookName: string;
@@ -25,6 +36,8 @@ export type ReportInput = {
   scenarioAnalysis?: ScenarioAnalysisResult;
   /** Optional autonomous Predictor result; never inferred from simulation forecasts. */
   predictorResult?: PredictorResult;
+  /** Execution provenance for the audited Predictor result. */
+  predictorExecutionLineage?: PredictorExecutionLineage;
   /** Optional completed Bootstrap result bound to the supplied simulation. */
   bootstrapResult?: BootstrapResult;
   /** Optional completed deterministic Data Analysis result. */
@@ -688,7 +701,7 @@ function scenarioRows(analysis: ScenarioAnalysisResult): ReportRow[] {
   return rows;
 }
 
-function predictorRows(result: PredictorResult): ReportRow[] {
+function predictorRows(result: PredictorResult, executionLineage?: PredictorExecutionLineage): ReportRow[] {
   const audit = auditPredictorResult(result);
   const name = result && typeof result === 'object' && 'definition' in result && result.definition && typeof result.definition === 'object' && 'name' in result.definition
     ? String(result.definition.name)
@@ -725,6 +738,7 @@ function predictorRows(result: PredictorResult): ReportRow[] {
     ['预测指标', definition.name, 'MAPE', `${formatNumber(snapshot.metrics.mape)}%`],
     ['预测指标', definition.name, 'observations', String(snapshot.metrics.observations)],
   ];
+  rows.push(...predictorExecutionRows(definition.name, executionLineage));
   if (snapshot.selectedMethod !== 'multiple-linear-regression' && snapshot.methodComparisons?.length) {
     for (const comparison of snapshot.methodComparisons) {
       const specification = comparison.method === 'arima' && comparison.arimaOrder
@@ -771,6 +785,23 @@ function predictorRows(result: PredictorResult): ReportRow[] {
   ]));
   for (const point of snapshot.forecasts) rows.push(['未来预测', definition.name, `期间 ${point.period}`, JSON.stringify(point)]);
   return rows;
+}
+
+function predictorExecutionRows(name: string, lineage?: PredictorExecutionLineage): ReportRow[] {
+  if (!lineage) return [];
+  if (lineage.executionMode !== 'server') return [['预测任务谱系', name, 'executionMode', lineage.executionMode]];
+  if (!lineage.taskId.trim() || !lineage.modelVersion.trim()
+    || !Number.isSafeInteger(lineage.requestedWorkUnits) || lineage.requestedWorkUnits < 1
+    || lineage.completedWorkUnits !== lineage.requestedWorkUnits || lineage.randomSeed !== 0) {
+    throw new Error('Predictor 服务端任务谱系无效，拒绝生成报告。');
+  }
+  return [
+    ['预测任务谱系', name, 'executionMode', 'server'],
+    ['预测任务谱系', name, 'taskId', lineage.taskId],
+    ['预测任务谱系', name, 'modelVersion', lineage.modelVersion],
+    ['预测任务谱系', name, 'workUnits', `${lineage.completedWorkUnits} / ${lineage.requestedWorkUnits}`],
+    ['预测任务谱系', name, 'randomSeed', '0（确定性，无随机性）'],
+  ];
 }
 
 function bootstrapRows(result: BootstrapResult | undefined, source: SimulationResult): ReportRow[] {
@@ -972,7 +1003,7 @@ export function buildReportRows(input: ReportInput): ReportRow[] {
   if (analysis && (selected.has('Scenario analysis') || selected.has('Scenario Analysis') || selected.has('情景分析'))) {
     rows.push(...scenarioRows(analysis));
   }
-  if (input.predictorResult && (selected.has('Predictor') || input.reportType === 'Predictor')) rows.push(...predictorRows(input.predictorResult));
+  if (input.predictorResult && (selected.has('Predictor') || input.reportType === 'Predictor')) rows.push(...predictorRows(input.predictorResult, input.predictorExecutionLineage));
   if (selected.has('Bootstrap') || selected.has('自助法')) rows.push(...bootstrapRows(input.bootstrapResult, result));
   if (selected.has('Data Analysis') || selected.has('Data analysis') || selected.has('数据分析')) rows.push(...dataAnalysisRows(input.dataAnalysisResult, input.dataAnalysisDataset));
   if (selected.has('Two-dimensional simulation') || selected.has('Two-Dimensional Simulation') || selected.has('二维仿真')) rows.push(...twoDimensionalRows(input.twoDimensionalResult));

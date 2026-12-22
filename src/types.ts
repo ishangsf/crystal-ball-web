@@ -28,6 +28,8 @@ export type XlsxPreservation = {
 };
 
 export type ModelObject = {
+  unit?: string;
+  decisionDomain?: { lower: number; upper: number; step?: number };
   id: string;
   address: string;
   name: string;
@@ -64,6 +66,7 @@ export type DialogId =
   | 'scenario-analysis'
   | 'tornado-analysis'
   | 'oracle-import'
+  | 'visible-migration'
   | 'assumption'
   | 'decision'
   | 'forecast'
@@ -76,6 +79,8 @@ export type DialogId =
   | 'cell-preferences'
   | 'more-tools'
   | 'decision-table'
+  | 'risk-decision'
+  | 'risk-optimization'
   | 'optquest'
   | 'predictor'
   | 'help'

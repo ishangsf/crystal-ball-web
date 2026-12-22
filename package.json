@@ -31,7 +31,7 @@
     "validate:oracle-examples": "tsx server/validateOracleExamples.ts",
     "check:deployment": "node scripts/check-deployment-manifests.mjs",
     "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
-    "lint": "eslint .",
+    "lint": "eslint --config eslint.config.js .",
     "test": "vitest run",
     "preview": "vite preview --host 0.0.0.0"
   },

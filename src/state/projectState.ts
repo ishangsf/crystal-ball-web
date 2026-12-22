@@ -7,6 +7,7 @@ export type ProjectState = {
 };
 
 export type ProjectAction =
+  | { type: 'restore-state'; state: ProjectState }
   | { type: 'select-project'; projectId: string }
   | { type: 'select-sheet'; sheet: string }
   | { type: 'upsert-project'; project: WorkbookModel; select?: boolean }
@@ -145,6 +146,7 @@ export function deleteModelObject(state: ProjectState, objectId: string): Projec
 }
 
 export function projectStateReducer(state: ProjectState, action: ProjectAction): ProjectState {
+  if (action.type === 'restore-state') return action.state;
   switch (action.type) {
     case 'select-project': return selectProject(state, action.projectId);
     case 'select-sheet': return selectWorksheet(state, action.sheet);

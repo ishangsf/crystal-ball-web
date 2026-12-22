@@ -8,7 +8,9 @@ import {
   type ProjectPersistencePort,
   type ProjectPersistenceRecord,
   type VersionedEntityQuery,
+  type PersistenceWriteContext,
 } from './persistence';
+import type { SqlDatabaseTransactionPort } from './postgresTaskRepository';
 import type { SqlQueryPort } from './postgresTaskQueue';
 import { cloneSerializable, type JsonObject } from './serialization';
 import type { VersionedEntityReference } from './task';
@@ -37,16 +39,16 @@ export class PostgresVersionPersistence {
   readonly projects: ProjectPersistencePort;
   readonly models: ModelPersistencePort;
 
-  constructor(private readonly database: SqlQueryPort) {
+  constructor(private readonly database: SqlQueryPort, private readonly transactions?: SqlDatabaseTransactionPort) {
     this.projects = {
       get: (reference) => this.getProject(reference),
       listVersions: (query) => this.listProjectVersions(query),
-      createVersion: (record) => this.createProjectVersion(record),
+      createVersion: (record, context) => this.createProjectVersion(record, context),
     };
     this.models = {
       get: (reference) => this.getModel(reference),
       listVersions: (query) => this.listModelVersions(query),
-      createVersion: (record) => this.createModelVersion(record),
+      createVersion: (record, context) => this.createModelVersion(record, context),
     };
   }
 
@@ -73,11 +75,22 @@ export class PostgresVersionPersistence {
     return result.rows.map(mapProject);
   }
 
-  private async createProjectVersion(record: ProjectPersistenceRecord) {
+  private async createProjectVersion(record: ProjectPersistenceRecord, context?: PersistenceWriteContext, database = this.database): Promise<{ disposition: 'created'; record: ProjectPersistenceRecord }> {
     if (!isProjectPersistenceRecord(record)) throw invalidVersion('项目持久化记录无效。');
     if (record.revision !== 0) throw invalidVersion('新项目版本的 revision 必须为 0。');
+    if (context?.expectedProjectHead !== undefined) {
+      if (!this.transactions) throw invalidVersion('项目权限发布必须配置事务适配器。');
+      return this.transactions.runInTransaction(async (transaction) => {
+        await transaction.query('LOCK TABLE cbw_project_versions IN SHARE ROW EXCLUSIVE MODE');
+        const latest = await transaction.query<ProjectRow>('SELECT project_id, project_version, revision, created_at, updated_at, document FROM cbw_project_versions WHERE project_id = $1 ORDER BY created_at DESC, project_version DESC LIMIT 1', [record.entity.id]);
+        if (latest.rows[0]?.project_version === record.entity.version) throw new PlatformDomainError('TASK_ALREADY_EXISTS', `项目版本“${formatReference(record.entity)}”已存在。`);
+        if ((latest.rows[0]?.project_version ?? null) !== (context.expectedProjectHead?.version ?? null)
+          || (context.expectedProjectHead && context.expectedProjectHead.id !== record.entity.id)) throw invalidVersion('项目版本已被并发更新，请重新读取成员权限后再发布。');
+        return this.createProjectVersion(record, undefined, transaction);
+      });
+    }
     try {
-      const result = await this.database.query<ProjectRow>(`
+      const result = await database.query<ProjectRow>(`
         INSERT INTO cbw_project_versions(
           project_id, project_version, revision, created_at, updated_at, document
         ) VALUES ($1, $2, 0, $3::timestamptz, $4::timestamptz, $5::jsonb)
@@ -114,11 +127,20 @@ export class PostgresVersionPersistence {
     return result.rows.map(mapModel);
   }
 
-  private async createModelVersion(record: ModelPersistenceRecord) {
+  private async createModelVersion(record: ModelPersistenceRecord, context?: PersistenceWriteContext, database = this.database): Promise<{ disposition: 'created'; record: ModelPersistenceRecord }> {
     if (!isModelPersistenceRecord(record)) throw invalidVersion('模型持久化记录无效。');
     if (record.revision !== 0) throw invalidVersion('新模型版本的 revision 必须为 0。');
+    if (context?.expectedModelProjectId !== undefined) {
+      if (!this.transactions) throw invalidVersion('模型归属发布必须配置事务适配器。');
+      return this.transactions.runInTransaction(async (transaction) => {
+        await transaction.query('LOCK TABLE cbw_model_versions IN SHARE ROW EXCLUSIVE MODE');
+        const existing = await transaction.query<{ project_id: unknown }>('SELECT project_id FROM cbw_model_versions WHERE model_id = $1 AND project_id <> $2 LIMIT 1', [record.entity.id, context.expectedModelProjectId]);
+        if (record.project.id !== context.expectedModelProjectId || existing.rows.length) throw new PlatformDomainError('PERMISSION_DENIED', '模型标识不能跨项目复用。');
+        return this.createModelVersion(record, undefined, transaction);
+      });
+    }
     try {
-      const result = await this.database.query<ModelRow>(`
+      const result = await database.query<ModelRow>(`
         INSERT INTO cbw_model_versions(
           model_id, model_version, project_id, project_version,
           revision, created_at, updated_at, document

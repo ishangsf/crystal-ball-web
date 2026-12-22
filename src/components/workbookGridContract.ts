@@ -1,4 +1,5 @@
 import type { CellData } from '../types';
+import { GRID_MAX_ROWS } from './gridLimits';
 
 export type WorkbookCellChange = {
   address: string;
@@ -44,10 +45,10 @@ export function resolveMergedCellAddress(ranges: string[], address: string, colu
 }
 
 function parseAddress(address: string, columns: string[]) {
-  const match = /^([A-Z]+)([1-9]\d{0,2})$/.exec(address.toUpperCase());
+  const match = /^([A-Z]+)([1-9]\d{0,3})$/.exec(address.toUpperCase());
   if (!match) return null;
   const column = columns.indexOf(match[1]);
   const row = Number(match[2]) - 1;
-  if (column < 0 || row < 0 || row >= 100) return null;
+  if (column < 0 || row < 0 || row >= GRID_MAX_ROWS) return null;
   return { column, row };
 }

@@ -15,6 +15,19 @@ export type DistributionDefinition =
    * A zero location is the ordinary two-parameter Weibull distribution.
    */
   | { type: 'weibull'; location: number; scale: number; shape: number }
+  | { type: 'geometric'; probability: number }
+  | { type: 'hypergeometric'; successes: number; trials: number; population: number }
+  | { type: 'pareto'; location: number; shape: number }
+  | { type: 'maximum-extreme'; likeliest: number; scale: number }
+  | { type: 'minimum-extreme'; likeliest: number; scale: number }
+  | { type: 'negative-binomial'; probability: number; shape: number }
+  | { type: 'student-t'; midpoint: number; scale: number; degreesOfFreedom: number }
+  | { type: 'logistic'; mean: number; scale: number }
+  | { type: 'gamma'; location: number; scale: number; shape: number }
+  | { type: 'beta-pert'; minimum: number; likeliest: number; maximum: number }
+  | { type: 'exponential'; mean: number }
+  /** Success count in a fixed number of independent Bernoulli trials. */
+  | { type: 'binomial'; trials: number; probability: number }
   /** Poisson count distribution with a non-negative rate lambda. */
   | { type: 'poisson'; lambda: number }
   /** Ordered, overlapping uniform components selected by normalized weight. */
@@ -59,6 +72,7 @@ export type RuntimeModel = {
 export type SamplingMethod = 'monte-carlo' | 'latin-hypercube';
 
 export type RuntimeCorrelationDefinition = {
+  metric?: 'spearman';
   ids: string[];
   matrix: number[][];
   repair?: boolean;
@@ -303,7 +317,11 @@ export type SimulationResult = {
   engineVersion: string;
   samplingMethod: SamplingMethod;
   runConfiguration?: SimulationRunConfiguration;
+  samplingVersion?: string;
+  assumptionOrder?: string[];
   correlation?: {
+    metric?: 'spearman' | 'latent';
+    requestedMatrix?: number[][];
     ids: string[];
     matrix: number[][];
     repaired: boolean;

@@ -25,6 +25,7 @@ export type PlatformPermission = (typeof PLATFORM_PERMISSIONS)[number];
 export type PlatformPrincipal = {
   id: string;
   roles: readonly PlatformRole[];
+  organizationId?: string;
 };
 
 const ROLE_PERMISSIONS: Readonly<Record<PlatformRole, readonly PlatformPermission[]>> = {

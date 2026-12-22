@@ -1,12 +1,16 @@
-import type { SimulationResult } from '../engine/types';
+import { RISK_RESULT_VERSION, type RiskRun } from './riskGridContract';
 import { PlatformDomainError } from './errors';
 import {
   assertResultRecord,
+  // Keep the result-version discriminator in the storage adapter so rows
+  // round-trip as decision-table records instead of legacy simulations.
   isSameSimulationResultRecord,
   RESULT_CONTRACT_VERSION,
   type SimulationResultRecord,
   type SimulationResultStore,
+  type TaskComputationResult,
 } from './results';
+import { DECISION_TABLE_RESULT_VERSION, type DecisionTableRunResult } from '../engine/decisionTable';
 import { cloneSerializable } from './serialization';
 import type { VersionedEntityReference } from './task';
 import type { SqlQueryPort } from './postgresTaskQueue';
@@ -81,18 +85,44 @@ function mapResultRow(row: ResultRow): SimulationResultRecord {
   };
   const createdAt = readTimestamp(row.created_at, 'created_at');
   const result = parseResult(row.result_record);
-  const record: SimulationResultRecord = {
+  const base = {
     contractVersion: RESULT_CONTRACT_VERSION,
     taskId,
     model,
     createdAt,
-    result,
   };
+  const record: SimulationResultRecord = result.resultVersion === RISK_RESULT_VERSION
+    ? { ...base, computationKind: 'risk-grid', result: result as RiskRun }
+    : result.resultVersion === '2d-1.0.0'
+    ? { ...base, computationKind: 'two-dimensional-simulation', result: result as import('../engine/twoDimensional').TwoDimensionalSimulationResult }
+    : result.resultVersion === 'bootstrap-1.0.0'
+      ? { ...base, computationKind: 'bootstrap', result: result as import('../engine/bootstrap').BootstrapResult }
+      : result.resultVersion === 'data-analysis-1.0.0'
+        ? { ...base, computationKind: 'data-analysis', result: result as import('../engine/dataAnalysis').DataAnalysisResult }
+        : result.resultVersion === 'tornado-1.0.0' || result.resultVersion === 'tornado-1.1.0'
+          ? { ...base, computationKind: 'tornado', result: result as import('../engine/tornado').TornadoAnalysisResult }
+    : result.resultVersion === 'distribution-fitting-1.0.0'
+            ? { ...base, computationKind: 'distribution-fitting', result: result as import('../engine/fitting').DistributionFittingResult }
+              : result.resultVersion === 'optimization-2.0.0'
+                ? { ...base, computationKind: 'optimization', result: result as import('../engine/optimization').OptimizationResult }
+              : result.resultVersion === '1.0.0' && isPredictorResult(result)
+                ? { ...base, computationKind: 'predictor', result: result as import('../engine/timeSeries').PredictorResult }
+                : result.resultVersion === DECISION_TABLE_RESULT_VERSION
+                  ? { ...base, computationKind: 'decision-table', result: result as DecisionTableRunResult }
+    : { ...base, result: result as import('../engine/types').SimulationResult };
   assertResultRecord(record);
   return cloneSerializable(record);
 }
 
-function parseResult(value: unknown): SimulationResult {
+function isPredictorResult(value: TaskComputationResult): boolean {
+  if (!value || typeof value !== 'object' || !('definition' in value) || !('forecasts' in value) || !('selectedMethod' in value)) return false;
+  const candidate = value as unknown as { selectedMethod?: unknown; definition?: unknown };
+  return candidate.selectedMethod === 'multiple-linear-regression'
+    ? Boolean(candidate.definition && typeof candidate.definition === 'object' && 'dependent' in candidate.definition)
+    : Boolean(candidate.definition && typeof candidate.definition === 'object' && 'values' in candidate.definition);
+}
+
+function parseResult(value: unknown): TaskComputationResult {
   let parsed = value;
   if (typeof value === 'string') {
     try { parsed = JSON.parse(value); } catch { throw new PlatformDomainError('INVALID_TASK_INPUT', '数据库字段 result_record 不是有效 JSON。'); }
@@ -100,7 +130,7 @@ function parseResult(value: unknown): SimulationResult {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new PlatformDomainError('INVALID_TASK_INPUT', '数据库字段 result_record 必须是 JSON 对象。');
   }
-  return cloneSerializable(parsed as SimulationResult);
+  return cloneSerializable(parsed as TaskComputationResult);
 }
 
 function assertTaskId(value: string): void {

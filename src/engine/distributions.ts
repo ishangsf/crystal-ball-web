@@ -1,3 +1,9 @@
+import { EULER_GAMMA, inverseExtreme, inversePareto } from './extremes';
+import { inverseHypergeometric, validHypergeometric } from './hypergeometric';
+import { inverseLogistic, inverseStudent } from './locationScale';
+import { inverseNegativeBinomial, validNegativeBinomial } from './negativeBinomial';
+import { pertAsBeta, validGammaShape } from './continuous';
+import { inverseBinomial, validBinomialTrials } from './binomial';
 import { Pcg32 } from './random';
 import type { DistributionDefinition } from './types';
 
@@ -5,6 +11,103 @@ const MAX_POISSON_LAMBDA = 1e12;
 const MAX_DISCRETE_UNIFORM_SUPPORT = 0x1_0000_0000;
 const MAX_PIECEWISE_UNIFORM_COMPONENTS = 64;
 const LOG_SQRT_TWO_PI = 0.9189385332046727;
+
+/**
+ * Crystal Ball 用「率」λ 参数化指数分布（`SimKernel.DstParmTypes.EXPONENTIAL_RATE`），
+ * 均值为 1/λ。本项目 canonical 形式用均值，此函数把 Crystal Ball 的 rate 转成均值。
+ */
+export function exponentialRateToMean(rate: number): number {
+  if (!(Number.isFinite(rate) && rate > 0)) throw new Error('指数分布率必须是大于 0 的有限数值。');
+  const mean = 1 / rate;
+  if (!Number.isFinite(mean)) throw new Error('指数分布率过小，均值为非有限数值。');
+  return mean;
+}
+
+/**
+ * 把 Crystal Ball 的算术空间对数正态参数（location, mean, standardDeviation）转换到
+ * 本项目的对数空间（location, logMean, logStandardDeviation）。对应
+ * `LOGNORMAL_MEAN` / `LOGNORMAL_STDDEV` / `LOGNORMAL_LOCATION` 口径。
+ */
+export function lognormalFromArithmetic(location: number, mean: number, standardDeviation: number): { location: number; logMean: number; logStandardDeviation: number } {
+  const shiftedMean = mean - location;
+  if (!(Number.isFinite(location) && Number.isFinite(mean) && Number.isFinite(standardDeviation)
+    && standardDeviation > 0 && shiftedMean > 0)) {
+    throw new Error('对数正态算术空间参数无效：要求标准差 > 0 且均值大于位置参数。');
+  }
+  const logVariance = Math.log1p((standardDeviation / shiftedMean) ** 2);
+  const logStandardDeviation = Math.sqrt(logVariance);
+  const logMean = Math.log(shiftedMean) - logVariance / 2;
+  if (!(Number.isFinite(logMean) && Number.isFinite(logStandardDeviation) && logStandardDeviation > 0)) {
+    throw new Error('对数正态参数转换到对数空间后不是有限值。');
+  }
+  return { location, logMean, logStandardDeviation };
+}
+
+/**
+ * 把 Crystal Ball 的几何空间对数正态参数（location, geoMean, geoStandardDeviation）
+ * 转换到本项目的对数空间。对应 `LOGNORMAL_GEO_MEAN` / `LOGNORMAL_GEO_STDDEV` 口径：
+ * logMean = ln(geoMean)，logStandardDeviation = ln(geoStandardDeviation)。
+ */
+export function lognormalFromGeometric(location: number, geoMean: number, geoStandardDeviation: number): { location: number; logMean: number; logStandardDeviation: number } {
+  if (!(Number.isFinite(location) && Number.isFinite(geoMean) && Number.isFinite(geoStandardDeviation)
+    && geoMean > 0 && geoStandardDeviation > 1)) {
+    throw new Error('对数正态几何空间参数无效：要求几何均值 > 0 且几何标准差 > 1。');
+  }
+  return { location, logMean: Math.log(geoMean), logStandardDeviation: Math.log(geoStandardDeviation) };
+}
+
+/** Deterministic expectation used by decision/optimization analysis. */
+export function expectedDistributionValue(distribution: DistributionDefinition): number {
+  switch (distribution.type) {
+    case 'exponential':
+    case 'normal': return distribution.mean;
+    case 'triangular': return (distribution.minimum + distribution.likeliest + distribution.maximum) / 3;
+    case 'uniform': return (distribution.minimum + distribution.maximum) / 2;
+    case 'lognormal': return distribution.location + Math.exp(distribution.logMean + distribution.logStandardDeviation ** 2 / 2);
+    case 'yes-no': return distribution.probability;
+    case 'discrete-uniform': {
+      const support = discreteUniformSupport(distribution);
+      const values = Array.from({ length: support.count }, (_, index) => support.includesMaximum && index === support.count - 1 ? distribution.maximum : distribution.minimum + index * distribution.step);
+      return values.reduce((sum, value) => sum + value, 0) / values.length;
+    }
+    case 'beta': return distribution.minimum + (distribution.maximum - distribution.minimum) * distribution.alpha / (distribution.alpha + distribution.beta);
+    case 'weibull': return distribution.location + distribution.scale * Math.exp(logGamma(1 + 1 / distribution.shape));
+    case 'gamma': return distribution.location + distribution.scale * distribution.shape;
+    case 'beta-pert': {
+      const { minimum, maximum, alpha } = pertAsBeta(distribution);
+      return minimum + (maximum - minimum) * (alpha / 6);
+    }
+    case 'geometric': return 1 / distribution.probability;
+    case 'hypergeometric': return distribution.trials * distribution.successes / distribution.population;
+    case 'pareto':
+      if (distribution.shape <= 1) throw new Error('形状不大于 1 的帕累托分布没有有限期望值，不能用于按期望值计算的分析。');
+      return distribution.location * (distribution.shape / (distribution.shape - 1));
+    case 'maximum-extreme': return distribution.likeliest + EULER_GAMMA * distribution.scale;
+    case 'minimum-extreme': return distribution.likeliest - EULER_GAMMA * distribution.scale;
+    case 'logistic': return distribution.mean;
+    case 'student-t':
+      if (distribution.degreesOfFreedom === 1) throw new Error('自由度为 1 的学生 t 分布没有期望值，不能用于按期望值计算的分析。');
+      return distribution.midpoint;
+    case 'negative-binomial': return distribution.shape / distribution.probability;
+    case 'binomial': return distribution.trials * distribution.probability;
+    case 'poisson': return distribution.lambda;
+    case 'piecewise-uniform-mixture': {
+      const totalWeight = distribution.components.reduce((sum, component) => sum + component.weight, 0);
+      return distribution.components.reduce((sum, component) => sum + component.weight * (component.minimum + component.maximum) / 2, 0) / totalWeight;
+    }
+  }
+}
+
+function logGamma(value: number): number {
+  if (!(value > 0) || !Number.isFinite(value)) return Number.NaN;
+  if (value < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * value)) - logGamma(1 - value);
+  const coefficients = [0.9999999999998099, 676.5203681218851, -1259.1392167224028, 771.3234287776531, -176.6150291621406, 12.507343278686905, -0.13857109526572012, 9.984369578019572e-6, 1.5056327351493116e-7];
+  const shifted = value - 1;
+  let sum = coefficients[0]!;
+  for (let index = 1; index < coefficients.length; index += 1) sum += coefficients[index]! / (shifted + index);
+  const scale = shifted + 7.5;
+  return LOG_SQRT_TWO_PI + (shifted + 0.5) * Math.log(scale) - scale + Math.log(sum);
+}
 
 export function discreteUniformSupport(distribution: Extract<DistributionDefinition, { type: 'discrete-uniform' }>) {
   const width = distribution.maximum - distribution.minimum;
@@ -18,6 +121,8 @@ export function discreteUniformSupport(distribution: Extract<DistributionDefinit
 
 export function validateDistribution(distribution: DistributionDefinition): string[] {
   const errors: string[] = [];
+  if (!distribution || !['normal', 'triangular', 'uniform', 'lognormal', 'yes-no', 'discrete-uniform', 'beta', 'weibull', 'exponential', 'poisson', 'binomial', 'logistic', 'student-t', 'geometric', 'hypergeometric', 'pareto', 'maximum-extreme', 'minimum-extreme', 'negative-binomial', 'gamma', 'beta-pert', 'piecewise-uniform-mixture'].includes(distribution.type)) return ['不支持的概率分布类型。'];
+  if (distribution.type === 'exponential' && !(Number.isFinite(distribution.mean) && distribution.mean > 0)) errors.push('指数分布均值必须是大于 0 的有限数值。');
   if (distribution.type === 'normal') {
     if (!Number.isFinite(distribution.mean)) errors.push('正态分布的均值必须是有限数值。');
     if (!(Number.isFinite(distribution.standardDeviation) && distribution.standardDeviation > 0)) {
@@ -85,6 +190,52 @@ export function validateDistribution(distribution: DistributionDefinition): stri
       && distribution.scale > 0
       && distribution.shape > 0)) {
     errors.push('威布尔分布的位置参数必须是有限数值，尺度和形状必须是大于 0 的有限数值。');
+  }
+  if (distribution.type === 'gamma') {
+    if (!Number.isFinite(distribution.location)) errors.push('Gamma 位置必须为有限数值。');
+    if (!(Number.isFinite(distribution.scale) && distribution.scale > 0)) errors.push('Gamma 尺度必须大于 0 且有限。');
+    if (!validGammaShape(distribution.shape)) errors.push('Gamma 形状必须大于 0.05 且小于 1000000。');
+    if (!errors.length && !Number.isFinite(expectedDistributionValue(distribution))) errors.push('Gamma 均值超出数值范围。');
+  }
+  if (distribution.type === 'beta-pert') {
+    const { minimum, likeliest, maximum } = distribution;
+    if (![minimum, likeliest, maximum, maximum - minimum].every(Number.isFinite)
+      || !(minimum < maximum && minimum <= likeliest && likeliest <= maximum)) {
+      errors.push('BetaPERT 要求最小值小于最大值、区间宽度有限，最可能值在区间内。');
+    }
+  }
+  if (distribution.type === 'geometric' && !validNegativeBinomial(distribution.probability, 1)) {
+    errors.push('几何分布成功概率须为 0.000001 至 1。');
+  }
+  if (distribution.type === 'hypergeometric' && !validHypergeometric(distribution.successes, distribution.trials, distribution.population)) {
+    errors.push('超几何分布要求总体数量为 2 至 99999 的整数，抽取次数为小于总体数量的正整数，成功个数为 0 至总体数量的整数。');
+  }
+  if (distribution.type === 'pareto') {
+    if (!Number.isFinite(distribution.location) || distribution.location <= 0) errors.push('帕累托分布下界必须为正有限数。');
+    if (!validGammaShape(distribution.shape)) errors.push('帕累托分布形状须大于 0.05 且小于 1000000。');
+    if (!errors.length && distribution.shape > 1 && !Number.isFinite(expectedDistributionValue(distribution))) errors.push('帕累托均值超出数值范围。');
+  }
+  if (distribution.type === 'maximum-extreme' || distribution.type === 'minimum-extreme') {
+    if (!Number.isFinite(distribution.likeliest) || !Number.isFinite(distribution.scale) || distribution.scale <= 0
+      || !Number.isFinite(expectedDistributionValue(distribution))) errors.push('极值分布要求最可能值和均值有限，尺度为正有限数。');
+  }
+  if (distribution.type === 'logistic' || distribution.type === 'student-t') {
+    if (!Number.isFinite(distribution.scale) || distribution.scale <= 0) errors.push('尺度必须大于 0 且有限。');
+    if (distribution.type === 'logistic' && !Number.isFinite(distribution.mean)) errors.push('逻辑斯蒂分布均值必须为有限数值。');
+    if (distribution.type === 'student-t') {
+      const df = distribution.degreesOfFreedom;
+      if (!Number.isFinite(distribution.midpoint)) errors.push('学生 t 分布中点必须为有限数值。');
+      if (!Number.isInteger(df) || df < 1 || df > 30) errors.push('学生 t 分布自由度必须为 1 至 30 的整数。');
+    }
+  }
+  if (distribution.type === 'negative-binomial' && !validNegativeBinomial(distribution.probability, distribution.shape)) {
+    errors.push('负二项分布要求成功概率为 0.000001 至 1，目标成功次数为 1 至 999999 的整数。');
+  }
+  if (distribution.type === 'binomial') {
+    if (!validBinomialTrials(distribution.trials)) errors.push('二项分布的试验次数必须为 1 至 100000 的整数。');
+    if (!Number.isFinite(distribution.probability) || distribution.probability < 0 || distribution.probability > 1) {
+      errors.push('二项分布的成功概率必须是 0 至 1 的有限数值。');
+    }
   }
   if (distribution.type === 'poisson'
     && !(Number.isFinite(distribution.lambda) && distribution.lambda >= 0 && distribution.lambda <= MAX_POISSON_LAMBDA)) {
@@ -288,6 +439,29 @@ export function sampleDistribution(distribution: DistributionDefinition, random:
       return sampleBeta(distribution, random);
     case 'weibull':
       return sampleWeibull(distribution, random);
+    case 'exponential':
+      return requireFiniteSample(-distribution.mean * Math.log1p(-random.nextOpen()), '指数分布');
+    case 'gamma':
+      return requireFiniteSample(distribution.location + distribution.scale * sampleGamma(distribution.shape, random), 'Gamma');
+    case 'beta-pert':
+      return sampleBeta(pertAsBeta(distribution), random);
+    case 'geometric':
+      return inverseNegativeBinomial(random.nextOpen(), distribution.probability, 1);
+    case 'hypergeometric':
+      return inverseHypergeometric(random.nextOpen(), distribution.successes, distribution.trials, distribution.population);
+    case 'pareto':
+      return requireFiniteSample(inversePareto(random.nextOpen(), distribution.location, distribution.shape), '帕累托');
+    case 'maximum-extreme':
+    case 'minimum-extreme':
+      return requireFiniteSample(inverseExtreme(distribution.type, random.nextOpen(), distribution.likeliest, distribution.scale), '极值');
+    case 'logistic':
+      return requireFiniteSample(inverseLogistic(random.nextOpen(), distribution.mean, distribution.scale), '逻辑斯蒂');
+    case 'student-t':
+      return requireFiniteSample(inverseStudent(random.nextOpen(), distribution.midpoint, distribution.scale, distribution.degreesOfFreedom), '学生 t');
+    case 'negative-binomial':
+      return inverseNegativeBinomial(random.nextOpen(), distribution.probability, distribution.shape);
+    case 'binomial':
+      return inverseBinomial(random.nextOpen(), distribution.trials, distribution.probability);
     case 'poisson':
       return samplePoisson(distribution, random);
     case 'piecewise-uniform-mixture':

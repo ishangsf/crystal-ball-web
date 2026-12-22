@@ -93,6 +93,10 @@ export type PersistenceReadContext = {
 
 export type PersistenceWriteContext = PersistenceReadContext & {
   expectedRevision?: number;
+  /** Project publication CAS: null means the project must not exist yet. */
+  expectedProjectHead?: VersionedEntityReference | null;
+  /** Enforce the global model ID's project binding atomically at publication. */
+  expectedModelProjectId?: string;
   idempotencyKey?: PersistenceIdempotencyKey;
 };
 

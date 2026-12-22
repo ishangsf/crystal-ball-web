@@ -8,6 +8,7 @@ import {
   type TaskAuditEvent,
 } from './audit';
 import { PlatformDomainError } from './errors';
+import { assertDatabaseTaskBudget, lockTaskAdmission, taskOwner } from './taskBudget';
 import type {
   AtomicTaskQueueRepository,
   CancelTaskCommand,
@@ -86,6 +87,10 @@ export class PostgresTaskRepository implements AtomicTaskQueueRepository {
     assertValidMutationContext(command);
     try {
       return await this.transactions.runInTransaction(async (database) => {
+        if (taskOwner(command.metadata)) {
+          await lockTaskAdmission(database);
+          await assertDatabaseTaskBudget(database, command.project.id, taskOwner(command.metadata));
+        }
         const taskId = command.id ?? await this.nextAvailableId(database, 'task');
         assertNonBlankText(taskId, 'task.id');
         if (await taskExists(database, taskId)) {
@@ -201,6 +206,7 @@ export class PostgresTaskRepository implements AtomicTaskQueueRepository {
     assertValidMutationContext(command);
     try {
       return await this.transactions.runInTransaction(async (database) => {
+        await lockTaskAdmission(database);
         const initialSource = await requireTaskRecord(database, taskId);
         await requireTaskRecordForUpdate(database, initialSource.task.lineage.rootTaskId);
         const sourceRecord = taskId === initialSource.task.lineage.rootTaskId
@@ -218,6 +224,7 @@ export class PostgresTaskRepository implements AtomicTaskQueueRepository {
         const requestedTrials = command.requestedTrials ?? source.requestedTrials;
         const randomSeed = command.randomSeed ?? source.randomSeed;
         const metadata = command.metadata ?? source.metadata;
+        await assertDatabaseTaskBudget(database, source.project.id, taskOwner(metadata));
         assertValidTaskCreateInput({
           id: retryId,
           project: source.project,

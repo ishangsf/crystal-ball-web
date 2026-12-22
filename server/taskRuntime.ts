@@ -47,10 +47,12 @@ function createWorker(
   const pausedRetryDelayMs = readPositiveInteger(environment.CBW_WORKER_PAUSED_RETRY_MS, 1_000, 'CBW_WORKER_PAUSED_RETRY_MS');
   const batchSize = readPositiveInteger(environment.CBW_WORKER_BATCH_SIZE, 100, 'CBW_WORKER_BATCH_SIZE');
   const heartbeatEveryTrials = readPositiveInteger(environment.CBW_WORKER_HEARTBEAT_TRIALS, batchSize, 'CBW_WORKER_HEARTBEAT_TRIALS');
-  const executor = new OpenModelTaskExecutor(versions, workerPrincipal, { batchSize, heartbeatEveryTrials });
+  const maxExecutionMs = readPositiveInteger(environment.CBW_TASK_MAX_EXECUTION_MS, 300_000, 'CBW_TASK_MAX_EXECUTION_MS');
+  const executor = new OpenModelTaskExecutor(versions, workerPrincipal, { batchSize, heartbeatEveryTrials, maxExecutionMs });
   return new TaskWorkerApplicationService(service, queue, executor, {
     principal: workerPrincipal,
     resultStore: results,
+    versions,
     leaseDurationMs,
     pausedRetryDelayMs,
   });
@@ -89,7 +91,7 @@ export async function createTaskRuntime(environment: PostgresEnvironment): Promi
   if (shouldMigrateOnStart(environment)) await database.applyPlatformMigration();
   const queue = new PostgresTaskQueue(database);
   const repository = new PostgresTaskRepository(database, database);
-  const persistence = new PostgresVersionPersistence(database);
+  const persistence = new PostgresVersionPersistence(database, database);
   const versions = new VersionApplicationService(persistence.projects, persistence.models);
   const results = new PostgresSimulationResultStore(database);
   const service = new TaskApplicationService(repository, queue, versions, results);

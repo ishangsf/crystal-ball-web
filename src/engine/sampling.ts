@@ -1,168 +1,55 @@
-import { discreteUniformSupport, validateDistribution } from './distributions';
-import { applyGaussianCopula, factorCorrelationMatrix, validateCorrelationMatrix, type CorrelationDefinition } from './correlation';
+import { inverseExtreme, inversePareto } from './extremes';
+import { inverseHypergeometric } from './hypergeometric';
+import { inverseLogistic, inverseStudent } from './locationScale';
+import { inverseNegativeBinomial } from './negativeBinomial';
+import { inverseBinomial } from './binomial';
+import { inverseRegularizedBeta, pertAsBeta, inverseGamma } from './continuous';
+import { poissonCdf } from './gamma';
+import { discreteUniformSupport, sampleDistribution, validateDistribution } from './distributions';
+import { applyGaussianCopula } from './correlation';
+import { prepareCorrelation } from './samplingPlan';
+import type { RuntimeCorrelationDefinition } from './types';
 import { standardNormalQuantile } from './normal';
 import { Pcg32 } from './random';
 import type { DistributionDefinition, RuntimeAssumption, SamplingMethod } from './types';
 
 type InverseDistribution = DistributionDefinition;
 
-const LANCZOS_COEFFICIENTS = [
-  0.9999999999998099,
-  676.5203681218851,
-  -1259.1392167224028,
-  771.3234287776531,
-  -176.6150291621406,
-  12.507343278686905,
-  -0.13857109526572012,
-  9.984369578019572e-6,
-  1.5056327351493116e-7,
-];
-const CONTINUED_FRACTION_MINIMUM = 1e-300;
-const NUMERICAL_EPSILON = 3e-14;
-
 function requireFiniteInverse(value: number, label: string): number {
   if (!Number.isFinite(value)) throw new Error(label + '逆采样结果不是有限数值。');
   return value;
 }
 
-function logGamma(value: number): number {
-  if (!(value > 0) || !Number.isFinite(value)) throw new Error('Gamma 函数参数必须是大于 0 的有限数值。');
-  if (value < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * value)) - logGamma(1 - value);
-  const shifted = value - 1;
-  let sum = LANCZOS_COEFFICIENTS[0];
-  for (let index = 1; index < LANCZOS_COEFFICIENTS.length; index += 1) {
-    sum += LANCZOS_COEFFICIENTS[index] / (shifted + index);
-  }
-  const scale = shifted + 7.5;
-  return 0.5 * Math.log(2 * Math.PI) + (shifted + 0.5) * Math.log(scale) - scale + Math.log(sum);
-}
-
-function betaContinuedFraction(alpha: number, beta: number, value: number): number {
-  const total = alpha + beta;
-  const alphaPlusOne = alpha + 1;
-  const alphaMinusOne = alpha - 1;
-  let c = 1;
-  let d = 1 - total * value / alphaPlusOne;
-  if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-  d = 1 / d;
-  let fraction = d;
-
-  for (let iteration = 1; iteration <= 200; iteration += 1) {
-    const doubled = iteration * 2;
-    let numerator = iteration * (beta - iteration) * value / ((alphaMinusOne + doubled) * (alpha + doubled));
-    d = 1 + numerator * d;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = 1 + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    fraction *= d * c;
-
-    numerator = -(alpha + iteration) * (total + iteration) * value / ((alpha + doubled) * (alphaPlusOne + doubled));
-    d = 1 + numerator * d;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = 1 + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    const delta = d * c;
-    fraction *= delta;
-    if (Math.abs(delta - 1) <= NUMERICAL_EPSILON) return fraction;
-  }
-  throw new Error('贝塔分布累积分布函数未在数值稳定限制内收敛。');
-}
-
-function regularizedBeta(value: number, alpha: number, beta: number): number {
-  if (value <= 0) return 0;
-  if (value >= 1) return 1;
-  const logarithmicFront = logGamma(alpha + beta) - logGamma(alpha) - logGamma(beta)
-    + alpha * Math.log(value) + beta * Math.log1p(-value);
-  const front = Math.exp(logarithmicFront);
-  const result = value < (alpha + 1) / (alpha + beta + 2)
-    ? front * betaContinuedFraction(alpha, beta, value) / alpha
-    : 1 - front * betaContinuedFraction(beta, alpha, 1 - value) / beta;
-  if (!Number.isFinite(result)) throw new Error('贝塔分布累积分布函数未返回有限数值。');
-  return Math.max(0, Math.min(1, result));
-}
-
-function inverseRegularizedBeta(probability: number, alpha: number, beta: number): number {
-  let lower = 0;
-  let upper = 1;
-  for (let iteration = 0; iteration < 80; iteration += 1) {
-    const midpoint = (lower + upper) / 2;
-    if (regularizedBeta(midpoint, alpha, beta) < probability) lower = midpoint;
-    else upper = midpoint;
-  }
-  return (lower + upper) / 2;
-}
-
-function regularizedGammaQ(shape: number, value: number): number {
-  if (value <= 0) return 1;
-  const logarithmicFront = -value + shape * Math.log(value) - logGamma(shape);
-  if (value < shape + 1) {
-    let term = 1 / shape;
-    let sum = term;
-    for (let iteration = 1; iteration <= 200; iteration += 1) {
-      term *= value / (shape + iteration);
-      sum += term;
-      if (Math.abs(term) <= Math.abs(sum) * NUMERICAL_EPSILON) {
-        const result = 1 - sum * Math.exp(logarithmicFront);
-        return Math.max(0, Math.min(1, result));
-      }
-    }
-    throw new Error('泊松分布累积分布函数未在数值稳定限制内收敛。');
-  }
-
-  let b = value + 1 - shape;
-  let c = 1 / CONTINUED_FRACTION_MINIMUM;
-  let d = 1 / Math.max(b, CONTINUED_FRACTION_MINIMUM);
-  let fraction = d;
-  for (let iteration = 1; iteration <= 200; iteration += 1) {
-    const numerator = -iteration * (iteration - shape);
-    b += 2;
-    d = numerator * d + b;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = b + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    const delta = d * c;
-    fraction *= delta;
-    if (Math.abs(delta - 1) <= NUMERICAL_EPSILON) {
-      const result = Math.exp(logarithmicFront) * fraction;
-      if (!Number.isFinite(result)) throw new Error('泊松分布累积分布函数未返回有限数值。');
-      return Math.max(0, Math.min(1, result));
-    }
-  }
-  throw new Error('泊松分布累积分布函数未在数值稳定限制内收敛。');
-}
-
-function poissonCdf(value: number, lambda: number): number {
-  return value < 0 ? 0 : regularizedGammaQ(value + 1, lambda);
-}
-
 function inversePoisson(probability: number, lambda: number): number {
   if (lambda === 0) return 0;
+  const reached = (k: number) => {
+    const tail = poissonCdf(k, lambda, probability > 0.5);
+    if (!Number.isFinite(tail)) throw new Error('泊松分布累积分布函数未在数值稳定限制内收敛。');
+    return probability > 0.5 ? tail <= 1 - probability : tail >= probability;
+  };
   const standardDeviation = Math.sqrt(lambda);
   const center = lambda + standardDeviation * standardNormalQuantile(probability);
   let span = Math.max(16, 12 * standardDeviation + 32);
   let lower = Math.max(0, Math.floor(center - span));
   let upper = Math.ceil(center + span);
 
-  for (let attempt = 0; attempt < 64 && lower > 0 && poissonCdf(lower - 1, lambda) >= probability; attempt += 1) {
+  for (let attempt = 0; attempt < 64 && lower > 0 && reached(lower - 1); attempt += 1) {
     upper = lower;
     span *= 2;
     lower = Math.max(0, Math.floor(lower - span));
   }
-  for (let attempt = 0; attempt < 64 && poissonCdf(upper, lambda) < probability; attempt += 1) {
+  for (let attempt = 0; attempt < 64 && !reached(upper); attempt += 1) {
     lower = upper + 1;
     span *= 2;
     upper = Math.ceil(upper + span);
   }
-  if (poissonCdf(upper, lambda) < probability) {
+  if (!reached(upper)) {
     throw new Error('泊松分布逆累积分布函数未在数值稳定限制内收敛。');
   }
 
   while (lower < upper) {
     const midpoint = lower + Math.floor((upper - lower) / 2);
-    if (poissonCdf(midpoint, lambda) >= probability) upper = midpoint;
+    if (reached(midpoint)) upper = midpoint;
     else lower = midpoint + 1;
   }
   return requireFiniteInverse(lower, '泊松分布');
@@ -202,7 +89,7 @@ function inverseDistribution(distribution: InverseDistribution, probability: num
         '对数正态分布',
       );
     case 'yes-no':
-      return requireFiniteInverse(p <= distribution.probability ? 1 : 0, '是-否分布');
+      return requireFiniteInverse(distribution.probability === 1 || (distribution.probability > 0 && probability > 1 - distribution.probability) ? 1 : 0, '是-否分布');
     case 'discrete-uniform': {
       const support = discreteUniformSupport(distribution);
       const index = Math.min(support.count - 1, Math.floor(p * support.count));
@@ -210,6 +97,17 @@ function inverseDistribution(distribution: InverseDistribution, probability: num
         ? distribution.maximum
         : distribution.minimum + index * distribution.step;
       return requireFiniteInverse(value, '离散均匀分布');
+    }
+    case 'gamma':
+      return requireFiniteInverse(inverseGamma(distribution, probability), 'Gamma');
+    case 'beta-pert': {
+      if (probability === 0) return distribution.minimum;
+      if (probability === 1) return distribution.maximum;
+      const { alpha, beta, minimum, maximum } = pertAsBeta(distribution);
+      const width = maximum - minimum;
+      return probability <= 0.5
+        ? minimum + width * inverseRegularizedBeta(probability, alpha, beta)
+        : maximum - width * inverseRegularizedBeta(1 - probability, beta, alpha);
     }
     case 'beta':
       return requireFiniteInverse(
@@ -222,32 +120,49 @@ function inverseDistribution(distribution: InverseDistribution, probability: num
         distribution.location + distribution.scale * (-Math.log1p(-p)) ** (1 / distribution.shape),
         '威布尔分布',
       );
+    case 'exponential':
+      return requireFiniteInverse(-distribution.mean * Math.log1p(-p), '指数分布');
+    case 'geometric':
+      return inverseNegativeBinomial(probability, distribution.probability, 1);
+    case 'hypergeometric':
+      return inverseHypergeometric(probability, distribution.successes, distribution.trials, distribution.population);
+    case 'pareto':
+      return requireFiniteInverse(inversePareto(probability === 1 ? p : probability, distribution.location, distribution.shape), '帕累托');
+    case 'maximum-extreme':
+    case 'minimum-extreme':
+      return requireFiniteInverse(inverseExtreme(distribution.type, probability === 0 || probability === 1 ? p : probability,
+        distribution.likeliest, distribution.scale), '极值');
+    case 'logistic':
+      return requireFiniteInverse(inverseLogistic(p, distribution.mean, distribution.scale), '逻辑斯蒂');
+    case 'student-t':
+      return requireFiniteInverse(inverseStudent(p, distribution.midpoint, distribution.scale, distribution.degreesOfFreedom), '学生 t');
+    case 'negative-binomial':
+      return inverseNegativeBinomial(probability, distribution.probability, distribution.shape);
+    case 'binomial':
+      return inverseBinomial(probability, distribution.trials, distribution.probability);
     case 'poisson':
       return inversePoisson(p, distribution.lambda);
     case 'piecewise-uniform-mixture': {
-      // Preserve the exact public endpoints; clamping these to EPSILON would
-      // otherwise lose the first/last component boundaries.
-      if (probability === 0) return requireFiniteInverse(distribution.components[0]!.minimum, '分段均匀混合分布');
-      if (probability === 1) return requireFiniteInverse(distribution.components[distribution.components.length - 1]!.maximum, '分段均匀混合分布');
-      const selected = (() => {
-        let totalWeight = 0;
-        for (const component of distribution.components) totalWeight += component.weight;
-        const target = p * totalWeight;
-        let cumulativeWeight = 0;
-        for (const component of distribution.components) {
-          const nextCumulativeWeight = cumulativeWeight + component.weight;
-          if (target <= nextCumulativeWeight) {
-            const localProbability = Math.max(0, Math.min(1, (target - cumulativeWeight) / component.weight));
-            return { component, localProbability };
-          }
-          cumulativeWeight = nextCumulativeWeight;
+      // Integrate the density on disjoint intervals between all endpoints.
+      const parts = [...distribution.components].sort((a,b) =>
+        a.minimum - b.minimum || a.maximum - b.maximum || a.weight - b.weight);
+      const edges = [...new Set(parts.flatMap(d => [d.minimum,d.maximum]))].sort((a,b) => a-b);
+      const total = parts.reduce((s,d) => s+d.weight,0);
+      const target = probability * total;
+      let cumulative = 0;
+      for (let i = 1; i < edges.length; i++) {
+        const a = edges[i-1], b = edges[i];
+        let mass = 0;
+        for (const d of parts) {
+          if (d.minimum <= a && d.maximum >= b) mass += d.weight * ((b-a)/(d.maximum-d.minimum));
         }
-        return { component: distribution.components[distribution.components.length - 1]!, localProbability: 1 };
-      })();
-      return requireFiniteInverse(
-        selected.component.minimum + selected.localProbability * (selected.component.maximum - selected.component.minimum),
-        '分段均匀混合分布',
-      );
+        if (mass > 0 && target <= cumulative+mass) {
+          const t = Math.min(1, Math.max(0, (target-cumulative)/mass));
+          return requireFiniteInverse(a + (b-a)*t, '分段均匀混合分布');
+        }
+        cumulative += mass;
+      }
+      return edges[edges.length-1];
     }
   }
 }
@@ -336,19 +251,18 @@ export function sampleCorrelatedAssumptions(
   requestedTrials: number,
   seed: number,
   method: SamplingMethod,
-  correlation: CorrelationDefinition,
+  correlation: RuntimeCorrelationDefinition,
 ) {
   const trials = normalizeTrialCount(requestedTrials);
   assertSamplingAssumptions(assumptions);
-  const errors = validateCorrelationMatrix(correlation.ids, correlation.matrix).filter((error) => (
-    correlation.repair ? !error.includes('不是正定矩阵') : true
-  ));
-  if (errors.length) throw new Error(errors[0]);
-  const assumptionById = new Map(assumptions.map((item) => [item.id, item]));
-  for (const id of correlation.ids) {
-    if (!assumptionById.has(id)) throw new Error(`相关矩阵引用了不存在的假设“${id}”。`);
+  const factorization = prepareCorrelation(assumptions, correlation);
+  if (!factorization) {
+    if (method === 'latin-hypercube') return sampleLatinHypercube(assumptions, trials, seed);
+    const independent = new Pcg32(seed);
+    const values: Record<string, number[]> = Object.fromEntries(assumptions.map(a => [a.id,[]]));
+    for (let i=0; i<trials; i++) for (const a of assumptions) values[a.id].push(sampleDistribution(a.distribution, independent));
+    return values;
   }
-  const factorization = factorCorrelationMatrix(correlation.matrix, { repair: correlation.repair });
   const random = new Pcg32(seed);
   const allProbabilities = probabilityPlan(assumptions.length, trials, random, method);
   const indexById = new Map(assumptions.map((item, index) => [item.id, index]));

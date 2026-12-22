@@ -1,4 +1,5 @@
-import { strToU8, unzipSync, zipSync } from 'fflate';
+import { unzipWorkbookBounded } from './boundedZip';
+import { strToU8, zipSync } from 'fflate';
 import type { CellData, SheetCellMap, SheetMergedRangeMap, WorkbookDefinedName, XlsxPreservation } from '../types';
 import { normalizeCellAddress } from '../model/formulaEngine';
 
@@ -45,11 +46,20 @@ export function importXlsxForCompatibilityValidation(archive: Uint8Array): Stand
   return importXlsxArchive(archive, { compatibilityValidation: true });
 }
 
-function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidation: boolean }): StandardXlsxWorkbook {
+type MigrationInspection = { blockers: string[]; missingCaches: Set<string> };
+
+export function importVisibleMigrationXlsx(archive: Uint8Array) {
+  const migration: MigrationInspection = { blockers: [], missingCaches: new Set() };
+  const source = importXlsxArchive(archive, { compatibilityValidation: true, migration });
+  return { source, ...migration };
+}
+
+function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidation: boolean; migration?: MigrationInspection }): StandardXlsxWorkbook {
+  const migrationBlockers = options.migration?.blockers;
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('工作簿超过标准导入器的 50 MB 安全限制。');
   let entries: Record<string, Uint8Array>;
   try {
-    entries = unzipSync(archive);
+    entries = unzipWorkbookBounded(archive);
   } catch {
     throw new Error('文件不是有效的 .xlsx OOXML 工作簿。');
   }
@@ -68,15 +78,24 @@ function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidati
   const allSheets = sheetTags.map((tag) => ({
     name: getAttribute(tag, 'name') ?? '',
     relationshipId: getAttribute(tag, 'r:id') ?? '',
+    hidden: (getAttribute(tag, 'state') ?? 'visible').toLowerCase() !== 'visible',
   }));
   if (!allSheets.length || allSheets.some((sheet) => !sheet.name)
     || (!options.compatibilityValidation && allSheets.some((sheet) => !sheet.relationshipId))) {
     throw new Error('工作簿的工作表定义无效。');
   }
-  const hasOracleDataSheet = allSheets.some((sheet) => sheet.name === 'CB_DATA_');
+  const isPrivate = (name: string) => name.toUpperCase() === 'CB_DATA_';
+  const hasOracleDataSheet = allSheets.some(sheet => isPrivate(sheet.name));
+  if (migrationBlockers) {
+    if (new Set(allSheets.map(s => s.name.toUpperCase())).size !== allSheets.length || allSheets.some(s => s.name in Object.prototype)) {
+      throw new Error('工作表名称重复或不适合迁移。');
+    }
+    const hidden = allSheets.filter(s => s.hidden && !isPrivate(s.name));
+    if (hidden.length) migrationBlockers.push('存在 ' + hidden.length + ' 张隐藏工作表，已排除。请先在副本中复核并显式处理。');
+  }
   if (hasOracleDataSheet && !options.compatibilityValidation) throw new Error('检测到 Oracle Crystal Ball 私有数据页。请使用 Oracle 工作簿兼容识别入口。');
   const sheets = options.compatibilityValidation
-    ? allSheets.filter((sheet) => sheet.name !== 'CB_DATA_' && Boolean(sheet.relationshipId))
+    ? allSheets.filter(sheet => !isPrivate(sheet.name) && (!migrationBlockers || !sheet.hidden) && Boolean(sheet.relationshipId))
     : allSheets;
   if (!sheets.length) throw new Error('工作簿不包含可用于兼容验证的标准工作表。');
 
@@ -86,8 +105,11 @@ function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidati
   const warnings: string[] = [];
   const calculation = parseCalculationSettings(workbookXml);
   const definedNames = parseDefinedNames(workbookXml, allSheets.map((sheet) => sheet.name), warnings)
-    .filter((definition) => !options.compatibilityValidation || !/^(?:'CB_DATA_'|CB_DATA_)!/i.test(definition.formula.replace(/^=/, '')));
-  const xlsxPreservation = buildXlsxPreservation(entries);
+    .filter((definition) => !options.compatibilityValidation || !/^(?:'CB_DATA_'|CB_DATA_)!/i.test(definition.formula.replace(/^=/, '')))
+    .filter(definition => !migrationBlockers || (!definition.hidden
+      && (!definition.scopeSheet || sheets.some(sheet => sheet.name === definition.scopeSheet))
+      && !/^(?:CB_|CBCR_)/i.test(definition.name) && !/CB_DATA_/i.test(definition.formula)));
+  const xlsxPreservation: XlsxPreservation = migrationBlockers ? { parts: {}, drawingRelationships: {} } : buildXlsxPreservation(entries);
   if (hasVbaProject && options.compatibilityValidation) warnings.push('兼容验证检测到 VBA 项目；验证器未读取、保留或执行宏字节。');
   const relationlessSheets = allSheets.filter((sheet) => !sheet.relationshipId);
   if (relationlessSheets.length && options.compatibilityValidation) {
@@ -105,7 +127,7 @@ function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidati
     if (!target) throw new Error(`工作表“${sheet.name}”缺少关系目标。`);
     const worksheetXml = decodeEntry(entries, normalizeWorkbookTarget(target));
     if (!worksheetXml) throw new Error(`无法读取工作表“${sheet.name}”。`);
-    const parsed = parseWorksheet(worksheetXml, sheet.name, sharedStrings, warnings);
+    const parsed = parseWorksheet(worksheetXml, sheet.name, sharedStrings, warnings, options.migration);
     cellCount += Object.keys(parsed.cells).length;
     if (cellCount > MAX_CELLS) throw new Error(`标准导入器最多处理 ${MAX_CELLS.toLocaleString('zh-CN')} 个已用单元格。`);
     sheetCells[sheet.name] = parsed.cells;
@@ -190,7 +212,34 @@ export function exportStandardXlsx(input: StandardXlsxExportInput, now = new Dat
   return zipSync(entries, { level: 6 });
 }
 
-function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[], warnings: string[]) {
+function migrationVisibility(xml: string) {
+  if (/<sheetFormatPr\b[^>]*\bzeroHeight\s*=\s*["'](?:true|1)["']/i.test(xml)) {
+    throw new Error('工作表默认隐藏行，请先在副本中复核并显式处理。');
+  }
+  const rows = new Set<number>();
+  const columns = new Uint8Array(16385);
+  for (const [tag] of xml.matchAll(/<(?:row|col)\b[^>]*>/gi)) {
+    if (!/^(?:1|true)$/i.test(getAttribute(tag, 'hidden') ?? '')) continue;
+    if (/^<row\b/i.test(tag)) {
+      const row = Number(getAttribute(tag, 'r'));
+      if (!Number.isSafeInteger(row) || row < 1 || row > 1048576) throw new Error('无法定位隐藏行。');
+      rows.add(row);
+    } else {
+      const start = Number(getAttribute(tag, 'min')), end = Number(getAttribute(tag, 'max'));
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > 16384) throw new Error('无法定位隐藏列。');
+      columns.fill(1, start, end + 1);
+    }
+  }
+  return (address: string) => {
+    const [, letters, digits] = /^([A-Z]+)(\d+)$/.exec(address)!;
+    return rows.has(Number(digits)) || columns[columnNumber(letters)] === 1;
+  };
+}
+
+function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[], warnings: string[], migration?: MigrationInspection) {
+  const migrationBlockers = migration?.blockers;
+  const hidden = migrationBlockers && migrationVisibility(xml);
+  let skipped = 0;
   type ParsedCell = {
     address: string;
     value: string | number;
@@ -206,14 +255,25 @@ function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[],
     const address = normalizeCellAddress(getAttribute(match[1], 'r') ?? '');
     if (!address) continue;
     const body = match[2] ?? '';
+    if (hidden?.(address)) {
+      if (/<(?:f|v|is)\b/i.test(body)) skipped++;
+      continue;
+    }
     const type = getAttribute(match[1], 't');
     const formulaTag = /<f\b([^>]*)>([\s\S]*?)<\/f>|<f\b([^>]*)\/\s*>/i.exec(body);
     const formulaAttributes = formulaTag?.[1] ?? formulaTag?.[3] ?? '';
     const formulaText = formulaTag?.[2] ? decodeXml(formulaTag[2]) : '';
     const formulaType = getAttribute(formulaAttributes, 't');
+    if (migrationBlockers && formulaTag && ((!formulaText.trim() && formulaType !== 'shared')
+      || (formulaType && !['normal', 'shared', 'array'].includes(formulaType)))) {
+      migrationBlockers.push(sheetName + '!' + address + ' 公式缺失或类型不支持，禁止以缓存值代替公式。');
+    }
     const formulaRef = getAttribute(formulaAttributes, 'ref');
     const sharedIndex = getAttribute(formulaAttributes, 'si');
     const valueText = /<v\b[^>]*>([\s\S]*?)<\/v>/i.exec(body)?.[1];
+    if (migration && formulaTag && (type === 'str' ? !/<v\b/i.test(body) : !valueText?.trim())) {
+      migration.missingCaches.add(sheetName + '!' + address);
+    }
     const inlineText = [...body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/gi)].map((item) => decodeXml(item[1])).join('');
     let value: string | number = '';
     if (type === 's') value = sharedStrings[Number(valueText)] ?? '';
@@ -232,6 +292,7 @@ function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[],
     if (value !== '' || formulaTag) parsedCells.push({ address, value, formulaText, formulaType, formulaRef, sharedIndex, styleIndex: Number.isInteger(styleIndexValue) && styleIndexValue >= 0 ? styleIndexValue : 0 });
   }
 
+  if (skipped) migrationBlockers?.push(sheetName + ' 有 ' + skipped + ' 个隐藏行列中的非空单元格，已排除。请先在副本中复核并显式处理。');
   const cells: Record<string, CellData> = {};
   for (const parsed of parsedCells) {
     let formulaText = parsed.formulaText;
@@ -498,7 +559,7 @@ function normalizeWorkbookTarget(target: string) {
 
 function getAttribute(tag: string, name: string) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = new RegExp(`(?:^|\\s)${escaped}=(?:"([^"]*)"|'([^']*)')`, 'i').exec(tag);
+  const match = new RegExp(`(?:^|\\s)${escaped}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(tag);
   return match ? decodeXml(match[1] ?? match[2]) : null;
 }
 

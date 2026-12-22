@@ -14,7 +14,7 @@ export type PredictorAudit = {
   result?: PredictorResult;
 };
 
-const TIME_SERIES_METHODS = new Set(['naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima']);
+const TIME_SERIES_METHODS = new Set(['naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima', 'single-exponential', 'double-moving-average', 'holt-winters-additive', 'holt-winters-multiplicative', 'damped-trend']);
 
 export function auditPredictorResult(value: unknown): PredictorAudit {
   const errors: string[] = [];

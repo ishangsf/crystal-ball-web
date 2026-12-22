@@ -51,6 +51,7 @@ export type FormulaRecalculationResult = {
 
 export type FormulaRecalculationOptions = {
   preserveValuesOnEvaluationError?: boolean;
+  requireSupportedBranches?: boolean;
   definedNames?: WorkbookDefinedName[];
   iterativeCalculation?: {
     maximumIterations?: number;
@@ -131,7 +132,12 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
         const calculationFormula = expandDefinedNamesInFormula(cell.formula, sheet, options.definedNames ?? []);
         const node = parseFormula(calculationFormula);
         const refs = new Set<string>();
-        collectDependencies(node, refs, sheet);
+        collectDependencies(node, refs, sheet, options.requireSupportedBranches);
+        if (options.requireSupportedBranches) {
+          for (const ref of refs) {
+            if (!Object.prototype.hasOwnProperty.call(sheetCells, splitCellKey(ref).sheet)) throw new FormulaSyntaxError('引用了未迁移的工作表。');
+          }
+        }
         compiled.set(key, node);
         dependencies.set(key, [...refs]);
       } catch (error) {
@@ -693,18 +699,31 @@ function tokenize(source: string) {
   return tokens;
 }
 
-function collectDependencies(node: FormulaNode, target: Set<string>, currentSheet?: string) {
+// For migration only. Normal spreadsheet evaluation keeps lazy IF and IFERROR semantics.
+const portableFunctions = new Set([
+  'IF', 'IFERROR', 'ISERROR', 'ISERR', 'AND', 'OR', 'NOT', 'MATCH',
+  'VLOOKUP', 'INDEX', 'COLUMN', 'TRANSPOSE', 'FIND', 'SUM', 'AVERAGE', 'MIN',
+  'MAX', 'MAXA', 'COUNT', 'COUNTA', 'COUNTIF', 'PI', 'CONCATENATE', 'NPV',
+  'IRR', 'SUBTOTAL', 'SUMPRODUCT', 'ABS', 'SQRT', 'LN', 'LOG10', 'EXP',
+  'ROUND', 'ROUNDUP', 'YEAR', 'MONTH', 'TEXT', 'NORMDIST', 'NORMSDIST', 'NORMSINV',
+  'RADIANS', 'DEGREES', 'SIN', 'COS', 'TAN', 'ACOS', 'POWER', 'LOG',
+]);
+
+function collectDependencies(node: FormulaNode, target: Set<string>, currentSheet?: string, requireSupportedBranches = false) {
   if (node.kind === 'reference') target.add(dependencyKey(node.sheet, node.address, currentSheet));
   else if (node.kind === 'range') expandRange(node.start, node.end).forEach((address) => target.add(dependencyKey(node.sheet, address, currentSheet)));
   else if (node.kind === 'dynamic-range') {
-    collectDependencies(node.start, target, currentSheet);
-    collectDependencies(node.end, target, currentSheet);
+    collectDependencies(node.start, target, currentSheet, requireSupportedBranches);
+    collectDependencies(node.end, target, currentSheet, requireSupportedBranches);
   }
-  else if (node.kind === 'unary') collectDependencies(node.operand, target, currentSheet);
+  else if (node.kind === 'unary') collectDependencies(node.operand, target, currentSheet, requireSupportedBranches);
   else if (node.kind === 'binary') {
-    collectDependencies(node.left, target, currentSheet);
-    collectDependencies(node.right, target, currentSheet);
-  } else if (node.kind === 'call') node.arguments.forEach((argument) => collectDependencies(argument, target, currentSheet));
+    collectDependencies(node.left, target, currentSheet, requireSupportedBranches);
+    collectDependencies(node.right, target, currentSheet, requireSupportedBranches);
+  } else if (node.kind === 'call') {
+    if (requireSupportedBranches && !portableFunctions.has(node.name)) throw new FormulaSyntaxError('不支持函数 ' + node.name + '。');
+    node.arguments.forEach(argument => collectDependencies(argument, target, currentSheet, requireSupportedBranches));
+  }
 }
 
 function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue {

@@ -141,16 +141,41 @@ function toSeries(
   };
 }
 
-/**
- * Runs Crystal Ball-style 2D simulation: uncertainty assumptions are sampled
- * once per outer trial, while variability assumptions are resampled for each
- * inner trial. The flattened inner sequence keeps a global trial index so
- * charts and reports can trace values back to the exact outer/inner pair.
- */
-export function runTwoDimensionalSimulation(
-  model: RuntimeModel,
-  options: TwoDimensionalSimulationOptions,
-): TwoDimensionalSimulationResult {
+type ActiveOuterTrial = {
+  record: TwoDimensionalOuterTrialRecord;
+  uncertainty?: Record<string, number>;
+  statistics: Record<string, OnlineStatistics>;
+  nextInnerIndex: number;
+  failedOuterRemaining: number;
+};
+
+/** Mutable, process-local state for a bounded two-dimensional run. */
+export type TwoDimensionalRun = {
+  model: RuntimeModel;
+  options: Required<TwoDimensionalSimulationOptions>;
+  outerTrials: number;
+  innerTrials: number;
+  requestedTrials: number;
+  partition: ReturnType<typeof validatePartition>;
+  createdAt: string;
+  modelHash: string;
+  random: Pcg32;
+  forecastValues: Record<string, number[]>;
+  forecastIndexes: Record<string, number[]>;
+  forecastStatistics: Record<string, OnlineStatistics>;
+  outerValues: Record<string, number[]>;
+  outerIndexes: Record<string, number[]>;
+  outerStatistics: Record<string, OnlineStatistics>;
+  perOuter: TwoDimensionalOuterTrialRecord[];
+  diagnostics: string[];
+  completedOuterTrials: number;
+  completedInnerTrials: number;
+  calculationErrors: number;
+  stopped: boolean;
+  activeOuter?: ActiveOuterTrial;
+};
+
+export function createTwoDimensionalRun(model: RuntimeModel, options: TwoDimensionalSimulationOptions): TwoDimensionalRun {
   if (!model || !Array.isArray(model.forecasts) || model.forecasts.length === 0) {
     throw new Error('二维仿真模型至少需要一个预测变量。');
   }
@@ -174,124 +199,176 @@ export function runTwoDimensionalSimulation(
   if (new Set(forecastIds).size !== forecastIds.length) {
     throw new Error('二维仿真模型中的预测标识必须唯一。');
   }
-  const partition = validatePartition(model, options);
+  const normalizedOptions = { ...options, outerTrials, innerTrials, stopOnError: options.stopOnError ?? false };
+  const partition = validatePartition(model, normalizedOptions);
   const createdAt = new Date().toISOString();
   const modelHash = hashRuntimeModel(model);
-  const random = new Pcg32(options.seed);
-  const forecastValues: Record<string, number[]> = Object.fromEntries(model.forecasts.map((item) => [item.id, []]));
-  const forecastIndexes: Record<string, number[]> = Object.fromEntries(model.forecasts.map((item) => [item.id, []]));
-  const forecastStatistics: Record<string, OnlineStatistics> = Object.fromEntries(model.forecasts.map((item) => [item.id, createOnlineStatistics()]));
-  const outerValues: Record<string, number[]> = Object.fromEntries(model.forecasts.map((item) => [item.id, []]));
-  const outerIndexes: Record<string, number[]> = Object.fromEntries(model.forecasts.map((item) => [item.id, []]));
-  const outerStatistics: Record<string, OnlineStatistics> = Object.fromEntries(model.forecasts.map((item) => [item.id, createOnlineStatistics()]));
-  const perOuter: TwoDimensionalOuterTrialRecord[] = [];
-  const diagnostics: string[] = [];
-  let completedOuterTrials = 0;
-  let completedInnerTrials = 0;
-  let calculationErrors = 0;
-  let stopped = false;
+  return {
+    model,
+    options: normalizedOptions,
+    outerTrials,
+    innerTrials,
+    requestedTrials,
+    partition,
+    createdAt,
+    modelHash,
+    random: new Pcg32(options.seed),
+    forecastValues: Object.fromEntries(model.forecasts.map((item) => [item.id, []])),
+    forecastIndexes: Object.fromEntries(model.forecasts.map((item) => [item.id, []])),
+    forecastStatistics: Object.fromEntries(model.forecasts.map((item) => [item.id, createOnlineStatistics()])),
+    outerValues: Object.fromEntries(model.forecasts.map((item) => [item.id, []])),
+    outerIndexes: Object.fromEntries(model.forecasts.map((item) => [item.id, []])),
+    outerStatistics: Object.fromEntries(model.forecasts.map((item) => [item.id, createOnlineStatistics()])),
+    perOuter: [],
+    diagnostics: [],
+    completedOuterTrials: 0,
+    completedInnerTrials: 0,
+    calculationErrors: 0,
+    stopped: false,
+  };
+}
 
-  for (let outerIndex = 0; outerIndex < outerTrials && !stopped; outerIndex += 1) {
+function beginOuterTrial(run: TwoDimensionalRun): void {
+  const outerIndex = run.completedOuterTrials;
     const outerRecord: TwoDimensionalOuterTrialRecord = {
       outerTrialIndex: outerIndex,
       uncertaintyValues: {},
       successfulInnerTrials: 0,
       calculationErrors: 0,
-      forecasts: Object.fromEntries(model.forecasts.map((forecast) => [forecast.id, {
+      forecasts: Object.fromEntries(run.model.forecasts.map((forecast) => [forecast.id, {
         values: [],
         trialIndexes: [],
         statistics: summarizeOnline(createOnlineStatistics(), []),
         histogram: [],
       }])),
     };
-    let uncertainty: Record<string, number>;
+    const active: ActiveOuterTrial = {
+      record: outerRecord,
+      statistics: Object.fromEntries(run.model.forecasts.map((item) => [item.id, createOnlineStatistics()])),
+      nextInnerIndex: 0,
+      failedOuterRemaining: 0,
+    };
     try {
-      uncertainty = sampleAssumptions(partition.uncertainty, random);
-      outerRecord.uncertaintyValues = { ...uncertainty };
+      active.uncertainty = sampleAssumptions(run.partition.uncertainty, run.random);
+      outerRecord.uncertaintyValues = { ...active.uncertainty };
     } catch (error) {
       const diagnostic = error instanceof Error ? error.message : '外层不确定性抽样失败。';
-      diagnostics.push(diagnostic);
-      calculationErrors += innerTrials;
-      outerRecord.calculationErrors = innerTrials;
-      completedInnerTrials += innerTrials;
-      completedOuterTrials += 1;
-      perOuter.push(outerRecord);
-      if (options.stopOnError) break;
+      run.diagnostics.push(diagnostic);
+      active.failedOuterRemaining = run.innerTrials;
+    }
+    run.activeOuter = active;
+}
+
+function finalizeOuterTrial(run: TwoDimensionalRun): void {
+  const active = run.activeOuter;
+  if (!active) return;
+  const outerIndex = active.record.outerTrialIndex;
+  for (const forecast of run.model.forecasts) {
+    const outerForecast = active.record.forecasts[forecast.id]!;
+    outerForecast.statistics = summarizeOnline(active.statistics[forecast.id], outerForecast.values);
+    outerForecast.histogram = buildHistogram(outerForecast.values);
+    if (active.statistics[forecast.id].count > 0) {
+      const mean = active.statistics[forecast.id].mean;
+      run.outerValues[forecast.id].push(mean);
+      run.outerIndexes[forecast.id].push(outerIndex);
+      addOnlineStatistics(run.outerStatistics[forecast.id], mean);
+    }
+  }
+  run.completedOuterTrials += 1;
+  run.perOuter.push(active.record);
+  run.activeOuter = undefined;
+}
+
+/** Advances no more than `maximumInnerAttempts`, then returns control. */
+export function advanceTwoDimensionalRun(run: TwoDimensionalRun, maximumInnerAttempts: number): number {
+  if (!Number.isSafeInteger(maximumInnerAttempts) || maximumInnerAttempts < 1) throw new Error('二维仿真批量推进次数必须是大于 0 的安全整数。');
+  let advanced = 0;
+  while (advanced < maximumInnerAttempts && !run.stopped && run.completedOuterTrials < run.outerTrials) {
+    if (!run.activeOuter) beginOuterTrial(run);
+    const active = run.activeOuter!;
+    if (active.failedOuterRemaining > 0) {
+      const count = Math.min(maximumInnerAttempts - advanced, active.failedOuterRemaining);
+      active.failedOuterRemaining -= count;
+      active.nextInnerIndex += count;
+      active.record.calculationErrors += count;
+      run.calculationErrors += count;
+      run.completedInnerTrials += count;
+      advanced += count;
+      if (active.failedOuterRemaining === 0) {
+        finalizeOuterTrial(run);
+        if (run.options.stopOnError) run.stopped = true;
+      }
       continue;
     }
-    const outerTrialStatistics: Record<string, OnlineStatistics> = Object.fromEntries(
-      model.forecasts.map((item) => [item.id, createOnlineStatistics()]),
-    );
-    for (let innerIndex = 0; innerIndex < innerTrials; innerIndex += 1) {
-      const globalTrialIndex = outerIndex * innerTrials + innerIndex;
-      completedInnerTrials += 1;
+    const outerIndex = active.record.outerTrialIndex;
+    const innerIndex = active.nextInnerIndex;
+    const globalTrialIndex = outerIndex * run.innerTrials + innerIndex;
+    active.nextInnerIndex += 1;
+    run.completedInnerTrials += 1;
+    advanced += 1;
       try {
-        const assumptions = { ...uncertainty, ...sampleAssumptions(partition.variability, random) };
-        const values = model.evaluate(assumptions);
-        if (model.forecasts.some((forecast) => !Number.isFinite(values[forecast.id]))) throw new Error('预测计算返回了非有限数值。');
-        for (const forecast of model.forecasts) {
+        const assumptions = { ...active.uncertainty!, ...sampleAssumptions(run.partition.variability, run.random) };
+        const values = run.model.evaluate(assumptions);
+        if (run.model.forecasts.some((forecast) => !Number.isFinite(values[forecast.id]))) throw new Error('预测计算返回了非有限数值。');
+        for (const forecast of run.model.forecasts) {
           const value = values[forecast.id];
-          forecastValues[forecast.id].push(value);
-          forecastIndexes[forecast.id].push(globalTrialIndex);
-          addOnlineStatistics(forecastStatistics[forecast.id], value);
-          addOnlineStatistics(outerTrialStatistics[forecast.id], value);
-          const outerForecast = outerRecord.forecasts[forecast.id]!;
+          run.forecastValues[forecast.id].push(value);
+          run.forecastIndexes[forecast.id].push(globalTrialIndex);
+          addOnlineStatistics(run.forecastStatistics[forecast.id], value);
+          addOnlineStatistics(active.statistics[forecast.id], value);
+          const outerForecast = active.record.forecasts[forecast.id]!;
           outerForecast.values.push(value);
           outerForecast.trialIndexes.push(globalTrialIndex);
         }
-        outerRecord.successfulInnerTrials += 1;
+        active.record.successfulInnerTrials += 1;
       } catch (error) {
-        calculationErrors += 1;
-        outerRecord.calculationErrors += 1;
-        if (diagnostics.length < 20) diagnostics.push(error instanceof Error ? error.message : '内层仿真计算失败。');
-        if (options.stopOnError) {
-          stopped = true;
-          break;
+        run.calculationErrors += 1;
+        active.record.calculationErrors += 1;
+        if (run.diagnostics.length < 20) run.diagnostics.push(error instanceof Error ? error.message : '内层仿真计算失败。');
+        if (run.options.stopOnError) {
+          run.stopped = true;
         }
       }
+    if (active.nextInnerIndex === run.innerTrials || run.stopped) finalizeOuterTrial(run);
     }
-    for (const forecast of model.forecasts) {
-      const outerForecast = outerRecord.forecasts[forecast.id]!;
-      outerForecast.statistics = summarizeOnline(outerTrialStatistics[forecast.id], outerForecast.values);
-      outerForecast.histogram = buildHistogram(outerForecast.values);
-      if (outerTrialStatistics[forecast.id].count > 0) {
-        const mean = outerTrialStatistics[forecast.id].mean;
-        outerValues[forecast.id].push(mean);
-        outerIndexes[forecast.id].push(outerIndex);
-        addOnlineStatistics(outerStatistics[forecast.id], mean);
-      }
-    }
-    completedOuterTrials += 1;
-    perOuter.push(outerRecord);
-  }
+  return advanced;
+}
 
-  const forecasts = Object.fromEntries(model.forecasts.map((forecast) => [forecast.id, toSeries(
+export function snapshotTwoDimensionalRun(run: TwoDimensionalRun): TwoDimensionalSimulationResult {
+  const forecasts = Object.fromEntries(run.model.forecasts.map((forecast) => [forecast.id, toSeries(
     forecast,
-    forecastValues[forecast.id],
-    forecastIndexes[forecast.id],
-    forecastStatistics[forecast.id],
-    outerValues[forecast.id],
-    outerIndexes[forecast.id],
-    outerStatistics[forecast.id],
+    run.forecastValues[forecast.id],
+    run.forecastIndexes[forecast.id],
+    run.forecastStatistics[forecast.id],
+    run.outerValues[forecast.id],
+    run.outerIndexes[forecast.id],
+    run.outerStatistics[forecast.id],
   )]));
   return {
     resultVersion: TWO_DIMENSIONAL_RESULT_VERSION,
-    runId: `${createSimulationRunId(modelHash, createdAt, options.seed, requestedTrials, 'monte-carlo')}-2d-${outerTrials}x${innerTrials}`,
-    modelHash,
-    createdAt,
+    runId: `${createSimulationRunId(run.modelHash, run.createdAt, run.options.seed, run.requestedTrials, 'monte-carlo')}-2d-${run.outerTrials}x${run.innerTrials}`,
+    modelHash: run.modelHash,
+    createdAt: run.createdAt,
     engineVersion: '0.2.0',
-    seed: options.seed,
-    requestedOuterTrials: outerTrials,
-    requestedInnerTrials: innerTrials,
-    completedOuterTrials,
-    completedInnerTrials,
-    requestedTrials,
-    completedTrials: completedInnerTrials,
-    calculationErrors,
-    uncertaintyAssumptionIds: partition.uncertainty.map((item) => item.id),
-    variabilityAssumptionIds: partition.variability.map((item) => item.id),
-    diagnostics: [...new Set(diagnostics)],
+    seed: run.options.seed,
+    requestedOuterTrials: run.outerTrials,
+    requestedInnerTrials: run.innerTrials,
+    completedOuterTrials: run.completedOuterTrials,
+    completedInnerTrials: run.completedInnerTrials,
+    requestedTrials: run.requestedTrials,
+    completedTrials: run.completedInnerTrials,
+    calculationErrors: run.calculationErrors,
+    uncertaintyAssumptionIds: run.partition.uncertainty.map((item) => item.id),
+    variabilityAssumptionIds: run.partition.variability.map((item) => item.id),
+    diagnostics: [...new Set(run.diagnostics)],
     forecasts,
-    perOuter,
+    perOuter: structuredClone(run.perOuter),
   };
+}
+
+/** Synchronous compatibility wrapper implemented by the same bounded state machine. */
+export function runTwoDimensionalSimulation(model: RuntimeModel, options: TwoDimensionalSimulationOptions): TwoDimensionalSimulationResult {
+  const run = createTwoDimensionalRun(model, options);
+  while (!run.stopped && run.completedOuterTrials < run.outerTrials) advanceTwoDimensionalRun(run, run.requestedTrials);
+  return snapshotTwoDimensionalRun(run);
 }

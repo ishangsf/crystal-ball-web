@@ -8,6 +8,7 @@ Type=simple
 WorkingDirectory=/opt/cbw
 Environment=CBW_WEB_HOST=0.0.0.0
 Environment=CBW_WEB_PORT=5173
+Environment=CBW_API_UPSTREAM=http://127.0.0.1:8787
 ExecStart=/usr/bin/node /opt/cbw/deploy/static-server.mjs
 Restart=on-failure
 RestartSec=5s

@@ -188,7 +188,7 @@ export function analyzeData(dataset: DataAnalysisDataset, options: DataAnalysisO
     }
   }
 
-  const sourceHash = hashDataset(dataset);
+  const sourceHash = dataAnalysisSourceHash(dataset);
   const createdAt = new Date().toISOString();
   return {
     resultVersion: DATA_ANALYSIS_RESULT_VERSION,
@@ -289,7 +289,13 @@ function finiteCorrelation(value: number): number | null {
   return Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : null;
 }
 
-function hashDataset(dataset: DataAnalysisDataset): string {
+/**
+ * Computes the stable source identity for a data-analysis dataset without
+ * running any statistics. Consumers may use this to bind a queued analysis
+ * request to the exact workbook range that will later be recomputed.
+ */
+export function dataAnalysisSourceHash(dataset: DataAnalysisDataset): string {
+  validateDataset(dataset);
   // JSON.stringify coerces NaN and +/-Infinity to null.  Preserve an explicit
   // typed marker for non-finite cells so missing values and non-finite values
   // cannot share a sourceHash, while finite-input hashes remain unchanged.

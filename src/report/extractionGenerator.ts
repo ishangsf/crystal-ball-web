@@ -8,8 +8,7 @@ import type { TwoDimensionalForecastSeries, TwoDimensionalSimulationResult } fro
 import type { TornadoAnalysisResult } from '../engine/tornado';
 import { auditScenarioMapping } from './scenarioResultContract';
 import { auditPredictorResult } from './predictorResultContract';
-import { auditBootstrapResult, auditDataAnalysisResult, auditTornadoResult, auditTwoDimensionalResult } from './reportGenerator';
-import { inspectReportLineage } from './reportGenerator';
+import { auditBootstrapResult, auditDataAnalysisResult, auditTornadoResult, auditTwoDimensionalResult, inspectReportLineage, type PredictorExecutionLineage } from './reportGenerator';
 
 export type ExtractionType = 'Statistics' | 'Percentiles' | 'Chart Bins' | 'Sensitivity' | 'Values' | 'Scenario analysis' | 'Predictor' | 'Bootstrap' | 'Data Analysis' | 'Data analysis' | 'Two-dimensional simulation' | 'Two-Dimensional Simulation' | '二维仿真' | '数据分析' | '自助法' | 'Tornado analysis' | '龙卷风分析';
 export type ChartBinRange = 'displayed' | 'entire';
@@ -26,6 +25,8 @@ export type ExtractionInput = {
   scenarioAnalysis?: ScenarioAnalysisResult;
   /** Optional autonomous Predictor result; never inferred from simulation forecasts. */
   predictorResult?: PredictorResult;
+  /** Execution provenance for the audited Predictor result. */
+  predictorExecutionLineage?: PredictorExecutionLineage;
   /** Optional completed Bootstrap result bound to the supplied simulation. */
   bootstrapResult?: BootstrapResult;
   /** Optional completed deterministic Data Analysis result. */
@@ -333,7 +334,7 @@ function scenarioRows(analysis: ScenarioAnalysisResult): ExtractionRow[] {
   return rows;
 }
 
-function predictorRows(result: PredictorResult): ExtractionRow[] {
+function predictorRows(result: PredictorResult, executionLineage?: PredictorExecutionLineage): ExtractionRow[] {
   const audit = auditPredictorResult(result);
   const name = result && typeof result === 'object' && 'definition' in result && result.definition && typeof result.definition === 'object' && 'name' in result.definition
     ? String(result.definition.name)
@@ -370,6 +371,7 @@ function predictorRows(result: PredictorResult): ExtractionRow[] {
     ['预测指标', definition.name, 'MAPE', `${formatNumber(snapshot.metrics.mape)}%`, '回测误差'],
     ['预测指标', definition.name, 'observations', String(snapshot.metrics.observations), '误差计算观测数'],
   ];
+  rows.push(...predictorExecutionRows(definition.name, executionLineage));
   const historicalValues = snapshot.selectedMethod === 'multiple-linear-regression'
     ? snapshot.definition.dependent.values
     : snapshot.definition.values;
@@ -405,6 +407,23 @@ function predictorRows(result: PredictorResult): ExtractionRow[] {
   ]));
   for (const point of snapshot.forecasts) rows.push(['未来预测', definition.name, `期间 ${point.period}`, JSON.stringify(point), '预测值、下限和上限']);
   return rows;
+}
+
+function predictorExecutionRows(name: string, lineage?: PredictorExecutionLineage): ExtractionRow[] {
+  if (!lineage) return [];
+  if (lineage.executionMode !== 'server') return [['预测任务谱系', name, 'executionMode', lineage.executionMode, '预测执行来源']];
+  if (!lineage.taskId.trim() || !lineage.modelVersion.trim()
+    || !Number.isSafeInteger(lineage.requestedWorkUnits) || lineage.requestedWorkUnits < 1
+    || lineage.completedWorkUnits !== lineage.requestedWorkUnits || lineage.randomSeed !== 0) {
+    throw new Error('Predictor 服务端任务谱系无效，拒绝提取结果。');
+  }
+  return [
+    ['预测任务谱系', name, 'executionMode', 'server', '正式服务端任务'],
+    ['预测任务谱系', name, 'taskId', lineage.taskId, '任务标识'],
+    ['预测任务谱系', name, 'modelVersion', lineage.modelVersion, '锁定模型版本'],
+    ['预测任务谱系', name, 'workUnits', `${lineage.completedWorkUnits} / ${lineage.requestedWorkUnits}`, '完成 / 请求工作单元'],
+    ['预测任务谱系', name, 'randomSeed', '0（确定性，无随机性）', '任务随机性合同'],
+  ];
 }
 
 function bootstrapRows(result: BootstrapResult | undefined, source: SimulationResult): ExtractionRow[] {
@@ -533,7 +552,7 @@ function buildRows(input: ExtractionInput): ExtractionRow[] {
   }
   if (types.has('Predictor')) {
     if (!input.predictorResult) throw new Error('没有可用于提取的 Predictor 结果。');
-    rows.push(...predictorRows(input.predictorResult));
+    rows.push(...predictorRows(input.predictorResult, input.predictorExecutionLineage));
   }
   if (types.has('Bootstrap') || types.has('自助法')) rows.push(...bootstrapRows(input.bootstrapResult, input.result));
   if (types.has('Data Analysis') || types.has('Data analysis') || types.has('数据分析')) rows.push(...dataAnalysisRows(input.dataAnalysisResult, input.dataAnalysisDataset));

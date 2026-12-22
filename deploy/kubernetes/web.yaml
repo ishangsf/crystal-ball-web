@@ -18,6 +18,8 @@ spec:
         - name: web
           image: cbw-risk-platform-web:local
           imagePullPolicy: IfNotPresent
+          env:
+            - { name: CBW_API_UPSTREAM, value: "http://cbw-api:8787" }
           ports: [{ name: http, containerPort: 5173 }]
           readinessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 10 }
           livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 15 }

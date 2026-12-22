@@ -1,3 +1,4 @@
+import { GRID_MAX_ROWS } from './gridLimits';
 import { useEffect, useMemo, useRef } from 'react';
 import { LocaleType, mergeLocales, type ICellData } from '@univerjs/core';
 import type { FUniver } from '@univerjs/core/lib/facade';
@@ -84,7 +85,7 @@ export default function UniverWorkbookGrid(props: UniverWorkbookGridProps) {
     if (!worksheet) return;
     synchronizingRef.current = true;
     const endColumn = props.columns[props.columns.length - 1];
-    worksheet.getRange(`A1:${endColumn}100`).setValues(buildUniverSyncMatrix(props.cells, props.columns));
+    worksheet.getRange(`A1:${endColumn}${GRID_MAX_ROWS}`).setValues(buildUniverSyncMatrix(props.cells, props.columns));
     window.setTimeout(() => { synchronizingRef.current = false; }, 0);
   }, [props.cells, props.columns]);
 
@@ -109,7 +110,7 @@ export default function UniverWorkbookGrid(props: UniverWorkbookGridProps) {
 function collectChangedCells(univerAPI: FUniver, externalCells: UniverWorkbookGridProps['cells'], columns: string[]) {
   const worksheet = univerAPI.getActiveWorkbook()?.getActiveSheet();
   if (!worksheet) return [];
-  const cellDatas = worksheet.getRange(`A1:${columns[columns.length - 1]}100`).getCellDatas();
+  const cellDatas = worksheet.getRange(`A1:${columns[columns.length - 1]}${GRID_MAX_ROWS}`).getCellDatas();
   const changes: WorkbookCellChange[] = [];
   for (let row = 0; row < cellDatas.length; row += 1) {
     for (let column = 0; column < (cellDatas[row]?.length ?? 0); column += 1) {
@@ -131,5 +132,5 @@ function stringifyRawValue(value: unknown) {
 
 export function buildUniverSyncMatrix(cells: UniverWorkbookGridProps['cells'], columns: string[]) {
   const source = buildUniverCellData(cells, columns);
-  return Array.from({ length: 100 }, (_, row) => Array.from({ length: columns.length }, (_, column) => source[row]?.[column] ?? null));
+  return Array.from({ length: GRID_MAX_ROWS }, (_, row) => Array.from({ length: columns.length }, (_, column) => source[row]?.[column] ?? null));
 }

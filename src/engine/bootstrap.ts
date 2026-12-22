@@ -4,9 +4,9 @@ import { buildHistogram, crystalBallPercentile, summarize } from './statistics';
 import type { HistogramBin, SimulationResult, SimulationRunConfiguration, SimulationSeries, SummaryStatistics } from './types';
 
 export const BOOTSTRAP_RESULT_VERSION = 'bootstrap-1.0.0' as const;
-const MAXIMUM_RESAMPLES = 100_000;
-const MAXIMUM_SAMPLE_SIZE = 100_000;
-const MAXIMUM_TOTAL_DRAWS = 5_000_000;
+export const MAXIMUM_BOOTSTRAP_RESAMPLES = 100_000;
+export const MAXIMUM_BOOTSTRAP_SAMPLE_SIZE = 100_000;
+export const MAXIMUM_BOOTSTRAP_TOTAL_DRAWS = 5_000_000;
 const BOOTSTRAP_DIAGNOSTIC = '当前结果为产品自主有放回重采样证据；未采集 Oracle Bootstrap RNG、统计口径或图形黄金，不声明 Oracle 一致。';
 
 export type BootstrapStatistic = 'mean' | 'median' | 'standard-deviation' | 'percentile';
@@ -68,9 +68,48 @@ export type BootstrapResult = {
   diagnostics: string[];
 };
 
+export type BootstrapIncrementalOptions = {
+  batchSize: number;
+  isCancellationRequested?: () => Promise<boolean> | boolean;
+  onProgress?: (completedResamples: number) => Promise<void> | void;
+};
+
+/**
+ * Executes the same deterministic kernel as runBootstrap, but exposes bounded
+ * cancellation/progress points for the server worker. It intentionally never
+ * returns a partial result: callers must discard it when cancellation is
+ * observed.
+ */
+export async function runBootstrapIncremental(
+  result: SimulationResult,
+  options: BootstrapOptions,
+  incremental: BootstrapIncrementalOptions,
+): Promise<BootstrapResult | undefined> {
+  if (!Number.isSafeInteger(incremental.batchSize) || incremental.batchSize < 1) {
+    throw new Error('Bootstrap 批大小必须是大于 0 的安全整数。');
+  }
+  const prepared = prepareBootstrap(result, options);
+  await incremental.onProgress?.(0);
+  while (prepared.completedResamples < prepared.configuration.requestedResamples) {
+    if (await incremental.isCancellationRequested?.()) return undefined;
+    const end = Math.min(prepared.configuration.requestedResamples, prepared.completedResamples + incremental.batchSize);
+    advanceBootstrap(prepared, end);
+    await incremental.onProgress?.(prepared.completedResamples);
+    if (prepared.completedResamples < prepared.configuration.requestedResamples) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  if (await incremental.isCancellationRequested?.()) return undefined;
+  return finalizeBootstrap(result, options, prepared, new Date().toISOString());
+}
+
 export function runBootstrap(result: SimulationResult, options: BootstrapOptions): BootstrapResult {
   const payload = computeBootstrapPayload(result, options);
   const createdAt = new Date().toISOString();
+  return buildBootstrapResult(result, options, payload, createdAt);
+}
+
+function buildBootstrapResult(result: SimulationResult, options: BootstrapOptions, payload: ReturnType<typeof computeBootstrapPayload>, createdAt: string): BootstrapResult {
   const modelHash = result.modelHash!;
   return {
     resultVersion: BOOTSTRAP_RESULT_VERSION,
@@ -144,13 +183,13 @@ function computeBootstrapPayload(result: SimulationResult, options: BootstrapOpt
   const sourceSeries = resolveSource(result, options.sourceKind, options.sourceSeriesId);
   validateSourceSeries(sourceSeries, result.completedTrials);
 
-  const resamples = normalizePositiveInteger(options.resamples, '自助法重采样次数', MAXIMUM_RESAMPLES);
-  const sampleSize = normalizePositiveInteger(options.sampleSize ?? sourceSeries.values.length, '自助法每次样本量', MAXIMUM_SAMPLE_SIZE);
+  const resamples = normalizePositiveInteger(options.resamples, '自助法重采样次数', MAXIMUM_BOOTSTRAP_RESAMPLES);
+  const sampleSize = normalizePositiveInteger(options.sampleSize ?? sourceSeries.values.length, '自助法每次样本量', MAXIMUM_BOOTSTRAP_SAMPLE_SIZE);
   if (sampleSize > sourceSeries.values.length) {
     throw new Error(`自助法每次样本量不能超过来源序列的 ${sourceSeries.values.length.toLocaleString('zh-CN')} 个有效试验。`);
   }
-  if (!Number.isSafeInteger(resamples * sampleSize) || resamples * sampleSize > MAXIMUM_TOTAL_DRAWS) {
-    throw new Error(`自助法总抽样次数不能超过 ${MAXIMUM_TOTAL_DRAWS.toLocaleString('zh-CN')} 次。请减少重采样次数或每次样本量。`);
+  if (!Number.isSafeInteger(resamples * sampleSize) || resamples * sampleSize > MAXIMUM_BOOTSTRAP_TOTAL_DRAWS) {
+    throw new Error(`自助法总抽样次数不能超过 ${MAXIMUM_BOOTSTRAP_TOTAL_DRAWS.toLocaleString('zh-CN')} 次。请减少重采样次数或每次样本量。`);
   }
   if (!Number.isSafeInteger(options.seed)) throw new Error('自助法随机种子必须是安全整数。');
   const confidenceLevel = options.confidenceLevel ?? 0.95;
@@ -227,6 +266,89 @@ function computeBootstrapPayload(result: SimulationResult, options: BootstrapOpt
     statistics,
     histogram: buildHistogram(values, 18),
   };
+}
+
+type PreparedBootstrap = {
+  source: SimulationSeries;
+  configuration: {
+    seed: number;
+    requestedResamples: number;
+    sampleSize: number;
+    statistic: BootstrapStatistic;
+    percentile?: number;
+    confidenceLevel: number;
+    confidenceIntervalMethod: 'percentile';
+  };
+  random: Pcg32;
+  sample: number[];
+  values: number[];
+  completedResamples: number;
+};
+
+function prepareBootstrap(result: SimulationResult, options: BootstrapOptions): PreparedBootstrap {
+  validateSourceRun(result);
+  const source = resolveSource(result, options.sourceKind, options.sourceSeriesId);
+  validateSourceSeries(source, result.completedTrials);
+  const resamples = normalizePositiveInteger(options.resamples, '自助法重采样次数', MAXIMUM_BOOTSTRAP_RESAMPLES);
+  const sampleSize = normalizePositiveInteger(options.sampleSize ?? source.values.length, '自助法每次样本量', MAXIMUM_BOOTSTRAP_SAMPLE_SIZE);
+  if (sampleSize > source.values.length) throw new Error(`自助法每次样本量不能超过来源序列的 ${source.values.length.toLocaleString('zh-CN')} 个有效试验。`);
+  if (!Number.isSafeInteger(resamples * sampleSize) || resamples * sampleSize > MAXIMUM_BOOTSTRAP_TOTAL_DRAWS) throw new Error(`自助法总抽样次数不能超过 ${MAXIMUM_BOOTSTRAP_TOTAL_DRAWS.toLocaleString('zh-CN')} 次。请减少重采样次数或每次样本量。`);
+  if (!Number.isSafeInteger(options.seed)) throw new Error('自助法随机种子必须是安全整数。');
+  const confidenceLevel = options.confidenceLevel ?? 0.95;
+  if (!Number.isFinite(confidenceLevel) || confidenceLevel <= 0 || confidenceLevel >= 1) throw new Error('自助法置信水平必须是 0 与 1 之间的有限数值。');
+  const percentile = options.statistic === 'percentile' ? options.percentile : undefined;
+  if (options.statistic === 'percentile' && (!Number.isFinite(percentile) || percentile! < 0 || percentile! > 1)) throw new Error('自助法百分位必须是 0 到 1 之间的有限数值。');
+  if (!['mean', 'median', 'standard-deviation', 'percentile'].includes(options.statistic)) throw new Error('自助法统计量不受支持。');
+  if (options.statistic === 'standard-deviation' && sampleSize < 2) throw new Error('计算样本标准差时，自助法每次样本量至少为 2。');
+  if (resamples < 2) throw new Error('计算 Bootstrap 标准误和置信区间时，重采样次数至少为 2。');
+  return {
+    source,
+    configuration: { seed: options.seed, requestedResamples: resamples, sampleSize, statistic: options.statistic, ...(percentile === undefined ? {} : { percentile }), confidenceLevel, confidenceIntervalMethod: 'percentile' },
+    random: new Pcg32(options.seed),
+    sample: new Array<number>(sampleSize),
+    values: new Array<number>(resamples),
+    completedResamples: 0,
+  };
+}
+
+function advanceBootstrap(prepared: PreparedBootstrap, end: number): void {
+  while (prepared.completedResamples < end) {
+    for (let sampleIndex = 0; sampleIndex < prepared.configuration.sampleSize; sampleIndex += 1) {
+      prepared.sample[sampleIndex] = prepared.source.values[Math.floor(prepared.random.next() * prepared.source.values.length)]!;
+    }
+    const statistic = evaluateStatistic(prepared.sample, prepared.configuration.statistic, prepared.configuration.percentile);
+    if (!Number.isFinite(statistic)) throw new Error(`自助法第 ${prepared.completedResamples + 1} 次重采样未生成有限统计量，运行已停止。`);
+    prepared.values[prepared.completedResamples] = statistic;
+    prepared.completedResamples += 1;
+  }
+}
+
+function finalizeBootstrap(result: SimulationResult, options: BootstrapOptions, prepared: PreparedBootstrap, createdAt: string): BootstrapResult {
+  const observedStatistic = evaluateStatistic(prepared.source.values, prepared.configuration.statistic, prepared.configuration.percentile);
+  const statistics = summarize(prepared.values);
+  const bootstrapMean = statistics.mean;
+  const standardError = statistics.standardDeviation ?? Number.NaN;
+  if (![observedStatistic, bootstrapMean, standardError].every(Number.isFinite)) throw new Error('自助法汇总未生成有限的观测统计量、均值或标准误。');
+  const sorted = [...prepared.values].sort((left, right) => left - right);
+  const tail = (1 - prepared.configuration.confidenceLevel) / 2;
+  const lower = crystalBallPercentile(sorted, tail);
+  const upper = crystalBallPercentile(sorted, 1 - tail);
+  if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower > upper) throw new Error('自助法百分位法置信区间无效。');
+  const payload = {
+    source: { kind: options.sourceKind, id: prepared.source.id, name: prepared.source.name, address: prepared.source.address, ...(prepared.source.unit === undefined ? {} : { unit: prepared.source.unit }), trialIndexes: [...prepared.source.trialIndexes!] },
+    configuration: prepared.configuration,
+    completedResamples: prepared.completedResamples,
+    failedResamples: 0,
+    observedStatistic,
+    bootstrapMean,
+    bias: bootstrapMean - observedStatistic,
+    standardError,
+    confidenceInterval: { level: prepared.configuration.confidenceLevel, method: 'percentile' as const, lower, upper },
+    values: prepared.values,
+    statistics,
+    histogram: buildHistogram(prepared.values, 18),
+  };
+  return buildBootstrapResult(result, options, payload, createdAt);
 }
 
 function validateSourceRun(result: SimulationResult): void {

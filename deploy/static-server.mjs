@@ -1,8 +1,9 @@
 /* global URL, process */
 
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { extname, join, normalize, sep } from 'node:path';
+import { createServer, request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
+import { extname, join, normalize, sep, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(fileURLToPath(new URL('../dist/', import.meta.url)));
@@ -18,7 +19,26 @@ function safePath(urlPath) {
   return candidate === root || candidate.startsWith(`${root}${sep}`) ? candidate : null;
 }
 
-const server = createServer((request, response) => {
+export function createWebServer(options = {}) {
+const upstream = new URL(options.apiUpstream ?? process.env.CBW_API_UPSTREAM ?? 'http://127.0.0.1:8787');
+if (!['http:', 'https:'].includes(upstream.protocol) || upstream.username || upstream.password) throw new Error('CBW_API_UPSTREAM 必须是 HTTP(S) 服务地址。');
+return createServer((request, response) => {
+  const pathname = request.url?.split('?')[0] ?? '/';
+  if (pathname === '/api' || pathname.startsWith('/api/') || pathname === '/ready') {
+    const headers = { ...request.headers, host: upstream.host };
+    for (const name of ['connection', 'keep-alive', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer', 'transfer-encoding', 'upgrade']) delete headers[name];
+    const transport = upstream.protocol === 'https:' ? httpsRequest : httpRequest;
+    const forwarded = transport(upstream, { method: request.method, path: request.url, headers }, (result) => {
+      response.writeHead(result.statusCode ?? 502, { ...result.headers, 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
+      result.pipe(response);
+      result.on('error', () => response.destroy());
+    });
+    forwarded.on('error', () => { if (!response.headersSent) response.writeHead(502, { 'content-type': 'application/json; charset=utf-8' }); response.end(JSON.stringify({ error: { code: 'API_UPSTREAM_UNAVAILABLE', message: '计算服务暂时不可用。' } })); });
+    response.on('close', () => forwarded.destroy());
+    request.on('aborted', () => forwarded.destroy());
+    request.pipe(forwarded);
+    return;
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { allow: 'GET, HEAD' });
     response.end();
@@ -38,5 +58,8 @@ const server = createServer((request, response) => {
   if (request.method === 'HEAD') { response.end(); return; }
   createReadStream(filePath).on('error', () => { if (!response.headersSent) response.writeHead(500); response.end(); }).pipe(response);
 });
+}
 
-server.listen(port, host, () => process.stdout.write(`前端静态服务已监听 ${host}:${port}\n`));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  createWebServer().listen(port, host, () => process.stdout.write(`前端静态服务已监听 ${host}:${port}\n`));
+}

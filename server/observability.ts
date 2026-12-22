@@ -152,6 +152,9 @@ export function normalizeRoute(pathname: string): string {
   if (/^\/api\/v1\/tasks\/[^/]+\/events$/.test(pathname)) return '/api/v1/tasks/:taskId/events';
   if (/^\/api\/v1\/tasks\/[^/]+\/cancel$/.test(pathname)) return '/api/v1/tasks/:taskId/cancel';
   if (/^\/api\/v1\/tasks\/[^/]+\/retry$/.test(pathname)) return '/api/v1/tasks/:taskId/retry';
+  if (/^\/api\/v1\/tasks\/[^/]+\/scenarios$/.test(pathname)) return '/api/v1/tasks/:taskId/scenarios';
+  if (/^\/api\/v1\/tasks\/[^/]+\/sensitivities$/.test(pathname)) return '/api/v1/tasks/:taskId/sensitivities';
+  if (/^\/api\/v1\/tasks\/[^/]+\/result$/.test(pathname)) return '/api/v1/tasks/:taskId/result';
   if (/^\/api\/v1\/tasks\/[^/]+$/.test(pathname)) return '/api/v1/tasks/:taskId';
   return 'unknown';
 }

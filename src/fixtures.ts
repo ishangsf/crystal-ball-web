@@ -59,15 +59,16 @@ export const workbooks: WorkbookModel[] = [
       ['B5', '集成返工比例'], ['C6', 0.18, undefined, 'assumption'],
       ['B6', '计划缓冲率'], ['C7', 0.15, undefined, 'decision'],
       ['B8', '基准研制周期（天）'], ['C8', 360],
+      ['B9', '承诺工期（天）'], ['C9', 450], ['D9', '可编辑初始值，请按项目承诺调整'],
       ['B10', '预计进度延误（天）'], ['C10', 91.8, '=C8*(C5+C6)*(1-C7)', 'forecast'],
-      ['B11', '按期完成概率指标'], ['C11', 0.745, '=MAX(0,1-C10/C8)', 'forecast'],
+      ['B11', '预计完成工期（天）'], ['C11', 451.8, '=C8+C10', 'forecast'],
     ]),
     objects: [
       object('gjb-sr-a1', 'C5', '需求变更率', 'assumption', '进度风险模型'),
       object('gjb-sr-a2', 'C6', '集成返工比例', 'assumption', '进度风险模型'),
       object('gjb-sr-d1', 'C7', '计划缓冲率', 'decision', '进度风险模型'),
       object('gjb-sr-f1', 'C10', '预计进度延误', 'forecast', '进度风险模型'),
-      object('gjb-sr-f2', 'C11', '按期完成概率指标', 'forecast', '进度风险模型'),
+      object('gjb-sr-f2', 'C11', '预计完成工期（天）', 'forecast', '进度风险模型'),
     ],
   },
   {
@@ -271,4 +272,23 @@ export const distributions = [
   { id: 'discrete-uniform', name: '离散均匀分布', zh: '离散均匀分布', group: 'All', description: '给定整数区间内每个值具有相同可能性。', params: ['最小值', '最大值', '步长'] },
 ];
 
-export const colLabels = Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index));
+// Templates expose live draft links. Historical values are frozen explicitly into a new sheet.
+const quality = workbooks.find((book) => book.id === 'gjb-defect-density-quantification')!;
+const qualitySheets = quality.sheetCells!;
+for (const row of [5, 6, 7]) {
+  for (const [column, targetColumn] of [['F', 'C'], ['G', 'D'], ['H', 'E'], ['I', 'F'], ['J', 'G']]) qualitySheets['项目策划模拟'][`${column}${row}`].formula = `='目标设置'!${targetColumn}${row}`;
+  qualitySheets['阶段评审模拟'][`E${row}`].formula = `='项目策划模拟'!C${row + 8}`;
+  qualitySheets['阶段评审模拟'][`F${row}`].formula = `='目标设置'!D${row}`;
+  qualitySheets['阶段评审模拟'][`G${row}`].formula = `=E${row}-F${row}`;
+  for (const [column, sourceColumn] of [['C', 'E'], ['D', 'F'], ['E', 'G']]) qualitySheets['研制总结'][`${column}${row}`].formula = `='阶段评审模拟'!${sourceColumn}${row}`;
+  for (const [column, sourceColumn] of [['F', 'C'], ['G', 'D'], ['H', 'E']]) qualitySheets['研制总结'][`${column}${row}`].formula = `='目标设置'!${sourceColumn}${row}`;
+}
+qualitySheets['阶段评审模拟'].C15 = { value: '本页实时引用策划预测与目标；使用“冻结阶段快照”保留评审时的数据，结论与日期需人工填写。' };
+qualitySheets['研制总结'].C15 = { value: '本页是实时汇总草稿；使用“冻结阶段快照”保留总结时的数据，审批与签署由主平台完成。' };
+
+export const colLabels = Array.from({ length: 100 }, (_, index) => {
+  let value = index + 1;
+  let label = '';
+  while (value > 0) { value -= 1; label = String.fromCharCode(65 + value % 26) + label; value = Math.floor(value / 26); }
+  return label;
+});

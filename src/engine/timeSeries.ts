@@ -1,4 +1,6 @@
-export type TimeSeriesMethod = 'auto' | 'naive' | 'moving-average' | 'linear-trend' | 'holt' | 'seasonal-naive' | 'arima' | 'seasonal-arima';
+import { standardNormalQuantile } from './normal';
+import { fitDampedTrend, fitDoubleMovingAverage, fitHoltWinters, fitSingleExponentialSmoothing } from './classicForecasting';
+export type TimeSeriesMethod = 'auto' | 'naive' | 'moving-average' | 'linear-trend' | 'holt' | 'seasonal-naive' | 'arima' | 'seasonal-arima' | 'single-exponential' | 'double-moving-average' | 'holt-winters-additive' | 'holt-winters-multiplicative' | 'damped-trend';
 
 /** 可移植的固定 ARIMA/SARIMA 参数；用于公开参数复放，不依赖外部预测运行时。 */
 export type ArimaParameterSet = {
@@ -224,7 +226,124 @@ const DEFAULT_ALPHA = 0.3;
 const DEFAULT_BETA = 0.1;
 const PREDICTOR_RESULT_VERSION = '1.0.0' as const;
 const PREDICTOR_ENGINE_VERSION = '0.2.0' as const;
+/** Stable automatic-candidate work-unit count used by server tasks. */
+export const PREDICTOR_AUTO_WORK_UNITS = 10 as const;
 let predictorRunSequence = 0;
+
+export type PredictorCooperativeControl = {
+  signal?: AbortSignal;
+  shouldCancel?: () => boolean | Promise<boolean>;
+  onProgress?: (progress: PredictorWorkProgress) => void | Promise<void>;
+  yieldControl?: () => void | Promise<void>;
+};
+
+export type PredictorWorkProgress = {
+  completedWorkUnits: number;
+  totalWorkUnits: number;
+  completedUnit: {
+    kind: 'time-series-candidate' | 'explicit-time-series' | 'regression-predictor' | 'regression-ols';
+    index: number;
+    status: 'available' | 'unavailable' | 'completed';
+  };
+};
+
+export class PredictorCancellationObserved extends Error {
+  readonly code = 'TASK_CANCELLED' as const;
+
+  constructor() {
+    super('Predictor 任务已取消。');
+    this.name = 'PredictorCancellationObserved';
+  }
+}
+
+type CandidateSpec = {
+  method: Exclude<TimeSeriesMethod, 'auto'>;
+  arimaOrder?: ArimaOrder;
+  seasonalArimaOrder?: SeasonalArimaOrder;
+  automaticDiagnostic?: string;
+};
+
+type CandidateFit = {
+  fittedValues: number[];
+  residuals: number[];
+  metrics: TimeSeriesMetrics;
+  forecasts: number[];
+  forecastErrorScales?: number[];
+  forecastErrorStandardDeviations?: number[];
+  metricWarmup: number;
+  holtModel?: HoltModelDiagnostics;
+};
+
+type FittedCandidate = CandidateFit & {
+  method: Exclude<TimeSeriesMethod, 'auto'>;
+  arimaOrder?: ArimaOrder;
+  seasonalArimaOrder?: SeasonalArimaOrder;
+  selectionRmse: number;
+  arimaModel?: TimeSeriesArimaModelDiagnostics;
+};
+
+type PredictorForecastMap = Record<string, TimeSeriesPoint[]>;
+type PredictorMethodMap = MultipleLinearRegressionResult['predictorMethods'];
+
+function defaultPredictorYield(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+async function throwIfPredictorCancelled(control: PredictorCooperativeControl): Promise<void> {
+  if (control.signal?.aborted || await control.shouldCancel?.()) throw new PredictorCancellationObserved();
+}
+
+async function completePredictorWorkUnit(control: PredictorCooperativeControl, progress: PredictorWorkProgress): Promise<void> {
+  await (control.yieldControl ?? defaultPredictorYield)();
+  await throwIfPredictorCancelled(control);
+  await control.onProgress?.(progress);
+  await throwIfPredictorCancelled(control);
+}
+
+function buildCandidateSpecs(definition: TimeSeriesDefinition, values: number[], seasonLength: number): CandidateSpec[] {
+  return definition.method === 'auto'
+    ? [
+      { method: 'naive', automaticDiagnostic: '朴素法可显式选择，但不属于当前 Oracle Predictor 标准自动候选集。' },
+      { method: 'moving-average' },
+      { method: 'holt' },
+      { method: 'arima', arimaOrder: { p: 0, d: 1, q: 1, includeConstant: false } },
+      values.length >= 60
+        ? { method: 'arima', arimaOrder: { p: 2, d: 1, q: 1, includeConstant: false } }
+        : { method: 'arima', arimaOrder: { p: 2, d: 1, q: 1, includeConstant: false }, automaticDiagnostic: 'ARIMA(2,1,1) 自动比较至少需要 60 个观测值；仍可由用户显式选择。' },
+      { method: 'linear-trend', automaticDiagnostic: '线性趋势可显式选择，但不属于当前 Oracle Predictor 标准自动候选集。' },
+      seasonLength > 1
+        ? { method: 'seasonal-naive' }
+        : { method: 'seasonal-naive', automaticDiagnostic: '未配置有效季节周期，季节性朴素法不参与自动比较。' },
+      { method: 'arima', arimaOrder: { p: 1, d: 1, q: 2, includeConstant: false }, automaticDiagnostic: 'ARIMA(1,1,2) 保留为公开指南固定规格，不参与当前 UI 自动 BEST 排名。' },
+      ...(definition.seasonalArimaOrder
+        ? [
+          { method: 'seasonal-arima' as const, seasonalArimaOrder: definition.seasonalArimaOrder },
+          { method: 'seasonal-arima' as const, automaticDiagnostic: '已提供显式季节 ARIMA 规格，第二个季节候选不参与本次自动比较。' },
+        ]
+        : seasonLength > 1
+          ? [
+            { method: 'seasonal-arima' as const, seasonalArimaOrder: { p: 0, d: 1, q: 1, seasonalP: 1, seasonalD: 0, seasonalQ: 0, seasonLength, includeConstant: false } },
+            { method: 'seasonal-arima' as const, seasonalArimaOrder: { p: 1, d: 1, q: 1, seasonalP: 1, seasonalD: 0, seasonalQ: 1, seasonLength, includeConstant: false } },
+          ]
+          : [
+            { method: 'seasonal-arima' as const, automaticDiagnostic: '未检测到有效季节周期，季节 ARIMA(0,1,1)(1,0,0) 不参与自动比较。' },
+            { method: 'seasonal-arima' as const, automaticDiagnostic: '未检测到有效季节周期，季节 ARIMA(1,1,1)(1,0,1) 不参与自动比较。' },
+          ]),
+    ]
+    : [{ method: definition.method, arimaOrder: definition.arimaOrder, seasonalArimaOrder: definition.seasonalArimaOrder }];
+}
+
+function fitCandidate(values: number[], definition: TimeSeriesDefinition, seasonLength: number, spec: CandidateSpec): FittedCandidate {
+  const fit = fitMethod(values, spec.method, seasonLength, definition.movingWindow, definition.horizon, spec.arimaOrder, spec.seasonalArimaOrder, spec.method === 'holt' && definition.method === 'holt' ? definition.holtParameters : undefined);
+  return {
+    method: spec.method,
+    arimaOrder: spec.arimaOrder,
+    seasonalArimaOrder: spec.seasonalArimaOrder,
+    ...fit,
+    selectionRmse: fit.metrics.rmse,
+    arimaModel: describeArimaModel(values, spec.method, spec.arimaOrder, spec.seasonalArimaOrder),
+  };
+}
 
 export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeriesResult {
   validateTimeSeriesDefinition(definition);
@@ -234,51 +353,19 @@ export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeries
     ? detectAutomaticSeasonLength(values)
     : undefined;
   const seasonLength = definition.seasonLength ?? automaticallyDetectedSeasonLength ?? 1;
-  type CandidateSpec = {
-    method: Exclude<TimeSeriesMethod, 'auto'>;
-    arimaOrder?: ArimaOrder;
-    seasonalArimaOrder?: SeasonalArimaOrder;
-    automaticDiagnostic?: string;
-  };
-  const candidateSpecs: CandidateSpec[] = definition.method === 'auto'
-    ? [
-      { method: 'naive', automaticDiagnostic: '朴素法可显式选择，但不属于当前 Oracle Predictor 标准自动候选集。' },
-      { method: 'moving-average' },
-      { method: 'holt' },
-      { method: 'arima', arimaOrder: { p: 0, d: 1, q: 1, includeConstant: false } },
-      values.length >= 60
-        ? { method: 'arima', arimaOrder: { p: 2, d: 1, q: 1, includeConstant: false } }
-        : { method: 'arima', arimaOrder: { p: 2, d: 1, q: 1, includeConstant: false }, automaticDiagnostic: 'ARIMA(2,1,1) 自动比较至少需要 60 个观测值；仍可由用户显式选择。' },
-      // Keep the full product catalogue visible in the comparison gallery,
-      // while excluding methods that Oracle Predictor's observed automatic
-      // non-seasonal catalogue does not rank for this configuration.
-      { method: 'linear-trend', automaticDiagnostic: '线性趋势可显式选择，但不属于当前 Oracle Predictor 标准自动候选集。' },
-      seasonLength > 1
-        ? { method: 'seasonal-naive' }
-        : { method: 'seasonal-naive', automaticDiagnostic: '未配置有效季节周期，季节性朴素法不参与自动比较。' },
-      { method: 'arima', arimaOrder: { p: 1, d: 1, q: 2, includeConstant: false }, automaticDiagnostic: 'ARIMA(1,1,2) 保留为公开指南固定规格，不参与当前 UI 自动 BEST 排名。' },
-      ...(definition.seasonalArimaOrder
-        ? [{ method: 'seasonal-arima' as const, seasonalArimaOrder: definition.seasonalArimaOrder }]
-        : seasonLength > 1
-          ? [
-            { method: 'seasonal-arima' as const, seasonalArimaOrder: { p: 0, d: 1, q: 1, seasonalP: 1, seasonalD: 0, seasonalQ: 0, seasonLength, includeConstant: false } },
-            { method: 'seasonal-arima' as const, seasonalArimaOrder: { p: 1, d: 1, q: 1, seasonalP: 1, seasonalD: 0, seasonalQ: 1, seasonLength, includeConstant: false } },
-          ]
-          : [{ method: 'seasonal-arima' as const, automaticDiagnostic: '未检测到有效季节周期，季节 ARIMA 不参与自动比较。' }]),
-    ]
-    : [{ method: definition.method, arimaOrder: definition.arimaOrder, seasonalArimaOrder: definition.seasonalArimaOrder }];
+  const candidateSpecs = buildCandidateSpecs(definition, values, seasonLength);
   const methodComparisons: TimeSeriesMethodComparison[] = [];
-  const candidates: Array<{ method: Exclude<TimeSeriesMethod, 'auto'>; arimaOrder?: ArimaOrder; seasonalArimaOrder?: SeasonalArimaOrder; fittedValues: number[]; residuals: number[]; metrics: TimeSeriesMetrics; forecasts: number[]; forecastErrorScales?: number[]; forecastErrorStandardDeviations?: number[]; metricWarmup: number; selectionRmse: number; arimaModel?: TimeSeriesArimaModelDiagnostics; holtModel?: HoltModelDiagnostics }> = [];
-  for (const { method, arimaOrder, seasonalArimaOrder, automaticDiagnostic } of candidateSpecs) {
+  const candidates: FittedCandidate[] = [];
+  for (const spec of candidateSpecs) {
+    const { method, arimaOrder, seasonalArimaOrder, automaticDiagnostic } = spec;
     if (automaticDiagnostic) {
       methodComparisons.push({ method, arimaOrder, seasonalArimaOrder, status: 'unavailable', selected: false, diagnostic: automaticDiagnostic });
       continue;
     }
     try {
-      const fit = fitMethod(values, method, seasonLength, definition.movingWindow, definition.horizon, arimaOrder, seasonalArimaOrder, method === 'holt' && definition.method === 'holt' ? definition.holtParameters : undefined);
-      const selectionRmse = fit.metrics.rmse;
-      const arimaModel = describeArimaModel(values, method, arimaOrder, seasonalArimaOrder);
-      candidates.push({ method, arimaOrder, seasonalArimaOrder, ...fit, selectionRmse, arimaModel });
+      const fit = fitCandidate(values, definition, seasonLength, spec);
+      const { selectionRmse, arimaModel } = fit;
+      candidates.push(fit);
       methodComparisons.push({
         method,
         arimaOrder,
@@ -305,6 +392,17 @@ export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeries
       throw error;
     }
   }
+  return assembleTimeSeriesResult(definition, values, confidenceLevel, seasonLength, methodComparisons, candidates);
+}
+
+function assembleTimeSeriesResult(
+  definition: TimeSeriesDefinition,
+  values: number[],
+  confidenceLevel: number,
+  seasonLength: number,
+  methodComparisons: TimeSeriesMethodComparison[],
+  candidates: FittedCandidate[],
+): TimeSeriesResult {
   if (candidates.length === 0) throw new Error('没有可用于当前时间序列的预测方法。');
   const automaticArimaRepresentative = definition.method === 'auto'
     ? selectAutomaticArimaFamilyCandidate(candidates)
@@ -340,24 +438,19 @@ export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeries
     && JSON.stringify(comparison.arimaOrder) === JSON.stringify(selected.arimaOrder)
     && JSON.stringify(comparison.seasonalArimaOrder) === JSON.stringify(selected.seasonalArimaOrder));
   if (selectedComparison) selectedComparison.selected = true;
-  const residualScale = selected.method === 'arima' || selected.method === 'seasonal-arima' || selected.method === 'holt'
+  const normalResidualMethod = selected.method === 'arima' || selected.method === 'seasonal-arima' || selected.method === 'holt'
+    || selected.method === 'single-exponential' || selected.method === 'double-moving-average'
+    || selected.method === 'holt-winters-additive' || selected.method === 'holt-winters-multiplicative'
+    || selected.method === 'damped-trend';
+  const residualScale = normalResidualMethod
     ? selected.metrics.rmse
     : standardDeviation(selected.residuals.slice(selected.metricWarmup));
-  // A valid model RMSE must drive Predictor intervals directly. The former
-  // 1%-of-last-level floor inflated smooth high-level series (Bakery Pizza
-  // used 14.8 instead of an RMSE near 2.1) and made the interval unrelated
-  // to Oracle's reported error metric. Retain only a numerical zero guard.
   const residualStandardDeviation = Math.max(residualScale, 1e-9);
-  // Warm-up residuals are retained for lineage, but they are not forecast
-  // errors and must not contribute to the interval degrees of freedom.
   const effectiveResidualCount = Math.max(0, selected.residuals.length - selected.metricWarmup);
   const degreesOfFreedom = Math.max(1, effectiveResidualCount - 1);
-  // Captured Oracle Predictor ARIMA, SARIMA and Holt results persist the
-  // normal critical value at five decimal places (1.95996 for 95%) rather
-  // than using a finite-sample Student-t value or the unrounded z quantile.
   const tailProbability = Math.min(1 - Number.EPSILON, Math.max(Number.EPSILON, (1 + confidenceLevel) / 2));
-  const criticalValue = selected.method === 'arima' || selected.method === 'seasonal-arima' || selected.method === 'holt'
-    ? Number(normalQuantile(tailProbability).toFixed(5))
+  const criticalValue = normalResidualMethod
+    ? Number(standardNormalQuantile(tailProbability).toFixed(5))
     : studentTQuantile(tailProbability, degreesOfFreedom);
   const forecasts = selected.forecasts.map((value, index) => {
     const errorScale = selected.forecastErrorScales?.[index] ?? Math.sqrt(1 + (index + 1) / Math.max(1, values.length));
@@ -368,10 +461,7 @@ export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeries
   return {
     ...createPredictorLineage(selectedDefinition),
     definition: structuredClone(selectedDefinition),
-    source: {
-      ...definition.source,
-      range: definition.source?.range ?? definition.id,
-    },
+    source: { ...definition.source, range: definition.source?.range ?? definition.id },
     seriesId: definition.source?.seriesId,
     selectedMethod: selected.method,
     methodComparisons,
@@ -385,7 +475,89 @@ export function forecastTimeSeries(definition: TimeSeriesDefinition): TimeSeries
   };
 }
 
+export async function forecastTimeSeriesCooperatively(
+  definition: TimeSeriesDefinition,
+  control: PredictorCooperativeControl = {},
+): Promise<TimeSeriesResult> {
+  validateTimeSeriesDefinition(definition);
+  await throwIfPredictorCancelled(control);
+  const values = [...definition.values];
+  const confidenceLevel = definition.confidenceLevel ?? 0.95;
+  const automaticallyDetectedSeasonLength = definition.method === 'auto' && definition.seasonLength === undefined
+    ? detectAutomaticSeasonLength(values)
+    : undefined;
+  const seasonLength = definition.seasonLength ?? automaticallyDetectedSeasonLength ?? 1;
+  const candidateSpecs = buildCandidateSpecs(definition, values, seasonLength);
+  const methodComparisons: TimeSeriesMethodComparison[] = [];
+  const candidates: FittedCandidate[] = [];
+  const totalWorkUnits = definition.method === 'auto' ? PREDICTOR_AUTO_WORK_UNITS : 1;
+  if (candidateSpecs.length !== totalWorkUnits) throw new Error('Predictor 自动候选计划工作单元数量不一致。');
+  for (let index = 0; index < candidateSpecs.length; index += 1) {
+    await throwIfPredictorCancelled(control);
+    const spec = candidateSpecs[index]!;
+    const { method, arimaOrder, seasonalArimaOrder, automaticDiagnostic } = spec;
+    let status: PredictorWorkProgress['completedUnit']['status'] = 'available';
+    if (automaticDiagnostic) {
+      methodComparisons.push({ method, arimaOrder, seasonalArimaOrder, status: 'unavailable', selected: false, diagnostic: automaticDiagnostic });
+      status = 'unavailable';
+    } else {
+      try {
+        const fit = fitCandidate(values, definition, seasonLength, spec);
+        candidates.push(fit);
+        methodComparisons.push({
+          method,
+          arimaOrder,
+          seasonalArimaOrder,
+          status: 'available',
+          selected: false,
+          metrics: fit.metrics,
+          selectionMetric: 'in-sample-rmse',
+          selectionRmse: fit.selectionRmse,
+          arimaModel: fit.arimaModel,
+          holtModel: fit.holtModel,
+        });
+      } catch (error) {
+        methodComparisons.push({
+          method,
+          arimaOrder,
+          seasonalArimaOrder,
+          status: 'unavailable',
+          selected: false,
+          diagnostic: error instanceof Error ? error.message : '候选方法无法拟合。',
+        });
+        status = 'unavailable';
+        if (definition.method !== 'auto') throw error;
+      }
+    }
+    if (definition.method === 'auto') {
+      await completePredictorWorkUnit(control, {
+        completedWorkUnits: index + 1,
+        totalWorkUnits,
+        completedUnit: { kind: 'time-series-candidate', index, status },
+      });
+    }
+  }
+  await throwIfPredictorCancelled(control);
+  const result = assembleTimeSeriesResult(definition, values, confidenceLevel, seasonLength, methodComparisons, candidates);
+  if (definition.method !== 'auto') {
+    await completePredictorWorkUnit(control, {
+      completedWorkUnits: 1,
+      totalWorkUnits: 1,
+      completedUnit: { kind: 'explicit-time-series', index: 0, status: 'completed' },
+    });
+  }
+  return result;
+}
+
 export function forecastMultipleLinearRegression(definition: MultipleLinearRegressionDefinition): MultipleLinearRegressionResult {
+  return buildMultipleLinearRegressionResult(definition);
+}
+
+function buildMultipleLinearRegressionResult(
+  definition: MultipleLinearRegressionDefinition,
+  predictorForecastsOverride?: PredictorForecastMap,
+  predictorMethodsOverride?: PredictorMethodMap,
+): MultipleLinearRegressionResult {
   validateMultipleLinearRegressionDefinition(definition);
   const includeIntercept = definition.includeIntercept !== false;
   const confidenceLevel = definition.confidenceLevel ?? 0.95;
@@ -429,8 +601,8 @@ export function forecastMultipleLinearRegression(definition: MultipleLinearRegre
       tStatistic,
     };
   });
-  const predictorMethods: MultipleLinearRegressionResult['predictorMethods'] = {};
-  const predictorForecasts = Object.fromEntries(definition.predictors.map((predictor) => {
+  const predictorMethods: PredictorMethodMap = predictorMethodsOverride ?? {};
+  const predictorForecasts: PredictorForecastMap = predictorForecastsOverride ?? Object.fromEntries(definition.predictors.map((predictor) => {
     if (predictor.futureValues) {
       predictorMethods[predictor.id] = { source: 'provided' };
       return [predictor.id, predictor.futureValues.map((value, index) => ({ period: observationCount + index + 1, value, lower: value, upper: value }))];
@@ -449,7 +621,7 @@ export function forecastMultipleLinearRegression(definition: MultipleLinearRegre
     });
     predictorMethods[predictor.id] = { source: 'forecast', selectedMethod: forecast.selectedMethod };
     return [predictor.id, forecast.forecasts];
-  }));
+  })) as PredictorForecastMap;
   const criticalValue = studentTQuantile((1 + confidenceLevel) / 2, degreesOfFreedom);
   const intervalError = Math.max(residualStandardError, Math.abs(response[response.length - 1]) * 0.01, 1e-9);
   const forecasts = Array.from({ length: definition.horizon }, (_, index) => {
@@ -503,6 +675,59 @@ export function forecastMultipleLinearRegression(definition: MultipleLinearRegre
   };
 }
 
+export async function forecastMultipleLinearRegressionCooperatively(
+  definition: MultipleLinearRegressionDefinition,
+  control: PredictorCooperativeControl = {},
+): Promise<MultipleLinearRegressionResult> {
+  validateMultipleLinearRegressionDefinition(definition);
+  await throwIfPredictorCancelled(control);
+  const observationCount = definition.dependent.values.length;
+  const confidenceLevel = definition.confidenceLevel ?? 0.95;
+  const predictorForecasts: PredictorForecastMap = {};
+  const predictorMethods: PredictorMethodMap = {};
+  const totalWorkUnits = definition.predictors.length + 1;
+  for (let index = 0; index < definition.predictors.length; index += 1) {
+    await throwIfPredictorCancelled(control);
+    const predictor = definition.predictors[index]!;
+    if (predictor.futureValues) {
+      predictorMethods[predictor.id] = { source: 'provided' };
+      predictorForecasts[predictor.id] = predictor.futureValues.map((value, valueIndex) => ({ period: observationCount + valueIndex + 1, value, lower: value, upper: value }));
+    } else {
+      const forecast = await forecastTimeSeriesCooperatively({
+        id: `${definition.id}-${predictor.id}`,
+        name: predictor.name,
+        values: predictor.values,
+        horizon: definition.horizon,
+        method: predictor.method ?? 'auto',
+        seasonLength: predictor.seasonLength,
+        movingWindow: predictor.movingWindow,
+        arimaOrder: predictor.arimaOrder,
+        confidenceLevel,
+        source: { seriesId: predictor.id },
+      }, {
+        signal: control.signal,
+        shouldCancel: control.shouldCancel,
+        yieldControl: control.yieldControl,
+      });
+      predictorMethods[predictor.id] = { source: 'forecast', selectedMethod: forecast.selectedMethod };
+      predictorForecasts[predictor.id] = forecast.forecasts;
+    }
+    await completePredictorWorkUnit(control, {
+      completedWorkUnits: index + 1,
+      totalWorkUnits,
+      completedUnit: { kind: 'regression-predictor', index, status: 'completed' },
+    });
+  }
+  await throwIfPredictorCancelled(control);
+  const result = buildMultipleLinearRegressionResult(definition, predictorForecasts, predictorMethods);
+  await completePredictorWorkUnit(control, {
+    completedWorkUnits: totalWorkUnits,
+    totalWorkUnits,
+    completedUnit: { kind: 'regression-ols', index: definition.predictors.length, status: 'completed' },
+  });
+  return result;
+}
+
 export function validateTimeSeriesDefinition(definition: TimeSeriesDefinition): void {
   if (!definition || typeof definition !== 'object') throw new Error('时间序列定义必须是对象。');
   if (typeof definition.id !== 'string' || !definition.id.trim()) throw new Error('时间序列标识不能为空。');
@@ -510,12 +735,14 @@ export function validateTimeSeriesDefinition(definition: TimeSeriesDefinition): 
   if (!Array.isArray(definition.values) || definition.values.length < 3 || definition.values.some((value) => !Number.isFinite(value))) throw new Error('时间序列至少需要 3 个有限数值。');
   if (definition.source?.periodLabels !== undefined && (!Array.isArray(definition.source.periodLabels) || definition.source.periodLabels.length !== definition.values.length || definition.source.periodLabels.some((label) => typeof label !== 'string' || !label.trim()))) throw new Error('期间标签必须与历史数值一一对应且不能为空。');
   if (!Number.isSafeInteger(definition.horizon) || definition.horizon < 1 || definition.horizon > 1000) throw new Error('预测周期必须是 1 到 1,000 之间的整数。');
-  if (!['auto', 'naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima'].includes(definition.method)) throw new Error('时间序列方法无效。');
+  if (!['auto', 'naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima', 'single-exponential', 'double-moving-average', 'holt-winters-additive', 'holt-winters-multiplicative', 'damped-trend'].includes(definition.method)) throw new Error('时间序列方法无效。');
   const confidenceLevel = definition.confidenceLevel ?? 0.95;
   if (!Number.isFinite(confidenceLevel) || confidenceLevel <= 0 || confidenceLevel >= 1) throw new Error('置信水平必须介于 0 与 1 之间。');
   if (definition.movingWindow !== undefined && (!Number.isSafeInteger(definition.movingWindow) || definition.movingWindow < 1 || definition.movingWindow >= definition.values.length)) throw new Error('移动平均窗口必须小于样本数且为正整数。');
   if (definition.seasonLength !== undefined && (!Number.isSafeInteger(definition.seasonLength) || definition.seasonLength < 2 || definition.seasonLength > Math.floor(definition.values.length / 2))) throw new Error('季节周期必须至少为 2 且不超过样本数的一半。');
   if (definition.method === 'seasonal-naive' && !definition.seasonLength) throw new Error('季节性朴素法必须指定季节周期。');
+  if ((definition.method === 'holt-winters-additive' || definition.method === 'holt-winters-multiplicative') && !definition.seasonLength) throw new Error('Holt-Winters 方法必须指定季节周期。');
+  if (definition.method === 'double-moving-average' && definition.movingWindow !== undefined && definition.movingWindow < 2) throw new Error('双重移动平均窗口必须至少为 2。');
   if (definition.holtParameters !== undefined) {
     if (definition.method !== 'holt') throw new Error('固定 Holt 参数只能用于显式 Holt 方法；auto 不得携带固定参数。');
     if (!Number.isFinite(definition.holtParameters.alpha) || !Number.isFinite(definition.holtParameters.beta)
@@ -577,9 +804,9 @@ export function validateMultipleLinearRegressionDefinition(definition: MultipleL
 }
 
 function fitMethod(values: number[], method: Exclude<TimeSeriesMethod, 'auto'>, seasonLength: number, movingWindow = Math.min(3, values.length - 1), horizon: number, arimaOrder?: ArimaOrder, seasonalArimaOrder?: SeasonalArimaOrder, holtParameters?: HoltParameterSet) {
-  const metricWarmup = method === 'moving-average'
+  const metricWarmup = method === 'moving-average' || method === 'double-moving-average'
     ? movingWindow
-    : method === 'seasonal-naive'
+    : method === 'seasonal-naive' || method === 'holt-winters-additive' || method === 'holt-winters-multiplicative'
       ? seasonLength
       : method === 'seasonal-arima'
         ? isLegacySeasonalArimaOrder(seasonalArimaOrder!)
@@ -599,6 +826,15 @@ function fitMethod(values: number[], method: Exclude<TimeSeriesMethod, 'auto'>, 
     parameterSource: holtParameters === undefined ? 'estimated' as const : 'fixed' as const,
     estimation: holtParameters === undefined ? 'least-squares' as const : 'fixed-parameters' as const,
   } : undefined;
+  // Crystal Ball Predictor 经典方法（ClassicMethods）参考实现。
+  const singleExponentialFit = method === 'single-exponential' ? fitSingleExponentialSmoothing(values, horizon) : undefined;
+  const doubleMovingAverageFit = method === 'double-moving-average' ? fitDoubleMovingAverage(values, movingWindow, horizon) : undefined;
+  const holtWintersFit = method === 'holt-winters-additive'
+    ? fitHoltWinters(values, seasonLength, 'additive', horizon)
+    : method === 'holt-winters-multiplicative'
+      ? fitHoltWinters(values, seasonLength, 'multiplicative', horizon)
+      : undefined;
+  const dampedTrendFit = method === 'damped-trend' ? fitDampedTrend(values, horizon) : undefined;
   const fittedValues = method === 'naive'
     ? naiveFitted(values)
     : method === 'moving-average'
@@ -607,11 +843,19 @@ function fitMethod(values: number[], method: Exclude<TimeSeriesMethod, 'auto'>, 
         ? linearTrendFitted(values)
         : method === 'holt'
           ? holtFit!.fittedValues
-          : method === 'seasonal-naive'
-            ? seasonalNaiveFitted(values, seasonLength)
-            : method === 'seasonal-arima'
-              ? seasonalArimaFitted(values, seasonalArimaOrder!)
-            : arimaFitted(values, arimaOrder);
+          : method === 'single-exponential'
+            ? singleExponentialFit!.fitted
+            : method === 'double-moving-average'
+              ? doubleMovingAverageFit!.fitted
+              : method === 'holt-winters-additive' || method === 'holt-winters-multiplicative'
+                ? holtWintersFit!.fitted
+                : method === 'damped-trend'
+                  ? dampedTrendFit!.fitted
+                  : method === 'seasonal-naive'
+                    ? seasonalNaiveFitted(values, seasonLength)
+                    : method === 'seasonal-arima'
+                      ? seasonalArimaFitted(values, seasonalArimaOrder!)
+                      : arimaFitted(values, arimaOrder);
   const residuals = values.map((value, index) => value - fittedValues[index]).filter((value) => Number.isFinite(value));
   const metrics = calculateMetrics(values, fittedValues, metricWarmup);
   const forecasts = method === 'naive'
@@ -622,11 +866,19 @@ function fitMethod(values: number[], method: Exclude<TimeSeriesMethod, 'auto'>, 
         ? linearTrendForecast(values, horizon)
         : method === 'holt'
           ? holtForecast(holtFit!, horizon)
-          : method === 'seasonal-naive'
-            ? seasonalNaiveForecast(values, seasonLength, horizon)
-            : method === 'seasonal-arima'
-              ? seasonalArimaForecast(values, horizon, seasonalArimaOrder!)
-            : arimaForecast(values, horizon, arimaOrder);
+          : method === 'single-exponential'
+            ? singleExponentialFit!.forecast
+            : method === 'double-moving-average'
+              ? doubleMovingAverageFit!.forecast
+              : method === 'holt-winters-additive' || method === 'holt-winters-multiplicative'
+                ? holtWintersFit!.forecast
+                : method === 'damped-trend'
+                  ? dampedTrendFit!.forecast
+                  : method === 'seasonal-naive'
+                    ? seasonalNaiveForecast(values, seasonLength, horizon)
+                    : method === 'seasonal-arima'
+                      ? seasonalArimaForecast(values, horizon, seasonalArimaOrder!)
+                      : arimaForecast(values, horizon, arimaOrder);
   const forecastErrorStandardDeviations = method === 'holt'
     ? holtForecastErrorScales(values, holtFit!, horizon, metrics.rmse)
     : undefined;
@@ -2151,30 +2403,6 @@ function lagCorrelation(values: readonly number[], lag: number): number {
   return denominator > 0 ? numerator / denominator : Number.NaN;
 }
 
-function normalQuantile(probability: number) {
-  if (probability <= 0 || probability >= 1) return 0;
-  // Acklam's rational approximation is deterministic and avoids a runtime dependency.
-  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
-  const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
-  const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
-  const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
-  const q = probability - 0.5;
-  if (Math.abs(q) <= 0.425) {
-    const r = 0.180625 - q * q;
-    const numerator = ((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5];
-    const denominator = ((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1;
-    return q * numerator / denominator;
-  }
-  const r = q < 0 ? probability : 1 - probability;
-  // Acklam 尾部近似使用 sqrt(-2 ln(p))；缺少系数 2 会把 95% 分位点
-  // 错算为约 1.00，而不是 1.96，进而使预测区间带过窄。
-  const value = Math.sqrt(-2 * Math.log(r));
-  const numerator = ((((c[0] * value + c[1]) * value + c[2]) * value + c[3]) * value + c[4]) * value + c[5];
-  const denominator = (((d[0] * value + d[1]) * value + d[2]) * value + d[3]) * value + 1;
-  const result = Math.abs(numerator / denominator);
-  return q < 0 ? -result : result;
-}
-
 function studentTQuantile(probability: number, degreesOfFreedom: number) {
   // The closed-form expansion is intentionally bounded because the UI accepts
   // confidence levels close to either endpoint and tiny residual samples.
@@ -2184,7 +2412,7 @@ function studentTQuantile(probability: number, degreesOfFreedom: number) {
   const boundedDegreesOfFreedom = Number.isFinite(degreesOfFreedom)
     ? Math.max(1, degreesOfFreedom)
     : 1;
-  const z = normalQuantile(boundedProbability);
+  const z = standardNormalQuantile(boundedProbability);
   const inverseDf = 1 / boundedDegreesOfFreedom;
   const z2 = z * z;
   const first = (z * (z2 + 1)) * inverseDf / 4;

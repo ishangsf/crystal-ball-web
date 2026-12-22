@@ -7,6 +7,7 @@ import {
   assertValidAuditActor,
 } from './audit';
 import { PlatformDomainError } from './errors';
+import { assertPendingTaskBudget, taskOwner } from './taskBudget';
 import type { QueueLease } from './queue';
 import { cloneSerializable, type JsonObject } from './serialization';
 import {
@@ -135,6 +136,7 @@ export class InMemoryTaskRepository implements TaskRepository {
     if (this.tasks.has(taskId)) {
       throw new PlatformDomainError('TASK_ALREADY_EXISTS', `任务“${taskId}”已存在。`);
     }
+    assertPendingTaskBudget(this.tasks.values(), command.project.id, taskOwner(command.metadata));
 
     const occurredAt = this.now();
     const task: SimulationTask = {
@@ -302,6 +304,7 @@ export class InMemoryTaskRepository implements TaskRepository {
     const requestedTrials = command.requestedTrials ?? source.requestedTrials;
     const randomSeed = command.randomSeed ?? source.randomSeed;
     const metadata = command.metadata ?? source.metadata;
+    assertPendingTaskBudget(this.tasks.values(), source.project.id, taskOwner(metadata));
     const retryId = command.id ?? this.nextAvailableTaskId();
     assertValidTaskCreateInput({
       id: retryId,

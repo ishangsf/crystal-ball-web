@@ -35,7 +35,7 @@ export type AppServerOptions = {
 
 export function createAppServer(options: AppServerOptions): Server {
   const taskService: TaskApplicationService = options.runtime.service;
-  const router = createTaskHttpRouter(taskService, options.runtime.results);
+  const router = createTaskHttpRouter(taskService, options.runtime.results, options.runtime.versions);
   const logger = options.logger ?? new JsonLineLogger();
   const metrics = options.metrics ?? new PlatformMetrics();
   const maxBodyBytes = options.maxBodyBytes ?? 1024 * 1024;

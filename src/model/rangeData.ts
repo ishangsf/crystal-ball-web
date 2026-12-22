@@ -36,6 +36,77 @@ export type AnalysisRangeTable = {
   columns: AnalysisRangeColumn[];
 };
 
+/** Immutable source identity used by server-side predictor tasks. */
+export type PredictorSourceIdentity = {
+  workbookId: string;
+  workbookName: string;
+  sheet: string;
+  range: string;
+  sourceHash: string;
+};
+
+export type PredictorPeriodIdentity =
+  | { kind: 'none' }
+  | { kind: 'range'; sheet: string; range: string; sourceHash: string };
+
+/**
+ * Hash the complete visible source rectangle, including coordinates, value,
+ * formula and cell kind.  This deliberately differs from the finite fitting
+ * population: a blank/text/formula edit must invalidate a pinned task even
+ * when it would have been ignored by the numerical engine.
+ */
+export function predictorSourceHash(sheetCells: SheetCellMap, source: Omit<PredictorSourceIdentity, 'sourceHash'>): string {
+  const parsed = parseCellRange(source.range);
+  if (!parsed || parsed.sheet !== source.sheet) throw new Error('预测来源区域格式无效或与工作表不一致。');
+  const cells = sheetCells[parsed.sheet];
+  if (!cells) throw new Error(`预测来源工作表“${parsed.sheet}”不存在。`);
+  const rows: unknown[] = [];
+  for (let row = parsed.startRow; row <= parsed.endRow; row += 1) {
+    const entries: unknown[] = [];
+    for (let column = parsed.startColumn; column <= parsed.endColumn; column += 1) {
+      const address = `${excelColumnName(column)}${row}`;
+      const cell = cells[address];
+      entries.push({ address, value: cell?.value ?? null, formula: cell?.formula ?? null, formulaType: cell?.formulaType ?? null, kind: cell?.kind ?? null });
+    }
+    rows.push(entries);
+  }
+  return `fnv1a64:${fnv1a64(stableSerialize({ workbookId: source.workbookId, workbookName: source.workbookName, sheet: parsed.sheet, range: normalizedRange(parsed), rows }))}`;
+}
+
+export function predictorPeriodSourceHash(sheetCells: SheetCellMap, identity: Omit<Extract<PredictorPeriodIdentity, { kind: 'range' }>, 'sourceHash' | 'kind'>): string {
+  return predictorSourceHash(sheetCells, { workbookId: `${identity.sheet}:${identity.range}`, workbookName: 'period', sheet: identity.sheet, range: identity.range });
+}
+
+export function readPredictorRange(sheetCells: SheetCellMap, range: string): { parsed: ParsedCellRange; values: Array<Array<string | number | null>> } {
+  const parsed = parseCellRange(range);
+  if (!parsed) throw new Error('预测来源区域格式无效。');
+  const cells = sheetCells[parsed.sheet];
+  if (!cells) throw new Error(`预测来源工作表“${parsed.sheet}”不存在。`);
+  const values: Array<Array<string | number | null>> = [];
+  for (let row = parsed.startRow; row <= parsed.endRow; row += 1) {
+    const line: Array<string | number | null> = [];
+    for (let column = parsed.startColumn; column <= parsed.endColumn; column += 1) line.push(cells[`${excelColumnName(column)}${row}`]?.value ?? null);
+    values.push(line);
+  }
+  return { parsed, values };
+}
+
+function stableSerialize(value: unknown): string {
+  if (value === undefined) return 'null';
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(',')}]`;
+  return `{${Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b, 'en-US')).map(([key, entry]) => `${JSON.stringify(key)}:${stableSerialize(entry)}`).join(',')}}`;
+}
+
+function fnv1a64(value: string): string {
+  let hash = 0xcbf29ce484222325n;
+  for (const character of value) {
+    const encoded = new TextEncoder().encode(character);
+    for (const byte of encoded) { hash ^= BigInt(byte); hash = BigInt.asUintN(64, hash * 0x100000001b3n); }
+  }
+  return hash.toString(16).padStart(16, '0');
+}
+
 const MAX_EXCEL_COLUMN = 16_384;
 const MAX_EXCEL_ROW = 1_048_576;
 

@@ -128,7 +128,7 @@ export type OptimizationOptions = {
   algorithm?: 'deterministic-grid' | 'deterministic-adaptive';
   /** Async runner yield cadence; ignored by the synchronous API. */
   yieldEvery?: number;
-  onAsyncProgress?: (progress: OptimizationAsyncProgress) => void;
+  onAsyncProgress?: (progress: OptimizationAsyncProgress) => void | Promise<void>;
   shouldCancel?: () => boolean;
   onProgress?: (completed: number, total: number) => void;
   lineage?: {
@@ -337,13 +337,13 @@ async function analyzeOptimizationGridAsync(
     options.onProgress?.(evaluations.length, totalCombinations);
     if (evaluations.length - lastAsyncProgressCount >= yieldEvery) {
       lastAsyncProgressCount = evaluations.length;
-      options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase: 'exhaustive-fill', maximumEvaluations, totalCombinations, percent: Math.min(100, evaluations.length / totalCombinations * 100) });
+      await options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase: 'exhaustive-fill', maximumEvaluations, totalCombinations, percent: Math.min(100, evaluations.length / totalCombinations * 100) });
     }
     if (evaluations.length % yieldEvery === 0) await yieldOptimizationMacroTask();
   }
   if (!stopped && options.shouldCancel?.()) stopped = true;
   const best = stopped ? null : evaluations.filter((evaluation) => evaluation.feasible).reduce<OptimizationEvaluation | null>((current, candidate) => !current || isBetter(candidate, current, definition.objective, variableIds) ? candidate : current, null);
-  if (lastAsyncProgressCount !== evaluations.length) options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase: evaluations.length ? evaluations[evaluations.length - 1]!.phase ?? 'unknown' : 'unknown', maximumEvaluations, totalCombinations, percent: totalCombinations > 0 ? Math.min(100, evaluations.length / totalCombinations * 100) : 0 });
+  if (lastAsyncProgressCount !== evaluations.length) await options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase: evaluations.length ? evaluations[evaluations.length - 1]!.phase ?? 'unknown' : 'unknown', maximumEvaluations, totalCombinations, percent: totalCombinations > 0 ? Math.min(100, evaluations.length / totalCombinations * 100) : 0 });
   const createdAt = new Date().toISOString(); optimizationRunSequence += 1; const sequence = optimizationRunSequence.toString(36).padStart(4, '0'); const runEntropy = fnv1a64(`${lineage.modelHash}\u0000${createdAt}\u0000${maximumEvaluations}\u0000${sequence}`);
   return { resultVersion: OPTIMIZATION_RESULT_VERSION, optimizationRunId: `optimization-${runEntropy}-${sequence}`, sourceModelId: lineage.sourceModelId, sourceModelName: lineage.sourceModelName, modelHash: lineage.modelHash, createdAt, engineVersion: lineage.engineVersion, randomness: 'none', configuration: { maximumEvaluations, algorithm: 'deterministic-grid', algorithmVersion: OPTIMIZATION_GRID_ALGORITHM_VERSION, evaluationOrder: 'cartesian-model-order', variableOrder: [...variableIds], objectiveCount: objectives.length }, definition: structuredClone(definition), best: stopped || !best ? null : structuredClone(best), evaluations, totalCombinations, evaluatedCombinations: evaluations.length, feasibleCombinations, searchSpaceSize: totalCombinations, exhaustive: !stopped, terminationReason: stopped ? 'cancelled' : 'exhausted-search-space', paretoFrontier: stopped ? [] : buildParetoFrontier(evaluations, objectives, variableIds), stopped, diagnostics: ['当前结果为产品自主确定性网格搜索证据；未采集 Oracle OptQuest 搜索策略、停止条件或 Pareto 图形黄金，不声明 Oracle 一致。'] };
 }
@@ -372,11 +372,11 @@ async function analyzeOptimizationAdaptiveAsync(
   let feasibleCombinations = 0;
   let lastAsyncProgressCount = 0;
   let lastYield = 0;
-  const emit = (force = false) => {
+  const emit = async (force = false): Promise<void> => {
     if (!force && evaluations.length - lastAsyncProgressCount < yieldEvery) return;
     const phase = evaluations.length ? evaluations[evaluations.length - 1]?.phase ?? 'unknown' : 'unknown';
     lastAsyncProgressCount = evaluations.length;
-    options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase, maximumEvaluations, totalCombinations, percent: totalCombinations > 0 ? Math.min(100, evaluations.length / totalCombinations * 100) : 0 });
+    await options.onAsyncProgress?.({ evaluatedCount: evaluations.length, feasibleCount: feasibleCombinations, phase, maximumEvaluations, totalCombinations, percent: totalCombinations > 0 ? Math.min(100, evaluations.length / totalCombinations * 100) : 0 });
   };
   const enqueue = (candidate: AdaptiveCandidate): void => {
     if (variableIds.some((id) => !Number.isFinite(candidate.values[id]))) throw new Error('优化候选点必须由有限数值组成。');
@@ -419,7 +419,7 @@ async function analyzeOptimizationAdaptiveAsync(
     evaluatedKeys.add(candidateKey);
     if (evaluations[evaluations.length - 1]!.feasible) feasibleCombinations += 1;
     options.onProgress?.(evaluations.length, totalCombinations);
-    emit();
+    await emit();
     lastYield += 1;
     if (lastYield >= yieldEvery) { lastYield = 0; await yieldOptimizationMacroTask(); }
   };
@@ -477,7 +477,7 @@ async function analyzeOptimizationAdaptiveAsync(
   const createdAt = new Date().toISOString(); optimizationRunSequence += 1; const sequence = optimizationRunSequence.toString(36).padStart(4, '0'); const runEntropy = fnv1a64(`${lineage.modelHash}\u0000${createdAt}\u0000${maximumEvaluations}\u0000adaptive\u0000${sequence}`);
   const diagnostics = ['当前结果为产品自主确定性 adaptive 搜索证据；使用锚点、低差异探索和局部细化，不声明全局最优或 Oracle OptQuest 一致。'];
   if (!best && !cancellationRequested) diagnostics.push('本次预算内没有已评估的可行组合；不生成 best 或 Pareto 前沿。');
-  emit(true);
+  await emit(true);
   return { resultVersion: OPTIMIZATION_RESULT_VERSION, optimizationRunId: `optimization-${runEntropy}-${sequence}`, sourceModelId: lineage.sourceModelId, sourceModelName: lineage.sourceModelName, modelHash: lineage.modelHash, createdAt, engineVersion: lineage.engineVersion, randomness: 'none', configuration: { maximumEvaluations, algorithm: 'deterministic-adaptive', algorithmVersion: OPTIMIZATION_ADAPTIVE_ALGORITHM_VERSION, evaluationOrder: 'deterministic-anchor-low-discrepancy-refinement', adaptivePolicy: policy, variableOrder: [...variableIds], objectiveCount: objectives.length }, definition: structuredClone(definition), best: cancellationRequested ? null : best ? structuredClone(best) : null, evaluations, totalCombinations, evaluatedCombinations: evaluations.length, feasibleCombinations, searchSpaceSize, exhaustive: false, terminationReason, paretoFrontier: cancellationRequested ? [] : buildParetoFrontier(evaluations, objectives, variableIds), stopped: cancellationRequested, diagnostics };
 }
 

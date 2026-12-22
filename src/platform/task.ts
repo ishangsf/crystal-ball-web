@@ -1,4 +1,5 @@
 import { PlatformDomainError } from './errors';
+import { MAX_SIMULATION_TRIALS } from '../engine/resourceBudget';
 import { assertJsonObject, type JsonObject } from './serialization';
 
 export const TASK_STATUSES = ['queued', 'running', 'paused', 'cancelled', 'succeeded', 'failed'] as const;
@@ -126,6 +127,7 @@ export function assertValidTaskCreateInput(input: TaskCreateInput): void {
   assertVersionedEntityReference(input.model, 'model');
   assertSafeInteger(input.randomSeed, 'randomSeed', 'INVALID_TASK_INPUT');
   assertPositiveSafeInteger(input.requestedTrials, 'requestedTrials', 'INVALID_TASK_INPUT');
+  if (input.requestedTrials > MAX_SIMULATION_TRIALS) throw new PlatformDomainError('INVALID_TASK_INPUT', '任务工作量不能超过 1,000,000。');
   if (input.metadata !== undefined) assertJsonObject(input.metadata, 'metadata');
 }
 

@@ -1,3 +1,6 @@
+import { bindRiskGrid, type RiskRequest } from '../riskGridContract';
+import { prepareCorrelation, correlationFromPairs } from '../../engine/samplingPlan';
+import { assertWorkbookBusinessInputs } from '../../model/businessValidation';
 import { PlatformDomainError } from '../errors';
 import {
   PERSISTENCE_CONTRACT_VERSION,
@@ -10,10 +13,15 @@ import {
 import { requirePermission, type TaskServicePrincipal } from './taskService';
 import { cloneSerializable, type JsonObject } from '../serialization';
 import type { VersionedEntityReference } from '../task';
+import { canAccessResource, createResourceAccess, publicData, requireResourceAccess } from '../resourceAccess';
+import { assertSimulationBudget } from '../../engine/resourceBudget';
+import { parseOpenModelDocument } from '../../model/openModel';
+import { validateBusinessMapping } from '../businessIntegration';
 
 export type CreateProjectVersionCommand = {
   entity: VersionedEntityReference;
   data: JsonObject;
+  access?: { memberIds: string[] };
 };
 
 export type CreateModelVersionCommand = {
@@ -24,6 +32,9 @@ export type CreateModelVersionCommand = {
 
 export interface VersionReferenceValidator {
   assertTaskReferences(project: VersionedEntityReference, model: VersionedEntityReference): Promise<void>;
+  assertProjectAccess?(principal: TaskServicePrincipal, project: VersionedEntityReference): Promise<void>;
+  assertRiskGrid?(model: VersionedEntityReference, request: RiskRequest): Promise<void>;
+  assertSimulationBudget?(model: VersionedEntityReference, trials: number): Promise<void>;
 }
 
 export class VersionApplicationService implements VersionReferenceValidator {
@@ -37,7 +48,16 @@ export class VersionApplicationService implements VersionReferenceValidator {
     requirePermission(principal, 'project:write');
     assertReference(command.entity, 'project');
     assertData(command.data);
-    const timestamp = this.now();
+    const previous = await this.currentProject(command.entity.id);
+    if (previous) requireResourceAccess(principal, previous.data._access);
+    const requestedAccess = command.access;
+    if (previous && requestedAccess && (previous.data._access as { ownerId?: string } | undefined)?.ownerId !== principal.id && !principal.roles.includes('system_administrator')) throw new PlatformDomainError('PERMISSION_DENIED', '只有项目所有者或管理员可以设置项目成员。');
+    const validatedAccess = requestedAccess ? createResourceAccess(principal, requestedAccess.memberIds) : undefined;
+    const access = validatedAccess
+      ? { ...(previous?.data._access as JsonObject ?? validatedAccess), memberIds: validatedAccess.memberIds }
+      : previous?.data._access ?? createResourceAccess(principal);
+    // The server clock may repeat or move backwards; publication order must not depend on version labels.
+    const timestamp = new Date(Math.max(Date.parse(this.now()), previous ? Date.parse(previous.createdAt) + 1 : 0)).toISOString();
     const record: ProjectPersistenceRecord = {
       contractVersion: PERSISTENCE_CONTRACT_VERSION,
       entityType: 'project',
@@ -45,10 +65,11 @@ export class VersionApplicationService implements VersionReferenceValidator {
       revision: 0,
       createdAt: timestamp,
       updatedAt: timestamp,
-      data: cloneSerializable(command.data),
+      data: { ...cloneSerializable(publicData(command.data)), _access: access },
     };
     try {
-      return (await this.projects.createVersion(record)).record;
+      const created = (await this.projects.createVersion(record, { expectedProjectHead: previous?.entity ?? null })).record;
+      return { ...created, data: publicData(created.data) };
     } catch (error) {
       throw mapVersionWriteError(error, '项目', command.entity);
     }
@@ -57,13 +78,18 @@ export class VersionApplicationService implements VersionReferenceValidator {
   async getProjectVersion(principal: TaskServicePrincipal, reference: VersionedEntityReference): Promise<ProjectPersistenceRecord | undefined> {
     requirePermission(principal, 'project:read');
     assertReference(reference, 'project');
-    return await this.projects.get(reference);
+    const record = await this.projects.get(reference);
+    if (record) await this.assertProjectAccess(principal, reference);
+    return record && { ...record, data: publicData(record.data) };
   }
 
   async listProjectVersions(principal: TaskServicePrincipal, query: VersionedEntityQuery): Promise<ProjectPersistenceRecord[]> {
     requirePermission(principal, 'project:read');
     assertVersionQuery(query);
-    return await this.projects.listVersions(query);
+    const records = await this.projects.listVersions({ ...query, limit: undefined });
+    const head = await this.currentProject(query.id);
+    if (!head || !canAccessResource(principal, head.data._access)) return [];
+    return records.slice(0, query.limit).map((record) => ({ ...record, data: publicData(record.data) }));
   }
 
   async createModelVersion(principal: TaskServicePrincipal, command: CreateModelVersionCommand): Promise<ModelPersistenceRecord> {
@@ -71,8 +97,20 @@ export class VersionApplicationService implements VersionReferenceValidator {
     assertReference(command.entity, 'model');
     assertReference(command.project, 'project');
     assertData(command.data);
+    if (command.data.businessContext !== undefined) {
+      let document;
+      try { document = parseOpenModelDocument(JSON.stringify(command.data.document)); }
+      catch (error) { throw new PlatformDomainError('INVALID_TASK_INPUT', `业务映射需要有效的开放模型：${error instanceof Error ? error.message : '文档无效。'}`); }
+      validateBusinessMapping(command.data.businessContext, command.project, document);
+    }
     if (!await this.projects.get(command.project)) {
       throw new PlatformDomainError('INVALID_TASK_INPUT', `模型引用的项目版本“${formatReference(command.project)}”不存在。`);
+    }
+    await this.assertProjectAccess(principal, command.project);
+    const previous = (await this.models.listVersions({ id: command.entity.id, limit: 1 }))[0];
+    if (previous) {
+      await this.assertProjectAccess(principal, previous.project);
+      if (previous.project.id !== command.project.id) throw new PlatformDomainError('PERMISSION_DENIED', '模型标识不能跨项目复用。');
     }
     const timestamp = this.now();
     const record: ModelPersistenceRecord = {
@@ -86,7 +124,7 @@ export class VersionApplicationService implements VersionReferenceValidator {
       data: cloneSerializable(command.data),
     };
     try {
-      return (await this.models.createVersion(record)).record;
+      return (await this.models.createVersion(record, { expectedModelProjectId: command.project.id })).record;
     } catch (error) {
       throw mapVersionWriteError(error, '模型', command.entity);
     }
@@ -95,13 +133,60 @@ export class VersionApplicationService implements VersionReferenceValidator {
   async getModelVersion(principal: TaskServicePrincipal, reference: VersionedEntityReference): Promise<ModelPersistenceRecord | undefined> {
     requirePermission(principal, 'model:read');
     assertReference(reference, 'model');
-    return await this.models.get(reference);
+    const record = await this.models.get(reference);
+    if (record) await this.assertProjectAccess(principal, record.project);
+    return record;
   }
 
   async listModelVersions(principal: TaskServicePrincipal, query: VersionedEntityQuery): Promise<ModelPersistenceRecord[]> {
     requirePermission(principal, 'model:read');
     assertVersionQuery(query);
-    return await this.models.listVersions(query);
+    const records = await this.models.listVersions({ ...query, limit: undefined });
+    const visible: ModelPersistenceRecord[] = [];
+    for (const record of records) {
+      const project = await this.currentProject(record.project.id);
+      if (project && canAccessResource(principal, project.data._access)) visible.push(record);
+    }
+    return visible.slice(0, query.limit);
+  }
+
+  async assertProjectAccess(principal: TaskServicePrincipal, reference: VersionedEntityReference): Promise<void> {
+    const project = await this.projects.get(reference);
+    if (!project) throw new PlatformDomainError('INVALID_TASK_INPUT', '项目版本不存在。');
+    const head = await this.currentProject(reference.id);
+    requireResourceAccess(principal, head?.data._access);
+  }
+
+  private async currentProject(id: string): Promise<ProjectPersistenceRecord | undefined> {
+    return (await this.projects.listVersions({ id, newestFirst: true, limit: 1 }))[0];
+  }
+
+  async assertRiskGrid(reference: VersionedEntityReference, request: RiskRequest): Promise<void> {
+    const record = await this.models.get(reference);
+    try {
+      if (!record) throw new Error('随机决策模型版本不存在。');
+      const document = parseOpenModelDocument(JSON.stringify(record.data.document ?? record.data.openModel ?? record.data));
+      bindRiskGrid(document, reference.id, request);
+    } catch (error) { throw new PlatformDomainError('INVALID_TASK_INPUT', (error as Error).message); }
+  }
+
+  async assertSimulationBudget(reference: VersionedEntityReference, trials: number): Promise<void> {
+    const record = await this.models.get(reference);
+    const raw = record?.data.document ?? record?.data.openModel ?? record?.data;
+    try {
+      const candidate = raw as Partial<import('../../model/openModel').OpenModelDocument> | undefined;
+      const objects = candidate?.model?.objects;
+      assertSimulationBudget(trials, objects?.filter(o=>o?.kind !== 'decision').length ?? 1);
+      if (candidate?.schemaVersion && objects && candidate.workbook?.sheetCells) {
+        const document = parseOpenModelDocument(JSON.stringify(candidate));
+        const assumptions = objects.filter(o=>o.kind === 'assumption').map(o => ({
+          id:o.id, distribution: document.model.assumptionDistributions[o.id],
+        }));
+        assertWorkbookBusinessInputs({id:document.metadata.id,objects},document.workbook.sheetCells);
+        prepareCorrelation(assumptions,correlationFromPairs(document.model.correlations));
+      }
+    }
+    catch (error) { throw new PlatformDomainError('INVALID_TASK_INPUT', (error as Error).message); }
   }
 
   async assertTaskReferences(project: VersionedEntityReference, model: VersionedEntityReference): Promise<void> {

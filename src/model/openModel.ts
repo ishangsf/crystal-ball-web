@@ -1,4 +1,9 @@
+import { validateDistribution } from '../engine/distributions';
+import { SAMPLING_VERSION, prepareCorrelation } from '../engine/samplingPlan';
+import { assertObjectDefinition, assertDecisionValue } from './businessValidation';
 import { ENGINE_VERSION } from '../engine/simulation';
+import type { DecisionTableRunResult } from '../engine/decisionTable';
+import { auditDecisionTableSnapshot } from './decisionTableSnapshot';
 import { hasCompleteSimulationLineage, hashRuntimeModel, SIMULATION_RESULT_VERSION } from '../engine/lineage';
 import { analyzeScenario, type ScenarioAnalysisResult, type ScenarioCondition, type ScenarioOperator } from '../engine/scenarios';
 import { TORNADO_CANCELLED_RESULT_VERSION, TORNADO_RESULT_VERSION, type TornadoAnalysisResult, type TornadoItem } from '../engine/tornado';
@@ -15,12 +20,42 @@ import { excelColumnName, extractAnalysisRangeTable, parseCellRange } from './ra
 
 export const OPEN_MODEL_FORMAT = 'cbw';
 export const OPEN_MODEL_VERSION = '1.4.0';
+// Old workers must reject models whose execution semantics they would silently ignore.
+export const STANDARD_OPEN_MODEL_VERSION = '1.10.0';
+export const EXTENDED_OPEN_MODEL_VERSION = '1.9.0';
+export const CONTINUOUS_OPEN_MODEL_VERSION = '1.8.0';
+export const BINOMIAL_OPEN_MODEL_VERSION = '1.7.0';
+export const EXPONENTIAL_OPEN_MODEL_VERSION = '1.6.0';
+export const TYPED_OPEN_MODEL_VERSION = '1.5.0';
 export const PREVIOUS_OPEN_MODEL_VERSION = '1.3.0';
 export const CORRELATION_OPEN_MODEL_VERSION = '1.2.0';
 export const INTEROPERABILITY_OPEN_MODEL_VERSION = '1.1.0';
 export const LEGACY_OPEN_MODEL_VERSION = '1.0.0';
+const supportedVersions = [OPEN_MODEL_VERSION, TYPED_OPEN_MODEL_VERSION, EXPONENTIAL_OPEN_MODEL_VERSION,
+  BINOMIAL_OPEN_MODEL_VERSION, CONTINUOUS_OPEN_MODEL_VERSION, EXTENDED_OPEN_MODEL_VERSION, STANDARD_OPEN_MODEL_VERSION] as const;
+const isCurrentVersion = (version: unknown) => supportedVersions.some(item => item === version);
+function distributionVersion(type?: string) {
+  switch (type) {
+    case 'geometric':
+    case 'hypergeometric':
+    case 'pareto':
+    case 'minimum-extreme':
+    case 'maximum-extreme': return STANDARD_OPEN_MODEL_VERSION;
+    case 'negative-binomial':
+    case 'student-t':
+    case 'logistic': return EXTENDED_OPEN_MODEL_VERSION;
+    case 'gamma':
+    case 'beta-pert': return CONTINUOUS_OPEN_MODEL_VERSION;
+    case 'binomial': return BINOMIAL_OPEN_MODEL_VERSION;
+    case 'exponential': return EXPONENTIAL_OPEN_MODEL_VERSION;
+    default: return OPEN_MODEL_VERSION;
+  }
+}
+
+
 
 export type CorrelationPairDefinition = {
+  metric?: 'spearman';
   assumptionIds: [string, string];
   coefficient: number;
 };
@@ -48,7 +83,7 @@ export type OpenModelOracleSource = {
 export type OpenModelDocument = {
   format: typeof OPEN_MODEL_FORMAT;
   /** 1.3.0 remains accepted in typed import fixtures; parsed documents are always 1.4.0. */
-  schemaVersion: typeof OPEN_MODEL_VERSION | typeof PREVIOUS_OPEN_MODEL_VERSION;
+  schemaVersion: typeof supportedVersions[number] | typeof PREVIOUS_OPEN_MODEL_VERSION;
   metadata: {
     id: string;
     name: string;
@@ -76,6 +111,8 @@ export type OpenModelDocument = {
     engineVersion: string;
   };
   results: {
+    /** Completed decision combinations, re-evaluated on import. */
+    decisionTable?: DecisionTableRunResult;
     /** Completed, lineage-complete simulation audit snapshot. */
     simulation?: SimulationResult;
     /** Completed predictor forecast snapshot bound to its workbook source range. */
@@ -150,9 +187,23 @@ type PreviousOpenModelDocument = Omit<OpenModelDocument, 'schemaVersion' | 'mode
   model: Omit<OpenModelDocument['model'], 'correlations'>;
 };
 
+function needsTypedModel(objects: ModelObject[], correlations: CorrelationPairDefinition[], distributions: Record<string, DistributionDefinition>, sheetCells: SheetCellMap) {
+  if (correlations.some(pair => pair.metric === 'spearman')) return true;
+  let previousId = '';
+  for (const item of objects) {
+    if (item.unit !== undefined || item.decisionDomain !== undefined) return true;
+    if (item.id === 'gjb-sr-f2' && sheetCells[item.sheet]?.[item.address]?.formula === '=C8+C10') return true;
+    if (item.kind !== 'assumption') continue;
+    const type = distributions[item.id]?.type;
+    if (type === 'yes-no' || type === 'piecewise-uniform-mixture' || item.id < previousId) return true;
+    previousId = item.id;
+  }
+  return false;
+}
+
 export function createOpenModelDocument(
   workbook: WorkbookModel,
-  session: { sheetCells: SheetCellMap; objects: ModelObject[]; assumptionDistributions: Record<string, DistributionDefinition>; correlations?: CorrelationPairDefinition[]; definedNames?: WorkbookDefinedName[]; mergedRanges?: SheetMergedRangeMap; activeSheet?: string; simulationResult?: SimulationResult; scenarioResult?: ScenarioAnalysisResult; scenarioSourceResult?: SimulationResult; predictorResult?: PredictorResult; optimizationResult?: OptimizationResult; tornadoResult?: TornadoAnalysisResult; tornadoSourceResult?: SimulationResult; bootstrapResult?: BootstrapResult; bootstrapSourceResult?: SimulationResult; dataAnalysisResult?: DataAnalysisResult; twoDimensionalResult?: TwoDimensionalSimulationResult },
+  session: { sheetCells: SheetCellMap; objects: ModelObject[]; assumptionDistributions: Record<string, DistributionDefinition>; correlations?: CorrelationPairDefinition[]; definedNames?: WorkbookDefinedName[]; mergedRanges?: SheetMergedRangeMap; activeSheet?: string; simulationResult?: SimulationResult; scenarioResult?: ScenarioAnalysisResult; scenarioSourceResult?: SimulationResult; predictorResult?: PredictorResult; optimizationResult?: OptimizationResult; tornadoResult?: TornadoAnalysisResult; tornadoSourceResult?: SimulationResult; bootstrapResult?: BootstrapResult; bootstrapSourceResult?: SimulationResult; dataAnalysisResult?: DataAnalysisResult; twoDimensionalResult?: TwoDimensionalSimulationResult; decisionTableResult?: DecisionTableRunResult },
   now = new Date(),
 ): OpenModelDocument {
   const timestamp = now.toISOString();
@@ -204,9 +255,14 @@ export function createOpenModelDocument(
   if (session.bootstrapResult !== undefined && (simulation === undefined || session.bootstrapSourceResult === undefined)) {
     throw new Error('Bootstrap 结果快照必须与同一份完整仿真结果一起保存。');
   }
-  return {
+  const baseVersion = !externalSimulation && (simulation?.samplingVersion ||
+    needsTypedModel(session.objects, session.correlations ?? [], session.assumptionDistributions, session.sheetCells))
+    ? TYPED_OPEN_MODEL_VERSION : OPEN_MODEL_VERSION;
+  const versionIndex = Object.values(session.assumptionDistributions).reduce((index, d) =>
+    Math.max(index, supportedVersions.indexOf(distributionVersion(d?.type))), supportedVersions.indexOf(baseVersion));
+  const document: OpenModelDocument = {
     format: OPEN_MODEL_FORMAT,
-    schemaVersion: OPEN_MODEL_VERSION,
+    schemaVersion: supportedVersions[versionIndex],
     metadata: {
       id: workbook.id,
       name: workbook.name,
@@ -231,6 +287,7 @@ export function createOpenModelDocument(
     },
     runtime: { engineVersion: ENGINE_VERSION },
     results: {
+      ...(session.decisionTableResult === undefined ? {} : { decisionTable: structuredClone(session.decisionTableResult) }),
       ...(simulation === undefined ? {} : { simulation }),
       ...(scenario === undefined ? {} : { scenario }),
       ...(predictor === undefined ? {} : { predictor }),
@@ -241,6 +298,11 @@ export function createOpenModelDocument(
       ...(twoDimensional === undefined ? {} : { twoDimensional }),
     },
   };
+  if (session.decisionTableResult !== undefined) {
+    const errors = auditDecisionTableSnapshot(session.decisionTableResult, document);
+    if (errors.length) throw new Error(errors.join('\n'));
+  }
+  return document;
 }
 
 export function validateOpenModelDocument(value: unknown): string[] {
@@ -248,7 +310,27 @@ export function validateOpenModelDocument(value: unknown): string[] {
   if (!value || typeof value !== 'object') return ['模型文件必须是 JSON 对象。'];
   const document = value as Partial<OpenModelDocument>;
   if (document.format !== OPEN_MODEL_FORMAT) errors.push(`format 必须为“${OPEN_MODEL_FORMAT}”。`);
-  if (document.schemaVersion !== OPEN_MODEL_VERSION) errors.push(`当前仅支持模型规范 ${OPEN_MODEL_VERSION}。`);
+  if (!isCurrentVersion(document.schemaVersion)) {
+    errors.push('当前仅支持模型规范 ' + supportedVersions.slice(0, -1).join('、') + ' 和 ' + STANDARD_OPEN_MODEL_VERSION + '。');
+  }
+  for (const distribution of Object.values(document.model?.assumptionDistributions ?? {})) {
+    const minimum = distributionVersion(distribution?.type);
+    if (minimum === OPEN_MODEL_VERSION) continue;
+    if (supportedVersions.findIndex(v => v === document.schemaVersion) < supportedVersions.indexOf(minimum)) {
+      errors.push('该分布须使用模型规范 ' + minimum + ' 或更高版本。');
+    }
+    if (distribution?.type !== 'exponential') {
+      errors.push(...validateDistribution(distribution));
+      continue;
+    }
+    if (!Number.isFinite(distribution.mean) || distribution.mean <= 0) errors.push('指数分布均值无效。');
+  }
+  if (document.schemaVersion === OPEN_MODEL_VERSION && (
+    (Array.isArray(document.model?.correlations) && document.model.correlations.some(pair => pair?.metric === 'spearman'))
+    || (Array.isArray(document.model?.objects) && document.model.objects.some(item => item?.decisionDomain !== undefined))
+    || document.results?.simulation?.samplingVersion !== undefined)) {
+    errors.push('新抽样结果、目标秩相关及决策范围须使用模型规范 1.5.0，不能降版。');
+  }
   if (!document.metadata?.id || !document.metadata.name) errors.push('metadata.id 和 metadata.name 不能为空。');
   if (document.metadata?.source !== 'native' && document.metadata?.source !== 'xlsx' && document.metadata?.source !== 'oracle-cb') errors.push('metadata.source 无效。');
   if (!Array.isArray(document.workbook?.sheets) || !document.workbook?.sheets.length) errors.push('workbook.sheets 至少需要一个工作表。');
@@ -277,6 +359,7 @@ export function validateOpenModelDocument(value: unknown): string[] {
   if (!document.results || typeof document.results !== 'object' || Array.isArray(document.results)) errors.push('results 必须是对象。');
   else {
     const externalSimulation = isOracleExternalSimulation(document.results.simulation);
+    if (document.results.decisionTable !== undefined) errors.push(...auditDecisionTableSnapshot(document.results.decisionTable, document));
     if (externalSimulation && document.metadata?.source !== 'oracle-cb') errors.push('Oracle external 仿真必须使用 metadata.source=oracle-cb。');
     if (externalSimulation && !document.metadata?.oracleSource) errors.push('Oracle external 仿真必须包含 metadata.oracleSource。');
     if (!externalSimulation && document.metadata?.source === 'oracle-cb') errors.push('metadata.source=oracle-cb 必须绑定 Oracle external 仿真。');
@@ -296,12 +379,20 @@ export function validateOpenModelDocument(value: unknown): string[] {
   if (document.results?.bootstrap !== undefined && document.results.simulation === undefined) errors.push('Bootstrap 结果快照必须与同一份仿真结果一起保存。');
   if (document.results?.bootstrap !== undefined && document.results.simulation !== undefined) errors.push(...validateBootstrapSnapshotAgainstSimulation(document.results.bootstrap, document.results.simulation));
   const assumptionIds = new Set((document.model?.objects ?? []).filter((item) => item.kind === 'assumption').map((item) => item.id));
+  for (const item of document.model?.objects ?? []) {
+    try {
+      assertObjectDefinition(item);
+      if (item.kind === 'decision') assertDecisionValue(item, document.workbook?.sheetCells?.[item.sheet]?.[item.address]?.value);
+    } catch (error) { errors.push((error as Error).message); }
+  }
   const correlationPairs = new Set<string>();
   for (const correlation of document.model?.correlations ?? []) {
     if (!Array.isArray(correlation.assumptionIds) || correlation.assumptionIds.length !== 2) {
       errors.push('相关性定义必须包含两个假设标识。');
       continue;
     }
+    if (correlation.metric !== undefined && correlation.metric !== 'spearman') errors.push('相关性口径无效。');
+    if (correlation.metric !== document.model?.correlations?.[0]?.metric) errors.push('相关性口径不能混用。');
     const [firstId, secondId] = correlation.assumptionIds;
     if (typeof firstId !== 'string' || typeof secondId !== 'string' || !firstId || !secondId || firstId === secondId) {
       errors.push('相关性定义必须引用两个不同的假设。');
@@ -320,11 +411,11 @@ export function correlationPairKey(firstId: string, secondId: string) {
   return [firstId, secondId].sort().join('::');
 }
 
-export function correlationValuesToDefinitions(values: Record<string, number>): CorrelationPairDefinition[] {
+export function correlationValuesToDefinitions(values: Record<string, number>, metric?: 'spearman'): CorrelationPairDefinition[] {
   return Object.entries(values).map(([key, coefficient]) => {
     const [firstId, secondId, extra] = key.split('::');
     if (!firstId || !secondId || extra) throw new Error(`相关性键“${key}”无效。`);
-    return { assumptionIds: [firstId, secondId], coefficient };
+    return { assumptionIds: [firstId, secondId], coefficient, ...(metric ? {metric} : {}) };
   });
 }
 
@@ -390,7 +481,7 @@ function migrateOptimizationResultFields(value: unknown): unknown {
 function migrateOpenModelDocument(value: unknown): unknown {
   if (!value || typeof value !== 'object') return value;
   const document = value as { schemaVersion?: unknown };
-  if (document.schemaVersion === OPEN_MODEL_VERSION) {
+  if (isCurrentVersion(document.schemaVersion)) {
     const current = value as OpenModelDocument;
     return { ...current, results: migrateOptimizationResults(current.results) };
   }
@@ -1108,6 +1199,24 @@ function validateSimulationSnapshot(
   errors.push(...validateSimulationSeriesCollection(snapshot.assumptions, objects, 'assumption', snapshot.completedTrials, '假设', externalSimulation));
   errors.push(...validateSimulationSeriesCollection(snapshot.forecasts, objects, 'forecast', snapshot.completedTrials, '预测', externalSimulation));
   if (snapshot.correlation !== undefined) errors.push(...validateSimulationCorrelation(snapshot.correlation, objects));
+  if (snapshot.samplingVersion !== undefined) {
+    const ids = objects.filter(o => o.kind === 'assumption').map(o => o.id).sort();
+    if (snapshot.samplingVersion !== SAMPLING_VERSION || JSON.stringify(snapshot.assumptionOrder) !== JSON.stringify(ids)) {
+      errors.push('仿真结果抽样版本或变量顺序不一致。');
+    }
+    const corr = snapshot.correlation;
+    if (corr) {
+      try {
+        if (!corr.requestedMatrix || (corr.metric !== 'spearman' && corr.metric !== 'latent')) throw new Error('相关性来源缺失。');
+        const assumptions = ids.map(id => ({id,distribution:(distributions as Record<string,DistributionDefinition>)[id]}));
+        const effective = prepareCorrelation(assumptions,{ids:corr.ids,matrix:corr.requestedMatrix,
+          metric:corr.metric === 'spearman' ? 'spearman' : undefined,repair:corr.repaired});
+        if (!effective || effective.repaired !== corr.repaired || JSON.stringify(effective.matrix) !== JSON.stringify(corr.matrix)) {
+          errors.push('仿真结果相关性矩阵与声明配置不一致。');
+        }
+      } catch { errors.push('仿真结果相关性配置不可复核。'); }
+    }
+  }
   if (snapshot.timeSeries !== undefined) errors.push(...validateSimulationTimeSeries(snapshot.timeSeries, snapshot.forecasts));
   return errors;
 }
@@ -1320,7 +1429,7 @@ function validateSimulationSeries(value: unknown, object: ModelObject, completed
   const errors: string[] = [];
   if (!value || typeof value !== 'object' || Array.isArray(value)) return [`仿真结果快照${label}“${object.id}”无效。`];
   const series = value as Partial<SimulationSeries>;
-  if (series.id !== object.id || series.name !== object.name || series.address !== object.address || series.unit !== undefined) errors.push(`仿真结果快照${label}“${object.id}”元数据与模型对象不一致。`);
+  if (series.id !== object.id || series.name !== object.name || series.address !== object.address || series.unit !== object.unit) errors.push(`仿真结果快照${label}“${object.id}”元数据与模型对象不一致。`);
   if (!Array.isArray(series.values) || series.values.length !== completedTrials || series.values.some((item) => !Number.isFinite(item))) errors.push(`仿真结果快照${label}“${object.id}”试验值必须是完整的有限数值序列。`);
   if (!Array.isArray(series.trialIndexes) || series.trialIndexes.length !== completedTrials || series.trialIndexes.some((item, index) => !Number.isSafeInteger(item) || item !== index)) errors.push(`仿真结果快照${label}“${object.id}”全局试验索引必须完整且连续。`);
   errors.push(...validateSummaryStatistics(series.statistics, series.values, `仿真结果快照${label}“${object.id}”统计值`));
@@ -1699,7 +1808,7 @@ function validateTimeSeriesPredictorStructure(result: Partial<PredictorResult>):
   if (!Number.isSafeInteger(definition.horizon) || definition.horizon < 1 || definition.horizon > 1000) errors.push('预测结果快照 horizon 无效。');
   if (!isNonBlankText(definition.id) || !isNonBlankText(definition.name)) errors.push('预测结果快照时间序列定义标识和名称不能为空。');
   if (!Number.isFinite(result.confidenceLevel) || (result.confidenceLevel ?? 0) <= 0 || (result.confidenceLevel ?? 1) >= 1 || result.confidenceLevel !== (definition.confidenceLevel ?? 0.95)) errors.push('预测结果快照置信水平与定义不一致。');
-  if (!isNonBlankText(result.selectedMethod) || !['naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima'].includes(result.selectedMethod)) errors.push('预测结果快照 selectedMethod 无效。');
+  if (!isNonBlankText(result.selectedMethod) || !['naive', 'moving-average', 'linear-trend', 'holt', 'seasonal-naive', 'arima', 'seasonal-arima', 'single-exponential', 'double-moving-average', 'holt-winters-additive', 'holt-winters-multiplicative', 'damped-trend'].includes(result.selectedMethod)) errors.push('预测结果快照 selectedMethod 无效。');
   if (!Array.isArray(result.fittedValues) || result.fittedValues.length !== definition.values.length || result.fittedValues.some((value) => !Number.isFinite(value))) errors.push('预测结果快照 fittedValues 长度或数值无效。');
   if (!Array.isArray(result.residuals) || result.residuals.length !== definition.values.length || result.residuals.some((value) => !Number.isFinite(value))) errors.push('预测结果快照 residuals 长度或数值无效。');
   errors.push(...validatePredictorMetrics(result.metrics, definition.values.length, true));
@@ -1870,7 +1979,7 @@ function simulationModelHash(metadata: { id?: unknown; name?: unknown } | undefi
     return distribution === undefined ? undefined : { id: item.id, name: item.name, address: item.address, distribution };
   });
   if (assumptions.some((item) => item === undefined)) return undefined;
-  const forecasts = objects.filter((item) => item.kind === 'forecast').map((item) => ({ id: item.id, name: item.name, address: item.address }));
+  const forecasts = objects.filter((item) => item.kind === 'forecast').map((item) => ({ id: item.id, name: item.name, address: item.address, ...(item.unit ? {unit:item.unit} : {}) }));
   const normalizedSheetCells = workbookSource
     ? Object.fromEntries(workbookSource.sheets.map((sheet) => [sheet, structuredClone(workbookSource.sheetCells[sheet] ?? {})]))
     : undefined;

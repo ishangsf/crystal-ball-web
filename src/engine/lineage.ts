@@ -61,6 +61,11 @@ export function hashRuntimeModel(model: RuntimeModel): string {
   return `fnv1a64:${fnv1a64(stableSerialize(payload))}`;
 }
 
+/** Identity for the complete immutable document, separate from calculation lineage. */
+export function hashModelDocument(document: unknown): string {
+  return `fnv1a64:${fnv1a64(stableSerialize(document))}`;
+}
+
 export function createSimulationRunId(
   modelHash: string,
   createdAt: string,
