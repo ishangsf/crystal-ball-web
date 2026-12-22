@@ -53,7 +53,11 @@ describe('分布拟合', () => {
   it('均匀和三角估计使用观测边界，三角最可能值遵循均值估计公式', () => {
     const uniformValues = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     const uniform = fitDistributions(uniformValues, ['uniform']).at(0);
-    expect(uniform).toMatchObject({ id: 'uniform', parameters: [0, 10] });
+    // Crystal Ball fitUniform: 以观测边界的中点为中心，按 (max-min)/(n+1)/2 向两端外扩。
+    const uniformHalfWidth = (10 - 0) / (uniformValues.length + 1) / 2;
+    expect(uniform).toMatchObject({ id: 'uniform' });
+    expect(uniform?.parameters[0]).toBeCloseTo(0 - uniformHalfWidth, 12);
+    expect(uniform?.parameters[1]).toBeCloseTo(10 + uniformHalfWidth, 12);
 
     const triangularValues = [0, 0, 1, 1, 1, 2, 2, 3, 4, 4, 5];
     const triangular = fitDistributions(triangularValues, ['triangular']).at(0);

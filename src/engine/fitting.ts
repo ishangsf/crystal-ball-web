@@ -1,10 +1,63 @@
+import { EULER_GAMMA, extremeCdf, logRatio, paretoCdf } from './extremes';
+import { estimateSuccesses, hypergeometricCdf, validHypergeometricOption, type HypergeometricDesign } from './hypergeometric';
+import { inverseStudent, logisticCdf, studentCdf } from './locationScale';
+import { negativeBinomialCdf, validNegativeBinomial } from './negativeBinomial';
+import { standardNormalQuantile } from './normal';
+import { binomialCdf, validBinomialTrials } from './binomial';
+import { regularizedBeta, gammaCdf, pertAsBeta, validGammaShape } from './continuous';
+import { poissonCdf, regularizedGammaQ } from './gamma';
 import { percentile } from './statistics';
 
-export type SupportedFitDistribution = 'normal' | 'lognormal' | 'uniform' | 'triangular' | 'beta' | 'weibull' | 'poisson';
+export type SupportedFitDistribution = typeof SUPPORTED_FIT_DISTRIBUTIONS[number];
+
+export const DISTRIBUTION_FITTING_RESULT_VERSION = 'distribution-fitting-1.0.0' as const;
+export const DISTRIBUTION_FITTING_ENGINE_VERSION = '0.2.4' as const;
+export const SUPPORTED_FIT_DISTRIBUTIONS = ['normal', 'lognormal', 'uniform', 'triangular', 'beta', 'weibull', 'poisson', 'exponential', 'binomial', 'gamma', 'beta-pert', 'negative-binomial', 'logistic', 'student-t', 'geometric', 'hypergeometric', 'pareto', 'maximum-extreme', 'minimum-extreme'] as const;
+
+export function validBinomialFitOption(candidates: readonly unknown[], trials: unknown) {
+  return candidates.includes('binomial') ? validBinomialTrials(trials) : trials === undefined;
+}
+export type DistributionFittingOrientation = '行' | '列';
+export type DistributionFittingSource = {
+  workbookId: string;
+  workbookName: string;
+  sheet: string;
+  range: string;
+  orientation: DistributionFittingOrientation;
+  hasHeader: boolean;
+  sourceHash: string;
+  seriesCount: number;
+};
+export type DistributionFittingConfiguration = {
+  candidates: SupportedFitDistribution[];
+  excludeOutliers: boolean;
+  binomialTrials?: number;
+  hypergeometric?: HypergeometricDesign;
+  confidenceLevel: number;
+};
+export type DistributionFittingResult = {
+  resultVersion: typeof DISTRIBUTION_FITTING_RESULT_VERSION;
+  fittingRunId: string;
+  modelId: string;
+  modelVersion: string;
+  source: DistributionFittingSource;
+  configuration: DistributionFittingConfiguration;
+  createdAt: string;
+  engineVersion: typeof DISTRIBUTION_FITTING_ENGINE_VERSION | '0.2.0' | '0.2.1' | '0.2.2' | '0.2.3';
+  randomness: 'none';
+  completedSeries: number;
+  totalSeries: number;
+  calculationErrors: number;
+  series: BatchDistributionFitResult[];
+  diagnostics: string[];
+};
 
 export type DistributionFitResult = {
   id: SupportedFitDistribution;
+  /** Kolmogorov-Smirnov D 统计量（`FitTypes.KOLM_SMNV` 排名依据）。 */
   statistic: number;
+  /** Anderson-Darling A² 统计量（`FitTypes.ANDR_DARL` 排名依据）。 */
+  andersonDarlingStatistic: number;
   quality: number;
   rootMeanSquaredError: number;
   parameters: number[];
@@ -45,7 +98,7 @@ export type BatchDistributionFitResult = {
   diagnostics: string[];
 };
 
-const SUPPORTED_FIT_DISTRIBUTIONS = new Set<SupportedFitDistribution>(['normal', 'lognormal', 'uniform', 'triangular', 'beta', 'weibull', 'poisson']);
+const SUPPORTED_FIT_DISTRIBUTION_SET = new Set<SupportedFitDistribution>(SUPPORTED_FIT_DISTRIBUTIONS);
 
 function erf(value: number) {
   const sign = value < 0 ? -1 : 1;
@@ -141,59 +194,12 @@ function stableStandardizedDifference(value: number, mean: number, standardDevia
   return normalizedStandardDeviation > 0 ? normalizedDeviation / normalizedStandardDeviation : Number.NaN;
 }
 
-const LANCZOS_COEFFICIENTS = [
-  0.9999999999998099,
-  676.5203681218851,
-  -1259.1392167224028,
-  771.3234287776531,
-  -176.6150291621406,
-  12.507343278686905,
-  -0.13857109526572012,
-  9.984369578019572e-6,
-  1.5056327351493116e-7,
-];
-const CONTINUED_FRACTION_MINIMUM = 1e-300;
-const NUMERICAL_EPSILON = 3e-14;
 const MAX_FIT_POISSON_LAMBDA = 1e12;
-
-function logGamma(value: number): number {
-  if (!(value > 0) || !Number.isFinite(value)) return Number.NaN;
-  if (value < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * value)) - logGamma(1 - value);
-  const shifted = value - 1;
-  let sum = LANCZOS_COEFFICIENTS[0];
-  for (let index = 1; index < LANCZOS_COEFFICIENTS.length; index += 1) {
-    sum += LANCZOS_COEFFICIENTS[index] / (shifted + index);
-  }
-  const scale = shifted + 7.5;
-  return 0.5 * Math.log(2 * Math.PI) + (shifted + 0.5) * Math.log(scale) - scale + Math.log(sum);
-}
-
-/** Acklam's deterministic inverse normal approximation. */
-function normalQuantile(probability: number) {
-  const p = clamp(probability, Number.EPSILON, 1 - Number.EPSILON);
-  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
-  const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
-  const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
-  const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
-  const q = p - 0.5;
-  if (Math.abs(q) <= 0.425) {
-    const r = 0.180625 - q * q;
-    const numerator = ((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5];
-    const denominator = ((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1;
-    return q * numerator / denominator;
-  }
-  const r = q < 0 ? p : 1 - p;
-  const value = Math.sqrt(-Math.log(r));
-  const numerator = ((((c[0] * value + c[1]) * value + c[2]) * value + c[3]) * value + c[4]) * value + c[5];
-  const denominator = (((d[0] * value + d[1]) * value + d[2]) * value + d[3]) * value + 1;
-  const result = Math.abs(numerator / denominator);
-  return q < 0 ? -result : result;
-}
 
 /** Wilson-Hilferty approximation used only for normal-parameter uncertainty. */
 function chiSquareQuantile(probability: number, degreesOfFreedom: number) {
   if (!(degreesOfFreedom > 0)) return Number.NaN;
-  const z = normalQuantile(probability);
+  const z = standardNormalQuantile(probability);
   const correction = 1 - 2 / (9 * degreesOfFreedom) + z * Math.sqrt(2 / (9 * degreesOfFreedom));
   return Math.max(Number.EPSILON, degreesOfFreedom * correction ** 3);
 }
@@ -217,8 +223,64 @@ export function kolmogorovSmirnovCriticalValue(sampleCount: number, confidenceLe
   return Math.sqrt(-0.5 * Math.log((1 - confidenceLevel) / 2)) / Math.sqrt(sampleCount);
 }
 
+/**
+ * Crystal Ball `SimKernel.Distrib.Fit.calcKolmogorovSmirnov`（IL 已确认）：
+ * 对升序样本 x₍ᵢ₎（i = 1…n，Crystal Ball 循环变量从 1 开始）计算
+ *   D⁺ = max_i (i/n − F(xᵢ)),  D⁻ = max_i (F(xᵢ) − (i−1)/n),  D = max(D⁺, D⁻)，
+ * 仅对连续分布有效；离散分布返回 NaN。
+ */
+export function kolmogorovSmirnovStatistic(sorted: readonly number[], cdf: (value: number) => number): number {
+  const sampleCount = sorted.length;
+  if (sampleCount < FIT_MIN_SAMPLE) return Number.NaN;
+  let upper = -1;
+  let lower = -1;
+  for (let index = 1; index <= sampleCount; index += 1) {
+    const f = Math.max(0, Math.min(1, cdf(sorted[index - 1]!)));
+    upper = Math.max(upper, index / sampleCount - f);
+    lower = Math.max(lower, f - (index - 1) / sampleCount);
+  }
+  return Math.max(lower, upper);
+}
+
+/** Crystal Ball `FitTypes.ANDR_DARL` 排名统计量，与 K-S 统计量并列供选择。 */
+export type FitRankingStatistic = 'kolmogorov-smirnov' | 'anderson-darling';
+
+const ANDERSON_DARLING_LOG_EPSILON = 5e-16;
+/** Crystal Ball `Fit.isDataNotSufficient` 的最小样本量（n < 3 视为数据不足）。 */
+const FIT_MIN_SAMPLE = 3;
+
+/**
+ * Anderson-Darling A² 统计量，对齐 Crystal Ball `SimKernel.Distrib.Fit.calcAndersonDarling`
+ * （IL 已确认，仅对连续分布计算；log 自变量以 5e-16 为下限）：
+ * A² = -n - (1/n) Σᵢ (2i-1) [ln F(xᵢ) + ln(1 - F(xₙ₊₁₋ᵢ))]。
+ * 离散分布用上下 CDF 的中点作期望概率；对数自变量被钳制到正小量，避免 -∞。
+ */
+export function andersonDarlingStatistic(
+  sorted: readonly number[],
+  cdf: (value: number) => number,
+  cdfLower?: (value: number) => number,
+  lifted: (value: number) => number = (value) => Math.log(Math.max(value, ANDERSON_DARLING_LOG_EPSILON)),
+): number {
+  const sampleCount = sorted.length;
+  if (sampleCount < FIT_MIN_SAMPLE) return Number.NaN;
+  const midpointCdf = (value: number) => {
+    const upper = Math.max(0, Math.min(1, cdf(value)));
+    if (!cdfLower) return upper;
+    const lower = Math.max(0, Math.min(1, cdfLower(value)));
+    return (lower + upper) / 2;
+  };
+  let sum = 0;
+  for (let index = 0; index < sampleCount; index += 1) {
+    const leading = 2 * (index + 1) - 1;
+    const ascending = midpointCdf(sorted[index]);
+    const descending = 1 - midpointCdf(sorted[sampleCount - 1 - index]);
+    sum += leading * (lifted(ascending) + lifted(descending));
+  }
+  return -sampleCount - sum / sampleCount;
+}
+
 function normalParameterIntervals(mean: number, standardDeviation: number, sampleCount: number, confidenceLevel: number): Array<[number, number]> {
-  const z = normalQuantile((1 + confidenceLevel) / 2);
+  const z = standardNormalQuantile((1 + confidenceLevel) / 2);
   const degreesOfFreedom = Math.max(1, sampleCount - 1);
   const meanMargin = z * standardDeviation / Math.sqrt(sampleCount);
   const lowerChiSquare = chiSquareQuantile((1 - confidenceLevel) / 2, degreesOfFreedom);
@@ -235,6 +297,7 @@ function finiteIntervals(intervals: Array<[number, number] | null>): boolean {
 
 function finiteFitResult(result: DistributionFitResult): boolean {
   return Number.isFinite(result.statistic)
+    && Number.isFinite(result.andersonDarlingStatistic)
     && Number.isFinite(result.quality)
     && Number.isFinite(result.rootMeanSquaredError)
     && result.parameters.every(Number.isFinite)
@@ -247,7 +310,7 @@ function lognormalParameterIntervals(sorted: number[], parameters: number[], con
   const logs = sorted.map(Math.log);
   const logMean = logs.reduce((sum, value) => sum + value, 0) / logs.length;
   const logStandardDeviation = Math.sqrt(logs.reduce((sum, value) => sum + (value - logMean) ** 2, 0) / logs.length);
-  const z = normalQuantile((1 + confidenceLevel) / 2);
+  const z = standardNormalQuantile((1 + confidenceLevel) / 2);
   const logMeanMargin = z * logStandardDeviation / Math.sqrt(logs.length);
   const degreesOfFreedom = Math.max(1, logs.length - 1);
   const lowerChiSquare = chiSquareQuantile((1 - confidenceLevel) / 2, degreesOfFreedom);
@@ -292,15 +355,48 @@ function parameterConfidence(
     parameterConfidenceIntervals: lognormalParameterIntervals(sorted, parameters, confidenceLevel),
     parameterConfidenceDiagnostic: null,
   };
+  if (id === 'binomial') {
+    const [trials, p] = parameters;
+    const count = sorted.length * trials;
+    const z = standardNormalQuantile((1 + confidenceLevel) / 2);
+    const denominator = count + z * z;
+    const center = (count * p + z * z / 2) / denominator;
+    const margin = z * Math.sqrt(count * p * (1 - p) + z * z / 4) / denominator;
+    return {
+      parameterConfidenceIntervals: [null, [p === 0 ? 0 : Math.max(0, center - margin), p === 1 ? 1 : Math.min(1, center + margin)]],
+      parameterConfidenceDiagnostic: '试验次数固定，成功概率采用 Wilson 区间。离散分布的 K-S 检验未校准，显著性仅供参考。',
+    };
+  }
   if (id === 'poisson') {
     const interval = poissonParameterInterval(sorted, confidenceLevel);
     return interval
       ? { parameterConfidenceIntervals: [interval], parameterConfidenceDiagnostic: null }
       : { parameterConfidenceIntervals: [null], parameterConfidenceDiagnostic: 'Poisson 精确 Garwood 区间无法可靠计算：总计数超出安全整数范围或 Gamma 分位数求逆未收敛。' };
   }
-  const diagnostics: Record<Exclude<SupportedFitDistribution, 'normal' | 'lognormal' | 'poisson'>, string> = {
+  if (id === 'exponential') {
+    const tail = (1 - confidenceLevel) / 2;
+    const low = gammaQuantile(tail, sorted.length);
+    const high = gammaQuantile(1 - tail, sorted.length);
+    if (low && high) {
+      const lower = parameters[0] * (sorted.length / high);
+      const upper = parameters[0] * (sorted.length / low);
+      if (lower > 0 && Number.isFinite(upper)) return { parameterConfidenceIntervals: [[lower, upper]], parameterConfidenceDiagnostic: null };
+    }
+    return { parameterConfidenceIntervals: [null], parameterConfidenceDiagnostic: '指数分布均值区间超出可计算范围。' };
+  }
+  const diagnostics: Record<Exclude<SupportedFitDistribution, 'normal' | 'lognormal' | 'poisson' | 'exponential' | 'binomial'>, string> = {
     uniform: '均匀分布端点由样本极值估计，当前没有可靠的有限样本参数置信区间。',
     triangular: '三角分布端点由样本极值、最可能值由矩估计，当前没有可靠的联合参数置信区间。',
+    geometric: '成功概率按试验总数均值的倒数估计，暂不提供参数区间。',
+    hypergeometric: '固定抽取次数和总体数量，用整数最大似然估计总体成功个数。各组开始时总体组成相同，暂不提供参数区间。',
+    pareto: '下界取样本最小值，形状采用最大似然估计，暂不提供参数区间。',
+    'maximum-extreme': '最大极值使用 Gumbel 矩估计，暂不提供参数区间。',
+    'minimum-extreme': '最小极值使用 Gumbel 矩估计，暂不提供参数区间。',
+    logistic: '逻辑斯蒂分布使用矩估计，暂不提供参数区间。',
+    'negative-binomial': '使用总试验次数的矩估计，目标成功次数取整并限制在样本范围内。离散检验仅供排序，暂不提供参数区间。',
+    'student-t': '中点取样本中位数，用分位距匹配尺度与自由度。暂不提供参数区间。',
+    gamma: 'Gamma 拟合固定位置为 0，以矩法估计尺度和形状。暂不提供参数区间。',
+    'beta-pert': 'BetaPERT 按样本矩估计三点，约束众数并扩展边界覆盖样本。暂不提供参数区间。',
     beta: '四参数 Beta 分布同时使用样本边界和缩放矩估计，当前没有稳定且可审计的解析协方差区间。',
     weibull: '三参数 Weibull 分布使用 P10/P50/P90 分位数匹配，当前没有可靠的解析参数置信区间。',
   };
@@ -321,51 +417,6 @@ function triangularCdf(value: number, minimum: number, likeliest: number, maximu
   const rightFraction = 1 - normalizedDistance(value, minimum, maximum);
   const rightTailFraction = 1 - normalizedDistance(value, likeliest, maximum);
   return 1 - rightFraction * rightTailFraction;
-}
-
-function betaContinuedFraction(alpha: number, beta: number, value: number): number {
-  const total = alpha + beta;
-  const alphaPlusOne = alpha + 1;
-  const alphaMinusOne = alpha - 1;
-  let c = 1;
-  let d = 1 - total * value / alphaPlusOne;
-  if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-  d = 1 / d;
-  let fraction = d;
-
-  for (let iteration = 1; iteration <= 200; iteration += 1) {
-    const doubled = iteration * 2;
-    let numerator = iteration * (beta - iteration) * value / ((alphaMinusOne + doubled) * (alpha + doubled));
-    d = 1 + numerator * d;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = 1 + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    fraction *= d * c;
-
-    numerator = -(alpha + iteration) * (total + iteration) * value / ((alpha + doubled) * (alphaPlusOne + doubled));
-    d = 1 + numerator * d;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = 1 + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    const delta = d * c;
-    fraction *= delta;
-    if (Math.abs(delta - 1) <= NUMERICAL_EPSILON) return fraction;
-  }
-  return Number.NaN;
-}
-
-function regularizedBeta(value: number, alpha: number, beta: number): number {
-  if (value <= 0) return 0;
-  if (value >= 1) return 1;
-  const logarithmicFront = logGamma(alpha + beta) - logGamma(alpha) - logGamma(beta)
-    + alpha * Math.log(value) + beta * Math.log1p(-value);
-  const front = Math.exp(logarithmicFront);
-  const result = value < (alpha + 1) / (alpha + beta + 2)
-    ? front * betaContinuedFraction(alpha, beta, value) / alpha
-    : 1 - front * betaContinuedFraction(beta, alpha, 1 - value) / beta;
-  return Number.isFinite(result) ? clamp(result, 0, 1) : Number.NaN;
 }
 
 function betaCdf(value: number, minimum: number, maximum: number, alpha: number, beta: number): number {
@@ -440,68 +491,6 @@ function weibullCdf(value: number, location: number, scale: number, shape: numbe
   return 1 - Math.exp(-(scaled ** shape));
 }
 
-function complementaryErrorFunction(value: number): number {
-  const absolute = Math.abs(value);
-  const t = 1 / (1 + 0.5 * absolute);
-  const tail = t * Math.exp(-(absolute ** 2) - 1.26551223 + t * (1.00002368 + t * (0.37409196
-    + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398
-      + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
-  return value >= 0 ? tail : 2 - tail;
-}
-
-function asymptoticRegularizedGammaQ(shape: number, value: number): number {
-  const delta = value / shape - 1;
-  const divergence = Math.abs(delta) < 1e-4
-    ? delta ** 2 * (0.5 - delta / 3 + delta ** 2 / 4 - delta ** 3 / 5)
-    : delta - Math.log1p(delta);
-  const eta = delta === 0 ? 0 : Math.sign(delta) * Math.sqrt(2 * Math.max(0, divergence));
-  const leading = 0.5 * complementaryErrorFunction(eta * Math.sqrt(shape / 2));
-  const correctionCoefficient = Math.abs(delta) < 1e-4 || eta === 0
-    ? -1 / 3 + delta / 12
-    : 1 / delta - 1 / eta;
-  const correction = Math.exp(-shape * eta ** 2 / 2) * correctionCoefficient / Math.sqrt(2 * Math.PI * shape);
-  return clamp(leading + correction, 0, 1);
-}
-
-function regularizedGammaQ(shape: number, value: number): number {
-  if (!(shape > 0) || !Number.isFinite(shape) || !Number.isFinite(value)) return Number.NaN;
-  if (value <= 0) return 1;
-  if (shape >= 100_000) return asymptoticRegularizedGammaQ(shape, value);
-  const logarithmicFront = -value + shape * Math.log(value) - logGamma(shape);
-  if (value < shape + 1) {
-    let term = 1 / shape;
-    let sum = term;
-    for (let iteration = 1; iteration <= 200; iteration += 1) {
-      term *= value / (shape + iteration);
-      sum += term;
-      if (Math.abs(term) <= Math.abs(sum) * NUMERICAL_EPSILON) {
-        return clamp(1 - sum * Math.exp(logarithmicFront), 0, 1);
-      }
-    }
-    return Number.NaN;
-  }
-
-  let b = value + 1 - shape;
-  let c = 1 / CONTINUED_FRACTION_MINIMUM;
-  let d = 1 / Math.max(b, CONTINUED_FRACTION_MINIMUM);
-  let fraction = d;
-  for (let iteration = 1; iteration <= 200; iteration += 1) {
-    const numerator = -iteration * (iteration - shape);
-    b += 2;
-    d = numerator * d + b;
-    if (Math.abs(d) < CONTINUED_FRACTION_MINIMUM) d = CONTINUED_FRACTION_MINIMUM;
-    c = b + numerator / c;
-    if (Math.abs(c) < CONTINUED_FRACTION_MINIMUM) c = CONTINUED_FRACTION_MINIMUM;
-    d = 1 / d;
-    const delta = d * c;
-    fraction *= delta;
-    if (Math.abs(delta - 1) <= NUMERICAL_EPSILON) {
-      return clamp(Math.exp(logarithmicFront) * fraction, 0, 1);
-    }
-  }
-  return Number.NaN;
-}
-
 function gammaQuantile(probability: number, shape: number): number | null {
   if (!(probability > 0 && probability < 1) || !(shape > 0) || !Number.isFinite(shape)) return null;
   const upperTail = 1 - probability;
@@ -511,7 +500,7 @@ function gammaQuantile(probability: number, shape: number): number | null {
     if (!Number.isFinite(tail)) return null;
     return isUpperHalf ? tail <= upperTail : 1 - tail >= probability;
   };
-  const z = normalQuantile(probability);
+  const z = standardNormalQuantile(probability);
   const correction = 1 - 1 / (9 * shape) + z / (3 * Math.sqrt(shape));
   let lower = 0;
   let upper = Math.max(1, shape, correction > 0 ? shape * correction ** 3 : 0);
@@ -532,12 +521,6 @@ function gammaQuantile(probability: number, shape: number): number | null {
   }
   const result = lower + (upper - lower) / 2;
   return Number.isFinite(result) && result >= 0 ? result : null;
-}
-
-function poissonCdf(value: number, lambda: number): number {
-  if (value < 0) return 0;
-  if (lambda === 0) return 1;
-  return regularizedGammaQ(Math.floor(value) + 1, lambda);
 }
 
 function scoreFit(
@@ -577,10 +560,12 @@ function scoreFit(
   }
   const criticalValue = kolmogorovSmirnovCriticalValue(sorted.length, confidenceLevel);
   const pValue = kolmogorovSmirnovPValue(statistic, sorted.length);
+  const andersonDarlingStatisticValue = andersonDarlingStatistic(sorted, cdf, cdfLower !== cdf ? cdfLower : undefined);
   const confidence = parameterConfidence(id, parameters, sorted, confidenceLevel);
   return {
     id,
     statistic,
+    andersonDarlingStatistic: andersonDarlingStatisticValue,
     quality: Math.max(0, Math.min(1, 1 - statistic)),
     rootMeanSquaredError: Math.sqrt(squaredError / sorted.length),
     parameters,
@@ -592,6 +577,30 @@ function scoreFit(
     acceptedAtConfidence: statistic <= criticalValue,
     ...confidence,
   };
+}
+
+// Fit a symmetric t without requiring a finite population variance.
+const studentRatios = new Map<number, { iqr: number; ratio: number }>();
+function estimateStudent(sorted: number[]): [number, number, number] | undefined {
+  const iqr = percentile(sorted, 0.75) - percentile(sorted, 0.25);
+  const ratio = (percentile(sorted, 0.95) - percentile(sorted, 0.05)) / iqr;
+  if (!(iqr > 0 && Number.isFinite(iqr) && Number.isFinite(ratio))) return undefined;
+  let error = Infinity;
+  let best: [number, number, number] | undefined;
+  for (let df = 1; df <= 30; df++) {
+    let model = studentRatios.get(df);
+    if (!model) {
+      const quartile = inverseStudent(0.75, 0, 1, df);
+      model = { iqr: 2 * quartile, ratio: inverseStudent(0.95, 0, 1, df) / quartile };
+      studentRatios.set(df, model);
+    }
+    const distance = Math.abs(ratio - model.ratio);
+    if (distance < error) {
+      error = distance;
+      best = [percentile(sorted, 0.5), iqr / model.iqr, df];
+    }
+  }
+  return best;
 }
 
 function safeScoreFit(
@@ -627,9 +636,12 @@ export function fitDistributions(
   candidates: SupportedFitDistribution[],
   excludeOutliers = false,
   confidenceLevel = 0.95,
+  binomialTrials?: number,
+  hypergeometric?: HypergeometricDesign,
+  rankingStatistic: FitRankingStatistic = 'kolmogorov-smirnov',
 ): DistributionFitResult[] {
   if (!Array.isArray(sourceValues)) throw new Error('分布拟合输入必须是数值数组。');
-  validateFitOptions(candidates, confidenceLevel);
+  validateFitOptions(candidates, confidenceLevel, binomialTrials, hypergeometric);
   const finite = sourceValues.filter(Number.isFinite);
   const sorted = (excludeOutliers ? filterOutliers(finite) : finite).sort((a, b) => a - b);
   if (sorted.length < 3) throw new Error('分布拟合至少需要 3 个数值。');
@@ -639,6 +651,62 @@ export function fitDistributions(
   const results: DistributionFitResult[] = [];
 
   for (const id of candidates) {
+    if (id === 'geometric' && finite.every(x => Number.isSafeInteger(x) && x >= 1)) {
+      const p = 1 / mean;
+      if (validNegativeBinomial(p, 1)) {
+        const result = safeScoreFit(id, sorted, [p], x => negativeBinomialCdf(x, p, 1),
+          finite.length, confidenceLevel, x => negativeBinomialCdf(x - 1, p, 1));
+        if (result) results.push(result);
+      }
+    }
+    if (id === 'hypergeometric' && hypergeometric) {
+      const { population, trials } = hypergeometric;
+      if (finite.every(x => Number.isInteger(x) && x >= 0 && x <= trials)) {
+        const s = estimateSuccesses(sorted, hypergeometric);
+        if (s !== undefined) {
+          const result = safeScoreFit(id, sorted, [s, trials, population],
+            x => hypergeometricCdf(x, s, trials, population), finite.length, confidenceLevel,
+            x => hypergeometricCdf(x - 1, s, trials, population));
+          if (result) results.push(result);
+        }
+      }
+    }
+    if (id === 'pareto' && minimum > 0 && maximum > minimum) {
+      const shape = sorted.length / sorted.reduce((sum, x) => sum + logRatio(x, minimum), 0);
+      if (validGammaShape(shape) && (shape <= 1 || Number.isFinite(minimum * (shape / (shape - 1))))) {
+        const result = safeScoreFit(id, sorted, [minimum, shape], x => paretoCdf(x, minimum, shape), finite.length, confidenceLevel);
+        if (result) results.push(result);
+      }
+    }
+    if ((id === 'maximum-extreme' || id === 'minimum-extreme') && standardDeviation > 0) {
+      const scale = standardDeviation * (Math.sqrt(6) / Math.PI);
+      const mode = mean + (id === 'maximum-extreme' ? -1 : 1) * EULER_GAMMA * scale;
+      const result = safeScoreFit(id, sorted, [mode, scale], x => extremeCdf(id, x, mode, scale), finite.length, confidenceLevel);
+      if (scale > 0 && result) results.push(result);
+    }
+    if (id === 'logistic' && standardDeviation > 0) {
+      const scale = standardDeviation * (Math.sqrt(3) / Math.PI);
+      const result = safeScoreFit(id, sorted, [mean, scale], x => logisticCdf(x, mean, scale), finite.length, confidenceLevel);
+      if (scale > 0 && result) results.push(result);
+    }
+    if (id === 'student-t' && maximum > minimum) {
+      const estimate = estimateStudent(sorted);
+      if (estimate) {
+        const [midpoint, scale, df] = estimate;
+        const result = safeScoreFit(id, sorted, estimate, x => studentCdf(x, midpoint, scale, df), finite.length, confidenceLevel);
+        if (result) results.push(result);
+      }
+    }
+    if (id === 'negative-binomial' && finite.every(x => Number.isSafeInteger(x) && x >= 1)) {
+      // E[T] = r/p and Var[T] = r(1-p)/p². Constrain r to the observed support.
+      const r = Math.min(minimum, Math.max(1, Math.round(mean / (1 + standardDeviation ** 2 / mean))));
+      const p = r / mean;
+      if (validNegativeBinomial(p, r)) {
+        const result = safeScoreFit(id, sorted, [p, r], x => negativeBinomialCdf(x, p, r),
+          finite.length, confidenceLevel, x => negativeBinomialCdf(x - 1, p, r));
+        if (result) results.push(result);
+      }
+    }
     if (id === 'normal' && standardDeviation > 0) {
       const result = safeScoreFit(id, sorted, [mean, standardDeviation], (value) => normalCdf(value, mean, standardDeviation), finite.length, confidenceLevel);
       if (result) results.push(result);
@@ -655,13 +723,46 @@ export function fitDistributions(
       }
     }
     if (id === 'uniform' && maximum > minimum) {
-      const result = safeScoreFit(id, sorted, [minimum, maximum], (value) => normalizedDistance(value, minimum, maximum), finite.length, confidenceLevel);
+      // 对齐 Crystal Ball `SimKernel.Distrib.Fit.fitUniform`（IL 已确认）：
+      // width = (max - min) / (n + 1)；low = min - width/2，high = max + width/2（中点不变，向两端外扩）。
+      const uniformHalfWidth = (maximum - minimum) / (sorted.length + 1) / 2;
+      const uniformLow = minimum - uniformHalfWidth;
+      const uniformHigh = maximum + uniformHalfWidth;
+      const result = Number.isFinite(uniformLow) && Number.isFinite(uniformHigh) && uniformHigh > uniformLow
+        ? safeScoreFit(id, sorted, [uniformLow, uniformHigh], (value) => normalizedDistance(value, uniformLow, uniformHigh), finite.length, confidenceLevel)
+        : undefined;
       if (result) results.push(result);
     }
     if (id === 'triangular' && maximum > minimum) {
       const estimatedMode = clamp(stableAffineCombination([3, -1, -1], [mean, minimum, maximum]), minimum, maximum);
       if (Number.isFinite(estimatedMode)) {
         const result = safeScoreFit(id, sorted, [minimum, estimatedMode, maximum], (value) => triangularCdf(value, minimum, estimatedMode, maximum), finite.length, confidenceLevel);
+        if (result) results.push(result);
+      }
+    }
+    if (id === 'gamma' && minimum > 0 && standardDeviation > 0) {
+      const shape = (mean / standardDeviation) ** 2;
+      const scale = mean / shape;
+      if (validGammaShape(shape) && Number.isFinite(scale) && scale > 0 && Number.isFinite(scale * shape)) {
+        const d = { type: 'gamma' as const, location: 0, scale, shape };
+        const result = safeScoreFit(id, sorted, [0, scale, shape], value => gammaCdf(d, value), finite.length, confidenceLevel);
+        if (result) results.push(result);
+      }
+    }
+    if (id === 'beta-pert' && standardDeviation > 0 && Number.isFinite(maximum - minimum)) {
+      // alpha + beta = 6. Invert skewness for the normalized mean t, then
+      // infer the width from the variance and expand around the same mean.
+      const skew = sorted.reduce((sum, x) => sum + ((x - mean) / standardDeviation) ** 3, 0) / sorted.length;
+      const t = clamp(0.5 - skew / Math.sqrt(7 + 4 * skew ** 2), 1 / 6, 5 / 6);
+      const width = Math.max(standardDeviation * Math.sqrt(7 / (t * (1 - t))),
+        (mean - minimum) / t, (maximum - mean) / (1 - t));
+      const low = Math.min(minimum, mean - width * t);
+      const high = Math.max(maximum, mean + width * (1 - t));
+      if (Number.isFinite(high - low) && high > low) {
+        const mode = clamp(low + (high - low) * ((6 * t - 1) / 4), low, high);
+        const { alpha, beta } = pertAsBeta({ type: 'beta-pert', minimum: low, likeliest: mode, maximum: high });
+        const result = safeScoreFit(id, sorted, [low, mode, high],
+          value => betaCdf(value, low, high, alpha, beta), finite.length, confidenceLevel);
         if (result) results.push(result);
       }
     }
@@ -693,6 +794,18 @@ export function fitDistributions(
         if (result) results.push(result);
       }
     }
+    if (id === 'exponential' && minimum >= 0 && mean > 0 && maximum > minimum) {
+      const result = safeScoreFit(id, sorted, [mean], value => -Math.expm1(-value / mean), finite.length, confidenceLevel);
+      if (result) results.push(result);
+    }
+    if (id === 'binomial' && binomialTrials !== undefined
+      && finite.every(value => Number.isSafeInteger(value) && value >= 0 && value <= binomialTrials)) {
+      const probability = sorted.reduce((total, value) => total + value, 0) / (binomialTrials * sorted.length);
+      const result = safeScoreFit(id, sorted, [binomialTrials, probability],
+        value => binomialCdf(value, binomialTrials, probability), finite.length, confidenceLevel,
+        value => binomialCdf(value - 1, binomialTrials, probability));
+      if (result) results.push(result);
+    }
     if (id === 'poisson' && sorted.every((value) => value >= 0 && Number.isSafeInteger(value))) {
       const lambda = mean;
       if (lambda >= 0 && lambda <= MAX_FIT_POISSON_LAMBDA) {
@@ -710,9 +823,12 @@ export function fitDistributions(
     }
   }
 
+  const rankKey = (result: DistributionFitResult) => rankingStatistic === 'anderson-darling'
+    ? result.andersonDarlingStatistic
+    : result.statistic;
   return results
     .map((result, index) => ({ result, index }))
-    .sort((left, right) => left.result.statistic - right.result.statistic || left.index - right.index)
+    .sort((left, right) => rankKey(left.result) - rankKey(right.result) || left.index - right.index)
     .map(({ result }) => result);
 }
 
@@ -725,9 +841,12 @@ export function fitDistributionsBatch(
   candidates: SupportedFitDistribution[],
   excludeOutliers = false,
   confidenceLevel = 0.95,
+  binomialTrials?: number,
+  hypergeometric?: HypergeometricDesign,
+  rankingStatistic: FitRankingStatistic = 'kolmogorov-smirnov',
 ): BatchDistributionFitResult[] {
   if (!Array.isArray(series)) throw new Error('批量分布拟合输入必须是序列数组。');
-  validateFitOptions(candidates, confidenceLevel);
+  validateFitOptions(candidates, confidenceLevel, binomialTrials, hypergeometric);
   const ids = new Set<string>();
   return series.map((entry, index) => {
     const fallbackId = `series-${index + 1}`;
@@ -740,18 +859,175 @@ export function fitDistributionsBatch(
     const finiteCount = entry.values.filter(Number.isFinite).length;
     if (finiteCount === 0) return emptyBatchFitResult(id, name, entry.values.length, '拟合序列没有可用的有限数值。', entry.source, finiteCount);
     if (finiteCount < 3) return emptyBatchFitResult(id, name, entry.values.length, '分布拟合至少需要 3 个有限数值。', entry.source, finiteCount);
-    const results = fitDistributions([...entry.values], candidates, excludeOutliers, confidenceLevel);
+    const results = fitDistributions([...entry.values], candidates, excludeOutliers, confidenceLevel, binomialTrials, hypergeometric, rankingStatistic);
     const diagnostics = results.length ? [] : ['所选候选在当前序列上均无法拟合。'];
+    if (hypergeometric && !results.some(fit => fit.id === 'hypergeometric')) {
+      diagnostics.push('超几何拟合要求每组计数为 0 至抽取次数的整数，且所有保留组须能来自同一总体组成。');
+    }
+    if (candidates.includes('geometric') && !results.some(fit => fit.id === 'geometric')) {
+      diagnostics.push('几何拟合要求过滤前均为正整数，估计成功概率至少为 0.000001。');
+    }
+    if (candidates.includes('pareto') && !results.some(fit => fit.id === 'pareto')) {
+      diagnostics.push('帕累托拟合要求非恒定正值且形状估计在 (0.05, 1000000) 内。');
+    }
+    if (candidates.includes('negative-binomial') && !results.some(fit => fit.id === 'negative-binomial')) {
+      diagnostics.push('负二项要求过滤前所有试验总数为正整数，估计概率与目标成功次数须在支持范围内。');
+    }
+    if (candidates.includes('student-t') && !results.some(fit => fit.id === 'student-t')) {
+      diagnostics.push('学生 t 拟合需要正的四分位距和有限分位数。');
+    }
+    if (candidates.includes('gamma') && !results.some(fit => fit.id === 'gamma')) {
+      diagnostics.push('Gamma 零位置拟合要求正值、非零方差且估计形状在 (0.05, 1000000) 内。');
+    }
+    if (candidates.includes('beta-pert') && !results.some(fit => fit.id === 'beta-pert')) {
+      diagnostics.push('BetaPERT 拟合要求非零方差且估计范围有限。');
+    }
+    if (binomialTrials !== undefined && !results.some(fit => fit.id === 'binomial')) {
+      diagnostics.push('二项分布要求每项计数均为 0 至 ' + binomialTrials + ' 的整数，剔除异常值前也须满足。');
+    }
     return { id, name, source: entry.source ? structuredClone(entry.source) : undefined, sourceCount: entry.values.length, finiteCount, results, diagnostics };
   });
 }
 
-function validateFitOptions(candidates: SupportedFitDistribution[], confidenceLevel: number): void {
+export type DistributionFittingTableColumn = {
+  id: string;
+  column: string;
+  header: string;
+  address: string;
+  values: Array<string | number | null>;
+};
+
+export type DistributionFittingTable = {
+  sheet: string;
+  range: string;
+  rowNumbers: number[];
+  columns: DistributionFittingTableColumn[];
+};
+
+/**
+ * Converts the workbook's aligned range table into the exact series population
+ * used by fitting. Non-numeric cells are rejected rather than compressed away,
+ * so a retry cannot silently fit a different population.
+ */
+export function buildDistributionFittingSeries(
+  table: DistributionFittingTable,
+  orientation: DistributionFittingOrientation,
+  source: Pick<DistributionFittingSource, 'workbookId' | 'workbookName' | 'sheet' | 'range' | 'hasHeader'>,
+): DistributionFitSeries[] {
+  if (!table || !Array.isArray(table.rowNumbers) || !table.rowNumbers.length || !Array.isArray(table.columns) || !table.columns.length) throw new Error('分布拟合来源区域不能为空。');
+  if (orientation !== '行' && orientation !== '列') throw new Error('分布拟合 orientation 只能是“行”或“列”。');
+  if (table.sheet !== source.sheet || table.range !== source.range) throw new Error('分布拟合来源工作表或区域与规范化表格不一致。');
+  if (table.rowNumbers.some((row, index) => !Number.isSafeInteger(row) || row < 1 || (index > 0 && row <= table.rowNumbers[index - 1]!))) throw new Error('分布拟合来源行号无效。');
+  const finiteValues = (values: Array<string | number | null>): number[] => {
+    // Match the existing fitting surface: non-numeric/non-finite cells are
+    // retained by the raw source hash but omitted from the fitted population.
+    return values.filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
+  };
+  if (orientation === '列') {
+    return table.columns.map((column) => ({
+      id: `fit-column-${column.column}`,
+      name: source.hasHeader ? (column.values.length ? String(column.values[0] ?? '').trim() : '') || `${column.column} 列` : `${column.column} 列`,
+      values: finiteValues(source.hasHeader ? column.values.slice(1) : column.values),
+      source: { workbookId: source.workbookId, sheet: source.sheet, range: column.address, seriesId: column.id },
+    }));
+  }
+  return table.rowNumbers.map((row, rowIndex) => {
+    const id = `fit-row-${row}`;
+    const values = table.columns.slice(source.hasHeader ? 1 : 0).map((column) => column.values[rowIndex]);
+    const headerValue = source.hasHeader ? table.columns[0]?.values[rowIndex] : undefined;
+    return {
+      id,
+      name: source.hasHeader ? (String(headerValue ?? '').trim() || `第 ${row} 行`) : `第 ${row} 行`,
+      values: finiteValues(values),
+      source: { workbookId: source.workbookId, sheet: source.sheet, range: `${source.sheet}!${table.columns[0]!.column}${row}:${table.columns[table.columns.length - 1]!.column}${row}`, seriesId: id },
+    };
+  });
+}
+
+/** Stable hash for the normalized fitting population and its source contract. */
+export function distributionFittingSourceHash(
+  source: Pick<DistributionFittingSource, 'workbookId' | 'workbookName' | 'sheet' | 'range' | 'orientation' | 'hasHeader'>,
+  series: readonly DistributionFitSeries[],
+  rawTable?: DistributionFittingTable,
+): string {
+  if (!source || !Array.isArray(series) || !series.length) throw new Error('分布拟合 source hash 需要非空规范化序列。');
+  // Do not hash the caller's object directly: executor/router/worker may
+  // construct equivalent contracts with different insertion order. A fixed
+  // field order makes the source identity canonical across those boundaries.
+  const canonicalSource = {
+    workbookId: source.workbookId,
+    workbookName: source.workbookName,
+    sheet: source.sheet,
+    range: source.range,
+    orientation: source.orientation,
+    hasHeader: source.hasHeader,
+  };
+  const payload = JSON.stringify({ source: canonicalSource, rawTable: rawTable === undefined ? undefined : rawTable, series: rawTable === undefined ? series.map((entry) => ({ id: entry.id, name: entry.name, values: [...(entry.values ?? [])], source: entry.source })) : undefined }, (_key, value: unknown) => (
+    typeof value === 'number' && !Number.isFinite(value) ? `__nonFinite:${String(value)}` : Object.is(value, -0) ? '__negativeZero' : value
+  ));
+  return `fnv1a64:${fnv1a64(payload)}`;
+}
+
+export type DistributionFittingAsyncProgress = {
+  completedSeries: number;
+  totalSeries: number;
+  phase: 'validating' | 'series' | 'completed' | 'cancelled';
+};
+
+export type DistributionFittingAsyncOptions = {
+  binomialTrials?: number;
+  hypergeometric?: HypergeometricDesign;
+  yieldEvery?: number;
+  shouldCancel?: () => boolean | Promise<boolean>;
+  onProgress?: (progress: DistributionFittingAsyncProgress) => void | Promise<void>;
+};
+
+/** Runs the existing deterministic batch fitter one source series at a time. */
+export async function fitDistributionsBatchAsync(
+  series: readonly DistributionFitSeries[],
+  candidates: SupportedFitDistribution[],
+  excludeOutliers: boolean,
+  confidenceLevel: number,
+  options: DistributionFittingAsyncOptions = {},
+): Promise<{ results: BatchDistributionFitResult[]; cancelled: boolean }> {
+  if (!Array.isArray(series) || !series.length) throw new Error('分布拟合至少需要一个来源序列。');
+  const yieldEvery = options.yieldEvery ?? 1;
+  if (!Number.isSafeInteger(yieldEvery) || yieldEvery < 1) throw new Error('分布拟合 yieldEvery 必须是大于 0 的安全整数。');
+  validateFitOptions(candidates, confidenceLevel, options.binomialTrials, options.hypergeometric);
+  await options.onProgress?.({ completedSeries: 0, totalSeries: series.length, phase: 'validating' });
+  const results: BatchDistributionFitResult[] = [];
+  let cancelled = false;
+  for (let index = 0; index < series.length; index += 1) {
+    if (await options.shouldCancel?.()) { cancelled = true; break; }
+    results.push(fitDistributionsBatch([series[index]!], candidates, excludeOutliers, confidenceLevel, options.binomialTrials, options.hypergeometric)[0]!);
+    if (results.length % yieldEvery === 0) {
+      await options.onProgress?.({ completedSeries: results.length, totalSeries: series.length, phase: 'series' });
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  await options.onProgress?.({ completedSeries: results.length, totalSeries: series.length, phase: cancelled ? 'cancelled' : 'completed' });
+  return { results, cancelled };
+}
+
+function validateFitOptions(candidates: SupportedFitDistribution[], confidenceLevel: number, binomialTrials?: number, hypergeometric?: HypergeometricDesign): void {
   if (!Array.isArray(candidates)) throw new Error('分布拟合候选必须是数组。');
+  if (!validHypergeometricOption(candidates, hypergeometric)) throw new Error('仅在超几何拟合时提供有效的总体数量与每组抽取次数。');
+  if (!validBinomialFitOption(candidates, binomialTrials)) throw new Error('仅在拟合二项分布时提供试验次数，须为 1 至 100000 的整数。');
   for (const candidate of candidates) {
-    if (!SUPPORTED_FIT_DISTRIBUTIONS.has(candidate)) throw new Error(`不支持的分布拟合候选：${String(candidate)}。`);
+    if (!SUPPORTED_FIT_DISTRIBUTION_SET.has(candidate)) throw new Error(`不支持的分布拟合候选：${String(candidate)}。`);
   }
   if (!Number.isFinite(confidenceLevel) || confidenceLevel <= 0 || confidenceLevel >= 1) throw new Error('拟合置信水平必须介于 0 与 1 之间。');
+}
+
+function fnv1a64(value: string): string {
+  let hash = 0xcbf29ce484222325n;
+  const prime = 0x100000001b3n;
+  const mask = 0xffffffffffffffffn;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= BigInt(value.charCodeAt(index));
+    hash = (hash * prime) & mask;
+  }
+  return hash.toString(16).padStart(16, '0');
 }
 
 function emptyBatchFitResult(
