@@ -15,3 +15,10 @@ qa-report*
 
 # Oracle private workbook backups must never enter version control.
 artifacts/oracle-private-workbook-backups/
+
+# Sandbox validation run copies and local-only artifact snapshots (never commit).
+artifacts/validation-20260909/testing/
+
+# Large local-only evidence inputs (meeting audio, review web build).
+artifacts/meeting-*/audio.wav
+artifacts/review-20261019/web-build/
