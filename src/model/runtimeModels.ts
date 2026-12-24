@@ -2,7 +2,69 @@ import type { CellData, WorkbookModel } from '../types';
 import type { DistributionDefinition, RuntimeModel, RuntimeSourceIdentity } from '../engine/types';
 import { recalculateWorkbookCells } from './formulaEngine';
 import { assertWorkbookBusinessInputs } from './businessValidation';
-import { extractForecastStatisticBindings, type ForecastStatisticBinding } from '../import/oracleCbReader';
+import { extractForecastStatisticBindings, type ForecastStatisticBinding, type OracleCbCorrelationMatrix, type OracleCbEmbeddedAssumption } from '../import/oracleCbReader';
+
+type OracleCbObjectRef = { id: string; sheet: string; address: string };
+
+function normalizeOracleLabel(label: string) {
+  return label.toLowerCase().replace(/\s*\(\s*corr\.?\s*\)\s*$/i, '').replace(/\s+/g, ' ').trim();
+}
+
+function embeddedAssumptionForObject(
+  object: OracleCbObjectRef,
+  embedded: readonly OracleCbEmbeddedAssumption[],
+) {
+  const sheet = object.sheet;
+  const address = object.address.toUpperCase();
+  return embedded.find((item) => item.kind === 'assumption' && item.sheet === sheet && item.address.toUpperCase() === address) ?? null;
+}
+
+/**
+ * Builds distribution overrides keyed by model object id from read-only Crystal Ball
+ * cell comments (the embedded `Assumption:` distribution definition and selected range).
+ */
+export function oracleCbDistributionOverrides(
+  objects: readonly OracleCbObjectRef[],
+  embedded: readonly OracleCbEmbeddedAssumption[],
+): Record<string, DistributionDefinition> {
+  const overrides: Record<string, DistributionDefinition> = {};
+  for (const object of objects) {
+    const match = embeddedAssumptionForObject(object, embedded);
+    if (match?.distribution) overrides[object.id] = structuredClone(match.distribution);
+  }
+  return overrides;
+}
+
+/**
+ * Resolves a visible Crystal Ball correlation matrix (row/column headers) to
+ * model object ids using embedded assumption labels, producing Spearman pair
+ * definitions for the autonomous simulation engine. Unmatched labels are omitted.
+ */
+export function oracleCbCorrelationPairs(
+  objects: readonly OracleCbObjectRef[],
+  embedded: readonly OracleCbEmbeddedAssumption[],
+  matrix: OracleCbCorrelationMatrix,
+): Array<{ assumptionIds: [string, string]; coefficient: number; metric: 'spearman' }> {
+  const objectIdByLabel = new Map<string, string>();
+  for (const object of objects) {
+    const match = embeddedAssumptionForObject(object, embedded);
+    if (!match?.label) continue;
+    objectIdByLabel.set(normalizeOracleLabel(match.label), object.id);
+  }
+  for (const object of objects) objectIdByLabel.set(normalizeOracleLabel(object.id), object.id);
+  const ids = matrix.labels.map((label) => objectIdByLabel.get(normalizeOracleLabel(label)) ?? null);
+  const pairs: Array<{ assumptionIds: [string, string]; coefficient: number; metric: 'spearman' }> = [];
+  for (let row = 0; row < ids.length; row += 1) {
+    for (let column = row + 1; column < ids.length; column += 1) {
+      const first = ids[row];
+      const second = ids[column];
+      const coefficient = matrix.matrix[row]?.[column];
+      if (!first || !second || first === second || !Number.isFinite(coefficient) || coefficient === 0) continue;
+      pairs.push({ assumptionIds: [first, second], coefficient, metric: 'spearman' });
+    }
+  }
+  return pairs;
+}
 
 const numeric = (cells: Record<string, CellData>, address: string, fallback = 0) => {
   const value = cells[address]?.value;

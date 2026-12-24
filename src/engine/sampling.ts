@@ -5,7 +5,7 @@ import { inverseNegativeBinomial } from './negativeBinomial';
 import { inverseBinomial } from './binomial';
 import { inverseRegularizedBeta, pertAsBeta, inverseGamma } from './continuous';
 import { poissonCdf } from './gamma';
-import { discreteUniformSupport, sampleDistribution, validateDistribution } from './distributions';
+import { discreteUniformSupport, sampleDistribution, validateDistribution, withoutTruncation } from './distributions';
 import { applyGaussianCopula } from './correlation';
 import { prepareCorrelation } from './samplingPlan';
 import type { RuntimeCorrelationDefinition } from './types';
@@ -55,11 +55,31 @@ function inversePoisson(probability: number, lambda: number): number {
   return requireFiniteInverse(lower, '泊松分布');
 }
 
+function baseCumulativeProbability(distribution: DistributionDefinition, value: number) {
+  let low = 0;
+  let high = 1;
+  for (let iteration = 0; iteration < 80; iteration += 1) {
+    const middle = (low + high) / 2;
+    if (inverseDistribution(distribution, middle) <= value) low = middle;
+    else high = middle;
+  }
+  return (low + high) / 2;
+}
+
 function inverseDistribution(distribution: InverseDistribution, probability: number): number {
   const errors = validateDistribution(distribution);
   if (errors.length) throw new Error(errors[0]);
   if (!Number.isFinite(probability) || probability < 0 || probability > 1) {
     throw new Error('抽样概率必须是介于 0 与 1 的有限数值。');
+  }
+  if (distribution.truncation) {
+    const base = withoutTruncation(distribution);
+    const { lower, upper } = distribution.truncation;
+    const low = lower === null ? 0 : baseCumulativeProbability(base, lower);
+    const high = upper === null ? 1 : baseCumulativeProbability(base, upper);
+    if (!(high > low)) throw new Error('截断区间不包含概率质量。');
+    const sample = inverseDistribution(base, low + probability * (high - low));
+    return Math.min(upper ?? Number.POSITIVE_INFINITY, Math.max(lower ?? Number.NEGATIVE_INFINITY, sample));
   }
   const p = Math.max(Number.EPSILON, Math.min(1 - Number.EPSILON, probability));
   switch (distribution.type) {

@@ -263,7 +263,21 @@ export function validateDistribution(distribution: DistributionDefinition): stri
       if (!(Number.isFinite(totalWeight) && totalWeight > 0)) errors.push('分段均匀混合分布的总权重必须是有限且大于 0。');
     }
   }
+  if (distribution.truncation) {
+    const { lower, upper } = distribution.truncation;
+    if ((lower !== null && !Number.isFinite(lower)) || (upper !== null && !Number.isFinite(upper))) {
+      errors.push('截断边界必须是有限数值或开放端点。');
+    } else if (lower !== null && upper !== null && !(lower < upper)) {
+      errors.push('截断分布的下界必须小于上界。');
+    }
+  }
   return errors;
+}
+
+/** Returns a copy without truncation bounds, used for base sampling/CDF mapping. */
+export function withoutTruncation(distribution: DistributionDefinition): DistributionDefinition {
+  if (!distribution.truncation) return distribution;
+  return { ...distribution, truncation: undefined };
 }
 
 type PiecewiseUniformMixture = Extract<DistributionDefinition, { type: 'piecewise-uniform-mixture' }>;
@@ -397,10 +411,7 @@ function samplePoisson(distribution: Extract<DistributionDefinition, { type: 'po
   throw new Error('泊松分布采样未在数值稳定限制内收敛。');
 }
 
-export function sampleDistribution(distribution: DistributionDefinition, random: Pcg32): number {
-  const errors = validateDistribution(distribution);
-  if (errors.length) throw new Error(errors[0]);
-
+function sampleUntruncatedDistribution(distribution: DistributionDefinition, random: Pcg32): number {
   switch (distribution.type) {
     case 'normal': {
       const radius = Math.sqrt(-2 * Math.log(random.nextOpen()));
@@ -467,4 +478,18 @@ export function sampleDistribution(distribution: DistributionDefinition, random:
     case 'piecewise-uniform-mixture':
       return samplePiecewiseUniformMixture(distribution, random);
   }
+}
+
+export function sampleDistribution(distribution: DistributionDefinition, random: Pcg32): number {
+  const errors = validateDistribution(distribution);
+  if (errors.length) throw new Error(errors[0]);
+  const truncation = distribution.truncation;
+  if (!truncation) return sampleUntruncatedDistribution(distribution, random);
+  const base = withoutTruncation(distribution);
+  for (let attempt = 0; attempt < 10_000; attempt += 1) {
+    const value = sampleUntruncatedDistribution(base, random);
+    if ((truncation.lower === null || value >= truncation.lower)
+      && (truncation.upper === null || value <= truncation.upper)) return value;
+  }
+  throw new Error('截断分布拒绝采样未在限制内收敛。');
 }

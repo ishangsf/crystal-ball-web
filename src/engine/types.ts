@@ -1,4 +1,11 @@
-export type DistributionDefinition =
+export type DistributionTruncation = {
+  /** Inclusive lower bound; null means the distribution's own lower support. */
+  lower: number | null;
+  /** Inclusive upper bound; null means the distribution's own upper support. */
+  upper: number | null;
+};
+
+type DistributionBase =
   | { type: 'normal'; mean: number; standardDeviation: number }
   | { type: 'triangular'; minimum: number; likeliest: number; maximum: number }
   | { type: 'uniform'; minimum: number; maximum: number }
@@ -35,6 +42,11 @@ export type DistributionDefinition =
       type: 'piecewise-uniform-mixture';
       components: Array<{ minimum: number; maximum: number; weight: number }>;
     };
+
+export type DistributionDefinition = DistributionBase & {
+  /** Optional Crystal Ball "Selected range" truncation bounds. */
+  truncation?: DistributionTruncation;
+};
 
 export type RuntimeAssumption = {
   id: string;

@@ -1,7 +1,7 @@
 import { unzipWorkbookBounded } from '../io/boundedZip';
 
-import { exponentialRateToMean } from '../engine/distributions';
-import type { DistributionDefinition } from '../engine/types';
+import { exponentialRateToMean, lognormalFromArithmetic } from '../engine/distributions';
+import type { DistributionDefinition, DistributionTruncation } from '../engine/types';
 
 const textDecoder = new TextDecoder('utf-8');
 const MAX_ARCHIVE_BYTES = 50 * 1024 * 1024;
@@ -73,6 +73,26 @@ export type OracleCbCorrelationReference = {
   target: string;
 };
 
+export type OracleCbEmbeddedAssumption = {
+  sheet: string;
+  address: string;
+  kind: 'assumption' | 'decision' | 'forecast';
+  label: string;
+  distributionType: DistributionDefinition['type'] | null;
+  distribution: DistributionDefinition | null;
+  parameters: Record<string, number> | null;
+  truncation: DistributionTruncation | null;
+  text: string;
+  diagnostic: string | null;
+};
+
+export type OracleCbCorrelationMatrix = {
+  sheet: string;
+  range: string;
+  labels: string[];
+  matrix: number[][];
+};
+
 export type OracleCbForecastStatisticBinding = {
   targetSheet: string;
   targetAddress: string;
@@ -94,6 +114,8 @@ export type OracleCbRecognitionReport = {
   versions: string[];
   objectReferences: OracleCbObjectReference[];
   correlationReferences: OracleCbCorrelationReference[];
+  embeddedAssumptions: OracleCbEmbeddedAssumption[];
+  correlationMatrices: OracleCbCorrelationMatrix[];
   forecastStatisticBindings: OracleCbForecastStatisticBinding[];
   blockMetadata: Array<{ name: string; value: string }>;
   dataBlocks: OracleCbDataBlock[];
@@ -799,6 +821,231 @@ function buildOracleAdapter(versions: string[], recognized: boolean, mappingCoun
   };
 }
 
+function parseCommentScalar(raw: string): number | null {
+  let value = raw.trim().replace(/\s*\(\s*=[^)]*\)\s*$/, '').trim();
+  if (!value) return null;
+  if (/^\+?\s*infinity$/i.test(value)) return Number.POSITIVE_INFINITY;
+  if (/^-\s*infinity$/i.test(value)) return Number.NEGATIVE_INFINITY;
+  value = value.replace(/^\$/, '').trim();
+  const negative = /^\(.*\)$/.test(value);
+  value = value.replace(/^\(|\)$/g, '').trim();
+  const percent = /%$/.test(value);
+  value = value.replace(/%/g, '').replace(/[$,\s]/g, '');
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return null;
+  return (negative ? -numeric : numeric) / (percent ? 100 : 1);
+}
+
+function parseCommentDistribution(text: string): {
+  kind: 'assumption' | 'decision' | 'forecast';
+  label: string;
+  distribution: DistributionDefinition | null;
+  parameters: Record<string, number> | null;
+  truncation: DistributionTruncation | null;
+  diagnostic: string | null;
+} {
+  const normalized = text.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+  const header = /^(Assumption|Forecast|Decision Variable):\s*(.+)$/im.exec(normalized);
+  const rawKind = header?.[1]?.toLowerCase() ?? '';
+  const kind: 'assumption' | 'decision' | 'forecast' = rawKind === 'forecast' ? 'forecast' : rawKind === 'decision variable' ? 'decision' : 'assumption';
+  const label = (header?.[2] ?? '').trim();
+  if (kind !== 'assumption') {
+    return { kind, label, distribution: null, parameters: null, truncation: null, diagnostic: null };
+  }
+
+  const distributionName = /([A-Za-z][A-Za-z0-9 -]*?)\s+distribution\b/i.exec(normalized)?.[1]?.trim().toLowerCase() ?? null;
+  const parameters: Record<string, number> = {};
+  for (const match of normalized.matchAll(/^\s*(Minimum|Likeliest|Maximum|Mean|Standard\s+Dev\.?|Std\.?\s+Dev\.?|Location|Scale|Shape|Rate)\s*=?\s*(.+?)\s*$/gim)) {
+    const key = match[1].toLowerCase().replace(/[^a-z]/g, '');
+    const value = parseCommentScalar(match[2]);
+    if (value === null) continue;
+    if (key === 'minimum') parameters.minimum = value;
+    else if (key === 'likeliest') parameters.likeliest = value;
+    else if (key === 'maximum') parameters.maximum = value;
+    else if (key === 'mean') parameters.mean = value;
+    else if (key === 'standarddev' || key === 'stddev') parameters.standardDeviation = value;
+    else if (key === 'location') parameters.location = value;
+    else if (key === 'scale') parameters.scale = value;
+    else if (key === 'shape') parameters.shape = value;
+    else if (key === 'rate') parameters.rate = value;
+  }
+
+  let truncation: DistributionTruncation | null = null;
+  const range = /Selected range is\s*from\s*(.+?)\s+to\s*(.+?)(?=\n|$)/i.exec(normalized);
+  if (range) {
+    const lower = parseCommentScalar(range[1]);
+    const upper = parseCommentScalar(range[2]);
+    const lowerBound = lower !== null && Number.isFinite(lower) ? lower : null;
+    const upperBound = upper !== null && Number.isFinite(upper) ? upper : null;
+    if (lowerBound !== null && upperBound !== null && !(lowerBound < upperBound)) {
+      return { kind, label, distribution: null, parameters: null, truncation: null, diagnostic: '注释分布截断下界必须小于上界。' };
+    }
+    if (lowerBound !== null || upperBound !== null) truncation = { lower: lowerBound, upper: upperBound };
+  }
+
+  const unresolved = (diagnostic: string) => ({ kind, label, distribution: null, parameters: null, truncation, diagnostic });
+  if (!distributionName || distributionName === 'custom') {
+    return unresolved('注释未包含可解析的标准分布定义。');
+  }
+
+  const finite = (key: string) => Number.isFinite(parameters[key]);
+  let distribution: DistributionDefinition | null = null;
+  if (distributionName === 'normal') {
+    if (!finite('mean') || !finite('standardDeviation') || parameters.standardDeviation <= 0) return unresolved('注释正态分布参数不完整或标准差不大于 0。');
+    distribution = { type: 'normal', mean: parameters.mean, standardDeviation: parameters.standardDeviation };
+  } else if (distributionName === 'triangular') {
+    if (!finite('minimum') || !finite('likeliest') || !finite('maximum')
+      || !(parameters.minimum <= parameters.likeliest && parameters.likeliest <= parameters.maximum && parameters.minimum < parameters.maximum)) {
+      return unresolved('注释三角分布参数不完整或不满足最小值 ≤ 最可能值 ≤ 最大值。');
+    }
+    distribution = { type: 'triangular', minimum: parameters.minimum, likeliest: parameters.likeliest, maximum: parameters.maximum };
+  } else if (distributionName === 'uniform') {
+    if (!finite('minimum') || !finite('maximum') || !(parameters.minimum < parameters.maximum)) return unresolved('注释均匀分布参数不完整或最小值不小于最大值。');
+    distribution = { type: 'uniform', minimum: parameters.minimum, maximum: parameters.maximum };
+  } else if (distributionName === 'lognormal') {
+    const location = finite('location') ? parameters.location : 0;
+    const mean = parameters.mean;
+    const standardDeviation = parameters.standardDeviation;
+    if (!Number.isFinite(mean) || !Number.isFinite(standardDeviation) || !(standardDeviation > 0) || !(mean > location)) {
+      return unresolved('注释对数正态分布参数不完整、标准差不大于 0 或均值不大于位置参数。');
+    }
+    const converted = lognormalFromArithmetic(location, mean, standardDeviation);
+    if (!Number.isFinite(converted.logMean) || !Number.isFinite(converted.logStandardDeviation)) return unresolved('注释对数正态分布参数转换失败。');
+    distribution = { type: 'lognormal', ...converted };
+  } else if (distributionName === 'weibull') {
+    if (!finite('location') || !finite('scale') || !finite('shape') || !(parameters.scale > 0) || !(parameters.shape > 0)) {
+      return unresolved('注释威布尔分布参数不完整。');
+    }
+    distribution = { type: 'weibull', location: parameters.location, scale: parameters.scale, shape: parameters.shape };
+  } else if (distributionName === 'betapart' || distributionName === 'betapert') {
+    if (!finite('minimum') || !finite('likeliest') || !finite('maximum')
+      || !(parameters.minimum <= parameters.likeliest && parameters.likeliest <= parameters.maximum && parameters.minimum < parameters.maximum)) {
+      return unresolved('注释 BetaPERT 分布参数不完整。');
+    }
+    distribution = { type: 'beta-pert', minimum: parameters.minimum, likeliest: parameters.likeliest, maximum: parameters.maximum };
+  } else if (distributionName === 'exponential') {
+    if (finite('rate') && parameters.rate > 0) {
+      try { distribution = { type: 'exponential', mean: exponentialRateToMean(parameters.rate) }; } catch { return unresolved('注释指数分布率无效。'); }
+    } else if (finite('mean') && parameters.mean > 0) {
+      distribution = { type: 'exponential', mean: parameters.mean };
+    } else return unresolved('注释指数分布参数不完整。');
+  } else if (distributionName === 'gamma') {
+    if (!finite('location')) parameters.location = 0;
+    if (!finite('scale') || !finite('shape') || !(parameters.scale > 0) || !(parameters.shape > 0)) return unresolved('注释 Gamma 分布参数不完整。');
+    distribution = { type: 'gamma', location: parameters.location, scale: parameters.scale, shape: parameters.shape };
+  } else {
+    return unresolved(`注释分布“${distributionName}”暂不在开放模型解析范围内。`);
+  }
+  return { kind, label, distribution: truncation ? { ...distribution, truncation } : distribution, parameters, truncation, diagnostic: null };
+}
+
+function resolveArchiveRelative(baseDirectory: string, target: string) {
+  const normalized = target.startsWith('/') ? target.slice(1) : `${baseDirectory}/${target}`;
+  const parts: string[] = [];
+  for (const part of normalized.split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') parts.pop();
+    else parts.push(part);
+  }
+  return parts.join('/');
+}
+
+function readOracleComments(
+  entries: Record<string, Uint8Array>,
+  sheets: OracleSheetDefinition[],
+  relationships: Map<string, string>,
+) {
+  const comments: Array<{ sheet: string; address: string; text: string }> = [];
+  for (const sheet of sheets) {
+    const target = relationships.get(sheet.relationshipId);
+    if (!target) continue;
+    const sheetPath = normalizeWorkbookTarget(target);
+    const relsPath = sheetPath.replace(/([^/]+)$/, '_rels/$1.rels');
+    const sheetRels = decodeEntry(entries, relsPath);
+    if (!sheetRels) continue;
+    const directory = sheetPath.slice(0, sheetPath.lastIndexOf('/'));
+    for (const match of sheetRels.matchAll(/<Relationship\b[^>]*\/?\s*>/gi)) {
+      if (!/comments/i.test(getAttribute(match[0], 'Type') ?? '')) continue;
+      const commentTarget = getAttribute(match[0], 'Target');
+      if (!commentTarget) continue;
+      const xml = decodeEntry(entries, resolveArchiveRelative(directory, commentTarget));
+      if (!xml) continue;
+      for (const comment of xml.matchAll(/<comment\b([^>]*)>([\s\S]*?)<\/comment>/gi)) {
+        const address = getAttribute(comment[1], 'ref');
+        if (!address) continue;
+        const text = [...comment[2].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/gi)].map((item) => decodeXml(item[1])).join('');
+        if (text.trim()) comments.push({ sheet: sheet.name, address: address.toUpperCase(), text });
+      }
+    }
+  }
+  return comments;
+}
+
+function parseOracleRangeTarget(target: string) {
+  const cleaned = target.trim().replace(/^=/, '').replace(/^"|"$/g, '');
+  const match = /^((?:'[^']+'|[^!]+))!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$/i.exec(cleaned);
+  if (!match) return null;
+  const sheet = match[1].replace(/^'|'$/g, '').replace(/''/g, "'");
+  return {
+    sheet,
+    startColumn: columnNumber(match[2]),
+    startRow: Number(match[3]),
+    endColumn: columnNumber(match[4]),
+    endRow: Number(match[5]),
+  };
+}
+
+function numericMatrixCell(cells: Record<string, OracleVisibleCell> | undefined, address: string) {
+  const value = cells?.[address]?.value;
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim()) {
+    const parsed = Number(value.replace(/,/g, '').trim());
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
+function extractCorrelationMatrixFromRange(
+  sheet: string,
+  cells: Record<string, OracleVisibleCell> | undefined,
+  range: NonNullable<ReturnType<typeof parseOracleRangeTarget>>,
+): OracleCbCorrelationMatrix | null {
+  if (!cells) return null;
+  const rowCount = range.endRow - range.startRow + 1;
+  const columnCount = range.endColumn - range.startColumn + 1;
+  if (rowCount < 2 || columnCount < 2 || rowCount !== columnCount) return null;
+  const size = rowCount;
+  const rowLabels = Array.from({ length: size }, (_, index) => {
+    const value = cells[`${columnLetters(range.startColumn - 1)}${range.startRow + index}`]?.value;
+    return typeof value === 'string' ? value.trim() : '';
+  });
+  const columnLabels = Array.from({ length: size }, (_, index) => {
+    const value = cells[`${columnLetters(range.startColumn + index)}${range.startRow - 1}`]?.value;
+    return typeof value === 'string' ? value.trim() : '';
+  });
+  const labels = columnLabels.every(Boolean) ? columnLabels : rowLabels;
+  if (!labels.every(Boolean)) return null;
+  if (rowLabels.every(Boolean) && rowLabels.some((label, index) => label !== labels[index])) return null;
+  const matrix = Array.from({ length: size }, () => Array.from({ length: size }, () => 0));
+  for (let row = 0; row < size; row += 1) {
+    for (let column = 0; column < size; column += 1) {
+      const value = numericMatrixCell(cells, `${columnLetters(range.startColumn + column)}${range.startRow + row}`);
+      if (value !== null) {
+        if (value < -1 || value > 1) return null;
+        matrix[row][column] = value;
+      }
+    }
+  }
+  for (let index = 0; index < size; index += 1) matrix[index][index] = 1;
+  for (let row = 0; row < size; row += 1) {
+    for (let column = row + 1; column < size; column += 1) {
+      if (matrix[row][column] === 0 && matrix[column][row] !== 0) matrix[row][column] = matrix[column][row];
+      else if (matrix[column][row] === 0 && matrix[row][column] !== 0) matrix[column][row] = matrix[row][column];
+    }
+  }
+  return { sheet, range: `${columnLetters(range.startColumn)}${range.startRow}:${columnLetters(range.endColumn)}${range.endRow}`, labels, matrix };
+}
+
 export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognitionReport {
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('工作簿超过只读导入器的 50 MB 安全限制。');
   let entries: Record<string, Uint8Array>;
@@ -845,6 +1092,34 @@ export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognit
 
   const sharedStrings = readSharedStrings(decodeEntry(entries, 'xl/sharedStrings.xml'));
   const visibleCells = readVisibleWorkbookCells(entries, sheetDefinitions, relationshipTargets, sharedStrings);
+  const embeddedAssumptions: OracleCbEmbeddedAssumption[] = readOracleComments(entries, sheetDefinitions, relationshipTargets)
+    .map((comment) => {
+      const parsed = parseCommentDistribution(comment.text);
+      return {
+        sheet: comment.sheet,
+        address: comment.address,
+        kind: parsed.kind,
+        label: parsed.label,
+        distributionType: parsed.distribution?.type ?? null,
+        distribution: parsed.distribution,
+        parameters: parsed.parameters,
+        truncation: parsed.truncation,
+        text: comment.text,
+        diagnostic: parsed.diagnostic,
+      };
+    });
+  const correlationMatrices: OracleCbCorrelationMatrix[] = [];
+  const seenMatrixRanges = new Set<string>();
+  for (const reference of objectReferences) {
+    const range = parseOracleRangeTarget(reference.target);
+    if (!range || !visibleCells[range.sheet]) continue;
+    const matrix = extractCorrelationMatrixFromRange(range.sheet, visibleCells[range.sheet], range);
+    if (!matrix) continue;
+    const key = `${matrix.sheet}\u0000${matrix.range}`;
+    if (seenMatrixRanges.has(key)) continue;
+    seenMatrixRanges.add(key);
+    correlationMatrices.push(matrix);
+  }
   const forecastStatisticBindings = extractForecastStatisticBindings(visibleCells, definedNames);
   const semanticMappings: OracleCbSemanticMapping[] = objectReferences.map((reference) => {
     const target = parseOracleTarget(reference.target);
@@ -931,6 +1206,8 @@ export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognit
     versions,
     objectReferences,
     correlationReferences,
+    embeddedAssumptions,
+    correlationMatrices,
     forecastStatisticBindings,
     blockMetadata,
     dataBlocks,

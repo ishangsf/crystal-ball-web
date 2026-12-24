@@ -6,7 +6,10 @@ export const SAMPLING_VERSION = 'pcg32-copula-2';
 type Pair = { assumptionIds: [string,string]; coefficient: number; metric?: 'spearman' };
 
 // Old files store latent Gaussian correlations, never reinterpret them as ranks.
-export function correlationFromPairs(pairs: readonly Pair[]): RuntimeCorrelationDefinition | undefined {
+export function correlationFromPairs(
+  pairs: readonly Pair[],
+  options: { repair?: boolean } = {},
+): RuntimeCorrelationDefinition | undefined {
   const active = pairs.filter(pair => pair.coefficient !== 0);
   if (!active.length) return undefined;
   const ids = [...new Set(active.flatMap(pair => pair.assumptionIds))].sort();
@@ -17,7 +20,7 @@ export function correlationFromPairs(pairs: readonly Pair[]): RuntimeCorrelation
     const i = index.get(a)!, j = index.get(b)!;
     matrix[i][j] = matrix[j][i] = coefficient;
   }
-  return { ids, matrix, metric: active[0].metric, repair: !active[0].metric };
+  return { ids, matrix, metric: active[0].metric, repair: options.repair ?? !active[0].metric };
 }
 
 // For U=Phi(X) and B=1[Y>q], E[UB]-E[U]E[B] is the integral
@@ -80,5 +83,7 @@ export function prepareCorrelation(assumptions: readonly Pick<RuntimeAssumption,
     return v;
   }));
   // Never silently shrink a requested Spearman matrix after conversion.
-  return factorCorrelationMatrix(latent, { repair: !metric && input.repair });
+  // Non-positive-definite rank matrices (such as workbook pair definitions)
+  // require the caller to opt in explicitly via repair=true.
+  return factorCorrelationMatrix(latent, { repair: Boolean(input.repair) });
 }
