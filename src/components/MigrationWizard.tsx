@@ -31,12 +31,41 @@ function FileButton({ label, accept, choose }: { label: string; accept: string; 
 }
 
 type Editor = { cell: Location; kind: Mapping['kind']; existing?: Mapping };
+type HiddenReviewItem = { key: string; ariaLabel: string; title: string; detail: string };
 const steps = ['预检工作簿', '映射对象', '复核并验证', '保存新模型'];
+
+function buildHiddenReviewItems(hidden: MigrationSource['report']['hiddenContent']): HiddenReviewItem[] {
+  const items: HiddenReviewItem[] = [];
+  for (const sheet of hidden.sheets) {
+    items.push({
+      key: `sheet:${sheet.sheet}`,
+      ariaLabel: `复核隐藏工作表 ${sheet.sheet}`,
+      title: `隐藏工作表「${sheet.sheet}」`,
+      detail: `${sheet.state === 'veryHidden' ? '深度隐藏' : '隐藏'} · ${sheet.cellCount} 个单元格 · ${sheet.formulaCount} 个公式`,
+    });
+  }
+  for (const group of hidden.cellGroups) {
+    const parts: string[] = [];
+    if (group.hiddenRowCount) parts.push(`${group.hiddenRowCount} 个隐藏行`);
+    if (group.hiddenColumnCount) parts.push(`${group.hiddenColumnCount} 个隐藏列`);
+    if (group.defaultRowsHidden) parts.push('含默认零行高');
+    const samples = group.sampleAddresses.length ? ` · 示例 ${group.sampleAddresses.slice(0, 4).join(', ')}` : '';
+    items.push({
+      key: `cells:${group.sheet}`,
+      ariaLabel: `复核隐藏行列 ${group.sheet}`,
+      title: `工作表「${group.sheet}」隐藏行列`,
+      detail: `${parts.join('、') || '隐藏区域'} · ${group.cellCount} 个非空单元格 · ${group.formulaCount} 个公式${samples}`,
+    });
+  }
+  return items;
+}
+
 export function MigrationWizard({ onBack }: { onBack: () => void }) {
   const [step, setStep] = useState(0);
   const [file, setFile] = useState<File>();
   const [source, setSource] = useState<MigrationSource>();
   const [review, setReview] = useState<MigrationReview>(() => emptyReview(''));
+  const [hiddenReviewed, setHiddenReviewed] = useState<Record<string, boolean>>({});
   const [editor, setEditor] = useState<Editor>();
   const [output, setOutput] = useState<MigrationOutput>();
   const [error, setError] = useState('');
@@ -59,6 +88,7 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
       setFile(input);
       setSource(undefined);
       setReview(emptyReview(''));
+      setHiddenReviewed({});
       setStep(0);
     }
     const fail = (message: string) => {
@@ -67,7 +97,7 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
       setError(message);
     };
     try {
-      setBusy(mapping ? '正在重开模型，按种子 999 进行两次 100 次试验的比对…' : '正在检查可见工作表并重算公式…');
+      setBusy(mapping ? '正在重开模型，按种子 999 进行两次 100 次试验的比对…' : '正在只读预检工作表并重算公式…');
       const job = new Worker(new URL('../import/migration.worker.ts', import.meta.url), { type: 'module' });
       worker.current = job;
       job.onmessage = ({ data }: MessageEvent<MigrationResponse | { error: string }>) => {
@@ -77,6 +107,7 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
         if (data.stage === 'preview') {
           setSource(data);
           setReview(emptyReview(data.sourceSha256));
+          setHiddenReviewed({});
         } else {
           setOutput(data);
           setStep(3);
@@ -91,10 +122,15 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
   const { objects, correlations } = review;
   const assumptions = objects.filter(o => o.kind === 'assumption');
   const forecasts = objects.filter(o => o.kind === 'forecast');
+  const hiddenItems = source ? buildHiddenReviewItems(source.report.hiddenContent) : [];
+  const hasHiddenContent = hiddenItems.length > 0;
+  const allHiddenReviewed = hiddenItems.every(item => hiddenReviewed[item.key]);
   const ready = assumptions.length > 0 && forecasts.length > 0;
   const confirmed = ready && objects.every(o => o.confirmed) && correlations.every(p => p.confirmed)
-    && review.inventoryConfirmed && review.correlationsConfirmed && review.reviewer.trim().length > 0;
-  const base = (file?.name ?? '迁移').replace(/\.xlsx$/i, '') + '-' + review.sourceSha256.slice(0, 8);
+    && review.inventoryConfirmed && review.correlationsConfirmed
+    && (!hasHiddenContent || review.hiddenContentConfirmed === true)
+    && review.reviewer.trim().length > 0;
+  const base = (file?.name ?? '迁移').replace(/\.(?:xlsx|xlsm)$/i, '') + '-' + review.sourceSha256.slice(0, 8);
   const go = (next: number) => { setStep(next); setError(''); setEditor(undefined); setOutput(undefined); };
   const change = (patch: Partial<MigrationReview>) => {
     setError('');
@@ -148,20 +184,46 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
     {busy ? <div className="mw-empty"><p role="status">{busy}</p><button className="button" onClick={cancel}>取消处理</button></div> : <>
       {step === 0 && !source && <div className="mw-empty">
         <FileSpreadsheet size={38} /><h3>从 Excel 副本开始</h3>
-        <p>选择 .xlsx 文件，最大 50 MB。只在本机处理，不执行宏，不改动当前工作簿。</p>
-        <FileButton label="选择工作簿" accept=".xlsx" choose={f => run(f)} />
+        <p>选择 .xlsx 或 .xlsm 文件，最大 50 MB。只在本机只读解析公式与数据，明示忽略 VBA 宏字节且不执行宏，不改动当前工作簿。</p>
+        <FileButton label="选择工作簿" accept=".xlsx,.xlsm" choose={f => run(f)} />
       </div>}
       {source && <div className="mw-source">
-        <div><strong>{file?.name}</strong><small>{source.report.sheets.length} 张工作表 · {source.report.formulaCount} 个可见公式</small></div>
+        <div><strong>{file?.name}</strong><small>{source.report.sheets.length} 张工作表 · {source.report.formulaCount} 个公式</small></div>
         <details><summary>核对源文件 SHA-256</summary><code>{source.sourceSha256}</code></details>
-        {step === 0 && <FileButton label="更换工作簿" accept=".xlsx" choose={f => run(f)} />}
+        {step === 0 && <FileButton label="更换工作簿" accept=".xlsx,.xlsm" choose={f => run(f)} />}
       </div>}
       {step === 0 && source && <>
+        {source.report.hasVbaProject && <div className="mw-callout" role="status">
+          <strong>已只读导入含宏工作簿（.xlsm）并忽略 VBA 宏</strong>
+          <span>未读取、保留或执行任何 VBA 宏字节{source.report.skippedVbaModules.length ? `；已跳过隐藏宏模块：${source.report.skippedVbaModules.join('、')}` : ''}。</span>
+        </div>}
+        {source.report.calculation.iterative && <div className="mw-callout" role="status">
+          <strong>已启用迭代计算</strong>
+          <span>最多迭代 {source.report.calculation.maximumIterations ?? 100} 次{source.report.calculation.maximumChange !== undefined ? `，收敛阈值 ${source.report.calculation.maximumChange}` : ''}{source.report.iteration ? `；预检迭代 ${source.report.iteration.completedIterations} 次${source.report.iteration.converged ? '已收敛' : '未收敛'}` : '；预检已按迭代模式重算'}。</span>
+        </div>}
+        {!!source.report.cbFunctions.length && <div className="mw-callout" role="status">
+          <strong>已识别 Crystal Ball 函数（{source.report.cbFunctions.reduce((sum, item) => sum + item.count, 0)} 处）</strong>
+          <span>{source.report.cbFunctions.map(item => `${item.name} × ${item.count}${item.supported ? '' : '（未支持）'}`).join('、')}</span>
+        </div>}
         {source.report.status === 'blocked' ? <div className="mw-blocked" role="alert">
           <strong>迁移已阻断</strong>
           <ul>{source.report.blockers.map((reason, i) => <li key={i}>{reason}</li>)}</ul>
           <p>请保留原件，在副本中处理后重新预检。</p>
         </div> : <>
+          {hasHiddenContent && <section className="mw-hidden-review" aria-label="隐藏内容复核">
+            <strong>隐藏内容复核项（共 {source.report.hiddenContent.totalHiddenCellCount} 个非空单元格）</strong>
+            <small>已纳入公式预检重算以避免跨区引用误报；请逐项核对并勾选确认后继续映射。</small>
+            {hiddenItems.map(item => <label key={item.key} className="check-row">
+              <input
+                type="checkbox"
+                aria-label={item.ariaLabel}
+                checked={Boolean(hiddenReviewed[item.key])}
+                onChange={e => setHiddenReviewed(current => ({ ...current, [item.key]: e.target.checked }))}
+              />
+              <span><strong>{item.title}</strong>：{item.detail}</span>
+            </label>)}
+            {!allHiddenReviewed && <small>请先勾选上方全部隐藏项复核后开始映射。</small>}
+          </section>}
           <div className="mw-note">重开复算一致 {source.report.reopenedMatches} 项 · 与缓存不同 {source.report.cacheDifferences} 项 · 缺少缓存 {source.report.missingCaches} 项</div>
           <MigrationCells source={source} />
         </>}
@@ -211,12 +273,17 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
             onChange={e => setReview({ ...review, inventoryConfirmed: e.target.checked })} />已核对缓存差异、全部对象和参数</label>
           <label className="check-row"><input type="checkbox" checked={review.correlationsConfirmed}
             onChange={e => setReview({ ...review, correlationsConfirmed: e.target.checked })} />{correlations.length ? '已核对相关性及系数口径' : '已确认无需设置相关性'}</label>
+          {hasHiddenContent && <label className="check-row"><input type="checkbox" checked={Boolean(review.hiddenContentConfirmed)}
+            onChange={e => setReview({ ...review, hiddenContentConfirmed: e.target.checked })} />已显式复核全部隐藏工作表与隐藏行列（共 {source?.report.hiddenContent.totalHiddenCellCount ?? 0} 个非空单元格）并同意纳入迁移</label>}
           <small>这是人工复核记录。验证会在内存中重开模型，按种子 999 对比两次仿真的 100 行结果。</small>
         </div>}
       </>}
       {step === 3 && output && <div className="mw-complete">
         <h3>重开复算通过</h3>
         <p>{output.receipt.objects} 个对象 · {output.receipt.forecasts.length} 个预测 · 每个预测比对 100 次，差异 0 项</p>
+        {(output.receipt.vbaIgnored || output.receipt.iterativeCalculation || output.receipt.hiddenContentConfirmed) && <p>
+          {[output.receipt.vbaIgnored && '已忽略 VBA 宏', output.receipt.iterativeCalculation && '已按迭代计算验证', output.receipt.hiddenContentConfirmed && '已显式确认隐藏内容'].filter(Boolean).join(' · ')}
+        </p>}
         <p>打开下载的 .cbw.json 请返回项目入口，选择“导入 .cbw.json”。当前工作簿保持不变。</p>
         <p>模型 SHA-256 <code>{output.receipt.outputSha256}</code></p>
         <div className="mw-actions">
@@ -231,7 +298,7 @@ export function MigrationWizard({ onBack }: { onBack: () => void }) {
           { ...source.report, sourceSha256: source.sourceSha256, review: emptyReview(source.sourceSha256) })}>下载预检报告</button>}
         {step > 0 && <button className="button" disabled={!objects.length} onClick={() => download(base + '-review.json', review)}>下载映射清单</button>}
         <span className="footer-spacer" />
-        {step === 0 && source && <button className="button button--primary" disabled={source.report.status === 'blocked'} onClick={() => go(1)}>开始映射</button>}
+        {step === 0 && source && <button className="button button--primary" disabled={source.report.status === 'blocked' || (hasHiddenContent && !allHiddenReviewed)} onClick={() => go(1)}>开始映射</button>}
         {step === 1 && <button className="button button--primary" disabled={!ready} onClick={() => go(2)}>复核清单</button>}
         {step === 2 && file && <button className="button button--primary" disabled={!confirmed} onClick={() => run(file, review)}>验证并生成模型</button>}
       </div>}

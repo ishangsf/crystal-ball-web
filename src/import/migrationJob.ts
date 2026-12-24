@@ -7,17 +7,20 @@ export type MigrationSource = Extract<MigrationResponse, { stage: 'preview' }>;
 export type MigrationOutput = Extract<MigrationResponse, { stage: 'verified' }>;
 
 export async function executeMigrationJob({ file, review }: MigrationJob) {
-  if (!/\.xlsx$/i.test(file.name)) throw new Error('请选择 .xlsx 工作簿。');
+  if (!/\.(?:xlsx|xlsm)$/i.test(file.name)) throw new Error('请选择 .xlsx 或 .xlsm 工作簿。');
   if (file.size > 50 * 1024 * 1024) throw new Error('工作簿超过 50 MB 上限。');
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (review) {
-    const { document, modelHash, forecasts } = await migrateVisibleWorkbook(bytes, review);
+    const { document, modelHash, forecasts, hasVbaProject, calculation } = await migrateVisibleWorkbook(bytes, review);
     const content = JSON.stringify(document, null, 2);
     const encode = (value: string) => migrationHash(new TextEncoder().encode(value));
     const receipt = {
       sourceSha256: review.sourceSha256, reviewSha256: await encode(JSON.stringify(review, null, 2)),
       outputSha256: await encode(content), modelHash, reviewer: review.reviewer, objects: document.model.objects.length,
       forecasts, trials: 100, seed: 999, reopened: true,
+      vbaIgnored: hasVbaProject,
+      iterativeCalculation: calculation.iterative,
+      hiddenContentConfirmed: Boolean(review.hiddenContentConfirmed),
     };
     return { stage: 'verified' as const, content, receipt };
   }

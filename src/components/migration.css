@@ -16,7 +16,10 @@
 .mw-actions, .mw-source, .mw-review { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mw-source { justify-content: space-between; overflow-wrap: anywhere; }
 .mw-source details { max-width: 54%; }
-.mw-note, .mw [role="alert"] { background: #edf7f6; color: #175f62; padding: 9px 12px; border-left: 3px solid #21847e; }
+.mw-note, .mw [role="alert"], .mw-callout { background: #edf7f6; color: #175f62; padding: 9px 12px; border-left: 3px solid #21847e; }
+.mw-callout { display: grid; gap: 2px; background: #f2f8fa; border-color: #2f7d8c; color: #214e5c; }
+.mw-hidden-review { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid #d7c39c; border-left: 3px solid #b87a1c; background: #fffbf2; color: #5b4114; }
+.mw-hidden-review .check-row { align-items: flex-start; }
 .mw [role="alert"] { background: #fff2ec; border-color: #c55e35; color: #903413; white-space: pre-line; overflow-wrap: anywhere; }
 .mw [role="alert"] ul { padding-left: 20px; margin: 6px 0; max-height: 235px; overflow: auto; }
 .mw-cells, .mw-editor { display: grid; gap: 10px; grid-template-columns: minmax(0,1fr); }

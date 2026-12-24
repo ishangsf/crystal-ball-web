@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { MigrationSource } from '../import/migrationJob';
 import { cellKey, roles, type Location, type Mapping } from '../import/migrationMapping';
+import type { CellValue } from '../types';
 
 type Props = {
   source: MigrationSource;
@@ -8,6 +9,12 @@ type Props = {
   add?: (cell: Location, kind: Mapping['kind']) => void;
 };
 const pageSize = 7;
+
+function formatCellValue(value: CellValue) {
+  if (typeof value === 'boolean') return value ? 'TRUE' : 'FALSE';
+  return value === '' ? '空文本' : value;
+}
+
 export function MigrationCells({ source, objects, add }: Props) {
   const [tab, setTab] = useState(add ? 'inputs' : 'formulas');
   const [sheet, setSheet] = useState('');
@@ -23,6 +30,7 @@ export function MigrationCells({ source, objects, add }: Props) {
       && (tab !== 'different' || ('cacheStatus' in c && c.cacheStatus !== 'equal')));
   }, [report, source, inputs, sheet, query, tab]);
   if (report.status !== 'needs-review') return null;
+  const hiddenSheets = new Set(report.hiddenContent.sheets.map(item => item.sheet));
   const used = new Map(objects?.map(item => [cellKey(item), item]));
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const tabs = [['inputs', '数值输入 ' + source.inputs.length], ['formulas', '公式 ' + report.formulaCount],
@@ -33,7 +41,7 @@ export function MigrationCells({ source, objects, add }: Props) {
         className={key === tab ? 'is-active' : ''} onClick={() => { setPage(0); setTab(key); }}>{label}</button>)}</div>
       <span className="footer-spacer" />
       <select aria-label="筛选工作表" value={sheet} onChange={e => { setPage(0); setSheet(e.target.value); }}>
-        <option value="">全部工作表</option>{report.sheets.map(s => <option key={s}>{s}</option>)}
+        <option value="">全部工作表</option>{report.sheets.map(s => <option key={s} value={s}>{hiddenSheets.has(s) ? `${s}（隐藏表）` : s}</option>)}
       </select>
       <input type="search" aria-label="搜索单元格" placeholder="工作表或地址" value={query} onChange={e => { setPage(0); setQuery(e.target.value); }} />
     </div>
@@ -47,12 +55,12 @@ export function MigrationCells({ source, objects, add }: Props) {
           onClick={() => add?.({ sheet: row.sheet, address: row.address, value: Number(value) }, kind)}>添加{roles[kind]}</button>;
         return <tr key={key}>
           <td>{key}</td>
-          {'value' in row ? <td>{value}</td> : <>
-            <td>{row.cacheStatus === 'missing' ? '未缓存' : row.cache === '' ? '空文本' : row.cache}</td>
-            <td>{value === '' ? '空文本' : value}</td><td>{row.reopened === '' ? '空文本' : row.reopened}</td>
+          {'value' in row ? <td>{formatCellValue(value)}</td> : <>
+            <td>{row.cacheStatus === 'missing' ? '未缓存' : formatCellValue(row.cache)}</td>
+            <td>{formatCellValue(value)}</td><td>{formatCellValue(row.reopened)}</td>
             <td className={row.cacheStatus === 'equal' ? '' : 'mw-diff'}>{row.delta ?? (row.cacheStatus === 'different' ? '不同' : '—')}</td></>}
           {add && <td>{item ? roles[item.kind] + ' · ' + item.name : inputs ?
-            <div className="mw-actions">{action('assumption')}{action('decision')}</div> : Number.isFinite(value) ? action('forecast') : '非数值'}</td>}
+            <div className="mw-actions">{action('assumption')}{action('decision')}</div> : typeof value === 'number' && Number.isFinite(value) ? action('forecast') : '非数值'}</td>}
         </tr>;
       })}</tbody>
     </table></div>

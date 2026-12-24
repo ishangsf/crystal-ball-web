@@ -3833,7 +3833,15 @@ function App() {
     clearDecisionTableResult();
     try {
       const parsed = importStandardXlsx(new Uint8Array(await file.arrayBuffer()));
-      const formulaResult = recalculateWorkbookCells(parsed.sheetCells, { preserveValuesOnEvaluationError: false, definedNames: parsed.definedNames });
+      const formulaResult = recalculateWorkbookCells(parsed.sheetCells, {
+        preserveValuesOnEvaluationError: false,
+        definedNames: parsed.definedNames,
+        iterativeCalculation: parsed.calculation.iterative ? {
+          maximumIterations: parsed.calculation.maximumIterations,
+          maximumChange: parsed.calculation.maximumChange,
+          initialValues: 'cached',
+        } : undefined,
+      });
       const name = file.name.replace(/\.xlsx$/i, '') || 'Excel 工作簿';
       const id = `xlsx-${Date.now()}`;
       const inference = inferModelObjects(id, parsed.sheets, parsed.activeSheet, formulaResult.sheetCells, parsed.definedNames);
@@ -3853,6 +3861,7 @@ function App() {
         cells: inferredSheetCells[parsed.activeSheet] ?? {},
         sheetCells: inferredSheetCells,
         definedNames: parsed.definedNames,
+        calculation: parsed.calculation,
         mergedRanges: parsed.mergedRanges,
         xlsxPreservation: parsed.xlsxPreservation,
         objects: inference.objects,
@@ -5380,7 +5389,7 @@ function App() {
     }
     if (dialog === 'visible-migration') {
       const back = () => setDialog('welcome');
-      return <Modal title="旧工作簿迁移" subtitle="可见公式预检与开放模型转换" icon={<FileDown size={20} />} size="large" onClose={back}>
+      return <Modal title="旧工作簿迁移" subtitle="支持 .xlsx / .xlsm 只读预检、隐藏项复核与开放模型转换" icon={<FileDown size={20} />} size="large" onClose={back}>
         <MigrationWizard onBack={back} />
       </Modal>;
     }

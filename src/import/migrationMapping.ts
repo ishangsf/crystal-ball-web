@@ -100,7 +100,7 @@ export function validatePair(pair: Correlation, objects: Mapping[], others: Corr
 }
 
 export function emptyReview(sourceSha256: string): MigrationReview {
-  return { sourceSha256, reviewer: '', inventoryConfirmed: false, correlationsConfirmed: false, objects: [], correlations: [] };
+  return { sourceSha256, reviewer: '', inventoryConfirmed: false, correlationsConfirmed: false, hiddenContentConfirmed: false, objects: [], correlations: [] };
 }
 
 // Imported values are suggestions. Do not reuse the previous reviewer's attestations.
