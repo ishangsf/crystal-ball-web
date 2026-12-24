@@ -31,7 +31,8 @@
 ## 3. 有序修复清单（对照编排台子批 `B-01` ~ `B-09`）
 
 ### P0 阻断级（模拟失败 / 公式错误）
-- [ ] **B-01** `[P0]` 实现公式内 `CB.*` / `_xll.CB.*` 插件函数（`CB.Triangular`、`CB.Normal`、`CB.Binomial`、`CB.Lognormal`、`CB.Lognormal2`、`CB.NegBinomial`、`CB.GetRunPrefsFN`、`CB.GetForeStatFN`）及 `TEXT("Closed",0)` / `MAXA` / `COUNTIF` 边界，修复 `Product Launch.xlsm`（`0/3,000 → 3,000/3,000`，0 公式诊断）。
+- [x] **B-01** `[P0]` 公式引擎支持 `CB.*` / `_xll.CB.*` 八种回调及 `TEXT("Closed",0)` / `MAXA` / `COUNTIF` 边界。恢复 `Product Launch.xlsm` 静态公式 618/618、0 诊断，3 项预测有效值从 0/3,000 增至 3,000/3,000。
+  - [ ] **B-01 逐点对齐仍未完成**。以导出的 46 列假设和种子 999 顺序抽样，预测值在工程容差内的为 **114/3,000**。详见下方取证与验证记录。
 - [ ] **B-02** `[P0]` 对齐 Excel/CB 迭代计算（初值、Gauss-Seidel/依赖顺序、收敛判据、数组公式伪循环）并在运行时仿真接入迭代设置，修复 `Value Stream.xlsm`（`Model!M6:M16` 0 反转、`19,000/19,000`）与 `Workforce with Queuing.xlsx`（`8,000/8,000`、0 `#计算错误`、0 文本差异、自主模拟不报循环引用错）。
 
 ### P1 核心算法与统计对齐
@@ -44,3 +45,13 @@
 - [ ] **B-07** `[P2]` 基于 `CBObjectStore.dll` 在 `oracleCbReader.ts` / `runtimeModels.ts` 中解析工作簿内嵌的假设分布、截断边界（解决 7 个未核实输入案例）与 Spearman 秩相关矩阵（解决 `Multi-Zone Reserves` 与 `Portfolio Revisited` 自主模拟标准差偏差）。
 - [ ] **B-08** `[P2]` 升级迁移向导与导入器：支持 `.xlsm` 只读安全导入（忽略宏并明示提示，不再拒绝 7 本 `.xlsm`）、放行迭代计算工作簿、将隐藏行列/隐藏表转为显式复核开关而非硬阻断、识别 `CB.*` 函数并修复 `Manufacturing Supply Chain!H35` `NORMSINV` 预检误报。
 - [ ] **B-09** `[P2]` 全量 46 文件官方基线回归验证与自动化 Vitest 回归套件固化（对照 `artifacts/examples-live-20261224/` 复跑全量验证并回写最终对比表）。
+
+## 4. B-01 取证与验证记录（2026-12-24）
+
+- 本机 `rea inspect-managed-artifact` 和 `rea inspect-managed-members` 核对了上列 SHA-256 的 `Bin/CBCallbacks.dll` 11.1.4323.0，另用 PEReader 只读核对参数名与 IL 分支。`<Module>` 的 `CBNormal`、`CBLognormal`、`CBLognormal2`、`CBBinomial`、`CBNegBinomial`、`CBTriangular` 分别转给 `Decisioneering.Utils.CBCallbacks.CBFunctions` 的同名去 CB 前缀方法。三角分布参数为最小、最可能、最大值，二项与负二项分布均为概率在前、次数或目标成功数在后。其后可传截断下限、上限和名称。两种对数正态分别接收算术空间和对数空间的均值、标准差，第六参均为位置，缺省为 0。
+- `CBFunctions.GetNextInvCDF` 按函数单元格偏好选择均值、中位数或分位数。本批静态重算采用样例的均值口径，仿真通过 `CrystalBallContext.nextProbability` 和逆 CDF 抽样，按截断区间映射概率。工作簿运行时使用仿真引擎的种子流。未实现用户可选的静态中位数和分位数偏好。
+- `CBGetRunPrefsFN → GetRunPrefsFN`（0x06000142）按索引读取运行偏好，1 为最大试验数，31 为种子。无上下文时仅为 1 提供示例默认值 1000。`CBGetForeStatFN → GetForeStatFN`（0x0600013e）按引用和索引读取已有预测统计量。运行时支持 1–14，含 1 有效数、2 均值、5 样本标准差、14 原值。没有历史记录时计数为 0，其他不可用统计量交给公式错误处理。预测统计回写属 B-03。白名单外 `src/platform/application/modelAudit.ts` 的独立私有函数拦截保持原状。
+- `tests/product-launch.test.ts` 只读导入原始工作簿，按 `oracle/29.json` 逐格比较数值（绝对误差 ≤ 1e-9 + 1e-7 × |官方值|）和文本。静态从 481/618、137 诊断提升至 618/618、0 诊断。依据 `29-parameters.json` 和 `OCB.Net.dll` 的 `SimGroup.get_GroupSeed`、`RandNum.NextUIntVal`，本例决策树工作表以 999 + 3 为种子，按行优先独立复现 15,000/15,000 个三角分布输入。
+- 逐行仅写入 46 列普通假设，未把预测值作为输入。1,000 次均无诊断，J12、K12、B23 各 1,000 个有限值，直接逐点吻合分别为 0、0、114。两项 NPV 扣除共同研发费随机项后的线性关系、决策树可达结果检查均通过 1,000 次。这些检查不能证明逐点一致。
+- 现有导出缺少 `Discounted Cashflow!C43`、`Decision Tree!F52/J52/N52/E15/I11/M7` 的公式内随机值及调用次序。只读诊断中，利用现金流对 C43 的线性敏感度检查分布分位次序，前两次抽样间隔相当于 260 个 RandNum 步，第 19 次落在第 1 次之前 55 步，表明跨试验交错。未将反推值或顺序用于引擎或回归输入。独立复现原始逐点结果仍需同次运行的回调轨迹或可复现的调度证据。
+- 本地复核命令为 `npx.cmd vitest run tests/crystal-ball-functions.test.ts tests/product-launch.test.ts tests/formula-engine.test.ts tests/oracle-examples-validation.test.ts tests/visible-migration-preflight.test.ts --reporter=dot`（67/67），`npm.cmd run build` 和 `npx.cmd vitest run --reporter=dot`（353 文件、2,040 测试），均退出 0。官方样例测试依赖本机证据和工作簿，本轮已实际运行。

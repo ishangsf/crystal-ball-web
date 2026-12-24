@@ -154,7 +154,7 @@ export function buildRuntimeModel(
     assumptions,
     forecasts,
     sourceIdentity,
-    evaluate: (sampled) => {
+    evaluate: (sampled, context) => {
       const source = structuredClone(sourceIdentity.sheetCells);
       source[workbook.activeSheet] = structuredClone(effectiveCells);
       const recalculationInput = structuredClone(source);
@@ -168,6 +168,7 @@ export function buildRuntimeModel(
       }
       assertWorkbookBusinessInputs(workbook, recalculationInput);
       const recalculated = recalculateWorkbookCells(recalculationInput, {
+        crystalBall: context,
         definedNames: workbook.definedNames,
         preserveValuesOnEvaluationError: false,
       });

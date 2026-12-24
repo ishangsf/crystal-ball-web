@@ -1,4 +1,9 @@
 import type { CellData, SheetCellMap, WorkbookDefinedName } from '../types';
+import type { CrystalBallContext, DistributionDefinition } from '../engine/types';
+import { expectedDistributionValue, lognormalFromArithmetic, validateDistribution } from '../engine/distributions';
+import { inverseSample } from '../engine/sampling';
+import { binomialCdf } from '../engine/binomial';
+import { negativeBinomialCdf } from '../engine/negativeBinomial';
 
 type FormulaScalar = number | string | boolean;
 const BLANK_CELL = Symbol('blank-cell');
@@ -13,6 +18,9 @@ type FormulaArray = FormulaAtom[] & {
 };
 type FormulaValue = FormulaAtom | FormulaArray;
 type FormulaResolver = ((address: string, sheet?: string) => FormulaAtom) & {
+  sheet: string;
+  address: string;
+  crystalBall?: CrystalBallContext;
   isSubtotalReference?: (address: string, sheet?: string) => boolean;
 };
 
@@ -25,7 +33,7 @@ type Token = {
 };
 
 type FormulaNode =
-  | { kind: 'literal'; value: FormulaScalar }
+  | { kind: 'literal'; value: FormulaScalar; omitted?: boolean }
   | { kind: 'reference'; sheet?: string; address: string }
   | { kind: 'range'; sheet?: string; start: string; end: string }
   | { kind: 'dynamic-range'; start: FormulaNode; end: FormulaNode }
@@ -50,6 +58,7 @@ export type FormulaRecalculationResult = {
 };
 
 export type FormulaRecalculationOptions = {
+  crystalBall?: CrystalBallContext;
   preserveValuesOnEvaluationError?: boolean;
   requireSupportedBranches?: boolean;
   definedNames?: WorkbookDefinedName[];
@@ -282,6 +291,9 @@ function evaluateCompiledCell(
         }
         return resolveCellValue(sheetCells[resolvedSheet], reference, resolvedSheet);
       }) as FormulaResolver;
+      resolver.sheet = sheet;
+      resolver.address = address;
+      resolver.crystalBall = options.crystalBall;
       resolver.isSubtotalReference = (reference, referenceSheet) =>
         /^=\s*SUBTOTAL\s*\(/i.test(sheetCells[referenceSheet ?? sheet]?.[reference]?.formula ?? '');
       const value = evaluateNode(node, resolver);
@@ -535,7 +547,7 @@ class FormulaParser {
       if (!this.check('right-parenthesis')) {
         while (true) {
           argumentsList.push(this.check('comma') || this.check('right-parenthesis')
-            ? { kind: 'literal', value: false }
+            ? { kind: 'literal', value: false, omitted: true }
             : this.parseComparison());
           if (!this.match('comma')) break;
         }
@@ -721,9 +733,129 @@ function collectDependencies(node: FormulaNode, target: Set<string>, currentShee
     collectDependencies(node.left, target, currentSheet, requireSupportedBranches);
     collectDependencies(node.right, target, currentSheet, requireSupportedBranches);
   } else if (node.kind === 'call') {
-    if (requireSupportedBranches && !portableFunctions.has(node.name)) throw new FormulaSyntaxError('不支持函数 ' + node.name + '。');
-    node.arguments.forEach(argument => collectDependencies(argument, target, currentSheet, requireSupportedBranches));
+    if (requireSupportedBranches && !portableFunctions.has(node.name) && !supportedCallback(node)) {
+      throw new FormulaSyntaxError('不支持函数 ' + node.name + '。');
+    }
+    // GetForeStatFN reads the previous trial's statistics by address. It does
+    // not depend on the current value of the forecast (which may use this cell).
+    const statisticReference = node.name.replace(/^_XLL\./, '') === 'CB.GETFORESTATFN';
+    node.arguments.forEach((argument, index) => {
+      if (statisticReference && index === 0 && argument.kind === 'reference') return;
+      collectDependencies(argument, target, currentSheet, requireSupportedBranches);
+    });
   }
+}
+
+type CallbackNode = Extract<FormulaNode, { kind: 'call' }>;
+const callbackArity = new Map<string, [number, number]>([
+  ['CB.NORMAL', [2, 5]], ['CB.TRIANGULAR', [3, 6]], ['CB.BINOMIAL', [2, 5]],
+  ['CB.NEGBINOMIAL', [2, 5]], ['CB.LOGNORMAL', [2, 6]], ['CB.LOGNORMAL2', [2, 6]],
+  ['CB.GETRUNPREFSFN', [1, 1]], ['CB.GETFORESTATFN', [2, 2]],
+]);
+
+function supportedCallback(node: CallbackNode) {
+  const bounds = callbackArity.get(node.name.replace(/^_XLL\./, ''));
+  return bounds && node.arguments.length >= bounds[0] && node.arguments.length <= bounds[1];
+}
+
+type CallbackDistribution = Extract<DistributionDefinition, {
+  type: 'normal' | 'triangular' | 'binomial' | 'negative-binomial' | 'lognormal';
+}>;
+
+// CutInvCDF samples the probability interval, including both cutoff atoms for counts.
+function cutoffCdf(d: CallbackDistribution, x: number, lower: boolean): number {
+  const k = lower ? Math.ceil(x) - 1 : Math.floor(x);
+  switch (d.type) {
+    case 'binomial': return binomialCdf(k, d.trials, d.probability);
+    case 'negative-binomial': return negativeBinomialCdf(k, d.probability, d.shape);
+    case 'normal': return standardNormalCdf((x - d.mean) / d.standardDeviation);
+    case 'lognormal': return x <= d.location ? 0 : standardNormalCdf((Math.log(x - d.location) - d.logMean) / d.logStandardDeviation);
+    case 'triangular': {
+      if (x <= d.minimum) return 0;
+      if (x >= d.maximum) return 1;
+      const width = d.maximum - d.minimum;
+      return x < d.likeliest ? (x - d.minimum) ** 2 / (width * (d.likeliest - d.minimum))
+        : 1 - (d.maximum - x) ** 2 / (width * (d.maximum - d.likeliest));
+    }
+  }
+}
+
+function evaluateCallback(node: CallbackNode, resolve: FormulaResolver): FormulaScalar {
+  if (!supportedCallback(node)) throw new Error(`不支持函数 ${node.name}。`);
+  const name = node.name.replace(/^_XLL\./, '');
+  const context = resolve.crystalBall;
+  const read = (index: number) => {
+    const argument = node.arguments[index];
+    if (!argument || (argument.kind === 'literal' && argument.omitted)) return undefined;
+    return asScalar(evaluateNode(argument, resolve));
+  };
+  const numeric = (index: number, fallback?: number) => {
+    const value = read(index);
+    if (value === undefined || value === BLANK_CELL || value === '') {
+      if (fallback !== undefined) return fallback;
+      throw new Error(`${name} 缺少第 ${index + 1} 个参数。`);
+    }
+    return asNumber(value);
+  };
+  if (name === 'CB.GETRUNPREFSFN') {
+    const index = numeric(0);
+    const preference = context?.runPreferences?.[index] ?? (index === 1 ? 1000 : undefined);
+    if (preference === undefined) throw new Error(`无法读取运行选项 ${index}。`);
+    return preference;
+  }
+  if (name === 'CB.GETFORESTATFN') {
+    const ref = node.arguments[0];
+    if (ref.kind !== 'reference') throw new Error('CB.GetForeStatFN 需要预测单元格引用。');
+    const index = numeric(1);
+    const statistic = context?.forecastStatistic?.(ref.sheet ?? resolve.sheet, ref.address, index);
+    if (statistic === undefined && index === 1) return 0;
+    if (statistic === undefined) throw new Error(`预测单元格 ${ref.address} 尚无统计量 ${index}。`);
+    return finiteResult(statistic);
+  }
+
+  const first = numeric(0);
+  const second = numeric(1);
+  const offset = name === 'CB.TRIANGULAR' ? 3 : 2;
+  const low = numeric(offset, -Infinity);
+  const high = numeric(offset + 1, Infinity);
+  const label = read(offset + 2);
+  let distribution: CallbackDistribution;
+  switch (name) {
+    case 'CB.TRIANGULAR':
+      distribution = { type: 'triangular', minimum: first, likeliest: second, maximum: numeric(2) };
+      break;
+    case 'CB.NORMAL':
+      distribution = { type: 'normal', mean: first, standardDeviation: second };
+      break;
+    case 'CB.BINOMIAL':
+      distribution = { type: 'binomial', probability: first, trials: second };
+      break;
+    case 'CB.NEGBINOMIAL':
+      distribution = { type: 'negative-binomial', probability: first, shape: second };
+      break;
+    case 'CB.LOGNORMAL':
+      distribution = { type: 'lognormal', ...lognormalFromArithmetic(numeric(5, 0), first, second) };
+      break;
+    case 'CB.LOGNORMAL2':
+      distribution = { type: 'lognormal', location: numeric(5, 0), logMean: first, logStandardDeviation: second };
+      break;
+    default: throw new Error(`不支持函数 ${name}。`);
+  }
+  const errors = validateDistribution(distribution);
+  if (errors.length) throw new Error(errors[0]);
+  const from = low === -Infinity ? 0 : cutoffCdf(distribution, low, true);
+  const to = high === Infinity ? 1 : cutoffCdf(distribution, high, false);
+  if (!(from < to)) throw new Error(`${name} 的截断区间没有概率质量。`);
+  if (!context?.nextProbability) return finiteResult(expectedDistributionValue(distribution));
+  const probability = context.nextProbability({
+    sheet: resolve.sheet, address: resolve.address, name: typeof label === 'string' ? label : undefined,
+  });
+  if (!(probability >= 0 && probability <= 1)) throw new Error('抽样概率必须介于 0 和 1 之间。');
+  const sampled = inverseSample(distribution, from + probability * (to - from));
+  if (distribution.type === 'binomial' || distribution.type === 'negative-binomial') {
+    return Math.max(Math.ceil(low), Math.min(Math.floor(high), sampled));
+  }
+  return Math.max(low, Math.min(high, sampled));
 }
 
 function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue {
@@ -760,10 +892,7 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
   }
   if (node.kind === 'binary') return evaluateBinary(node.operator, evaluateNode(node.left, resolve), evaluateNode(node.right, resolve));
 
-  // Oracle functions remain isolated even when one private formula references
-  // another failed private cell. Diagnose this cell's own root cause before
-  // evaluating arguments so cached values cannot disguise the private call.
-  if (/^(?:_XLL\.)?CB\./i.test(node.name)) throw new Error(`不支持函数 ${node.name}。`);
+  if (/^(?:_XLL\.)?CB\./.test(node.name)) return evaluateCallback(node, resolve);
   if (node.name === 'IF') {
     requireArgumentCount(node, 2, 3);
     const condition = evaluateNode(node.arguments[0], resolve);
@@ -1234,16 +1363,11 @@ function maxaValues(argumentsList: FormulaNode[], values: FormulaValue[]): numbe
   return values.flatMap((value, index) => {
     const argument = argumentsList[index];
     const referenceArgument = argument?.kind === 'reference' || argument?.kind === 'range' || argument?.kind === 'dynamic-range';
-    if (Array.isArray(value)) {
-      return value.flatMap((item) => typeof item === 'number' && Number.isFinite(item) ? [item] : []);
-    }
-    if (value === BLANK_CELL) return [];
-    if (typeof value === 'number') return Number.isFinite(value) ? [value] : [];
-    if (referenceArgument) return [];
-    if (typeof value === 'boolean') return [value ? 1 : 0];
-    if (value.trim() === '') return [];
-    const number = Number(value);
-    return Number.isFinite(number) ? [number] : [];
+    return asVector(value).flatMap(item => {
+      if (item === BLANK_CELL) return [];
+      if (typeof item === 'string' && (referenceArgument || Array.isArray(value))) return [0];
+      return [asNumber(item)];
+    });
   });
 }
 
@@ -1267,11 +1391,17 @@ function rangeShape(node: FormulaNode): { rows: number; columns: number } | unde
 }
 
 function matchesCountIf(candidate: FormulaAtom, criteria: FormulaScalar): boolean {
-  if (candidate === BLANK_CELL) return criteria === '' || criteria === 0;
+  if (criteria === '' || criteria === '=' || criteria === '<>') {
+    const empty = candidate === BLANK_CELL || candidate === '';
+    return criteria === '<>' ? !empty : empty;
+  }
+  if (candidate === BLANK_CELL) return false;
+  if (candidate === '' && (typeof criteria === 'number' || typeof criteria === 'boolean')) return false;
   if (typeof criteria !== 'string') return compareValues(candidate, criteria) === 0;
   const parsed = /^(<=|>=|<>|=|<|>)(.*)$/.exec(criteria);
-  if (!parsed) return compareValues(candidate, criteria) === 0;
+  if (!parsed) return candidate !== '' && compareValues(candidate, criteria) === 0;
   const operand = parsed[2] === '' ? '' : Number.isFinite(Number(parsed[2])) ? Number(parsed[2]) : parsed[2];
+  if (candidate === '' && typeof operand === 'number') return parsed[1] === '<>';
   // COUNTIF 的关系条件只在相同数据域内比较：数值条件忽略文本，
   // 文本条件忽略数值。公式返回的 "" 仍是文本，真正空白已在上方排除。
   if (['<', '>', '<=', '>='].includes(parsed[1]) && typeof candidate !== typeof operand) return false;
@@ -1445,7 +1575,10 @@ function excelDateParts(value: number): { year: number; month: number } {
 }
 
 function formatExcelText(value: FormulaScalar, format: string): string {
-  if (typeof value === 'string') return value;
+  if (typeof value === 'string') {
+    if (!value.trim() || !Number.isFinite(Number(value))) return value;
+    value = Number(value);
+  }
   if (typeof value === 'boolean') return value ? 'TRUE' : 'FALSE';
   const normalized = format.trim();
   if (normalized === '' || normalized.toLowerCase() === 'general') return String(value);

@@ -47,6 +47,7 @@ export type RuntimeForecast = {
   id: string;
   name: string;
   address: string;
+  sheet?: string;
   unit?: string;
 };
 
@@ -59,6 +60,13 @@ export type RuntimeSourceIdentity = {
   objects: ModelObject[];
 };
 
+/** Without a probability source, worksheet distributions return their nominal means. */
+export type CrystalBallContext = {
+  nextProbability?: (cell: { sheet: string; address: string; name?: string }) => number;
+  runPreferences?: Readonly<Record<number, number | boolean>>;
+  forecastStatistic?: (sheet: string, address: string, index: number) => number | undefined;
+};
+
 export type RuntimeModel = {
   id: string;
   name: string;
@@ -66,7 +74,7 @@ export type RuntimeModel = {
   forecasts: RuntimeForecast[];
   /** Present for workbook-backed models; omitted by legacy hand-built models. */
   sourceIdentity?: RuntimeSourceIdentity;
-  evaluate: (assumptions: Record<string, number>) => Record<string, number>;
+  evaluate: (assumptions: Record<string, number>, context?: CrystalBallContext) => Record<string, number>;
 };
 
 export type SamplingMethod = 'monte-carlo' | 'latin-hypercube';

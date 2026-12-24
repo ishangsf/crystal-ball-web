@@ -4,7 +4,7 @@ import { prepareCorrelation, SAMPLING_VERSION } from './samplingPlan';
 import { sampleCorrelatedAssumptions, sampleLatinHypercube } from './sampling';
 import { addOnlineStatistics, buildHistogram, createOnlineStatistics, summarizeOnline } from './statistics';
 import type { OnlineStatistics } from './statistics';
-import type { PercentileDirection, RuntimeCorrelationDefinition, RuntimeModel, SamplingMethod, SimulationResult, SimulationSeries, SummaryStatistics } from './types';
+import type { CrystalBallContext, PercentileDirection, RuntimeCorrelationDefinition, RuntimeModel, SamplingMethod, SimulationResult, SimulationSeries, SummaryStatistics } from './types';
 import { createSimulationRunId, hashRuntimeModel, SIMULATION_RESULT_VERSION } from './lineage';
 import { assertSimulationBudget } from './resourceBudget';
 
@@ -96,6 +96,31 @@ export function createSimulationRun(
 
 export function advanceSimulation(run: SimulationRun, batchSize: number, stopOnError = false): SimulationRun {
   const iterations = Math.min(Math.max(0, Math.floor(batchSize)), run.requestedTrials - run.completedTrials);
+  const context: CrystalBallContext = {
+    nextProbability: () => run.random.nextOpen(),
+    runPreferences: {
+      1: run.requestedTrials, 2: stopOnError, 4: run.useSameRandomNumbers,
+      7: run.samplingMethod === 'latin-hypercube', 31: run.seed,
+      10: !run.correlation, 47: run.percentileDirection === 'above', 49: true,
+    },
+    // Only completed, successful trials are visible during recalculation.
+    forecastStatistic: (sheet, address, index) => {
+      const forecast = run.model.forecasts.find(item => item.address === address && item.sheet === sheet);
+      if (!forecast) return undefined;
+      const state = run.forecastStatistics[forecast.id];
+      if (index === 1) return state.count;
+      if (!state.count) return undefined;
+      if (index === 2) return state.mean;
+      if (index === 14) {
+        const base = run.model.sourceIdentity?.sheetCells[sheet]?.[address]?.value;
+        return typeof base === 'number' ? base : undefined;
+      }
+      const stats = summarizeOnline(state, index === 3 || index === 4 ? run.forecastValues[forecast.id] : []);
+      return [stats.median, stats.mode, stats.standardDeviation, stats.variance, stats.skewness,
+        stats.kurtosis, stats.coefficientOfVariation, stats.minimum, stats.maximum, stats.range,
+        stats.meanStandardError][index - 3];
+    },
+  };
   for (let index = 0; index < iterations; index += 1) {
     try {
       const sampled: Record<string, number> = Object.fromEntries(run.samplingOrder.map((item) => {
@@ -105,7 +130,7 @@ export function advanceSimulation(run: SimulationRun, batchSize: number, stopOnE
       if (run.model.assumptions.some((item) => !Number.isFinite(sampled[item.id]))) {
         throw new Error('假设抽样返回了非有限数值。');
       }
-      const forecastValues = run.model.evaluate(sampled);
+      const forecastValues = run.model.evaluate(sampled, context);
       if (run.model.forecasts.some((item) => !Number.isFinite(forecastValues[item.id]))) {
         throw new Error('预测计算返回了非有限数值。');
       }
