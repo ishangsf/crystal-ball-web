@@ -10,7 +10,7 @@ describe('公式重算边界回归', () => {
     });
 
     expect(result.cells.A1.value).toBe(42);
-    expect(result.cells.A2.value).toBe(1);
+    expect(result.cells.A2.value).toBe(true);
     expect(result.cells.A3.value).toBe('#计算错误');
     expect(result.diagnostics).toEqual([
       expect.objectContaining({ address: 'A3', code: 'evaluation', message: '公式结果不是有限数值。' }),
@@ -25,7 +25,7 @@ describe('公式重算边界回归', () => {
       B2: { value: 0 },
     });
 
-    expect([result.cells.B1.value, result.cells.B2.value]).toEqual([0, 1]);
+    expect([result.cells.B1.value, result.cells.B2.value]).toEqual([false, true]);
     expect(result.diagnostics).toEqual([]);
   });
 

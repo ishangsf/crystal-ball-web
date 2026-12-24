@@ -1,6 +1,9 @@
 export type CellKind = 'normal' | 'assumption' | 'decision' | 'forecast';
 
+export type CellValue = string | number | boolean;
+
 export type CellData = {
+  /** Formula evaluation and OOXML t="b" cells preserve native booleans at runtime. */
   value: string | number;
   formula?: string;
   formulaType?: 'array';

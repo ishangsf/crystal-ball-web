@@ -132,9 +132,9 @@ describe('公式计算内核', () => {
     });
 
     expect(result.cells.A1.value).toBe(42);
-    expect(result.cells.A2.value).toBe(1);
+    expect(result.cells.A2.value).toBe(true);
     expect(result.cells.A3.value).toBe(7);
-    expect(result.cells.A4.value).toBe(0);
+    expect(result.cells.A4.value).toBe(false);
     expect(result.diagnostics).toEqual([]);
   });
 

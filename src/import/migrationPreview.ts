@@ -1,10 +1,9 @@
 import { recalculateWorkbookCells } from '../model/formulaEngine';
 import { createOpenModelDocument, parseOpenModelDocument } from '../model/openModel';
-import type { WorkbookModel } from '../types';
+import type { CellValue, WorkbookModel } from '../types';
 import { inspectVisibleWorkbook } from './visibleMigration';
 
 type Input = ReturnType<typeof inspectVisibleWorkbook>;
-type CellValue = string | number;
 
 export function reopenVisibleFormulas({ source, sheetCells, blockers }: Input) {
   if (blockers.length) throw new Error(blockers.join('\n'));
@@ -51,7 +50,7 @@ export function previewVisibleWorkbook(input: Input) {
           cacheStatus: input.missingCaches.has(sheet + '!' + address) ? 'missing' : cache === first ? 'equal' : 'different',
           ...(typeof first === 'number' && typeof cache === 'number' && Number.isFinite(first - cache) && { delta: first - cache }),
         });
-      } else if (Number.isFinite(first)) addresses.push(address);
+      } else if (typeof first === 'number' && Number.isFinite(first)) addresses.push(address);
     }
     if (addresses.length) numericInputs.push({ sheet, addresses });
   }

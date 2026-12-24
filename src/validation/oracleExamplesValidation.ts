@@ -1,7 +1,7 @@
 import { recognizeOracleCbWorkbook, type OracleCbRecognitionReport } from '../import/oracleCbReader';
 import { importXlsxForCompatibilityValidation } from '../io/standardXlsx';
 import { recalculateWorkbookCells } from '../model/formulaEngine';
-import type { CellData, SheetCellMap } from '../types';
+import type { CellData, CellValue, SheetCellMap } from '../types';
 
 export type ExampleValidationStatus =
   | 'matched'
@@ -29,8 +29,8 @@ export type FormulaDifference = {
   sheet: string;
   address: string;
   formula: string;
-  cachedValue: string | number;
-  calculatedValue: string | number;
+  cachedValue: CellValue;
+  calculatedValue: CellValue;
   absoluteDifference?: number;
   relativeDifference?: number;
   reason: FormulaDifferenceReason;
@@ -305,8 +305,8 @@ function compareValues(
   sheet: string,
   address: string,
   formula: string,
-  cachedValue: string | number,
-  calculatedValue: string | number,
+  cachedValue: CellValue,
+  calculatedValue: CellValue,
   diagnostic: { code: 'parse' | 'cycle' | 'evaluation'; message: string } | undefined,
   absoluteTolerance: number,
   relativeTolerance: number,

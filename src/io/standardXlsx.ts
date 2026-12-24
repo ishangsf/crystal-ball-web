@@ -243,7 +243,7 @@ function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[],
   let skipped = 0;
   type ParsedCell = {
     address: string;
-    value: string | number;
+    value: string | number | boolean;
     formulaText: string;
     formulaType: string | null;
     formulaRef: string | null;
@@ -276,11 +276,14 @@ function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[],
       migration.missingCaches.add(sheetName + '!' + address);
     }
     const inlineText = [...body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/gi)].map((item) => decodeXml(item[1])).join('');
-    let value: string | number = '';
+    let value: string | number | boolean = '';
     if (type === 's') value = sharedStrings[Number(valueText)] ?? '';
     else if (type === 'inlineStr') value = inlineText;
     else if (type === 'str') value = decodeXml(valueText ?? '');
-    else if (type === 'b') value = valueText === '1' ? 1 : 0;
+    else if (type === 'b') {
+      const normalized = valueText?.trim().toLowerCase();
+      value = normalized === '1' || normalized === 'true';
+    }
     else if (type === 'e') {
       const error = decodeXml(valueText ?? '#错误');
       value = error.startsWith('#') ? error : `#${error}`;
@@ -303,7 +306,7 @@ function parseWorksheet(xml: string, sheetName: string, sharedStrings: string[],
       else warnings.push(`工作表“${sheetName}”的 ${parsed.address} 缺少共享公式主单元格，已保留缓存值。`);
     }
     const formula = formulaText ? `=${formulaText}` : undefined;
-    const cell: CellData = { value: parsed.value, formula, styleIndex: parsed.styleIndex };
+    const cell: CellData = { value: parsed.value as CellData['value'], formula, styleIndex: parsed.styleIndex };
     if (parsed.formulaType === 'array' && formula) {
       const normalizedRef = parsed.formulaRef ? normalizeRangeReference(parsed.formulaRef) : null;
       cell.formulaType = 'array';
@@ -351,9 +354,11 @@ function cellXml(address: string, cell: CellData, usePreservedStyles = false) {
   const formula = cell.formula?.trim().startsWith('=')
     ? `<f${cell.formulaType === 'array' ? ` t="array" ref="${encodeXml(normalizeRangeReference(cell.formulaRef ?? address) ?? address)}"` : ''}>${encodeXml(cell.formula.trim().slice(1))}</f>`
     : '';
-  if (typeof cell.value === 'number') return `<c r="${address}" s="${style}">${formula}<v>${Number.isFinite(cell.value) ? cell.value : 0}</v></c>`;
-  if (formula) return `<c r="${address}" s="${style}" t="str">${formula}<v>${encodeXml(cell.value)}</v></c>`;
-  return `<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${encodeXml(cell.value)}</t></is></c>`;
+  const value: string | number | boolean = cell.value;
+  if (typeof value === 'boolean') return `<c r="${address}" s="${style}" t="b">${formula}<v>${value ? 1 : 0}</v></c>`;
+  if (typeof value === 'number') return `<c r="${address}" s="${style}">${formula}<v>${Number.isFinite(value) ? value : 0}</v></c>`;
+  if (formula) return `<c r="${address}" s="${style}" t="str">${formula}<v>${encodeXml(value)}</v></c>`;
+  return `<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${encodeXml(value)}</t></is></c>`;
 }
 
 function styleIndex(cell: CellData) {

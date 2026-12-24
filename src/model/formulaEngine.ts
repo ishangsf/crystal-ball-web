@@ -1,4 +1,4 @@
-import type { CellData, SheetCellMap, WorkbookDefinedName } from '../types';
+import type { CellData, CellValue, SheetCellMap, WorkbookDefinedName } from '../types';
 import type { CrystalBallContext, DistributionDefinition } from '../engine/types';
 import { expectedDistributionValue, lognormalFromArithmetic, validateDistribution } from '../engine/distributions';
 import { inverseSample } from '../engine/sampling';
@@ -33,7 +33,7 @@ type Token = {
 };
 
 type FormulaNode =
-  | { kind: 'literal'; value: FormulaScalar; omitted?: boolean }
+  | { kind: 'literal'; value: FormulaAtom; omitted?: boolean }
   | { kind: 'reference'; sheet?: string; address: string }
   | { kind: 'range'; sheet?: string; start: string; end: string }
   | { kind: 'dynamic-range'; start: FormulaNode; end: FormulaNode }
@@ -88,6 +88,17 @@ const MAX_RANGE_CELLS = 10_000;
 let evaluationContextAddress: string | undefined;
 
 class FormulaSyntaxError extends Error {}
+
+type ExcelErrorCode = '#N/A' | '#VALUE!' | '#DIV/0!' | '#REF!' | '#NAME?' | '#NUM!';
+
+class FormulaEvaluationError extends Error {
+  constructor(
+    public readonly excelErrorCode: ExcelErrorCode,
+    message: string,
+  ) {
+    super(message);
+  }
+}
 
 export function normalizeCellAddress(address: string) {
   const match = /^\$?([A-Z]{1,3})\$?([1-9]\d*)$/i.exec(address.trim());
@@ -359,7 +370,7 @@ function normalizeIterativeOptions(value: FormulaRecalculationOptions['iterative
   return { enabled: true, maximumIterations, maximumChange, initialValues };
 }
 
-function maximumCellChange(before: Map<string, string | number>, sheetCells: SheetCellMap): number {
+function maximumCellChange(before: Map<string, CellValue>, sheetCells: SheetCellMap): number {
   let maximum = 0;
   for (const [key, previous] of before) {
     const { sheet, address } = splitCellKey(key);
@@ -548,14 +559,14 @@ class FormulaParser {
     if (this.match('identifier')) {
       if (this.match('bang')) return this.parseCellNode(this.consume('cell', '跨表引用需要单元格地址。'), token.text);
       const name = token.text.toUpperCase();
-      if (name === 'TRUE') return { kind: 'literal', value: true };
-      if (name === 'FALSE') return { kind: 'literal', value: false };
+      if (name === 'TRUE' && !this.check('left-parenthesis')) return { kind: 'literal', value: true };
+      if (name === 'FALSE' && !this.check('left-parenthesis')) return { kind: 'literal', value: false };
       this.consume('left-parenthesis', `函数 ${name} 后需要左括号。`);
       const argumentsList: FormulaNode[] = [];
       if (!this.check('right-parenthesis')) {
         while (true) {
           argumentsList.push(this.check('comma') || this.check('right-parenthesis')
-            ? { kind: 'literal', value: false, omitted: true }
+            ? { kind: 'literal', value: BLANK_CELL, omitted: true }
             : this.parseComparison());
           if (!this.match('comma')) break;
         }
@@ -721,7 +732,8 @@ function tokenize(source: string) {
 
 // For migration only. Normal spreadsheet evaluation keeps lazy IF and IFERROR semantics.
 const portableFunctions = new Set([
-  'IF', 'IFERROR', 'ISERROR', 'ISERR', 'AND', 'OR', 'NOT', 'MATCH',
+  'IF', 'IFERROR', 'ISERROR', 'ISERR', 'ISNA', 'ISNUMBER', 'ISLOGICAL', 'ISTEXT', 'ISBLANK',
+  'TRUE', 'FALSE', 'NA', 'AND', 'OR', 'NOT', 'MATCH',
   'VLOOKUP', 'INDEX', 'COLUMN', 'TRANSPOSE', 'FIND', 'SUM', 'AVERAGE', 'MIN',
   'MAX', 'MAXA', 'COUNT', 'COUNTA', 'COUNTIF', 'PI', 'CONCATENATE', 'NPV',
   'IRR', 'SUBTOTAL', 'SUMPRODUCT', 'ABS', 'SQRT', 'LN', 'LOG10', 'EXP',
@@ -893,14 +905,32 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
     });
   }
   if (node.kind === 'unary') {
-    const value = asNumber(evaluateNode(node.operand, resolve));
-    if (node.operator === '-') return -value;
-    if (node.operator === '%') return value / 100;
-    return value;
+    const operand = evaluateNode(node.operand, resolve);
+    const applyUnary = (item: FormulaAtom) => {
+      const value = asNumber(item);
+      if (node.operator === '-') return -value;
+      if (node.operator === '%') return value / 100;
+      return value;
+    };
+    return Array.isArray(operand)
+      ? broadcastValues([operand], ([item]) => applyUnary(item))
+      : applyUnary(operand);
   }
   if (node.kind === 'binary') return evaluateBinary(node.operator, evaluateNode(node.left, resolve), evaluateNode(node.right, resolve));
 
   if (/^(?:_XLL\.)?CB\./.test(node.name)) return evaluateCallback(node, resolve);
+  if (node.name === 'TRUE') {
+    requireArgumentCount(node, 0, 0);
+    return true;
+  }
+  if (node.name === 'FALSE') {
+    requireArgumentCount(node, 0, 0);
+    return false;
+  }
+  if (node.name === 'NA') {
+    requireArgumentCount(node, 0, 0);
+    throw new FormulaEvaluationError('#N/A', '#N/A');
+  }
   if (node.name === 'IF') {
     requireArgumentCount(node, 2, 3);
     const condition = evaluateNode(node.arguments[0], resolve);
@@ -930,13 +960,55 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
     try {
       const value = evaluateNode(node.arguments[0], resolve);
       return Array.isArray(value) ? value.map((item) => isFormulaErrorValue(item)) : isFormulaErrorValue(value);
-    } catch { return true; }
+    } catch (error) {
+      return !(error instanceof FormulaEvaluationError && error.excelErrorCode === '#N/A');
+    }
   }
-  if (node.name === 'AND') return node.arguments.every((argument) => isTruthy(evaluateNode(argument, resolve)));
-  if (node.name === 'OR') return node.arguments.some((argument) => isTruthy(evaluateNode(argument, resolve)));
+  if (node.name === 'ISNA') {
+    requireArgumentCount(node, 1, 1);
+    try {
+      const value = evaluateNode(node.arguments[0], resolve);
+      return Array.isArray(value) ? value.map(() => false) : false;
+    } catch (error) {
+      return error instanceof FormulaEvaluationError && error.excelErrorCode === '#N/A';
+    }
+  }
+  if (node.name === 'ISNUMBER') {
+    requireArgumentCount(node, 1, 1);
+    try {
+      const value = evaluateNode(node.arguments[0], resolve);
+      return Array.isArray(value)
+        ? value.map((item) => typeof item === 'number' && Number.isFinite(item))
+        : typeof value === 'number' && Number.isFinite(value);
+    } catch { return false; }
+  }
+  if (node.name === 'ISLOGICAL') {
+    requireArgumentCount(node, 1, 1);
+    try {
+      const value = evaluateNode(node.arguments[0], resolve);
+      return Array.isArray(value) ? value.map((item) => typeof item === 'boolean') : typeof value === 'boolean';
+    } catch { return false; }
+  }
+  if (node.name === 'ISTEXT') {
+    requireArgumentCount(node, 1, 1);
+    try {
+      const value = evaluateNode(node.arguments[0], resolve);
+      return Array.isArray(value) ? value.map((item) => typeof item === 'string') : typeof value === 'string';
+    } catch { return false; }
+  }
+  if (node.name === 'ISBLANK') {
+    requireArgumentCount(node, 1, 1);
+    try {
+      const value = evaluateNode(node.arguments[0], resolve);
+      return Array.isArray(value) ? value.map((item) => item === BLANK_CELL) : value === BLANK_CELL;
+    } catch { return false; }
+  }
+  if (node.name === 'AND') return evaluateLogicalFold(node, resolve, 'and');
+  if (node.name === 'OR') return evaluateLogicalFold(node, resolve, 'or');
   if (node.name === 'NOT') {
     requireArgumentCount(node, 1, 1);
-    return !isTruthy(evaluateNode(node.arguments[0], resolve));
+    const value = evaluateNode(node.arguments[0], resolve);
+    return Array.isArray(value) ? broadcastValues([value], ([item]) => !isTruthy(item)) : !isTruthy(value);
   }
   if (node.name === 'MATCH') return evaluateMatch(node, resolve);
   if (node.name === 'VLOOKUP') return evaluateVlookup(node, resolve);
@@ -972,8 +1044,8 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
     requireArgumentCount(node, 0, 0);
     return Math.PI;
   }
-  if (node.name === 'CONCATENATE') return values.flatMap((value) => Array.isArray(value) ? value : [value])
-    .map((value) => value === BLANK_CELL ? '' : String(value)).join('');
+  if (node.name === 'CONCATENATE') return values.flatMap<FormulaAtom>((value) => Array.isArray(value) ? value : [value])
+    .map((value) => formatAtomAsText(value)).join('');
   if (node.name === 'NPV') {
     if (values.length < 2) throw new Error('NPV 至少需要折现率和一个现金流参数。');
     const rate = asNumber(values[0]);
@@ -988,7 +1060,7 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
   }
   if (node.name === 'SUBTOTAL') return evaluateSubtotal(node, resolve);
   if (node.name === 'SUMPRODUCT') {
-    if (values.length < 2) throw new Error('SUMPRODUCT 至少需要两个区域。');
+    if (values.length < 1) throw new Error('SUMPRODUCT 至少需要一个区域。');
     const vectors = values.map(asNumericVector);
     const length = vectors[0].length;
     if (!vectors.every((vector) => vector.length === length)) throw new Error('SUMPRODUCT 的各区域必须具有相同大小。');
@@ -1128,7 +1200,7 @@ function evaluateMatch(
   if (![1, 0, -1].includes(matchType)) throw new Error('MATCH 的匹配类型必须是 -1、0 或 1。');
   if (matchType === 0) {
     const index = vector.findIndex((value) => value !== BLANK_CELL && compareValues(value, lookup) === 0);
-    if (index < 0) throw new Error('MATCH 未找到匹配值。');
+    if (index < 0) throw new FormulaEvaluationError('#N/A', 'MATCH 未找到匹配值。');
     return index + 1;
   }
   let candidate = -1;
@@ -1137,7 +1209,7 @@ function evaluateMatch(
     const comparison = compareValues(value, lookup);
     if ((matchType === 1 && comparison <= 0) || (matchType === -1 && comparison >= 0)) candidate = index;
   });
-  if (candidate < 0) throw new Error('MATCH 未找到匹配值。');
+  if (candidate < 0) throw new FormulaEvaluationError('#N/A', 'MATCH 未找到匹配值。');
   return candidate + 1;
 }
 
@@ -1194,7 +1266,7 @@ function evaluateVlookup(
     }
     if (approximate && comparison > 0) break;
   }
-  if (row < 0) throw new Error('VLOOKUP 未找到匹配值。');
+  if (row < 0) throw new FormulaEvaluationError('#N/A', 'VLOOKUP 未找到匹配值。');
   return values[row * table.columns + column - 1] ?? BLANK_CELL;
 }
 
@@ -1264,7 +1336,11 @@ function resolveCellValue(cells: Record<string, CellData> | undefined, address: 
   // Excel 会区分真正的空白单元格与公式返回的空文本 ""。
   // COUNTIF 等条件函数会把后者作为文本值参与条件判断。
   if (value === '' && !cell?.formula) return BLANK_CELL;
-  if (typeof value === 'string' && value.startsWith('#')) throw new Error(`${formatQualifiedAddress(sheet, address)} 包含公式错误。`);
+  if (typeof value === 'string' && value.startsWith('#')) {
+    const message = `${formatQualifiedAddress(sheet, address)} 包含公式错误。`;
+    if (value.trim().toUpperCase() === '#N/A') throw new FormulaEvaluationError('#N/A', message);
+    throw new Error(message);
+  }
   return value;
 }
 
@@ -1318,8 +1394,44 @@ function asFormulaScalar(value: FormulaValue): FormulaScalar {
 }
 
 function textValue(value: FormulaValue): string {
-  const scalar = asScalar(value);
-  return scalar === BLANK_CELL ? '' : String(scalar);
+  return formatAtomAsText(asScalar(value));
+}
+
+function formatAtomAsText(value: FormulaAtom): string {
+  if (value === BLANK_CELL) return '';
+  if (typeof value === 'boolean') return value ? 'TRUE' : 'FALSE';
+  return String(value);
+}
+
+function evaluateLogicalFold(
+  node: Extract<FormulaNode, { kind: 'call' }>,
+  resolve: FormulaResolver,
+  mode: 'and' | 'or',
+): boolean {
+  requireArgumentCount(node, 1, 255);
+  let sawLogical = false;
+  let result = mode === 'and';
+  for (const argument of node.arguments) {
+    const value = evaluateNode(argument, resolve);
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (typeof item === 'boolean') {
+          sawLogical = true;
+          result = mode === 'and' ? result && item : result || item;
+        } else if (typeof item === 'number') {
+          finiteResult(item);
+          sawLogical = true;
+          result = mode === 'and' ? result && item !== 0 : result || item !== 0;
+        }
+      }
+      continue;
+    }
+    sawLogical = true;
+    const truth = isTruthy(value);
+    result = mode === 'and' ? result && truth : result || truth;
+  }
+  if (!sawLogical) throw new FormulaEvaluationError('#VALUE!', `${node.name} 没有可计算的逻辑值。`);
+  return result;
 }
 
 function asVector(value: FormulaValue): FormulaAtom[] {
@@ -1501,9 +1613,12 @@ function calculateIrr(cashFlows: number[], guess: number): number {
   throw new Error('IRR 无法收敛。');
 }
 
-function outputValue(value: FormulaAtom): string | number {
+function outputValue(value: FormulaAtom): CellData['value'] {
   if (typeof value === 'number' && !Number.isFinite(value)) throw new Error('公式结果不是有限数值。');
-  return value === BLANK_CELL ? 0 : value === true ? 1 : value === false ? 0 : value;
+  if (value === BLANK_CELL) return 0;
+  // Preserve native boolean values at runtime while keeping CellData['value']
+  // compatible with out-of-slice ForecastBindingCellLike callers.
+  return value as CellData['value'];
 }
 
 function expandFormulaReference(reference: string): string[] {

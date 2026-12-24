@@ -52,7 +52,7 @@ export function hashRuntimeModel(model: RuntimeModel): string {
       sourceIdentity: {
         sheets: model.sourceIdentity.sheets,
         activeSheet: model.sourceIdentity.activeSheet,
-        sheetCells: model.sourceIdentity.sheetCells,
+        sheetCells: normalizeLineageSheetCells(model.sourceIdentity.sheetCells),
         definedNames: model.sourceIdentity.definedNames,
         objects: model.sourceIdentity.objects,
       },
@@ -77,6 +77,18 @@ export function createSimulationRunId(
   const sequence = runSequence.toString(36).padStart(4, '0');
   const entropy = fnv1a64(`${modelHash}\u0000${createdAt}\u0000${seed}\u0000${requestedTrials}\u0000${samplingMethod}\u0000${sequence}`);
   return `run-${entropy}-${sequence}`;
+}
+
+function normalizeLineageSheetCells(
+  sheetCells: NonNullable<RuntimeModel['sourceIdentity']>['sheetCells'],
+) {
+  return Object.fromEntries(Object.entries(sheetCells).map(([sheet, cells]) => [
+    sheet,
+    Object.fromEntries(Object.entries(cells).map(([address, cell]) => {
+      const value = cell.value as string | number | boolean;
+      return [address, typeof value === 'boolean' ? { ...cell, value: value ? 1 : 0 } : cell];
+    })),
+  ]));
 }
 
 function stableSerialize(value: unknown): string {
