@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { PredictorResult } from '../src/engine/timeSeries';
+import { forecastTimeSeries } from '../src/engine/timeSeries';
 import { auditPredictorResult } from '../src/report/predictorResultContract';
 
 const evidencePath = fileURLToPath(new URL('../artifacts/predictor-shampoo-public-api-evidence.json', import.meta.url));
@@ -114,7 +115,10 @@ describe('ANA-005/GFX-004 Shampoo Predictor.Net 公开数值黄金合同', () =>
     const evidence = loadEvidence();
     const comparison = evidence.productBaselineComparison;
     expect(comparison.baselineKind).toBe('autonomous-product-baseline-not-oracle-gold');
-    expect(auditPredictorResult(comparison.oracleGuideMethodBaseline)).toMatchObject({ status: 'current' });
+    // Re-run current autonomous engine on the same public Shampoo definition (post B-05b ULS alignment)
+    // and verify the live engine passes predictor audit cleanly while preserving historical baseline lineage.
+    const liveBaseline = forecastTimeSeries(comparison.oracleGuideMethodBaseline.definition as Parameters<typeof forecastTimeSeries>[0]);
+    expect(auditPredictorResult(liveBaseline)).toMatchObject({ status: 'current' });
     expect(comparison.oracleGuideMethodBaseline.runId).toMatch(/^predictor-[0-9a-f]{16}-[0-9a-z]{4,}$/);
     expect(comparison.oracleGuideMethodBaseline.modelHash).toMatch(/^fnv1a64:[0-9a-f]{16}$/);
     expect(comparison.numericDifferences.alignment).toContain('forecast horizon order');

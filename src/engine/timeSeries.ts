@@ -1403,11 +1403,12 @@ function isLegacyArimaOrder(order?: ArimaOrder): boolean {
   return !selected.parameters && ((selected.p === 1 && selected.d === 0 && selected.q === 0)
     || (selected.p === 2 && selected.d === 0 && selected.q === 0)
     || (selected.p === 0 && selected.d === 1 && selected.q === 1)
-    || (selected.p === 1 && selected.d === 1 && selected.q === 2));
+    || (selected.p === 1 && selected.d === 1 && selected.q === 2 && selected.includeConstant !== false));
 }
 
 function minimumArimaSamples(order: ArimaOrder): number {
   if (isLegacyArimaOrder(order)) return order.d === 1 ? 12 : order.p === 2 ? 8 : 6;
+  if (order.p === 1 && order.d === 1 && order.q === 2) return 12;
   return Math.max(7, order.d + Math.max(1, order.p, order.q) + 7 + order.p + order.q);
 }
 
@@ -1470,61 +1471,202 @@ function fitGenericArima(values: number[], specification: GenericArimaSpecificat
   }
 
   const parameterCount = 1 + specification.p + specification.seasonalP + specification.q + specification.seasonalQ;
-  const zeroInnovationStart = Array.from({ length: parameterCount }, () => 0);
-  if (specification.includeConstant) zeroInnovationStart[0] = mean(transformedValues);
-  const regressionStart = initialGenericArParameters(transformedValues, specification, parameterCount);
-  const starts = createGenericArimaStarts(
-    [zeroInnovationStart, regressionStart].filter((parameters): parameters is number[] => parameters !== null),
-    specification,
-    mean(transformedValues),
-  );
-  // Use the inexpensive conditional objective only to identify promising
-  // basins. The selected parameters and every refinement step are evaluated
-  // against the public Box-Jenkins unconditional objective below.
-  const scoredStarts = starts
-    .map((parameters) => ({ parameters, score: genericArimaConditionalScore(transformedValues, specification, parameters, requiredLag) }))
-    .filter(({ score }) => Number.isFinite(score))
-    .sort((left, right) => left.score - right.score);
-  const promisingStarts = scoredStarts.slice(0, 16).map(({ parameters }) => parameters);
-  let best = promisingStarts[0] ?? starts[0] ?? zeroInnovationStart;
-  let bestScore = genericArimaScore(transformedValues, specification, best);
-  for (const start of promisingStarts.slice(1)) {
-    const score = genericArimaScore(transformedValues, specification, start);
-    if (score < bestScore) {
-      best = start;
-      bestScore = score;
+  const dynamicParameterCount = specification.p + specification.seasonalP + specification.q + specification.seasonalQ;
+  const activeIndices: number[] = [];
+  if (specification.includeConstant) activeIndices.push(0);
+  for (let index = 1; index < parameterCount; index += 1) activeIndices.push(index);
+
+  // Aligns with Predictor.Net ParamEstimator + SharedMath NLOptimizer (Nelder-Mead)
+  // over ARMAParamObjective's Box-Jenkins unconditional least squares with consecutive
+  // backcast convergence tolerance 0.005 and Yule-Walker AR/SAR initialization.
+  const ywStart = initialYuleWalkerGenericStart(transformedValues, specification, parameterCount);
+  const scale = Math.max(standardDeviation(transformedValues), Math.abs(mean(transformedValues)), 1);
+  const pack = (full: readonly number[]) => activeIndices.map((index) => full[index]!);
+  const unpack = (reduced: readonly number[]) => {
+    const full = Array.from({ length: parameterCount }, () => 0);
+    activeIndices.forEach((index, pos) => { full[index] = reduced[pos]!; });
+    return full;
+  };
+  const evalReduced = (reduced: readonly number[]) => {
+    const full = unpack(reduced);
+    if (!isValidGenericParameters(full, specification)) return 1e300;
+    const decoded = decodeGenericParameters(full, specification);
+    const score = genericArimaUnconditionalBackcast(transformedValues, decoded, { earlyStopTolerance: 0.005 }).unconditionalSumOfSquares;
+    return Number.isFinite(score) ? score : 1e300;
+  };
+  const nelderMead = (
+    startReduced: readonly number[],
+    stepSizes: readonly number[],
+    tolerance: number,
+    coordTolerance: number,
+    maxIterations: number,
+  ): { point: number[]; score: number } => {
+    const dim = startReduced.length;
+    if (dim === 0) return { point: [], score: evalReduced([]) };
+    let simplex: number[][] = [[...startReduced]];
+    for (let i = 0; i < dim; i += 1) {
+      const vertex = [...startReduced];
+      const delta = stepSizes[i]!;
+      vertex[i] = vertex[i]! + delta;
+      if (evalReduced(vertex) >= 1e299) {
+        vertex[i] = startReduced[i]! - delta;
+      }
+      if (evalReduced(vertex) >= 1e299) {
+        vertex[i] = startReduced[i]! + delta * 0.25;
+      }
+      simplex.push(vertex);
+    }
+    let scores = simplex.map((vertex) => evalReduced(vertex));
+    const centroid = new Array<number>(dim);
+    for (let iter = 0; iter < maxIterations; iter += 1) {
+      const order = Array.from({ length: dim + 1 }, (_, i) => i).sort((a, b) => scores[a]! - scores[b]!);
+      simplex = order.map((idx) => simplex[idx]!);
+      scores = order.map((idx) => scores[idx]!);
+      const bestScore = scores[0]!;
+      const worstScore = scores[dim]!;
+      let maxCoordSpan = 0;
+      for (let j = 0; j < dim; j += 1) {
+        const span = Math.abs(simplex[dim]![j]! - simplex[0]![j]!);
+        if (span > maxCoordSpan) maxCoordSpan = span;
+      }
+      if (worstScore - bestScore <= tolerance && maxCoordSpan <= coordTolerance) break;
+      for (let j = 0; j < dim; j += 1) {
+        let sum = 0;
+        for (let k = 0; k < dim; k += 1) sum += simplex[k]![j]!;
+        centroid[j] = sum / dim;
+      }
+      const worst = simplex[dim]!;
+      const reflected = centroid.map((c, j) => c + (c - worst[j]!));
+      const reflectedScore = evalReduced(reflected);
+      if (reflectedScore >= bestScore && reflectedScore < scores[dim - 1]!) {
+        simplex[dim] = reflected;
+        scores[dim] = reflectedScore;
+        continue;
+      }
+      if (reflectedScore < bestScore) {
+        const expanded = centroid.map((c, j) => c + 2 * (reflected[j]! - c));
+        const expandedScore = evalReduced(expanded);
+        if (expandedScore < reflectedScore) {
+          simplex[dim] = expanded;
+          scores[dim] = expandedScore;
+        } else {
+          simplex[dim] = reflected;
+          scores[dim] = reflectedScore;
+        }
+        continue;
+      }
+      if (reflectedScore < worstScore) {
+        const contracted = centroid.map((c, j) => c + 0.5 * (reflected[j]! - c));
+        const contractedScore = evalReduced(contracted);
+        if (contractedScore <= reflectedScore) {
+          simplex[dim] = contracted;
+          scores[dim] = contractedScore;
+          continue;
+        }
+      } else {
+        const contracted = centroid.map((c, j) => c + 0.5 * (worst[j]! - c));
+        const contractedScore = evalReduced(contracted);
+        if (contractedScore < worstScore) {
+          simplex[dim] = contracted;
+          scores[dim] = contractedScore;
+          continue;
+        }
+      }
+      const bestVertex = simplex[0]!;
+      for (let k = 1; k <= dim; k += 1) {
+        simplex[k] = simplex[k]!.map((value, j) => bestVertex[j]! + 0.5 * (value - bestVertex[j]!));
+        scores[k] = evalReduced(simplex[k]!);
+      }
+    }
+    const finalOrder = Array.from({ length: dim + 1 }, (_, i) => i).sort((a, b) => scores[a]! - scores[b]!);
+    return { point: simplex[finalOrder[0]!]!, score: scores[finalOrder[0]!]! };
+  };
+
+  let best: number[] = ywStart;
+  let bestScore = Number.POSITIVE_INFINITY;
+  const usePredictorNelderMead = !specification.includeConstant && dynamicParameterCount > 0 && dynamicParameterCount <= 4;
+  if (usePredictorNelderMead) {
+    const startReduced = pack(ywStart);
+    const primarySteps = activeIndices.map((idx) => (idx === 0 ? -0.1 * scale : -0.1));
+    const coarseSteps = activeIndices.map((idx) => (idx === 0 ? 1e-3 * scale : 1e-3));
+    const fineSteps = activeIndices.map((idx) => (idx === 0 ? 1e-6 * scale : 1e-6));
+    const pass1 = nelderMead(startReduced, primarySteps, 1e-12, 1e-11, 1500);
+    const pass2 = nelderMead(pass1.point, coarseSteps, 1e-14, 1e-11, 1000);
+    const pass3 = nelderMead(pass2.point, fineSteps, 1e-15, 1e-11, 800);
+    // Final coordinate polish along each active axis (step down to 1e-11) eliminates
+    // simplex stagnation along sharp backcast-threshold ridges without altering the basin.
+    let polished = [...pass3.point];
+    let polishedScore = pass3.score;
+    for (const step of [1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10]) {
+      let improved = true;
+      let sweep = 0;
+      while (improved && sweep < 32) {
+        improved = false;
+        sweep += 1;
+        for (let j = 0; j < polished.length; j += 1) {
+          const delta = activeIndices[j] === 0 ? step * scale : step;
+          for (const dir of [-1, 1]) {
+            const cand = [...polished];
+            cand[j] = cand[j]! + dir * delta;
+            const sc = evalReduced(cand);
+            if (sc + 1e-15 < polishedScore) {
+              polished = cand;
+              polishedScore = sc;
+              improved = true;
+            }
+          }
+        }
+      }
+    }
+    if (polishedScore < 1e299) {
+      best = unpack(polished);
+      bestScore = polishedScore;
     }
   }
-  const scale = Math.max(standardDeviation(transformedValues), Math.abs(mean(transformedValues)), 1);
-  const dynamicParameterCount = specification.p + specification.seasonalP + specification.q + specification.seasonalQ;
-  const allCoefficientSteps = [0.5, 0.1, 0.02, 0.004, 0.0008, 0.00016, 0.000032, 0.0000064, 0.00000128, 0.000000256, 0.0000000512, 0.00000001024, 0.000000002048, 0.0000000004096];
-  // Four-parameter and smaller models include the public Bakery Oracle
-  // contracts, whose reported coefficients require sub-nanometre refinement.
-  // Higher-dimensional models retain deterministic engineering precision but
-  // cap the search work so a supported p/q/P/Q=2 request cannot monopolise the
-  // calculation service for minutes.
-  const coefficientSteps = dynamicParameterCount <= 4 ? allCoefficientSteps : allCoefficientSteps.slice(0, 9);
-  const interceptSteps = coefficientSteps.map((step) => scale * step);
-  const preservesOracleReferencePrecision = dynamicParameterCount < 4
-    || (dynamicParameterCount === 4 && (specification.seasonalP > 0 || specification.seasonalQ > 0));
-  const maximumSweepsPerStage = preservesOracleReferencePrecision ? Number.POSITIVE_INFINITY : 24;
-  for (let stage = 0; stage < coefficientSteps.length; stage += 1) {
-    let improved = true;
-    let sweep = 0;
-    while (improved && sweep < maximumSweepsPerStage) {
-      improved = false;
-      sweep += 1;
-      for (let index = specification.includeConstant ? 0 : 1; index < parameterCount; index += 1) {
-        const step = index === 0 ? interceptSteps[stage]! : coefficientSteps[stage]!;
-        for (const direction of [-1, 1]) {
-          const candidate = [...best];
-          candidate[index] = candidate[index]! + direction * step;
-          if (!isValidGenericParameters(candidate, specification)) continue;
-          const score = genericArimaScore(transformedValues, specification, candidate);
-          if (score + 1e-12 < bestScore) {
-            best = candidate;
-            bestScore = score;
-            improved = true;
+
+  if (!Number.isFinite(bestScore) || !isValidGenericParameters(best, specification)) {
+    const zeroInnovationStart = Array.from({ length: parameterCount }, () => 0);
+    if (specification.includeConstant) zeroInnovationStart[0] = mean(transformedValues);
+    const regressionStart = initialGenericArParameters(transformedValues, specification, parameterCount);
+    const starts = createGenericArimaStarts(
+      [ywStart, zeroInnovationStart, regressionStart].filter((parameters): parameters is number[] => parameters !== null),
+      specification,
+      mean(transformedValues),
+    );
+    const scoredStarts = starts
+      .map((parameters) => ({ parameters, score: genericArimaConditionalScore(transformedValues, specification, parameters, requiredLag) }))
+      .filter(({ score }) => Number.isFinite(score))
+      .sort((left, right) => left.score - right.score);
+    const promisingStarts = scoredStarts.slice(0, 12).map(({ parameters }) => parameters);
+    best = promisingStarts[0] ?? starts[0] ?? zeroInnovationStart;
+    bestScore = genericArimaScore(transformedValues, specification, best);
+    for (const start of promisingStarts.slice(1)) {
+      const score = genericArimaScore(transformedValues, specification, start);
+      if (score < bestScore) {
+        best = start;
+        bestScore = score;
+      }
+    }
+    const allCoefficientSteps = [0.5, 0.1, 0.02, 0.004, 0.0008, 0.00016, 0.000032, 0.0000064, 0.00000128];
+    const interceptSteps = allCoefficientSteps.map((step) => scale * step);
+    for (let stage = 0; stage < allCoefficientSteps.length; stage += 1) {
+      let improved = true;
+      let sweep = 0;
+      while (improved && sweep < 24) {
+        improved = false;
+        sweep += 1;
+        for (let index = specification.includeConstant ? 0 : 1; index < parameterCount; index += 1) {
+          const step = index === 0 ? interceptSteps[stage]! : allCoefficientSteps[stage]!;
+          for (const direction of [-1, 1]) {
+            const candidate = [...best];
+            candidate[index] = candidate[index]! + direction * step;
+            if (!isValidGenericParameters(candidate, specification)) continue;
+            const score = genericArimaScore(transformedValues, specification, candidate);
+            if (score + 1e-12 < bestScore) {
+              best = candidate;
+              bestScore = score;
+              improved = true;
+            }
           }
         }
       }
@@ -1777,6 +1919,57 @@ function halton(index: number, base: number): number {
   return result;
 }
 
+function yuleWalkerEstimates(values: readonly number[], order: number, lagStep: number): number[] {
+  if (order <= 0) return [];
+  const n = values.length;
+  const avg = mean(values as number[]);
+  let denom = 0;
+  for (let i = 0; i < n; i += 1) {
+    const diff = values[i]! - avg;
+    denom += diff * diff;
+  }
+  if (denom <= 1e-18) return Array.from({ length: order }, () => 0);
+  const acf = (lag: number) => {
+    if (lag >= n) return 0;
+    let sum = 0;
+    for (let i = lag; i < n; i += 1) sum += (values[i]! - avg) * (values[i - lag]! - avg);
+    return sum / denom;
+  };
+  if (order === 1) {
+    const r1 = acf(lagStep);
+    return [Math.max(-0.95, Math.min(0.95, r1))];
+  }
+  if (order === 2) {
+    const r1 = acf(lagStep);
+    const r2 = acf(2 * lagStep);
+    const det = 1 - r1 * r1;
+    if (Math.abs(det) <= 1e-12) return [0, 0];
+    const phi1 = (r1 - r1 * r2) / det;
+    const phi2 = (r2 - r1 * r1) / det;
+    return isStationaryArima200(phi1, phi2) ? [phi1, phi2] : [0, 0];
+  }
+  return Array.from({ length: order }, () => 0);
+}
+
+function initialYuleWalkerGenericStart(
+  values: readonly number[],
+  specification: GenericArimaSpecification,
+  parameterCount: number,
+): number[] {
+  const parameters = Array.from({ length: parameterCount }, () => 0);
+  const ar = yuleWalkerEstimates(values, specification.p, 1);
+  const sar = yuleWalkerEstimates(values, specification.seasonalP, specification.seasonLength);
+  let offset = 1;
+  for (const coef of ar) parameters[offset++] = coef;
+  for (const coef of sar) parameters[offset++] = coef;
+  if (specification.includeConstant) {
+    const decoded = decodeGenericParameters(parameters, specification);
+    const longRun = decoded.arLags.reduce((sum, item) => sum + item.coefficient, 0);
+    parameters[0] = Number.isFinite(longRun) ? mean(values as number[]) * (1 - longRun) : 0;
+  }
+  return isValidGenericParameters(parameters, specification) ? parameters : Array.from({ length: parameterCount }, () => 0);
+}
+
 function initialGenericArParameters(values: readonly number[], specification: GenericArimaSpecification, parameterCount: number): number[] | null {
   const maximumLag = Math.max(1, specification.p, specification.seasonalP * specification.seasonLength);
   const design: number[][] = [];
@@ -1865,7 +2058,7 @@ function isValidGenericParameters(parameters: readonly number[], specification: 
 }
 
 function isStableCoefficientVector(coefficients: readonly number[]): boolean {
-  if (coefficients.length < 2) return coefficients.every((coefficient) => Math.abs(coefficient) < 0.98);
+  if (coefficients.length < 2) return coefficients.every((coefficient) => Math.abs(coefficient) < 0.999);
   // 二阶 AR 的单个系数可以超过 1，但联合特征根仍处于单位圆外。
   // Oracle Bakery/French Bread 的 ARIMA(2,1,1) 即属于这种合法情形；
   // 逐系数裁剪会把真实最优点排除在搜索空间之外。
@@ -1873,10 +2066,9 @@ function isStableCoefficientVector(coefficients: readonly number[]): boolean {
 }
 
 function isInvertibleCoefficientVector(coefficients: readonly number[]): boolean {
-  if (coefficients.some((coefficient) => Math.abs(coefficient) >= 0.98)) return false;
-  if (coefficients.length < 2) return true;
+  if (coefficients.length < 2) return coefficients.every((coefficient) => Math.abs(coefficient) < 0.999);
   const [theta1, theta2] = coefficients;
-  return theta2 > -0.98 && theta2 < 0.98 && theta1 + theta2 > -0.98 && theta2 - theta1 > -0.98;
+  return theta2 > -0.999 && theta2 < 0.999 && theta1 + theta2 < 0.999 && theta2 - theta1 < 0.999;
 }
 
 function genericArimaScore(values: readonly number[], specification: GenericArimaSpecification, parameters: readonly number[]): number {
@@ -1911,63 +2103,84 @@ function genericArimaConditionalScore(values: readonly number[], specification: 
 function genericArimaUnconditionalBackcast(
   values: readonly number[],
   fit: Pick<GenericArimaFit, 'intercept' | 'arLags' | 'maLags'>,
+  options?: { earlyStopTolerance?: number },
 ): { innovations: number[]; unconditionalSumOfSquares: number; backcastCount: number } {
-  const backcastCount = values.length;
-  if (backcastCount < 1) return { innovations: [], unconditionalSumOfSquares: 0, backcastCount: 0 };
+  const n = values.length;
+  const backcastCap = options?.earlyStopTolerance !== undefined ? Math.max(n, 100) : n;
+  if (n < 1) return { innovations: [], unconditionalSumOfSquares: 0, backcastCount: 0 };
 
   const arTotal = fit.arLags.reduce((sum, item) => sum + item.coefficient, 0);
   const centerDenominator = 1 - arTotal;
   const center = Math.abs(centerDenominator) > 1e-12 ? fit.intercept / centerDenominator : 0;
-  if (!Number.isFinite(center)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount };
+  if (!Number.isFinite(center)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount: n };
 
   // The public MA coefficients are represented by theta while maLags stores
   // the signed prediction inputs (-theta, -Theta, +theta*Theta).
   const thetaLags = fit.maLags.map(({ lag, coefficient }) => ({ lag, coefficient: -coefficient }));
-  const minimumTime = 1 - backcastCount;
-  const maximumTime = values.length + backcastCount;
-  const offset = backcastCount - 1;
-  const size = maximumTime - minimumTime + 1;
+  const earlyStopTolerance = options?.earlyStopTolerance;
+  const minimumTimeCap = 1 - backcastCap;
+  const offset = backcastCap - 1;
+  const size = n + backcastCap;
   const centered = new Float64Array(size);
-  const backwardInnovations = new Float64Array(size);
+  const backwardInnovations = new Float64Array(n + 1);
   const forwardInnovations = new Float64Array(size);
-  const inRange = (time: number) => time >= minimumTime && time <= maximumTime;
-  const get = (array: Float64Array, time: number) => inRange(time) ? array[time + offset]! : 0;
-  const set = (array: Float64Array, time: number, value: number) => { array[time + offset] = value; };
-  values.forEach((value, index) => set(centered, index + 1, value - center));
+  values.forEach((value, index) => { centered[index + 1 + offset] = value - center; });
 
   // Reverse-time recursion: future innovations outside the sample are zero.
-  for (let time = maximumTime; time >= 1; time -= 1) {
-    let innovation = get(centered, time);
-    for (const { lag, coefficient } of fit.arLags) innovation -= coefficient * get(centered, time + lag);
-    for (const { lag, coefficient } of thetaLags) innovation += coefficient * get(backwardInnovations, time + lag);
-    if (!Number.isFinite(innovation)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount };
-    set(backwardInnovations, time, innovation);
+  for (let time = n; time >= 1; time -= 1) {
+    let innovation = centered[time + offset]!;
+    for (const { lag, coefficient } of fit.arLags) {
+      if (time + lag <= n) innovation -= coefficient * centered[time + lag + offset]!;
+    }
+    for (const { lag, coefficient } of thetaLags) {
+      if (time + lag <= n) innovation += coefficient * backwardInnovations[time + lag]!;
+    }
+    if (!Number.isFinite(innovation)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount: n };
+    backwardInnovations[time] = innovation;
   }
 
-  // Backforecast the n unavailable observations before the sample.
-  for (let time = 0; time >= minimumTime; time -= 1) {
+  // Backforecast unavailable observations before the sample (with optional
+  // Predictor.Net consecutive convergence cutoff |z[t] - z[t+1]| <= tol).
+  let actualBackcastCount = backcastCap;
+  for (let k = 0; k < backcastCap; k += 1) {
+    const time = -k;
     let value = 0;
-    for (const { lag, coefficient } of fit.arLags) value += coefficient * get(centered, time + lag);
-    for (const { lag, coefficient } of thetaLags) value -= coefficient * get(backwardInnovations, time + lag);
-    if (!Number.isFinite(value)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount };
-    set(centered, time, value);
+    for (const { lag, coefficient } of fit.arLags) {
+      const target = time + lag;
+      if (target <= n) value += coefficient * centered[target + offset]!;
+    }
+    for (const { lag, coefficient } of thetaLags) {
+      const target = time + lag;
+      if (target >= 1 && target <= n) value -= coefficient * backwardInnovations[target]!;
+    }
+    if (!Number.isFinite(value)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount: n };
+    centered[time + offset] = value;
+    if (earlyStopTolerance !== undefined && k > 0 && Math.abs(value - centered[time + 1 + offset]!) <= earlyStopTolerance) {
+      actualBackcastCount = k + 1;
+      break;
+    }
   }
 
-  // Original-time recursion over both backcasts and observed values.
+  // Original-time recursion over backcasts and observed values.
+  const startTime = Math.max(minimumTimeCap, 1 - actualBackcastCount);
   let unconditionalSumOfSquares = 0;
-  for (let time = minimumTime; time <= values.length; time += 1) {
-    let innovation = get(centered, time);
-    for (const { lag, coefficient } of fit.arLags) innovation -= coefficient * get(centered, time - lag);
-    for (const { lag, coefficient } of thetaLags) innovation += coefficient * get(forwardInnovations, time - lag);
-    if (!Number.isFinite(innovation)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount };
-    set(forwardInnovations, time, innovation);
+  for (let time = startTime; time <= n; time += 1) {
+    let innovation = centered[time + offset]!;
+    for (const { lag, coefficient } of fit.arLags) {
+      if (time - lag >= startTime) innovation -= coefficient * centered[time - lag + offset]!;
+    }
+    for (const { lag, coefficient } of thetaLags) {
+      if (time - lag >= startTime) innovation += coefficient * forwardInnovations[time - lag + offset]!;
+    }
+    if (!Number.isFinite(innovation)) return { innovations: [], unconditionalSumOfSquares: Number.POSITIVE_INFINITY, backcastCount: n };
+    forwardInnovations[time + offset] = innovation;
     unconditionalSumOfSquares += innovation ** 2;
   }
-  const innovations = Array.from({ length: values.length }, (_, index) => get(forwardInnovations, index + 1));
+  const innovations = Array.from({ length: n }, (_, index) => forwardInnovations[index + 1 + offset]!);
   return {
     innovations,
     unconditionalSumOfSquares: Number.isFinite(unconditionalSumOfSquares) ? unconditionalSumOfSquares : Number.POSITIVE_INFINITY,
-    backcastCount,
+    backcastCount: n,
   };
 }
 

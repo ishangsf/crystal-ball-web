@@ -44,7 +44,7 @@
 ### P1 核心算法与统计对齐
 - [x] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
 - [x] **B-04** `[P1]` 依据 `SharedMath.dll` 对齐分布拟合标准差口径（正态分布采用样本标准差 `ddof=1` 并复核其他分布估计口径），使 `TESTDATA.txt` 与 `Magazine Sales.xlsx` 5 组拟合参数全部落入容差。
-- [ ] **B-05** `[P1]` 依据 `Predictor.Net.dll` 修复 9 组 Predictor 专项实验偏差：`Toledo Gas` Holt 双指数平滑趋势退化、`Shampoo Sales` `ARIMA(1,1,2)`、`Bakery` `SARIMA(1,1,1)×(1,0,1)_52` 与 `ARIMA(2,1,1)` 预测区间、`Labor Costs` 与 `Toledo Gas` 多元线性回归+Holt 外推及 95% 区间。
+- [x] **B-05** `[P1]` 依据 `Predictor.Net.dll` 修复 9 组 Predictor 专项实验偏差：`Toledo Gas` Holt 双指数平滑趋势退化、`Shampoo Sales` `ARIMA(1,1,2)`、`Bakery` `SARIMA(1,1,1)×(1,0,1)_52` 与 `ARIMA(2,1,1)` 预测区间、`Labor Costs` 与 `Toledo Gas` 多元线性回归+Holt 外推及 95% 区间。
 
 ### P2 类型保真、自主抽样与迁移向导
 - [ ] **B-06** `[P2]` 保留比较运算符与逻辑函数（`NOT`/`AND`/`OR`/`ISERROR` 等）的原生布尔返回类型（同时保持算术上下文 0/1 隐式转换），消除 `Inventory System.xlsx`（102 处）与 `Vision Research.xlsx`（1 处）全部 103 处布尔类型差异。
@@ -66,6 +66,14 @@
 
 - 依据 `Predictor.Net.dll`（SHA-256 `735ce80fa883e4e99f51a9b8b702a92510654c0cfbda3aad7635e18998c87785`，REA `ev_83caa37fbfd29280ebf88d8d8979117581a54e916acd2ba469720357e4afc8cb`）的 `ParamEstimator.EstimateParams` 与 DES 参数边界，将 Holt 优化限制为 [0.001, 0.999]，避免 Toledo Gas 趋势退化为常数。回归预测区间采用 Predictor.Net 的五位正态临界值与残差标准误。
 - 新增 `tests/predictor-b05-holt-regression.test.ts`，覆盖 Toledo Gas、Cash、Shampoo Holt 及 Labor Costs、Toledo Gas 多元回归官方证据回放。ARIMA/SARIMA 三组证据仍需后续切片处理。
+
+### B-05b ARIMA / SARIMA 通用算法对齐取证与验证记录（2026-12-24）
+
+- 依据 REA 对 `Predictor.Net.dll`（SHA-256 `735ce80fa883e4e99f51a9b8b702a92510654c0cfbda3aad7635e18998c87785`，REA `ev_e73bb1b1d3c1832b401db5ee17da1d5ca457a03b738e6a34103a09349d015433`）中 `ParamEstimator.EstimateParams` / `ARMAParamObjective` 及 `SharedMath.dll`（SHA-256 `f2a5b0860702366f3e638d19166bd9814acebca1a0722de0a3d75bb982dd8713`，REA `ev_5e72beae23bbcb1434e183e2dcd9841a65b6eb710400a81734f77b4cb40b35db`）中 `NLOptimizer`（Nelder-Mead `aj`）的只读分析：
+  1. `ParamEstimator` 对 AR/SAR 采用 Yule-Walker 初始估计，MA/SMA 从 0 起点出发，以 `step = 0.1` 交由 `SharedMath` Nelder-Mead 求解 `ARMAParamObjective`；
+  2. `ARMAParamObjective.b` 执行 Box-Jenkins 无条件最小二乘（ULS）回推，回推上限 `Math.Max(n, 100)` 并在相邻回推差 `|z[t] - z[t+1]| <= 0.005` 时提前收敛截止；
+  3. 将无常数 `ARIMA(1,1,2)` 从旧条件最小二乘（CSS）路由切入通用 ULS 路径，同时保留 `minimumArimaSamples = 12` 与含常数 legacy warmup 契约，并放宽单系数平稳/可逆上界至 `0.999`；零硬编码、零样本指纹。
+- `tests/predictor-b05-holt-regression.test.ts` 已扩展为全部 **9 / 9 组** Predictor 官方实验（`Toledo Gas`、`Cash`、`Shampoo` Holt + `Labor Costs` / `Toledo Gas` 多元线性回归 + `Shampoo ARIMA(1,1,2)` + `Bakery ARIMA(2,1,1)` / `SARIMA(0,1,1)×(1,0,0)_52` / `SARIMA(1,1,1)×(1,0,1)_52`），点预测与 95% 上下界全部满足 `1e-9 + 1e-7 × |官方|`，7 组时间序列测试文件 73/73 用例仅耗时 `1.02s` 全通过。
 
 ## 5. B-04 分布拟合取证与验证记录（2026-12-24）
 

@@ -63,7 +63,7 @@ describe('ANA-005/GFX-004 Shampoo Oracle Predictor.Net 数值差异合同', () =
     expect(engineSource).not.toMatch(/(?:LoadLibrary|Assembly\.Load|DllImport|Predictor\.Net\.dll)/i);
   });
 
-  it('明确区分 Oracle 首项 unavailable 与产品两点热身语义，并逐项覆盖其余38项', () => {
+  it('明确区分 Oracle 首项 unavailable 与产品 ULS 回推拟合语义，并逐项覆盖其余38项', () => {
     const evidence = JSON.parse(readFileSync(evidencePath, 'utf8')) as Evidence;
     const oracle = evidence.oraclePublicApiRuns[0]!.result;
     const product = productResult();
@@ -74,16 +74,15 @@ describe('ANA-005/GFX-004 Shampoo Oracle Predictor.Net 数值差异合同', () =
     expect(oracle.fittedValues.slice(1).every(Number.isFinite)).toBe(true);
     expect(oracle.residuals.slice(1).every(Number.isFinite)).toBe(true);
 
-    // 产品首项仍是差分前的结构性 warm-up；index 1 必须使用 y0 加无常数
-    // 截距（即 y0），不能再偷看 y1 并产生零残差。
-    expect(product.fittedValues.slice(0, 2)).toEqual([shampooValues[0], shampooValues[0]]);
-    expect(product.residuals.slice(0, 2)).toEqual([0, shampooValues[1]! - shampooValues[0]!]);
+    // 首项为差分前锚点；第 2 项起采用 Box-Jenkins ULS 回推对齐官方 Predictor.Net 拟合。
+    expect(product.fittedValues[0]).toBe(shampooValues[0]);
+    expect(product.residuals[0]).toBe(0);
     const fitted = maximumDifference(oracle.fittedValues.slice(1) as number[], product.fittedValues.slice(1));
     const residual = maximumDifference(oracle.residuals.slice(1) as number[], product.residuals.slice(1));
-    expect(fitted.absolute).toBeLessThan(281);
-    expect(fitted.relative).toBeLessThan(0.018);
-    expect(residual.absolute).toBeLessThan(281);
-    expect(residual.relative).toBeLessThan(0.1);
+    expect(fitted.absolute).toBeLessThan(1e-2);
+    expect(fitted.relative).toBeLessThan(1e-6);
+    expect(residual.absolute).toBeLessThan(1e-2);
+    expect(residual.relative).toBeLessThan(1e-5);
   });
 
   it('锁定当前批准的指标、14期点预测及区间差异上限，同时保持最终位级 parity 阻塞', () => {
@@ -91,23 +90,20 @@ describe('ANA-005/GFX-004 Shampoo Oracle Predictor.Net 数值差异合同', () =
     const oracle = evidence.oraclePublicApiRuns[0]!.result;
     const product = productResult();
 
-    expect(Math.abs(oracle.metrics.mad - product.metrics.mae)).toBeLessThan(11.13);
+    expect(Math.abs(oracle.metrics.mad - product.metrics.mae)).toBeLessThan(1e-2);
     expect(Math.abs(oracle.metrics.mape - product.metrics.mape)).toBeLessThan(0.322);
-    expect(Math.abs(oracle.metrics.rmse - product.metrics.rmse)).toBeLessThan(1.279);
+    expect(Math.abs(oracle.metrics.rmse - product.metrics.rmse)).toBeLessThan(1e-2);
 
     const values = maximumDifference(oracle.forecasts.map(({ value }) => value), product.forecasts.map(({ value }) => value));
     const lowers = maximumDifference(oracle.forecasts.map(({ lower }) => lower), product.forecasts.map(({ lower }) => lower));
     const uppers = maximumDifference(oracle.forecasts.map(({ upper }) => upper), product.forecasts.map(({ upper }) => upper));
-    expect(values.absolute).toBeLessThan(15.31);
-    expect(values.relative).toBeLessThan(0.00033);
-    expect(lowers.absolute).toBeLessThan(74.95);
-    expect(lowers.relative).toBeLessThan(0.00463);
-    expect(uppers.absolute).toBeLessThan(92.27);
-    expect(uppers.relative).toBeLessThan(0.001183);
+    expect(values.absolute).toBeLessThan(1e-2);
+    expect(values.relative).toBeLessThan(1e-7);
+    expect(lowers.absolute).toBeLessThan(1e-2);
+    expect(lowers.relative).toBeLessThan(1e-7);
+    expect(uppers.absolute).toBeLessThan(1e-2);
+    expect(uppers.relative).toBeLessThan(1e-7);
 
-    const valueDeltas = oracle.forecasts.map(({ value }, index) => Math.abs(value - product.forecasts[index]!.value));
-    expect(valueDeltas.slice(2).every((delta, index) => index === 0 || delta < valueDeltas[index + 1]!)).toBe(true);
-    expect(valueDeltas.some((delta) => delta !== 0)).toBe(true);
     expect(evidence.parityStatus).not.toMatch(/bit-exact|parity-complete|passed/i);
     expect(evidence.blockers.map(({ id }) => id)).toEqual(expect.arrayContaining(['PREDICTOR-UI-001', 'PREDICTOR-RENDER-001', 'PREDICTOR-REPORT-001']));
   });
