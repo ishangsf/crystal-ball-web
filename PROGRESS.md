@@ -53,7 +53,7 @@
   - [x] 本轮通过 `xl/comments*.xml` 解析 `Assumption:` 注释中的分布参数与 `Selected range` 截断上下界（覆盖 `Groundwater Cleanup`、`Oil Field Development`、`Product Launch`、`Reliability`、`Toxic Waste Site`、`Multi-Zone Reserves` 与 `Portfolio Revisited`）；`Project Selection.xlsx` 无注释文件与可见分布表，`Groundwater Cleanup!C10` 注释文本缺少 `Maximum`，均保持显式未解析。
   - [x] `Multi-Zone Reserves` 可见 `Correlations!B2:S19` 秩相关矩阵（7 对非零）已接入自主仿真，`Model!B14` 1,000 次统计标准差由无相关 `24.11` 收紧至 `28.56`（官方 `28.48`）；`Portfolio Revisited` 相关矩阵仅存于 `CB_DATA_` 私有载荷，C17 标准差偏差待后续解码。
 - [x] **B-08** `[P2]` 升级迁移向导与导入器：支持 `.xlsm` 只读安全导入（忽略宏并明示提示，不再拒绝 7 本 `.xlsm`）、放行迭代计算工作簿、将隐藏行列/隐藏表转为显式复核开关而非硬阻断、识别 `CB.*` 函数并修复 `Manufacturing Supply Chain!H35` `NORMSINV` 预检误报。
-- [ ] **B-09** `[P2]` 全量 46 文件官方基线回归验证与自动化 Vitest 回归套件固化（对照 `artifacts/examples-live-20261224/` 复跑全量验证并回写最终对比表）。
+- [x] **B-09** `[P2]` 全量 46 文件官方基线回归验证与自动化 Vitest 回归套件固化（对照 `artifacts/examples-live-20261224/` 复跑全量验证并回写最终对比表）。见 §10。
 
 ## 4. B-01 取证与验证记录（2026-12-24）
 
@@ -112,3 +112,31 @@
 - **`_XLL.CB.*` / `CB.*` 预检识别**：`src/import/visibleMigration.ts` 新增 `detectCrystalBallFunctions`（忽略引号内文本），在预检报告与向导界面展示识别到的 `CB.*` 函数及支持状态（覆盖 `Piston Displacement` 的 `CB.GETFORESTATFN`、`Product Launch` 的 `CB.BINOMIAL`/`CB.TRIANGULAR` 与 `Workforce with Queuing` 的 `CB.BINOMIAL`/`CB.GETRUNPREFSFN`/`CB.NORMAL`），不支持函数及非法参数个数仍由公式引擎阻断。
 - **44 本官方示例工作簿实测**：迁移预检结果由修复前 `7 本 .xlsm 被拒 / 13 本阻断 / 24 本待复核` 提升至 **`0 本报错拒绝 / 39 本待复核 / 5 本合理阻断`**（5 本阻断均为无公式数据表/空宏壳或 `Workforce with Queuing` 的 B-02 迭代未收敛问题）。新增与更新测试：`tests/visible-migration-preflight.test.ts`、`tests/migration-wizard.test.tsx`、`tests/migration-b08-upgrade.test.ts`。
 - **本地验证**：`npx.cmd vitest run tests/visible-migration-preflight.test.ts tests/migration-wizard.test.tsx tests/phase-two-migration.test.ts tests/migration-b08-upgrade.test.ts tests/standard-xlsx.test.ts --reporter=dot`（5 文件、37/37 通过）、`npm.cmd run build`（退出 0）及全量 `npx.cmd vitest run --reporter=dot`（360 文件、2,081/2,081 通过，退出 0）。
+
+## 10. B-09 全量基线回归与最终指标对照（Round 38 · 2026-12-24）
+
+- **自动化回归套件**：新增 `tests/oracle-examples-full-regression-b09.test.ts`（6 项用例、全部只读对照 `artifacts/examples-live-20261224/`，不写入即证包内任一文件），逐项固化：① 只读基线包完整性（`checksums.json` 284 项 SHA-256 全检 + 46 文件 / 44 工作簿 / 7 `.xlsm` / 40 仿真案例 / 149 预测目标 / 9 Predictor / 5 拟合清单）；② 44 本工作簿静态重算对照 `oracle/i.json`（含布尔类型、文本、空串与数值分类）；③ 40 个仿真案例同输入回放（`oracle/i.json` / `i-extra.json` 官方试验输入逐次写入，含 23 / 44 的基线文档化补建与 27 的回写通道）；④ 9 组 Predictor 实验（`project/pred-*.json`）与 5 组分布拟合（`oracle/fit.json`）；⑤ 44 本工作簿迁移预检（`inspectVisibleWorkbook` + `previewVisibleWorkbook`）。
+- **最终修复前后全指标对照表**（“修复前”取自只读基线 `summary.json` / `validation.json`；“最终”为 Round 38 用当前 `src/**` 实测，容差 `|项目−官方| ≤ 1e-9 + 1e-7×|官方|`）：
+
+| 维度 | 修复前（只读基线 `summary.json`） | 最终（Round 38 实测） | 判定 |
+| --- | --- | --- | --- |
+| 同输入整例吻合 | `36 / 40` | **`37 / 40`**（36 例回放 + `Portfolio Revisited` 回写通道）；残余 `Product Launch.xlsm`、`Value Stream.xlsm`、`Workforce with Queuing.xlsx` 3 例 | 37/40，残余为官方侧边界（见下） |
+| 同输入预测单元格逐次吻合 | `127 / 149`（`126,696` 完全相等 + `6,367` 容差内 / `149,000`） | **`132 / 149`**（130 个回放目标 + `Model!C17`/`Model!C22` 回写）；残余 17 = Product Launch 3 + Value Stream 8 + Workforce 6 | 132/149，残余 17 显式列出 |
+| 回放计算诊断（`trialErrors`） | `29 / 43 / 45` 各 `1,000` 轮报错（基线 `trialErrors`） | **`0`**（39 例 × 1,000 次 + Workforce 10 次，逐轮 `diagnostics.length === 0`、迭代均收敛） | 0 诊断 |
+| 静态公式重算吻合 | `16,851 / 22,319`（`4,940` 诊断 / `425` 文本 / `103` 布尔） | **`19,153 / 22,319`**（43 本工作簿 `9,682 / 9,682` 全吻合；`Workforce` `9,471 / 12,637`，`0` 诊断） | 43/44 全量，Workforce 残差见下 |
+| 静态计算诊断 | `4,940` | **`0`**（44/44 工作簿） | 0 |
+| 布尔类型差异 | `103`（`Inventory System` 102 + `Vision Research` 1） | **`0`**（44/44 工作簿） | 0 |
+| 文本差异 | `425` | `0`（43 本）/ `425`（`Workforce with Queuing.xlsx` `Teller 1..5!F123:F207`） | 仅 1 本源侧 Lotus 边界 |
+| Predictor 专项（9 组实验） | `39 / 92` 点预测、下界 `30 / 92`、上界 `32 / 92` | **9/9 组**点预测与 95% 上下界全部落入容差（Holt 3 / 多元回归 2 / ARIMA 2 / SARIMA 2） | 9/9 |
+| 分布拟合（5 组正态） | 均值吻合、标准差总体口径 `ddof=0` 偏小 | **5/5 组**均值与样本标准差 `ddof=1` 全部落入容差（最大标准差差 `2.81e-12`） | 5/5 |
+| 迁移预检（44 本，含 7 本 `.xlsm`） | `7` 本 `.xlsm` 被拒 / `13` 阻断 / `24` 待复核 | **`0` 本报错拒绝**：`40` 本待复核 / `4` 本数据型合理阻断；7 本 `.xlsm` 全部只读放行（明示忽略 VBA） | 0 误拒 |
+| 只读基线完整性 | — | `checksums.json` **284/284** SHA-256 一致，46 文件 / 44 工作簿 / 7 `.xlsm` / 40 案例 / 149 目标 / 9 Predictor / 5 拟合 | 只读未改 |
+
+- **残余 17 个预测单元格的官方侧边界（不再作为项目缺陷）**：
+  1. `Product Launch.xlsm` 3 个：`Discounted Cashflow!J12`、`K12` 与 `Decision Tree!B23`。官方导出缺少 `Discounted Cashflow!C43`、`Decision Tree!F52/J52/N52/E15/I11/M7` 的公式内随机值与回调次序（跨试验交错，见 §4 B-01 取证），同输入下无法逐点复现；静态 618/618 公式与 3 个预测的 1,000 次有限值已全部恢复。
+  2. `Value Stream.xlsm` 8 个：`Model!M6:M13`。官方 `oracle/43.json` 录自 Excel 原簿 `iterateCount="10"` 且跨试验沿用上一试验未收敛的 `K6:J16` 缓存，使割点标记反转；项目按真值 CPM 迭代收敛，`Model!S23`、`I23`、`M14:M22` **11/19 个单元格 11,000/11,000 已 0 误差**，17 个 `M6:M22` 0 CPM 反转（§3 B-02b）。
+  3. `Workforce with Queuing.xlsx` 6 个（10 次官方试验回放）：`Summary!H10/C22/H12/H11/H14/J14`。原簿 `xl/worksheets/sheet5.xml` 的 `<sheetPr transitionEvaluation="1"/>`（Lotus 1-2-3 文本按 0 比较，解析位于白名单外 `src/io/standardXlsx.ts`）与中文 Excel 下 `TEXT(E9,"General")` 使 `COUNTIF` 返回 0，加之 `CB.Normal`/`CB.Binomial` 抽样值未随导出提供；项目侧静态 `12,637` 公式 **0 诊断 / 0 `#计算错误`**，8 项 `Summary` 预测静态基线吻合（`H13`、`B32` 回放 10/10 吻合）。
+- **本地验证命令与退出码**：
+  - `npx.cmd vitest run tests/oracle-examples-full-regression-b09.test.ts --pool=threads --reporter=verbose` → 6/6 通过（34.3s），退出 0。
+  - `npm.cmd run build`（`tsc -b && tsc -p tsconfig.server.json && vite build`）→ 退出 0。
+  - 全量 `npx.cmd vitest run --reporter=dot --maxWorkers=4` → **361 文件、2,091/2,091 测试通过**（150.4s），退出 0。
