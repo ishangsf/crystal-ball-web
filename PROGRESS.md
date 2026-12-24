@@ -42,7 +42,7 @@
 - 新增 `tests/iterative-calculation.test.ts`，覆盖依赖顺序、循环收敛和运行时配置透传。该切片未将 B-02 官方全量 19,000/8,000 证据指标提前标记为完成。
 
 ### P1 核心算法与统计对齐
-- [ ] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
+- [x] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
 - [x] **B-04** `[P1]` 依据 `SharedMath.dll` 对齐分布拟合标准差口径（正态分布采用样本标准差 `ddof=1` 并复核其他分布估计口径），使 `TESTDATA.txt` 与 `Magazine Sales.xlsx` 5 组拟合参数全部落入容差。
 - [ ] **B-05** `[P1]` 依据 `Predictor.Net.dll` 修复 9 组 Predictor 专项实验偏差：`Toledo Gas` Holt 双指数平滑趋势退化、`Shampoo Sales` `ARIMA(1,1,2)`、`Bakery` `SARIMA(1,1,1)×(1,0,1)_52` 与 `ARIMA(2,1,1)` 预测区间、`Labor Costs` 与 `Toledo Gas` 多元线性回归+Holt 外推及 95% 区间。
 
@@ -72,3 +72,9 @@
 - `rea inspect-managed-members "C:/Program Files/Oracle/Crystal Ball/Bin/SharedMath.dll" --type Decisioneering.SharedMath.Statistics --format json` 观察到 `StandardDeviation` 与 `StandardDeviationP` 是独立方法。前者的 `Statistics.StandardDeviation(double[])` 调用链进入带均值的实现并按样本分母计算，后者单独保留总体分母。证据 SHA-256 为 `f2a5b0860702366f3e638d19166bd9814acebca1a0722de0a3d75bb982dd8713`，REA evidence id 为 `ev_67c07192b800562ed94f222ec4f01a174e04c7fdc11127dbed142c4e540e66e6`。
 - `src/engine/fitting.ts` 的正态矩估计、溢出回退矩估计与对数正态对数空间估计及其置信区间均改为 `n - 1`。`src/engine/oracleFitting.ts` 的逻辑斯蒂初始尺度也改用同一 SharedMath 样本方差。Gamma、Weibull、Beta、Poisson、三角和离散分布路径使用各自 MLE/边界公式，没有把总体标准差作为最终参数。
 - 对本机 `C:/Program Files/Oracle/Crystal Ball/Examples/TESTDATA.txt` 与 `Magazine Sales.xlsx` 的五组官方数据重跑 `fitDistributions(..., ['normal'])`，均值和标准差全部满足 `|项目−官方| ≤ 1e-9 + 1e-7×|官方|`，最大标准差差异为 `2.81e-12`。新增 `tests/fitting-ddof-regression.test.ts` 固化五组官方回归以及正态、对数正态和 oracle 对数正态锁定位置的 `ddof=1` 检查。
+
+## 6. B-03 预测统计回写与 CB.GetForeStatFN 验证记录（2026-12-24）
+
+- 依据 REA 对 `CBObjectStore.dll`（SHA-256 `c047040bb9320b29dda55f9f45569b1f981b93e8907b35b2f3f32bb62623b77d`，REA `ev_a1bd4e319a0a79fb2ff1529061d6aa4c12be50c213c69cdf4fc2c99da1c1388a`）中 `Decisioneering.CB.CBObjectStore.CB7.ForecastCellRef` 与 `ExcelCellRef` 的只读分析，Auto Extract 目标锚点通过工作簿 `CBCR_*` 定义名称关联，配合 `CB_*` 预测定义名称及显式 `_xll.CB.GetForeStatFN` 公式实现唯一收口解析（`src/import/oracleCbReader.ts` 导出 `extractForecastStatisticBindings`，由 `src/io/standardXlsx.ts` 与 `src/model/runtimeModels.ts` 复用），且普通无 `CBCR_*` 工作簿中的 `Mean`/`Standard Deviation`/`Number of Units` 输入参数表零误匹配。
+- `src/engine/simulation.ts` 的 `applyForecastStatisticWritebacks` 使用 `extractFormulaDependencies` + `expandDefinedNamesInFormula` 构建传递下游依赖子图（兼容 `$C$20` 绝对引用、跨表多跳链，避免 `C2`/`C20` 误匹配），仅重算受影响子图并透传完整 `runPreferences` 与 `forecastStatistic` 上下文；运行副本隔离原 `RuntimeModel`。
+- 新增 `tests/forecast-statistic-writeback.test.ts`（5/5 通过）：实测 `Portfolio Revisited.xlsx` 1,000 次官方试验回放（`Model!C20=6876.199477240173`、`C21=6961.751465522693`、`C22=3395.3237444788333`）、`Workforce with Queuing.xlsx` 绑定与官方 `H12/H13` 回写（`Summary!J9=1000`、`J12=0.151`、`J13=73.625`、`J14=0.0020509337860780985`）、`Piston Displacement.xlsx` 1,000 次官方回放（`E25=0.190878414368166`、`H34=12.700843808759064`、`D32=12.705714296354966`、`D33=0.190878414368166` 及下游 `J36`）、防误匹配用例与跨表多跳/`CB.GetRunPrefsFN` 用例，全部满足 `1e-9 + 1e-7 × |官方|`。

@@ -2,6 +2,9 @@ import { unzipWorkbookBounded } from './boundedZip';
 import { strToU8, zipSync } from 'fflate';
 import type { CellData, SheetCellMap, SheetMergedRangeMap, WorkbookCalculation, WorkbookDefinedName, XlsxPreservation } from '../types';
 import { normalizeCellAddress } from '../model/formulaEngine';
+import { extractForecastStatisticBindings, type ForecastStatisticBinding } from '../import/oracleCbReader';
+
+export { extractForecastStatisticBindings, type ForecastStatisticBinding };
 
 const textDecoder = new TextDecoder('utf-8');
 const MAX_ARCHIVE_BYTES = 50 * 1024 * 1024;
@@ -18,6 +21,7 @@ export type StandardXlsxWorkbook = {
   xlsxPreservation: XlsxPreservation;
   warnings: string[];
   calculation: WorkbookCalculation;
+  forecastStatisticBindings: ForecastStatisticBinding[];
 };
 
 export type StandardXlsxExportInput = {
@@ -134,7 +138,8 @@ function importXlsxArchive(archive: Uint8Array, options: { compatibilityValidati
   const activeTab = Number(getAttribute(/<workbookView\b[^>]*>/i.exec(workbookXml)?.[0] ?? '', 'activeTab') ?? 0);
   const requestedActiveSheet = allSheets[Math.min(Math.max(0, activeTab), allSheets.length - 1)]?.name;
   const activeSheet = sheets.find((sheet) => sheet.name === requestedActiveSheet)?.name ?? sheets[0].name;
-  return { sheets: sheets.map((sheet) => sheet.name), activeSheet, sheetCells, definedNames, mergedRanges, xlsxPreservation, warnings, calculation };
+  const forecastStatisticBindings = extractForecastStatisticBindings(sheetCells, definedNames);
+  return { sheets: sheets.map((sheet) => sheet.name), activeSheet, sheetCells, definedNames, mergedRanges, xlsxPreservation, warnings, calculation, forecastStatisticBindings };
 }
 
 function parseCalculationSettings(workbookXml: string): StandardXlsxWorkbook['calculation'] {

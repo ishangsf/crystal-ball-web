@@ -73,6 +73,18 @@ export type OracleCbCorrelationReference = {
   target: string;
 };
 
+export type OracleCbForecastStatisticBinding = {
+  targetSheet: string;
+  targetAddress: string;
+  forecastSheet: string;
+  forecastAddress: string;
+  statisticIndex: number;
+  formula: string;
+  source: 'formula' | 'auto-extract';
+};
+
+export type ForecastStatisticBinding = OracleCbForecastStatisticBinding;
+
 export type OracleCbRecognitionReport = {
   recognized: boolean;
   confidence: 'none' | 'medium' | 'high';
@@ -82,6 +94,7 @@ export type OracleCbRecognitionReport = {
   versions: string[];
   objectReferences: OracleCbObjectReference[];
   correlationReferences: OracleCbCorrelationReference[];
+  forecastStatisticBindings: OracleCbForecastStatisticBinding[];
   blockMetadata: Array<{ name: string; value: string }>;
   dataBlocks: OracleCbDataBlock[];
   adapter: OracleCbAdapter;
@@ -215,10 +228,274 @@ function readVisibleWorkbookCells(
 }
 
 function parseOracleTarget(target: string) {
-  const match = /^((?:'[^']+'|[^!]+))!\$?([A-Z]+)\$?(\d+)$/i.exec(target.trim());
+  const match = /^((?:'[^']+'|[^!]+))!\$?([A-Z]+)\$?(\d+)$/i.exec(target.trim().replace(/^=/, ''));
   if (!match) return null;
   const sheet = match[1].replace(/^'|'$/g, '').replace(/''/g, "'");
   return { sheet, address: `${match[2].toUpperCase()}${match[3]}` };
+}
+
+type ForecastBindingCellLike = {
+  value?: string | number | null;
+  formula?: string | null;
+};
+
+type ForecastBindingDefinedNameLike = {
+  name: string;
+  formula?: string;
+  value?: string;
+};
+
+function parseStatisticLabelIndex(rawLabel: string): number | undefined {
+  const label = rawLabel.replace(/&gt;/gi, '>').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!label) return undefined;
+  if (/^(?:no\.?\s*of\s*trials|number\s+of\s+trials|trials|trial\s+count)$/.test(label)) return 1;
+  if (/^(?:mean|average)$/.test(label) || /^avg\.?\s+/.test(label)) return 2;
+  if (/^median$/.test(label)) return 3;
+  if (/^mode$/.test(label)) return 4;
+  if (/^(?:standard\s*deviation|std\.?\s*dev\.?|stdev)$/.test(label)) return 5;
+  if (/^variance$/.test(label)) return 6;
+  if (/^skewness$/.test(label)) return 7;
+  if (/^kurtosis$/.test(label)) return 8;
+  if (/^coeff(?:icient)?\.?\s*of\s*vari(?:ability|ation)$/.test(label)) return 9;
+  if (/^minimum$/.test(label)) return 10;
+  if (/^maximum$/.test(label)) return 11;
+  if (/^range(?:\s*width)?$/.test(label)) return 12;
+  if (/^mean\s*std\.?\s*error$/.test(label)) return 13;
+  return undefined;
+}
+
+function splitCellAddressParts(address: string) {
+  const match = /^([A-Z]+)(\d+)$/i.exec(address);
+  return match ? { column: columnNumber(match[1]), row: Number(match[2]) } : null;
+}
+
+function isNumericWritableCell(cell: ForecastBindingCellLike | undefined) {
+  return Boolean(cell && !cell.formula && typeof cell.value === 'number' && Number.isFinite(cell.value));
+}
+
+function tokenizeSemanticWords(text: string | null | undefined) {
+  if (!text) return new Set<string>();
+  return new Set(
+    text
+      .replace(/&gt;/gi, '>')
+      .toLowerCase()
+      .replace(/^avg\.?\s+/, '')
+      .split(/[^a-z0-9>]+/)
+      .filter((token) => token.length >= 2 && !['of', 'the', 'per', 'for', 'and'].includes(token)),
+  );
+}
+
+function formulaReferencesTarget(
+  formula: string | null | undefined,
+  formulaSheet: string,
+  targetSheet: string,
+  targetAddress: string,
+) {
+  if (!formula) return false;
+  const escapedAddress = targetAddress.replace(/^([A-Z]+)(\d+)$/i, '\\$?$1\\$?$2');
+  if (formulaSheet === targetSheet) {
+    return new RegExp(`(?:^|[^A-Z0-9_!])${escapedAddress}(?![0-9A-Z_])`, 'i').test(formula);
+  }
+  const escapedSheet = targetSheet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:'${escapedSheet}'|${escapedSheet})!${escapedAddress}(?![0-9A-Z_])`, 'i').test(formula);
+}
+
+/**
+ * Unified ForecastCellRef / CB.GetForeStatFN binding extractor shared by
+ * standardXlsx.ts and oracleCbReader.ts.
+ *
+ * - Explicit `_xll.CB.GetForeStatFN(cell, index)` callbacks are extracted for
+ *   any workbook.
+ * - Auto Extract writebacks (without explicit formulas) are strictly gated on
+ *   Oracle Crystal Ball `CBCR_*` (ExcelCellRef / ForecastCellRef anchor) and
+ *   `CB_*` forecast defined names so ordinary spreadsheets with "Mean" or
+ *   "Standard Deviation" input tables are never falsely matched.
+ */
+export function extractForecastStatisticBindings(
+  cells: Record<string, Record<string, ForecastBindingCellLike>>,
+  definedNames: ForecastBindingDefinedNameLike[] = [],
+): ForecastStatisticBinding[] {
+  const bindings: ForecastStatisticBinding[] = [];
+  const occupied = new Set<string>();
+  const addBinding = (binding: ForecastStatisticBinding) => {
+    const key = `${binding.targetSheet}\u0000${binding.targetAddress}\u0000${binding.forecastSheet}\u0000${binding.forecastAddress}\u0000${binding.statisticIndex}`;
+    if (occupied.has(key)) return;
+    occupied.add(key);
+    bindings.push(binding);
+  };
+
+  // 1. Explicit CB.GetForeStatFN formula references (supported on any workbook).
+  const callback = /(?:_xll\.)?CB\.GetForeStatFN\s*\(\s*([^,]+?)\s*,\s*(\d+)\s*\)/gi;
+  for (const [targetSheet, sheetCells] of Object.entries(cells)) {
+    for (const [targetAddress, cell] of Object.entries(sheetCells)) {
+      if (!cell.formula) continue;
+      for (const match of cell.formula.matchAll(callback)) {
+        const raw = match[1]!.trim();
+        const local = /^\$?([A-Z]{1,3})\$?(\d+)$/i.exec(raw);
+        const cross = /^(?:'((?:[^']|'')+)'|([^!]+))!\$?([A-Z]{1,3})\$?(\d+)$/i.exec(raw);
+        const reference = local
+          ? { sheet: targetSheet, address: `${local[1]!.toUpperCase()}${local[2]}` }
+          : cross
+            ? { sheet: (cross[1] ?? cross[2]!).replace(/''/g, "'"), address: `${cross[3]!.toUpperCase()}${cross[4]}` }
+            : null;
+        const statisticIndex = Number(match[2]);
+        if (reference && Number.isSafeInteger(statisticIndex) && statisticIndex >= 1 && statisticIndex <= 14) {
+          addBinding({
+            targetSheet,
+            targetAddress: targetAddress.toUpperCase(),
+            forecastSheet: reference.sheet,
+            forecastAddress: reference.address,
+            statisticIndex,
+            formula: cell.formula,
+            source: 'formula',
+          });
+        }
+      }
+    }
+  }
+
+  // 2. Crystal Ball CB7.ForecastCellRef Auto Extract anchors via CBCR_* + CB_*.
+  const cbForecasts: Array<{ sheet: string; address: string; row: number; column: number; label: string | null; formula: string }> = [];
+  const cbAssumptionRows = new Set<string>();
+  const cbcrAnchors: Array<{ sheet: string; address: string; row: number; column: number }> = [];
+
+  for (const entry of definedNames) {
+    const rawTarget = entry.formula ?? entry.value ?? '';
+    const parsed = parseOracleTarget(rawTarget);
+    if (!parsed || !cells[parsed.sheet]) continue;
+    const parts = splitCellAddressParts(parsed.address);
+    if (!parts) continue;
+    const cell = cells[parsed.sheet]?.[parsed.address];
+    if (/^CB_[0-9a-f]{32}$/i.test(entry.name)) {
+      if (cell?.formula && !/GetForeStatFN/i.test(cell.formula)) {
+        const leftLabel = cells[parsed.sheet]?.[`${columnLetters(Math.max(1, parts.column - 1))}${parts.row}`]?.value;
+        cbForecasts.push({
+          sheet: parsed.sheet,
+          address: parsed.address,
+          row: parts.row,
+          column: parts.column,
+          label: typeof leftLabel === 'string' && leftLabel.trim() ? leftLabel.trim() : null,
+          formula: cell.formula,
+        });
+      } else if (cell && !cell.formula) {
+        cbAssumptionRows.add(`${parsed.sheet}\u0000${parts.row}`);
+      }
+    } else if (/^CBCR_[0-9a-f]{32}$/i.test(entry.name)) {
+      cbcrAnchors.push({ sheet: parsed.sheet, address: parsed.address, row: parts.row, column: parts.column });
+    }
+  }
+
+  if (!cbcrAnchors.length || !cbForecasts.length) return bindings;
+
+  const chooseForecastSource = (
+    targetSheet: string,
+    targetAddress: string,
+    statisticIndex: number,
+    targetLabel: string | null,
+  ) => {
+    const targetParts = splitCellAddressParts(targetAddress);
+    if (!targetParts) return null;
+    const sameSheetForecasts = cbForecasts.filter((forecast) => (
+      forecast.sheet === targetSheet
+        && forecast.address !== targetAddress
+        && !formulaReferencesTarget(forecast.formula, forecast.sheet, targetSheet, targetAddress)
+    ));
+    if (!sameSheetForecasts.length) return null;
+    const labelTokens = tokenizeSemanticWords(targetLabel);
+    return [...sameSheetForecasts].sort((left, right) => {
+      const score = (item: typeof sameSheetForecasts[number]) => {
+        let value = 0;
+        if (statisticIndex !== 1 && item.row === targetParts.row && item.column < targetParts.column) value -= 1_000;
+        if (labelTokens.size && item.label) {
+          const itemTokens = tokenizeSemanticWords(item.label);
+          let overlap = 0;
+          for (const token of labelTokens) if (itemTokens.has(token)) overlap += 1;
+          value -= overlap * 250;
+        }
+        if (item.column === targetParts.column && item.row < targetParts.row) value -= 400;
+        return value + Math.abs(item.row - targetParts.row) * 5 + Math.abs(item.column - targetParts.column);
+      };
+      return score(left) - score(right);
+    })[0] ?? null;
+  };
+
+  const occupiedTargets = new Set(bindings.map((binding) => `${binding.targetSheet}\u0000${binding.targetAddress}`));
+  const seenAnchors = new Set<string>();
+
+  for (const anchor of cbcrAnchors) {
+    const anchorKey = `${anchor.sheet}\u0000${anchor.address}`;
+    if (seenAnchors.has(anchorKey)) continue;
+    seenAnchors.add(anchorKey);
+
+    const sheetCells = cells[anchor.sheet];
+    if (!sheetCells) continue;
+    const anchorCell = sheetCells[anchor.address];
+    if (!anchorCell || anchorCell.formula) continue;
+    // Skip CBCR parameter cell references sitting on the same row as a CB_* assumption.
+    if (cbAssumptionRows.has(`${anchor.sheet}\u0000${anchor.row}`)) continue;
+
+    // Case A: Auto Extract with "Include labels" (anchor is label cell, e.g. Piston Displacement!C32="Mean", value in D32).
+    if (typeof anchorCell.value === 'string' && parseStatisticLabelIndex(anchorCell.value) !== undefined) {
+      const valueCol = columnLetters(anchor.column + 1);
+      const labelCol = columnLetters(anchor.column);
+      for (let row = anchor.row; row < anchor.row + 20; row += 1) {
+        const labelCell = sheetCells[`${labelCol}${row}`];
+        const targetAddress = `${valueCol}${row}`;
+        const valueCell = sheetCells[targetAddress];
+        if (!labelCell || typeof labelCell.value !== 'string' || !isNumericWritableCell(valueCell)) break;
+        const statisticIndex = parseStatisticLabelIndex(labelCell.value);
+        if (statisticIndex === undefined) continue;
+        const targetKey = `${anchor.sheet}\u0000${targetAddress}`;
+        if (occupiedTargets.has(targetKey)) continue;
+        const source = chooseForecastSource(anchor.sheet, targetAddress, statisticIndex, labelCell.value);
+        if (!source) continue;
+        occupiedTargets.add(targetKey);
+        addBinding({
+          targetSheet: anchor.sheet,
+          targetAddress,
+          forecastSheet: source.sheet,
+          forecastAddress: source.address,
+          statisticIndex,
+          formula: '',
+          source: 'auto-extract',
+        });
+      }
+      continue;
+    }
+
+    // Case B: Auto Extract value anchor (e.g. Portfolio Revisited!C20..C21, Workforce!Summary!J9/J12/J13).
+    if (!isNumericWritableCell(anchorCell)) continue;
+    const valueCol = columnLetters(anchor.column);
+    const leftLabelCol = anchor.column > 1 ? columnLetters(anchor.column - 1) : null;
+    for (let row = anchor.row; row < anchor.row + 20; row += 1) {
+      const targetAddress = `${valueCol}${row}`;
+      const valueCell = sheetCells[targetAddress];
+      if (!isNumericWritableCell(valueCell)) break;
+      const leftLabelValue = leftLabelCol ? sheetCells[`${leftLabelCol}${row}`]?.value : null;
+      const leftLabel = typeof leftLabelValue === 'string' ? leftLabelValue : null;
+      const statisticIndex = leftLabel ? parseStatisticLabelIndex(leftLabel) : undefined;
+      if (statisticIndex === undefined) {
+        if (row === anchor.row) break;
+        break;
+      }
+      const targetKey = `${anchor.sheet}\u0000${targetAddress}`;
+      if (occupiedTargets.has(targetKey)) continue;
+      const source = chooseForecastSource(anchor.sheet, targetAddress, statisticIndex, leftLabel);
+      if (!source) continue;
+      occupiedTargets.add(targetKey);
+      addBinding({
+        targetSheet: anchor.sheet,
+        targetAddress,
+        forecastSheet: source.sheet,
+        forecastAddress: source.address,
+        statisticIndex,
+        formula: '',
+        source: 'auto-extract',
+      });
+    }
+  }
+
+  return bindings;
 }
 
 function columnNumber(column: string) {
@@ -568,6 +845,7 @@ export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognit
 
   const sharedStrings = readSharedStrings(decodeEntry(entries, 'xl/sharedStrings.xml'));
   const visibleCells = readVisibleWorkbookCells(entries, sheetDefinitions, relationshipTargets, sharedStrings);
+  const forecastStatisticBindings = extractForecastStatisticBindings(visibleCells, definedNames);
   const semanticMappings: OracleCbSemanticMapping[] = objectReferences.map((reference) => {
     const target = parseOracleTarget(reference.target);
     const cell = target ? visibleCells[target.sheet]?.[target.address] : undefined;
@@ -653,6 +931,7 @@ export function recognizeOracleCbWorkbook(archive: Uint8Array): OracleCbRecognit
     versions,
     objectReferences,
     correlationReferences,
+    forecastStatisticBindings,
     blockMetadata,
     dataBlocks,
     adapter,

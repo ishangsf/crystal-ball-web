@@ -2,6 +2,7 @@ import type { CellData, WorkbookModel } from '../types';
 import type { DistributionDefinition, RuntimeModel, RuntimeSourceIdentity } from '../engine/types';
 import { recalculateWorkbookCells } from './formulaEngine';
 import { assertWorkbookBusinessInputs } from './businessValidation';
+import { extractForecastStatisticBindings, type ForecastStatisticBinding } from '../import/oracleCbReader';
 
 const numeric = (cells: Record<string, CellData>, address: string, fallback = 0) => {
   const value = cells[address]?.value;
@@ -36,19 +37,25 @@ const lognormalFromMean = (mean: number, coefficientOfVariation: number): Distri
 
 
 
-function buildSourceIdentity(workbook: WorkbookModel, cells: Record<string, CellData>, effectiveCells: Record<string, CellData>): RuntimeSourceIdentity {
+function buildSourceIdentity(workbook: WorkbookModel, cells: Record<string, CellData>, effectiveCells: Record<string, CellData>): RuntimeSourceIdentity & { forecastStatisticBindings?: ForecastStatisticBinding[] } {
   const sheetCells = Object.fromEntries(workbook.sheets.map((sheet) => [
     sheet,
     structuredClone(workbook.sheetCells?.[sheet] ?? (sheet === workbook.activeSheet ? cells : {})),
   ]));
   sheetCells[workbook.activeSheet] = structuredClone(effectiveCells);
+  const definedNames = structuredClone(workbook.definedNames ?? []);
+  const explicitBindings = (workbook as WorkbookModel & { forecastStatisticBindings?: ForecastStatisticBinding[] }).forecastStatisticBindings;
+  const forecastStatisticBindings = explicitBindings
+    ? structuredClone(explicitBindings)
+    : extractForecastStatisticBindings(sheetCells, definedNames);
   return {
     sheets: [...workbook.sheets],
     activeSheet: workbook.activeSheet,
     sheetCells,
-    definedNames: structuredClone(workbook.definedNames ?? []),
+    definedNames,
     calculation: workbook.calculation ? { ...workbook.calculation } : undefined,
     objects: structuredClone(workbook.objects),
+    ...(forecastStatisticBindings.length ? { forecastStatisticBindings } : {}),
   };
 }
 
