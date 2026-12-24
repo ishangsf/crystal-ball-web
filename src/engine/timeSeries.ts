@@ -622,8 +622,10 @@ function buildMultipleLinearRegressionResult(
     predictorMethods[predictor.id] = { source: 'forecast', selectedMethod: forecast.selectedMethod };
     return [predictor.id, forecast.forecasts];
   })) as PredictorForecastMap;
-  const criticalValue = studentTQuantile((1 + confidenceLevel) / 2, degreesOfFreedom);
-  const intervalError = Math.max(residualStandardError, Math.abs(response[response.length - 1]) * 0.01, 1e-9);
+  // Predictor.Net StandardMethod reports 95% forecast bands with its rounded
+  // normal critical value, while coefficient diagnostics retain regression df.
+  const criticalValue = Number(standardNormalQuantile((1 + confidenceLevel) / 2).toFixed(5));
+  const intervalError = Math.max(residualStandardError, 1e-9);
   const forecasts = Array.from({ length: definition.horizon }, (_, index) => {
     const row = [
       ...(includeIntercept ? [1] : []),
@@ -965,7 +967,8 @@ function fitHolt(values: number[]): HoltFit {
         for (const direction of [-1, 1]) {
           const alpha = coordinate === 'alpha' ? best.alpha + direction * step : best.alpha;
           const beta = coordinate === 'beta' ? best.beta + direction * step : best.beta;
-          if (alpha < 0 || alpha > 1 || beta < 0 || beta > 1) continue;
+          // PredictorMath bounds DES parameters to [0.001, 0.999].
+          if (alpha < 0.001 || alpha > 0.999 || beta < 0.001 || beta > 0.999) continue;
           const candidate = holtPass(values, alpha, beta);
           const score = holtScore(values, candidate);
           if (Number.isFinite(score) && score < bestScore) {
@@ -983,8 +986,8 @@ function fitHolt(values: number[]): HoltFit {
   for (let step = 1e-4; step >= 1e-12; step /= 2) {
     for (const coordinate of ['alpha', 'beta'] as const) {
       const center = coordinate === 'alpha' ? best.alpha : best.beta;
-      const lower = Math.max(0, center - step);
-      const upper = Math.min(1, center + step);
+      const lower = Math.max(0.001, center - step);
+      const upper = Math.min(0.999, center + step);
       if (upper <= lower) continue;
       const lowerFit = coordinate === 'alpha' ? holtPass(values, lower, best.beta) : holtPass(values, best.alpha, lower);
       const upperFit = coordinate === 'alpha' ? holtPass(values, upper, best.beta) : holtPass(values, best.alpha, upper);
@@ -992,7 +995,7 @@ function fitHolt(values: number[]): HoltFit {
       const upperScore = holtScore(values, upperFit);
       const denominator = lowerScore - 2 * bestScore + upperScore;
       if (!(denominator > 0) || !Number.isFinite(denominator)) continue;
-      const vertex = Math.min(1, Math.max(0, center + (lowerScore - upperScore) * (upper - lower) / (2 * denominator)));
+      const vertex = Math.min(0.999, Math.max(0.001, center + (lowerScore - upperScore) * (upper - lower) / (2 * denominator)));
       const candidate = coordinate === 'alpha' ? holtPass(values, vertex, best.beta) : holtPass(values, best.alpha, vertex);
       const score = holtScore(values, candidate);
       if (Number.isFinite(score) && score < bestScore) {

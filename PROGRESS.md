@@ -62,6 +62,11 @@
 - 现有导出缺少 `Discounted Cashflow!C43`、`Decision Tree!F52/J52/N52/E15/I11/M7` 的公式内随机值及调用次序。只读诊断中，利用现金流对 C43 的线性敏感度检查分布分位次序，前两次抽样间隔相当于 260 个 RandNum 步，第 19 次落在第 1 次之前 55 步，表明跨试验交错。未将反推值或顺序用于引擎或回归输入。独立复现原始逐点结果仍需同次运行的回调轨迹或可复现的调度证据。
 - 本地复核命令为 `npx.cmd vitest run tests/crystal-ball-functions.test.ts tests/product-launch.test.ts tests/formula-engine.test.ts tests/oracle-examples-validation.test.ts tests/visible-migration-preflight.test.ts --reporter=dot`（67/67），`npm.cmd run build` 和 `npx.cmd vitest run --reporter=dot`（353 文件、2,040 测试），均退出 0。官方样例测试依赖本机证据和工作簿，本轮已实际运行。
 
+## 5. B-05 Round 8 slice（2026-12-24）
+
+- 依据 `Predictor.Net.dll`（SHA-256 `735ce80fa883e4e99f51a9b8b702a92510654c0cfbda3aad7635e18998c87785`，REA `ev_83caa37fbfd29280ebf88d8d8979117581a54e916acd2ba469720357e4afc8cb`）的 `ParamEstimator.EstimateParams` 与 DES 参数边界，将 Holt 优化限制为 [0.001, 0.999]，避免 Toledo Gas 趋势退化为常数。回归预测区间采用 Predictor.Net 的五位正态临界值与残差标准误。
+- 新增 `tests/predictor-b05-holt-regression.test.ts`，覆盖 Toledo Gas、Cash、Shampoo Holt 及 Labor Costs、Toledo Gas 多元回归官方证据回放。ARIMA/SARIMA 三组证据仍需后续切片处理。
+
 ## 5. B-04 分布拟合取证与验证记录（2026-12-24）
 
 - `rea inspect-managed-members "C:/Program Files/Oracle/Crystal Ball/Bin/SharedMath.dll" --type Decisioneering.SharedMath.Statistics --format json` 观察到 `StandardDeviation` 与 `StandardDeviationP` 是独立方法。前者的 `Statistics.StandardDeviation(double[])` 调用链进入带均值的实现并按样本分母计算，后者单独保留总体分母。证据 SHA-256 为 `f2a5b0860702366f3e638d19166bd9814acebca1a0722de0a3d75bb982dd8713`，REA evidence id 为 `ev_67c07192b800562ed94f222ec4f01a174e04c7fdc11127dbed142c4e540e66e6`。
