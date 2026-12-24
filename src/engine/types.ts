@@ -57,6 +57,7 @@ export type RuntimeSourceIdentity = {
   activeSheet: string;
   sheetCells: SheetCellMap;
   definedNames: WorkbookDefinedName[];
+  calculation?: import('../types').WorkbookCalculation;
   objects: ModelObject[];
 };
 

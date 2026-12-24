@@ -47,6 +47,7 @@ function buildSourceIdentity(workbook: WorkbookModel, cells: Record<string, Cell
     activeSheet: workbook.activeSheet,
     sheetCells,
     definedNames: structuredClone(workbook.definedNames ?? []),
+    calculation: workbook.calculation ? { ...workbook.calculation } : undefined,
     objects: structuredClone(workbook.objects),
   };
 }
@@ -171,6 +172,13 @@ export function buildRuntimeModel(
         crystalBall: context,
         definedNames: workbook.definedNames,
         preserveValuesOnEvaluationError: false,
+        iterativeCalculation: workbook.calculation?.iterative ? {
+          maximumIterations: workbook.calculation.maximumIterations,
+          maximumChange: workbook.calculation.maximumChange,
+          // OOXML has no initial-value flag. Cached values are Excel's
+          // starting point and preserve the imported workbook state.
+          initialValues: 'cached',
+        } : undefined,
       });
       if (recalculated.diagnostics.length) {
         throw new Error(recalculated.diagnostics[0].message);

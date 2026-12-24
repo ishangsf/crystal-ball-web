@@ -18,6 +18,13 @@ export type WorkbookDefinedName = {
   hidden?: boolean;
 };
 
+/** OOXML workbook calculation properties used by the formula engine. */
+export type WorkbookCalculation = {
+  iterative: boolean;
+  maximumIterations?: number;
+  maximumChange?: number;
+};
+
 export type SheetMergedRangeMap = Record<string, string[]>;
 
 export type XlsxPreservation = {
@@ -52,6 +59,7 @@ export type WorkbookModel = {
   cells: Record<string, CellData>;
   sheetCells?: SheetCellMap;
   definedNames?: WorkbookDefinedName[];
+  calculation?: WorkbookCalculation;
   mergedRanges?: SheetMergedRangeMap;
   xlsxPreservation?: XlsxPreservation;
   objects: ModelObject[];

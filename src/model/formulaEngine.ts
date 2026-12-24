@@ -165,6 +165,11 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
   const state = new Map<string, 'visiting' | 'visited'>();
   const cycleNodes = new Set<string>();
   const order: string[] = [];
+  // Keep a dependency-first postorder for iterative evaluation. Object key
+  // order follows the worksheet's stored order, so cells such as H6/H10 are
+  // never reordered by lexicographic address comparison.
+  const iterativeOrder: string[] = [];
+  const iterativeOrderSet = new Set<string>();
 
   const visit = (key: string, path: string[]) => {
     if (state.get(key) === 'visited') return;
@@ -191,6 +196,10 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
     path.pop();
     state.set(key, 'visited');
     if (!cycleNodes.has(key)) order.push(key);
+    if (!iterativeOrderSet.has(key)) {
+      iterativeOrderSet.add(key);
+      iterativeOrder.push(key);
+    }
   };
 
   for (const key of compiled.keys()) visit(key, []);
@@ -206,9 +215,8 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
     let converged = false;
     let finalMaximumChange = Number.POSITIVE_INFINITY;
     let finalDiagnostics: FormulaDiagnostic[] = [];
-    const iterativeOrder = [...compiled.keys()];
     for (let iteration = 1; iteration <= iterative.maximumIterations; iteration++) {
-      const before = new Map([...cycleNodes].map((key) => {
+      const before = new Map(iterativeOrder.map((key) => {
         const { sheet, address } = splitCellKey(key);
         return [key, sheetCells[sheet]?.[address]?.value ?? 0] as const;
       }));

@@ -1,6 +1,6 @@
 import { unzipWorkbookBounded } from './boundedZip';
 import { strToU8, zipSync } from 'fflate';
-import type { CellData, SheetCellMap, SheetMergedRangeMap, WorkbookDefinedName, XlsxPreservation } from '../types';
+import type { CellData, SheetCellMap, SheetMergedRangeMap, WorkbookCalculation, WorkbookDefinedName, XlsxPreservation } from '../types';
 import { normalizeCellAddress } from '../model/formulaEngine';
 
 const textDecoder = new TextDecoder('utf-8');
@@ -17,11 +17,7 @@ export type StandardXlsxWorkbook = {
   mergedRanges: SheetMergedRangeMap;
   xlsxPreservation: XlsxPreservation;
   warnings: string[];
-  calculation: {
-    iterative: boolean;
-    maximumIterations?: number;
-    maximumChange?: number;
-  };
+  calculation: WorkbookCalculation;
 };
 
 export type StandardXlsxExportInput = {

@@ -35,6 +35,12 @@
   - [ ] **B-01 逐点对齐仍未完成**。以导出的 46 列假设和种子 999 顺序抽样，预测值在工程容差内的为 **114/3,000**。详见下方取证与验证记录。
 - [ ] **B-02** `[P0]` 对齐 Excel/CB 迭代计算（初值、Gauss-Seidel/依赖顺序、收敛判据、数组公式伪循环）并在运行时仿真接入迭代设置，修复 `Value Stream.xlsm`（`Model!M6:M16` 0 反转、`19,000/19,000`）与 `Workforce with Queuing.xlsx`（`8,000/8,000`、0 `#计算错误`、0 文本差异、自主模拟不报循环引用错）。
 
+### B-02 本轮实现切片（2026-12-24）
+
+- 公式引擎新增依赖后序迭代队列，保留工作表存储顺序，避免对 `H6`/`H10` 等地址做字符串字典序重排；循环收敛判据覆盖迭代队列中的所有公式单元格及数组公式写回的下游值。
+- `WorkbookModel.calculation` 与 `RuntimeSourceIdentity.calculation` 透传 OOXML `iterate`、`iterateCount`、`iterateDelta`，运行时模型在启用迭代时使用缓存值作为初值，并恢复 `maximumIterations` 默认值 100。
+- 新增 `tests/iterative-calculation.test.ts`，覆盖依赖顺序、循环收敛和运行时配置透传。该切片未将 B-02 官方全量 19,000/8,000 证据指标提前标记为完成。
+
 ### P1 核心算法与统计对齐
 - [ ] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
 - [x] **B-04** `[P1]` 依据 `SharedMath.dll` 对齐分布拟合标准差口径（正态分布采用样本标准差 `ddof=1` 并复核其他分布估计口径），使 `TESTDATA.txt` 与 `Magazine Sales.xlsx` 5 组拟合参数全部落入容差。
