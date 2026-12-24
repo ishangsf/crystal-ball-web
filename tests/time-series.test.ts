@@ -4,6 +4,14 @@ import { forecastMultipleLinearRegression, forecastTimeSeries } from '../src/eng
 describe('时间序列预测', () => {
   const values = [10, 12, 14, 16, 18, 20, 22, 24];
 
+  it('Holt 的 80% 与 95% 预测区间按标准正态分位缩放', () => {
+    const width = (confidenceLevel: number) => {
+      const result = forecastTimeSeries({ id: 'holt-level', name: '区间', values: [5, 7, 8, 8, 12, 13, 15, 18], horizon: 1, method: 'holt', confidenceLevel });
+      return result.forecasts[0].upper - result.forecasts[0].lower;
+    };
+    expect(width(0.8) / width(0.95)).toBeCloseTo(1.28155 / 1.95996, 5);
+  });
+
   it('线性趋势方法生成可复现预测和回测指标', () => {
     const result = forecastTimeSeries({ id: 'ts-1', name: '趋势测试', values, horizon: 3, method: 'linear-trend' });
     expect(result.selectedMethod).toBe('linear-trend');

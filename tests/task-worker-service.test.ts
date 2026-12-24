@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  InMemoryTaskQueue,
-  InMemoryTaskRepository,
-  TaskApplicationService,
-  TaskExecutionFailure,
-  TaskWorkerApplicationService,
-  type TaskExecutionPort,
-  type TaskServicePrincipal,
-} from '../src/platform';
+InMemoryTaskQueue,
+InMemoryTaskRepository,
+TaskApplicationService,
+TaskExecutionFailure,
+TaskWorkerApplicationService,
+type TaskExecutionPort,
+type TaskServicePrincipal,
+} from './fixtures/legacy';
 
 const analyst: TaskServicePrincipal = { id: 'analyst-1', roles: ['analyst'], displayName: '分析人员' };
 const workerPrincipal: TaskServicePrincipal = {

@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -100,9 +101,9 @@ function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex').toUpperCase();
 }
 
-const artifact = JSON.parse(readFileSync(comparisonPath, 'utf8')) as ComparisonArtifact;
-const browser = JSON.parse(readFileSync(browserEvidencePath, 'utf8')) as BrowserEvidence;
-const oracleWindow = JSON.parse(readFileSync(oracleWindowPath, 'utf8')) as OracleWindowEvidence;
+const artifact = readArtifactJson(comparisonPath) as ComparisonArtifact;
+const browser = readArtifactJson(browserEvidencePath) as BrowserEvidence;
+const oracleWindow = readArtifactJson(oracleWindowPath) as OracleWindowEvidence;
 const oraclePixelPath = [binary64PixelPath, legacyPixelPath]
   .find((candidate) => sha256(candidate) === artifact.sources.oraclePixelEvidence.sha256)
   ?? binary64PixelPath;

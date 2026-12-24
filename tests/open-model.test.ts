@@ -28,7 +28,7 @@ describe('开放模型格式', () => {
 
   it('拒绝不受支持的模型版本', () => {
     expect(() => parseOpenModelDocument(JSON.stringify({ format: 'cbw', schemaVersion: '9.0.0' }))).toThrow(
-      '当前仅支持模型规范 1.4.0。',
+      '当前仅支持模型规范 1.4.0、1.5.0、1.6.0、1.7.0、1.8.0、1.9.0 和 1.10.0。',
     );
   });
 

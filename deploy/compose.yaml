@@ -15,7 +15,6 @@ services:
       CBW_REQUIRE_DURABLE_PERSISTENCE: "true"
       CBW_DATABASE_URL: ${CBW_DATABASE_URL:?CBW_DATABASE_URL is required}
       CBW_DATABASE_KIND: ${CBW_DATABASE_KIND:-postgresql}
-      CBW_WORKER_ENABLED: ${CBW_WORKER_ENABLED:-true}
     volumes:
       - ${CBW_JWKS_FILE:?CBW_JWKS_FILE is required}:/run/secrets/cbw-jwks.json:ro
     ports:
@@ -36,6 +35,3 @@ services:
       CBW_API_UPSTREAM: http://cbw-api:8787
     ports:
       - "${CBW_WEB_PORT:-5173}:5173"
-    depends_on:
-      cbw-api:
-        condition: service_healthy

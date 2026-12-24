@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { workbooks } from '../src/fixtures';
+import { oracleGjbReference } from './helpers/oracleGjbReference';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
 import type { OracleConformanceMapping, OracleTrialMatrix } from '../src/engine/oracleConformance';
 
@@ -43,7 +43,7 @@ describe('GJB 5000B Oracle 外部序列产品 SVG 机器几何门禁', () => {
     // Import and execute the conformance replay before mocking App's timer-driven
     // simulation facade, so the replay itself continues to exercise the real core.
     const { runOracleConformanceReplay } = await import('../src/engine/oracleConformance');
-    const workbook = workbooks.find((item) => item.id === 'gjb-defect-density-quantification');
+    const workbook = oracleGjbReference();
     expect(workbook).toBeDefined();
     const runtime = buildRuntimeModel(workbook!, workbook!.cells);
     const replay = runOracleConformanceReplay(runtime, conformance.trialMatrix, conformance.mapping);

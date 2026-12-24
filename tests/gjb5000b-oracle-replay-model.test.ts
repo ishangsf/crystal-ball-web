@@ -1,9 +1,10 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { hashRuntimeModel, SIMULATION_RESULT_VERSION } from '../src/engine/lineage';
-import { workbooks } from '../src/fixtures';
+import { oracleGjbReference } from './helpers/oracleGjbReference';
 import { recalculateWorkbookCells } from '../src/model/formulaEngine';
 import { parseOpenModelDocument } from '../src/model/openModel';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
@@ -99,7 +100,7 @@ type ConformanceArtifact = {
 
 function loadJson<T>(path: string): T {
   expect(existsSync(path), path).toBe(true);
-  return JSON.parse(readFileSync(path, 'utf8')) as T;
+  return readArtifactJson(path) as T;
 }
 
 function sha256(path: string): string {
@@ -107,7 +108,7 @@ function sha256(path: string): string {
 }
 
 function gjbRuntimeHashes() {
-  const workbook = workbooks.find((item) => item.id === 'gjb-defect-density-quantification');
+  const workbook = oracleGjbReference();
   expect(workbook).toBeDefined();
   const sourceSheetCells = Object.fromEntries(workbook!.sheets.map((sheet) => [
     sheet,
@@ -130,7 +131,7 @@ function gjbRuntimeHashes() {
 }
 
 describe('GJB 5000B Oracle external-sequence replay 开放模型', () => {
-  it('通过真实 open-model parser，并绑定当前 GJB 模型哈希与完整 1000 次成功谱系', () => {
+  it('通过真实 open-model parser，并绑定采集时锁定的 GJB 模型哈希与完整 1000 次成功谱系', () => {
     const document = parseOpenModelDocument(readFileSync(replayPath, 'utf8'));
     const simulation = document.results.simulation;
     expect(simulation).toBeDefined();

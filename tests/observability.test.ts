@@ -43,6 +43,12 @@ describe('平台可观测性', () => {
     expect(normalizeRoute('/api/v1/tasks/task-private-123')).toBe('/api/v1/tasks/:taskId');
     expect(normalizeRoute('/api/v1/tasks/task-private-123/events')).toBe('/api/v1/tasks/:taskId/events');
     expect(normalizeRoute('/api/v1/tasks/task-private-123/cancel')).toBe('/api/v1/tasks/:taskId/cancel');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/retry')).toBe('/api/v1/tasks/:taskId/retry');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/scenarios')).toBe('/api/v1/tasks/:taskId/scenarios');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/sensitivities')).toBe('/api/v1/tasks/:taskId/sensitivities');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/result')).toBe('/api/v1/tasks/:taskId/result');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/result/extra')).toBe('unknown');
+    expect(normalizeRoute('/api/v1/tasks/task-private-123/scenarios/extra')).toBe('unknown');
     expect(normalizeRoute('/api/v1/projects/private-project/versions')).toBe('/api/v1/projects/:projectId/versions');
     expect(normalizeRoute('/api/v1/models/private-model/versions/1.3.0')).toBe('/api/v1/models/:modelId/versions/:version');
     expect(normalizeRoute('/untrusted/path')).toBe('unknown');
@@ -83,21 +89,15 @@ describe('平台可观测性', () => {
     metrics.requestFinished('POST', '/api/v1/tasks/:taskId/cancel', 200, 12.5);
     metrics.requestStarted();
     metrics.requestFinished('GET', 'unknown', 500, 4);
-    metrics.taskEventRecorded();
-    metrics.sseOpened();
 
     const rendered = metrics.render();
 
     expect(rendered).toContain('# TYPE cbw_http_requests_total counter');
     expect(rendered).toContain('cbw_http_requests_total{method="POST",route="/api/v1/tasks/:taskId/cancel",status="2xx"} 1');
     expect(rendered).toContain('cbw_http_request_duration_milliseconds_sum{method="POST",route="/api/v1/tasks/:taskId/cancel",status="2xx"} 12.5');
-    expect(rendered).toContain('cbw_task_events_total 1');
-    expect(rendered).toContain('cbw_sse_connections 1');
     expect(rendered).not.toContain('principal');
     expect(rendered).not.toContain('token');
 
-    metrics.sseClosed();
-    expect(metrics.render()).toContain('cbw_sse_connections 0');
   });
 
   it('无效外部请求标识由服务端生成且不会原样回显', () => {

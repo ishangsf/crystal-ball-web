@@ -148,6 +148,28 @@ describe('ANA-010 异步龙卷风内核合同', () => {
     expect(progress.at(-1)).toMatchObject({ phase: 'cancelled', completedItems: 4, totalItems: assumptionCount });
     expect(result.diagnostics.join(' ')).toMatch(/已取消.*不得作为完成结果、图表或导出依据/);
   });
+
+  it('逐假设边界严格 await 异步 shouldCancel 与 onProgress，不并发越过回调', async () => {
+    let activeCallbacks = 0;
+    let maximumConcurrentCallbacks = 0;
+    const completed: number[] = [];
+    let checks = 0;
+    const result = await analyzeTornadoAsync(sourceResult(), options, {
+      yieldEvery: 1,
+      shouldCancel: async () => {
+        activeCallbacks += 1; maximumConcurrentCallbacks = Math.max(maximumConcurrentCallbacks, activeCallbacks);
+        await Promise.resolve(); checks += 1; activeCallbacks -= 1;
+        return checks > 3;
+      },
+      onProgress: async (progress) => {
+        activeCallbacks += 1; maximumConcurrentCallbacks = Math.max(maximumConcurrentCallbacks, activeCallbacks);
+        await Promise.resolve(); completed.push(progress.completedItems); activeCallbacks -= 1;
+      },
+    });
+    expect(maximumConcurrentCallbacks).toBe(1);
+    expect(result).toMatchObject({ stopped: true, terminationReason: 'cancelled', processedItems: 3 });
+    expect(completed).toEqual([0, 1, 2, 3, 3]);
+  });
 });
 
 describe('ANA-010 异步结果消费者门禁', () => {

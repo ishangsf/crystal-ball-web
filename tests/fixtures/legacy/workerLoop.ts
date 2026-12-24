@@ -1,5 +1,5 @@
-import type { TaskWorkerRunResult } from '../src/platform';
-import type { StructuredLogger } from './observability';
+import type { TaskWorkerRunResult } from './index';
+import type { StructuredLogger } from '../../../server/observability';
 
 export type WorkerLoopOptions = {
   workerId: string;

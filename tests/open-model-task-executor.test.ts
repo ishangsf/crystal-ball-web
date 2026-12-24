@@ -2,18 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
 import { createOpenModelDocument, type OpenModelDocument } from '../src/model/openModel';
 import {
-  InMemoryTaskQueue,
-  InMemoryTaskRepository,
-  OpenModelTaskExecutor,
-  TaskApplicationService,
-  TaskExecutionFailure,
-  TaskWorkerApplicationService,
-  VersionApplicationService,
-  createInMemoryPlatformPersistence,
-  InMemorySimulationResultStore,
-  type JsonObject,
-  type TaskServicePrincipal,
-} from '../src/platform';
+InMemoryTaskQueue,
+InMemoryTaskRepository,
+OpenModelTaskExecutor,
+TaskApplicationService,
+TaskExecutionFailure,
+TaskWorkerApplicationService,
+VersionApplicationService,
+createInMemoryPlatformPersistence,
+InMemorySimulationResultStore,
+type JsonObject,
+type TaskServicePrincipal,
+} from './fixtures/legacy';
 import { workbooks } from '../src/fixtures';
 
 const designer: TaskServicePrincipal = { id: 'designer-executor', roles: ['model_designer'] };
@@ -23,7 +23,7 @@ const workerPrincipal: TaskServicePrincipal = { id: 'worker-executor', roles: ['
 async function createFixture(document: OpenModelDocument = createDocument()) {
   const persistence = createInMemoryPlatformPersistence();
   const versions = new VersionApplicationService(persistence.projects, persistence.models);
-  await versions.createProjectVersion(designer, {
+  await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-executor","analyst-executor","worker-executor"] },
     entity: { id: 'project-executor', version: '1' },
     data: { name: '执行器回归项目' },
   });

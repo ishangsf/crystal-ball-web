@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { SimulationResult, SimulationSeries } from '../src/engine/types';
 import { SIMULATION_RESULT_VERSION } from '../src/engine/lineage';
 import {
-  InMemorySimulationResultStore,
-  InMemoryTaskQueue,
-  InMemoryTaskRepository,
-  TaskApplicationService,
-  TaskWorkerApplicationService,
-  type TaskExecutionPort,
-  type TaskServicePrincipal,
-} from '../src/platform';
+InMemorySimulationResultStore,
+InMemoryTaskQueue,
+InMemoryTaskRepository,
+TaskApplicationService,
+TaskWorkerApplicationService,
+type TaskExecutionPort,
+type TaskServicePrincipal,
+} from './fixtures/legacy';
 
 const analyst: TaskServicePrincipal = { id: 'gfx-005-analyst', roles: ['analyst'] };
 const workerPrincipal: TaskServicePrincipal = { id: 'gfx-005-worker', roles: ['system_administrator'] };

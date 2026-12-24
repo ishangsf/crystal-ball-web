@@ -129,9 +129,10 @@ describe('ANA-005/GFX-004 Predictor 趋势图呈现合同', () => {
     expect(points(band).flat().every(Number.isFinite)).toBe(true);
 
     const reportPrefix = String.raw`\.result-chart\.predictor-report-chart\[data-presentation="report-2d"\]`;
+    // 这些 CSS 断言只锁定产品 report-2d 的可审计渲染合同，不代表 Oracle 像素级 parity。
     for (const [selector, declaration] of [
       ['', /background:\s*#e3e3e3/],
-      [' \\.predictor-chart-background', /fill:\s*#e3e3e3;\s*stroke:\s*#a0a0a0/],
+      [' \\.predictor-chart-background', /fill:\s*#e3e3e3;\s*stroke:\s*#000/],
       [' \\.predictor-plot-background', /fill:\s*#fff;\s*stroke:\s*#a0a0a0/],
       [' \\.chart-gridline', /stroke:\s*#d3d3d3/],
       [' \\.predictor-actual', /stroke:\s*#7f9a48/],

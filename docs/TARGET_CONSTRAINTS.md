@@ -134,8 +134,8 @@
 - 未完成真实计算或计算失败时，结果区只能显示明确的空状态、诊断和可恢复操作，不能显示看似有效的数值或图形。
 - 固定模型、配置和种子必须产生可重复的试验序列、统计量、分箱、百分位、排序和图形数据。
 - 开放模型仿真快照必须绑定完整的 `RuntimeModel.sourceIdentity`/source hash：至少覆盖工作表列表与活动工作表、所有工作表单元格值、公式文本及公式元数据、定义名称和对象结构。公式变化、非对象源单元格变化、跨表源单元格变化、定义名称变化或对象结构变化都必须使旧快照失效并显示诊断，不得恢复陈旧结果。
-- 生产界面启动仿真默认走同源 `/api/v1` 服务端任务，使用不可变项目/模型版本以及创建、查询、SSE、取消、重试和结果接口；浏览器内计算只能通过用户显式 `offline` 选择启用。网络、认证、任务执行或结果谱系失败必须显示诊断，严禁静默回退 offline。
-- 服务端结果必须通过 OpenModel 来源身份、模型哈希、运行配置、`runId`、引擎/结果版本和完成状态审计后才可展示、保存或导出；审计失败不得使用缓存或客户端重算结果替代。
+- 2026-12-23 起运行和分析统一在浏览器完成。工作台不得为启动计算探测后端、上传模型、提交任务或订阅进度。下文历史进度中的服务端执行方式已退役。
+- 可选服务保留模型版本管理与已有记录的只读查询。继续校验历史结果的来源、模型哈希、运行配置、引擎版本和完成状态。
 
 ### 3.2 Crystal Ball 对标
 
@@ -191,7 +191,7 @@
 - Oracle `CB_DATA_`、`CB_*` 和其他私有数据块只做隔离、只读、版本化、可审计的兼容识别，以降低迁移和人工校验成本。
 - 不执行 VBA、DDE、外部链接或宏，不写回 Oracle 私有格式，不复制 Oracle 程序代码、二进制、受限文档或专有算法。
 - 私有对象无法可靠映射到开放模型时，必须生成逐对象诊断和人工确认清单，不得自动转换为可执行语义。
-- Oracle 只允许用于隔离、只读证据与黄金再生，服务端默认模式和显式 offline 均须保持 `productionOracleDependency=false`。
+- Oracle 只允许用于隔离、只读证据与黄金再生，浏览器本地计算须保持 `productionOracleDependency=false`。
 
 ### 3.4 产品语言和交互
 
@@ -271,7 +271,7 @@
 1. Oracle 官方 Extract Data 的 `Statistics`、`Percentiles`、`Chart Bins` 是提取类别；`Chart Bins` 和 `Trial Values` 通过向工作表输出数据完成，属于有副作用的 worksheet extraction。公开托管 API 仅确认 `GetForeData`、`GetForeStat`、`GetForePercent` 可直接读取 Forecast 值/统计/百分位，未发现 Chart Bins 或 SVG 的 typed read-only surface。`ExtractDataND(cbExtChartBins=7)` 只能登记为 export-command-only；在批准隔离目标、精确写入范围、源文件不写回和进程清理合同前禁止执行，不能用于解除 GFX-001~003 阻塞。
 2. Sales Projection 的历史产品派生工件必须显式携带 `evidenceProvenance=product-derived`，产品 SVG 必须携带 `data-evidence-provenance=product-derived`，并继续保留其 `productModelReplay=false`、`productRunId=null`；公共 Trial Values/公式重放已有独立证据，但自主 RNG/相关性合同、产品真实运行和 browser RGBA 对比仍缺失。Oracle Chart 已 available，但不得据此把历史产品 SVG 改写为 Oracle 黄金；任一 provenance 字段缺失或被改写为 Oracle 均阻断 P0-2。
 3. Toxic Waste 官方情景合同仅确认 4 个假设、1 个 `Risk Assessment` Forecast、95–100 百分位范围、最多 1000 次试验，以及文档示例 51 行（含端点、按 Forecast 升序）。`Paste Selected Scenario` 及源/目标工作簿粘贴均为禁止写操作；公开表面没有情景结果/匹配全局试验索引 typed read-only API。2026-08-25 的只读工件 `artifacts/ana-003-toxic-waste-oracle-scenario-evidence.json` 已锁定文件长度 47131、SHA-256 `86b5a629aa784b47a18de41f9e0a4a3ecd5e4251807938f54683999bba74be0`、可见公式/分组和安全标志（VBA/外链/写回/私有载荷均为 false）；专项测试 3 项通过。官方行值、Oracle RNG/逐试验输入、匹配索引、Statistics/Percentiles、Chart Bins 和 SVG/图形黄金仍未取得，P0-3 保持 `blocked/oracle-scenario-output-golden-missing`；文档示例行数不得替代数值黄金。
-4. P0-3 产品服务端闭环已完成：默认 server 模式使用 `POST /api/v1/tasks/:taskId/scenarios`，只读取该 `succeeded` 任务的同一持久化 `SimulationResult` 并完整复验 OpenModel 谱系，不创建任务或新 `runId`。任何请求、状态、谱系或分析失败均不得静默回退；显式 `offline` 才能本地调用 `analyzeScenario`。零匹配当前 fail-closed 为 HTTP 400，非有限空统计合同标准化前不得显示空结果成功。监控归一化已完成；专项 13 files/95 tests、全量 281 files/1621 tests、ESLint、TypeScript、production build 与真实本地浏览器 GJB server scenario 5000/5000 smoke 均通过。该完成只指产品服务端闭环，不改变 Oracle Toxic Waste gate；当前连续队列进入 P0-4 GFX-004/ANA-005。
+4. 情景分析在浏览器复用同一次成功仿真的样本和谱系，禁止提交服务端计算。
 
 ### 6.1.1 `trialIndexes` 消费门禁（GFX-005/ANA-003/ANA-006）
 

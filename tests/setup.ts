@@ -2,8 +2,11 @@ import '@testing-library/jest-dom/vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
-import { vi } from 'vitest';
+import { beforeEach, vi } from 'vitest';
 import type { UniverWorkbookGridProps } from '../src/components/workbookGridContract';
+
+vi.stubEnv('MODE', 'test');
+beforeEach(() => { if (typeof window !== 'undefined') { window.localStorage.clear(); delete window.cbwHost; } });
 
 // jsdom has no CanvasRenderingContext2D. App-facing component tests use this
 // semantic test double while browser acceptance exercises the real Univer

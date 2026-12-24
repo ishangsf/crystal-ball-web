@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import type { SimulationResult } from '../src/engine/types';
 import { SIMULATION_RESULT_VERSION } from '../src/engine/lineage';
 import {
-  InMemorySimulationResultStore,
-  InMemoryTaskQueue,
-  InMemoryTaskRepository,
-  TaskApplicationService,
-  TaskExecutionFailure,
-  TaskWorkerApplicationService,
-  type TaskExecutionPort,
-  type TaskServicePrincipal,
-  type SimulationResultStore,
-} from '../src/platform';
-import { readTaskSseSnapshot } from '../server/taskSse';
+InMemorySimulationResultStore,
+InMemoryTaskQueue,
+InMemoryTaskRepository,
+TaskApplicationService,
+TaskExecutionFailure,
+TaskWorkerApplicationService,
+type TaskExecutionPort,
+type TaskServicePrincipal,
+type SimulationResultStore,
+} from './fixtures/legacy';
+import { readTaskSseSnapshot } from './fixtures/legacy/taskSse';
 
 const analyst: TaskServicePrincipal = { id: 'lifecycle-analyst', roles: ['analyst'] };
 const workerPrincipal: TaskServicePrincipal = { id: 'lifecycle-worker', roles: ['system_administrator'] };

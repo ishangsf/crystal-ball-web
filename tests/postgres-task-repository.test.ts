@@ -75,6 +75,7 @@ function makeTask(overrides: Partial<SimulationTask> = {}): SimulationTask {
     requestedTrials: 10,
     completedTrials: 0,
     errorCount: 0,
+    metadata: { _access: { ownerId: analyst.id, organizationId: null, memberIds: [] } },
     timestamps: { createdAt: now, queuedAt: now, updatedAt: now },
     ...overrides,
   };
@@ -141,6 +142,9 @@ const lease: QueueLease = {
 describe('PostgreSQL/openGauss 原子任务仓库', () => {
   it('在一个事务中创建任务、写入调用方审计并入队，应用服务不重复入队', async () => {
     const fixture = repositoryFixture([
+      { match: /FROM cbw_tasks ORDER BY/, rows: [] },
+      { match: /LOCK TABLE cbw_tasks/ },
+      { match: /SELECT SUM\(CASE/, rows: [{ user_count: 0, project_count: 0 }] },
       { match: /SELECT 1 AS present FROM cbw_tasks/, rows: [] },
       { match: /SELECT CURRENT_TIMESTAMP AS current_time/, rows: [{ current_time: now }] },
       { match: /INSERT INTO cbw_tasks/ },
@@ -172,6 +176,7 @@ describe('PostgreSQL/openGauss 原子任务仓库', () => {
   it('在一个事务中取消任务、写入取消审计并撤销队列，应用服务不重复撤销', async () => {
     const queued = makeTask();
     const fixture = repositoryFixture([
+      { match: /FROM cbw_tasks WHERE task_id = \$1$/, rows: [taskRow(queued)] },
       { match: /FROM cbw_tasks WHERE task_id = \$1 FOR UPDATE/, rows: [taskRow(queued)] },
       { match: /SELECT CURRENT_TIMESTAMP AS current_time/, rows: [{ current_time: now }] },
       { match: /FROM cbw_tasks WHERE task_id = \$1$/, rows: [taskRow(queued)] },
@@ -249,10 +254,12 @@ describe('PostgreSQL/openGauss 原子任务仓库', () => {
     });
     const retriedQueue = queueRow('queued', 'task-retry');
     const fixture = repositoryFixture([
+      { match: /LOCK TABLE cbw_tasks/ },
       { match: /FROM cbw_tasks WHERE task_id = \$1$/, rows: [taskRow(cancelled)] },
       { match: /FROM cbw_tasks WHERE task_id = \$1 FOR UPDATE/, rows: [taskRow(cancelled)] },
       { match: /FROM cbw_tasks WHERE task_id = \$1$/, rows: [taskRow(cancelled)] },
       { match: /SELECT 1 AS present FROM cbw_tasks/, rows: [] },
+      { match: /SELECT SUM\(CASE/, rows: [{ user_count: 0, project_count: 0 }] },
       { match: /SELECT COALESCE\(MAX\(attempt\), 0\)/, rows: [{ highest_attempt: '1' }] },
       { match: /SELECT CURRENT_TIMESTAMP AS current_time/, rows: [{ current_time: now }] },
       { match: /INSERT INTO cbw_tasks/ },

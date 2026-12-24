@@ -81,6 +81,32 @@ function modelRow(overrides: Record<string, unknown> = {}) {
 }
 
 describe('PostgreSQL/openGauss 项目与模型版本适配器', () => {
+  it('并发模型首次发布在事务锁内校验全局归属，冲突不写入', async () => {
+    const database = new ScriptedDatabase([
+      { match: /LOCK TABLE cbw_model_versions/ },
+      { match: /SELECT project_id FROM cbw_model_versions WHERE model_id = \$1 AND project_id <> \$2/, rows: [{ project_id: 'other' }] },
+    ]);
+    const persistence = new PostgresVersionPersistence(database, { runInTransaction: (operation) => operation(database) });
+    await expect(persistence.models.createVersion(modelRecord, { expectedModelProjectId: modelRecord.project.id })).rejects.toMatchObject({ code: 'PERMISSION_DENIED' });
+    database.assertConsumed();
+  });
+
+  it('事务锁内比较项目发布头，并发权限版本冲突时不写入', async () => {
+    const database = new ScriptedDatabase([
+      { match: /LOCK TABLE cbw_project_versions IN SHARE ROW EXCLUSIVE MODE/ },
+      { match: /ORDER BY created_at DESC, project_version DESC LIMIT 1/, rows: [projectRow()] },
+      { match: /INSERT INTO cbw_project_versions/, rows: [projectRow({ project_version: '2' })] },
+      { match: /LOCK TABLE cbw_project_versions IN SHARE ROW EXCLUSIVE MODE/ },
+      { match: /ORDER BY created_at DESC, project_version DESC LIMIT 1/, rows: [projectRow({ project_version: '2' })] },
+    ]);
+    let transactions = 0;
+    const persistence = new PostgresVersionPersistence(database, { runInTransaction: async (operation) => { transactions += 1; return operation(database); } });
+    await expect(persistence.projects.createVersion({ ...projectRecord, entity: { id: 'project-db', version: '2' } }, { expectedProjectHead: projectRecord.entity })).resolves.toMatchObject({ record: { entity: { version: '2' } } });
+    await expect(persistence.projects.createVersion({ ...projectRecord, entity: { id: 'project-db', version: '3' } }, { expectedProjectHead: projectRecord.entity })).rejects.toMatchObject({ message: expect.stringContaining('并发更新') });
+    expect(transactions).toBe(2);
+    database.assertConsumed();
+  });
+
   it('按复合版本键读取并将数据库行映射为隔离的持久化记录', async () => {
     const database = new ScriptedDatabase([
       { match: /FROM cbw_project_versions WHERE project_id = \$1 AND project_version = \$2/, rows: [projectRow()] },

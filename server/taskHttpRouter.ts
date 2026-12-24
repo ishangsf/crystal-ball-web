@@ -1,31 +1,21 @@
+import type { TaskHistory } from './taskRuntime';
 import { sameDesign } from '../src/engine/hypergeometric';
 import { auditPinnedRiskRun, RISK_RESULT_VERSION } from '../src/platform/riskGridContract';
 import {
   PLATFORM_HTTP_API_VERSION,
   PlatformDomainError,
-  TaskApplicationService,
   VersionApplicationService,
   createApiErrorEnvelope,
   createTaskListResponse,
   createTaskQueryResponse,
   createTaskResultResponse,
-  createTaskScenarioResponse,
-  createTaskSensitivityResponse,
   type SimulationResultStore,
   assertTornadoResult,
   auditTornadoDeterministicPayload,
   type TaskResultResponseDto,
   toApiErrorEnvelope,
-  toTaskCancellationInput,
-  toTaskCreateInput,
-  toTaskRetryCommand,
   parseTaskComputationMetadata,
-  validateTaskCancelRequest,
-  validateTaskCreateRequest,
   validateTaskListQuery,
-  validateTaskRetryRequest,
-  validateTaskScenarioRequest,
-  validateTaskSensitivityRequest,
   type PlatformRole,
   type SimulationTask,
   type TaskServicePrincipal,
@@ -37,12 +27,10 @@ import {
   PREDICTOR_RESULT_VERSION,
   assertDecisionTableResult,
 } from '../src/platform';
-import { analyzeScenario } from '../src/engine/scenarios';
-import { sensitivityResults } from '../src/engine/statistics';
 import { auditBootstrapDeterministicPayload, BOOTSTRAP_RESULT_VERSION } from '../src/engine/bootstrap';
 import { DATA_ANALYSIS_RESULT_VERSION, type DataAnalysisResult } from '../src/engine/dataAnalysis';
 import { TORNADO_CANCELLED_RESULT_VERSION, TORNADO_RESULT_VERSION, type TornadoAnalysisResult } from '../src/engine/tornado';
-import type { SimulationResult, SimulationSeries } from '../src/engine/types';
+import type { SimulationResult } from '../src/engine/types';
 import { TWO_DIMENSIONAL_RESULT_VERSION, type TwoDimensionalSimulationResult } from '../src/engine/twoDimensional';
 import { SIMULATION_RESULT_VERSION } from '../src/engine/lineage';
 import { DISTRIBUTION_FITTING_RESULT_VERSION, buildDistributionFittingSeries, distributionFittingSourceHash, type DistributionFittingResult } from '../src/engine/fitting';
@@ -50,7 +38,7 @@ import { auditDistributionFittingDeterministicPayload } from '../src/platform/re
 import { extractAnalysisRangeTable } from '../src/model/rangeData';
 import { parseOpenModelDocument, validateOpenModelDocument, OPEN_MODEL_VERSION, TYPED_OPEN_MODEL_VERSION, type OpenModelDocument } from '../src/model/openModel';
 import { hashRuntimeModel } from '../src/engine/lineage';
-import { buildPredictorResultFromDocument, createFormulaRuntime, createOptimizationEvaluator, toWorkbookModel } from '../src/platform/application/openModelTaskExecutor';
+import { buildPredictorResultFromDocument, createFormulaRuntime, createOptimizationEvaluator, toWorkbookModel } from '../src/platform/application/modelAudit';
 import { PREDICTOR_AUTO_WORK_UNITS, type PredictorResult, type TimeSeriesResult } from '../src/engine/timeSeries';
 import { OPTIMIZATION_RESULT_VERSION, type OptimizationResult } from '../src/engine/optimization';
 import { DECISION_TABLE_RESULT_VERSION, type DecisionTableRunResult } from '../src/engine/decisionTable';
@@ -75,7 +63,7 @@ export type TaskHttpResponse = {
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
 
 export function createTaskHttpRouter(
-  service: TaskApplicationService,
+  service: TaskHistory,
   results?: SimulationResultStore,
   versions?: VersionApplicationService,
 ) {
@@ -90,75 +78,14 @@ export function createTaskHttpRouter(
         if (!validation.ok) return json(400, validation.error);
         return json(200, createTaskListResponse(await service.list(principal, validation.value)));
       }
-      if (request.method === 'POST' && request.pathname === '/api/v1/tasks') {
-        const validation = validateTaskCreateRequest(request.body);
-        if (!validation.ok) return json(400, validation.error);
-        return json(201, createTaskQueryResponse(await service.create(principal, toTaskCreateInput(validation.value))));
-      }
-      const sensitivityMatch = request.pathname.match(/^\/api\/v1\/tasks\/([^/]+)\/sensitivities$/);
-      if (sensitivityMatch) {
-        if (request.method !== 'POST') {
-          return json(405, { apiVersion: PLATFORM_HTTP_API_VERSION, error: { code: 'METHOD_NOT_ALLOWED', chineseCode: '请求方法不支持', message: '该端点不支持当前请求方法。' } });
-        }
-        const validation = validateTaskSensitivityRequest(request.body);
-        if (!validation.ok) return json(400, validation.error);
-        if (!results) return json(503, createApiErrorEnvelope('INTERNAL_CONTRACT_ERROR', { message: '当前运行时未配置结果存储。' }));
-        const taskId = decodeURIComponent(sensitivityMatch[1]);
-        const task = await service.get(principal, taskId);
-        if (!task) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND'));
-        try { const kind = parseTaskComputationMetadata(task.metadata?.computation, task).kind; if (kind === 'bootstrap' || kind === 'data-analysis' || kind === 'tornado' || kind === 'distribution-fitting' || kind === 'optimization' || kind === 'predictor' || kind === 'decision-table' || kind === 'risk-grid') return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: 'Bootstrap、数据分析、龙卷风、分布拟合、优化、Predictor、决策表或随机决策结果不能执行普通敏感性分析。' })); } catch { return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务 computation 配置无效。' })); }
-        if (task.status !== 'succeeded') return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务尚未成功完成，不能执行敏感性分析。' }));
-        const record = await results.get(taskId);
-        if (!record) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND', { message: '任务结果尚未生成，不能执行敏感性分析。' }));
-        if (!await resultMatchesTask(record, task, principal, versions, results, service)) {
-          return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务结果与当前任务谱系不一致，不能执行敏感性分析。' }));
-        }
-        if (record.result.resultVersion === TWO_DIMENSIONAL_RESULT_VERSION) return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '二维仿真结果不能执行普通敏感性分析。' }));
-        const result = record.result as SimulationResult;
-        const target = result.forecasts[validation.value.targetForecastId];
-        if (!target) return json(400, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: `目标预测“${validation.value.targetForecastId}”不存在。` }));
-        assertSensitivitySeriesAlignment(result, target);
-        const sensitivity = sensitivityResults(
-          Object.values(result.assumptions).map((series) => ({ label: series.name, values: series.values })),
-          target.values,
-        );
-        const source = sensitivitySourceLineage(result, validation.value.targetForecastId);
-        return json(200, createTaskSensitivityResponse(source, sensitivity));
-      }
-      const scenarioMatch = request.pathname.match(/^\/api\/v1\/tasks\/([^/]+)\/scenarios$/);
-      if (scenarioMatch) {
-        if (request.method !== 'POST') {
-          return json(405, { apiVersion: PLATFORM_HTTP_API_VERSION, error: { code: 'METHOD_NOT_ALLOWED', chineseCode: '请求方法不支持', message: '该端点不支持当前请求方法。' } });
-        }
-        const validation = validateTaskScenarioRequest(request.body);
-        if (!validation.ok) return json(400, validation.error);
-        if (!results) return json(503, createApiErrorEnvelope('INTERNAL_CONTRACT_ERROR', { message: '当前运行时未配置结果存储。' }));
-        const taskId = decodeURIComponent(scenarioMatch[1]);
-        const task = await service.get(principal, taskId);
-        if (!task) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND'));
-        try { const kind = parseTaskComputationMetadata(task.metadata?.computation, task).kind; if (kind === 'bootstrap' || kind === 'data-analysis' || kind === 'tornado' || kind === 'distribution-fitting' || kind === 'optimization' || kind === 'predictor' || kind === 'decision-table' || kind === 'risk-grid') return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: 'Bootstrap、数据分析、龙卷风、分布拟合、优化、Predictor、决策表或随机决策结果不能执行普通情景分析。' })); } catch { return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务 computation 配置无效。' })); }
-        if (task.status !== 'succeeded') {
-          return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务尚未成功完成，不能执行情景分析。' }));
-        }
-        const record = await results.get(taskId);
-        if (!record) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND', { message: '任务结果尚未生成，不能执行情景分析。' }));
-        if (!await resultMatchesTask(record, task, principal, versions, results, service)) {
-          return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '任务结果与当前任务谱系不一致，不能执行情景分析。' }));
-        }
-        if (record.result.resultVersion === TWO_DIMENSIONAL_RESULT_VERSION) return json(409, createApiErrorEnvelope('INVALID_TASK_INPUT', { message: '二维仿真结果不能执行普通情景分析。' }));
-        let scenario;
-        try {
-          scenario = analyzeScenario(record.result as SimulationResult, validation.value.definition);
-        } catch (error) {
-          throw new PlatformDomainError('INVALID_TASK_INPUT', error instanceof Error ? `情景定义无效：${error.message}` : '情景定义无效。');
-        }
-        return json(200, createTaskScenarioResponse(scenario));
+      // Existing records remain readable. No endpoint may submit work, including derived analyses.
+      if (request.method !== 'GET' && (request.pathname === '/api/v1/tasks' || request.pathname.startsWith('/api/v1/tasks/'))) {
+        return json(405, { apiVersion: PLATFORM_HTTP_API_VERSION, error: {
+          code: 'METHOD_NOT_ALLOWED', chineseCode: '历史任务只读', message: '仿真和分析已改为浏览器本地计算。'
+        } });
       }
       const resultMatch = request.pathname.match(/^\/api\/v1\/tasks\/([^/]+)\/(result|business-result)$/);
       if (resultMatch) {
-        if (request.method !== 'GET') {
-          return json(405, { apiVersion: PLATFORM_HTTP_API_VERSION, error: { code: 'METHOD_NOT_ALLOWED', chineseCode: '请求方法不支持', message: '该端点不支持当前请求方法。' } });
-        }
         if (!results) return json(503, createApiErrorEnvelope('INTERNAL_CONTRACT_ERROR', { message: '当前运行时未配置结果存储。' }));
         const taskId = decodeURIComponent(resultMatch[1]);
         const task = await service.get(principal, taskId);
@@ -180,26 +107,12 @@ export function createTaskHttpRouter(
         }
         return json(200, createTaskResultResponse(result) satisfies TaskResultResponseDto);
       }
-      const match = request.pathname.match(/^\/api\/v1\/tasks\/([^/]+)(?:\/(cancel|retry))?$/);
+      const match = request.pathname.match(/^\/api\/v1\/tasks\/([^/]+)$/);
       if (!match) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND', { message: '未找到请求的任务服务端点。' }));
       const taskId = decodeURIComponent(match[1]);
-      const action = match[2];
-      if (request.method === 'GET' && !action) {
-        const loaded = await service.getWithAuditTrail(principal, taskId);
-        if (!loaded) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND'));
-        return json(200, createTaskQueryResponse(loaded.task, loaded.auditTrail.length ? loaded.auditTrail : undefined));
-      }
-      if (request.method === 'POST' && action === 'cancel') {
-        const validation = validateTaskCancelRequest(request.body);
-        if (!validation.ok) return json(400, validation.error);
-        return json(200, createTaskQueryResponse(await service.cancel(principal, taskId, toTaskCancellationInput(validation.value))));
-      }
-      if (request.method === 'POST' && action === 'retry') {
-        const validation = validateTaskRetryRequest(request.body);
-        if (!validation.ok) return json(400, validation.error);
-        return json(201, createTaskQueryResponse(await service.retry(principal, taskId, toTaskRetryCommand(validation.value))));
-      }
-      return json(405, { apiVersion: PLATFORM_HTTP_API_VERSION, error: { code: 'METHOD_NOT_ALLOWED', chineseCode: '请求方法不支持', message: '该端点不支持当前请求方法。' } });
+      const loaded = await service.getWithAuditTrail(principal, taskId);
+      if (!loaded) return json(404, createApiErrorEnvelope('TASK_NOT_FOUND'));
+      return json(200, createTaskQueryResponse(loaded.task, loaded.auditTrail.length ? loaded.auditTrail : undefined));
     } catch (error) {
       const envelope = toApiErrorEnvelope(error);
       const status = envelope.error.code === 'PERMISSION_DENIED' ? 403
@@ -212,55 +125,13 @@ export function createTaskHttpRouter(
   };
 }
 
-function assertSensitivitySeriesAlignment(result: SimulationResult, target: SimulationSeries): void {
-  const assumptions = Object.values(result.assumptions);
-  if (!assumptions.length) throw new PlatformDomainError('INVALID_TASK_INPUT', '敏感性分析至少需要一个假设序列。');
-  const series = [...assumptions, target];
-  let expected: number[] | undefined;
-  for (const item of series) {
-    if (!Array.isArray(item.values) || item.values.length < 2 || item.values.some((value) => !Number.isFinite(value))) {
-      throw new PlatformDomainError('INVALID_TASK_INPUT', `序列“${item.name}”缺少至少两个有限试验值。`);
-    }
-    if (!Array.isArray(item.trialIndexes) || item.trialIndexes.length !== item.values.length) {
-      throw new PlatformDomainError('INVALID_TASK_INPUT', `序列“${item.name}”缺少与数值逐项对应的试验索引。`);
-    }
-    let previous = -1;
-    for (const index of item.trialIndexes) {
-      if (!Number.isSafeInteger(index) || index < 0 || index >= result.completedTrials || index <= previous) {
-        throw new PlatformDomainError('INVALID_TASK_INPUT', `序列“${item.name}”包含无效、重复或非递增试验索引。`);
-      }
-      previous = index;
-    }
-    if (expected === undefined) expected = item.trialIndexes;
-    else if (item.trialIndexes.some((index, position) => index !== expected?.[position])) {
-      throw new PlatformDomainError('INVALID_TASK_INPUT', `序列“${item.name}”的试验索引与目标预测不一致。`);
-    }
-  }
-}
-
-function sensitivitySourceLineage(result: SimulationResult, targetForecastId: string) {
-  if (!result.runId || !result.modelHash || !result.resultVersion || !result.createdAt || !result.runConfiguration) {
-    throw new PlatformDomainError('INVALID_TASK_INPUT', '任务结果缺少敏感性分析所需的完整运行谱系。');
-  }
-  return {
-    runId: result.runId,
-    modelHash: result.modelHash,
-    resultVersion: result.resultVersion,
-    createdAt: result.createdAt,
-    engineVersion: result.engineVersion,
-    runConfiguration: result.runConfiguration,
-    completedTrials: result.completedTrials,
-    targetForecastId,
-  };
-}
-
 async function resultMatchesTask(
   result: TaskResultResponseDto['result'],
   task: SimulationTask,
   principal?: TaskServicePrincipal,
   versions?: VersionApplicationService,
   results?: SimulationResultStore,
-  service?: TaskApplicationService,
+  service?: TaskHistory,
 ): Promise<boolean> {
   if (!result || typeof result !== 'object' || !result.model || !result.result) return false;
   let computation;

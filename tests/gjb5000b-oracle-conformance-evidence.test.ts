@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +10,7 @@ import {
   type OracleTrialMatrix,
 } from '../src/engine/oracleConformance';
 import { hashRuntimeModel } from '../src/engine/lineage';
-import { workbooks } from '../src/fixtures';
+import { oracleGjbReference } from './helpers/oracleGjbReference';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
 
 const rawPath = fileURLToPath(new URL('../artifacts/gjb5000b-oracle-trial-matrix-raw.json', import.meta.url));
@@ -128,7 +129,7 @@ type ConformanceEvidence = {
 
 function loadJson<T>(path: string): T {
   expect(existsSync(path), path).toBe(true);
-  return JSON.parse(readFileSync(path, 'utf8')) as T;
+  return readArtifactJson(path) as T;
 }
 
 function sha256(path: string): string {
@@ -146,7 +147,7 @@ function expectFiniteSequence(sequence: { values: readonly number[] }, expectedL
 }
 
 function runtimeForGjb() {
-  const workbook = workbooks.find((item) => item.id === 'gjb-defect-density-quantification');
+  const workbook = oracleGjbReference();
   expect(workbook).toBeDefined();
   return buildRuntimeModel(workbook!, workbook!.cells);
 }

@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +10,7 @@ const artifactPath = (name: string) => fileURLToPath(new URL(`../artifacts/${nam
 function load<T>(name: string): T {
   const path = artifactPath(name);
   expect(existsSync(path), `[ARTIFACT] 缺少 ${name}`).toBe(true);
-  return JSON.parse(readFileSync(path, 'utf8')) as T;
+  return readArtifactJson(path) as T;
 }
 
 type ProductComparison = {

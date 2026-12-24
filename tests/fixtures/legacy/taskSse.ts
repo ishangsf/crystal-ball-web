@@ -5,7 +5,7 @@ import {
   type TaskServicePrincipal,
   type TaskStreamCursor,
   type TaskStreamEventDto,
-} from '../src/platform';
+} from './index';
 
 export type TaskSseOptions = {
   pollIntervalMs?: number;

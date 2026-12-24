@@ -29,13 +29,13 @@ export default function ServerLibrary({ api, modelId, onModel, onTask }: { api: 
     <p>模型 {history.result.model.id} · 版本 {history.result.model.version} · {history.result.createdAt} · 当前工作簿未切换</p>
     <RiskGridResults {...history} />
   </div>;
-  return <div className="form-stack"><p>选择已获授权的不可变模型版本后运行，或恢复服务端历史任务。</p><label>模型标识<input aria-label="服务端模型标识" value={id} onChange={(event) => setId(event.target.value)} /></label><button type="button" disabled={busy || !id.trim()} onClick={() => void perform(async () => { setModels(await api.listModelVersions(id.trim())); })}>查询模型版本</button>{models.map((model) => <button type="button" key={model.entity.version} disabled={busy} onClick={() => void perform(() => onModel(model))}>打开版本 {model.entity.version}</button>)}<button type="button" disabled={busy} onClick={() => void perform(async () => { setTasks(await api.listTasks()); })}>查询历史任务</button>
+  return <div className="form-stack"><p>可在本地打开已授权的模型版本，或查看已完成的历史记录。新计算只在当前浏览器运行。</p><label>模型标识<input aria-label="服务端模型标识" value={id} onChange={(event) => setId(event.target.value)} /></label><button type="button" disabled={busy || !id.trim()} onClick={() => void perform(async () => { setModels(await api.listModelVersions(id.trim())); })}>查询模型版本</button>{models.map((model) => <button type="button" key={model.entity.version} disabled={busy} onClick={() => void perform(() => onModel(model))}>打开版本 {model.entity.version}</button>)}<button type="button" disabled={busy} onClick={() => void perform(async () => { setTasks(await api.listTasks()); })}>查询历史任务</button>
     {tasks.map(task => {
       const computation = task.metadata?.computation;
       const kind = computation && typeof computation === 'object' && !Array.isArray(computation) ? computation.kind : undefined;
       const risk = kind === 'risk-grid';
       return <div key={task.id}>
-        <button type="button" disabled={busy || (risk && task.status !== 'succeeded')} onClick={() => void perform(async () => {
+        <button type="button" disabled={busy || task.status !== 'succeeded' || (!risk && !!kind && kind !== 'simulation')} onClick={() => void perform(async () => {
           if (risk) setHistory(await readRiskHistory(api, task));
           else await onTask(task);
         })}>{risk ? '随机决策 · ' : ''}{task.id} · {task.status} · {task.completedTrials}/{task.requestedTrials}</button>

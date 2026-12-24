@@ -1,40 +1,40 @@
-import { sameDesign } from '../../engine/hypergeometric';
-import { auditPinnedRiskRun, RISK_RESULT_VERSION, type RiskRun } from '../riskGridContract';
-import { PlatformDomainError } from '../errors';
-import { requirePermission, type TaskApplicationService, type TaskServicePrincipal } from './taskService';
-import type { QueueLease, TaskQueuePort } from '../queue';
-import type { SimulationResult } from '../../engine/types';
-import { TWO_DIMENSIONAL_RESULT_VERSION, type TwoDimensionalSimulationResult } from '../../engine/twoDimensional';
-import { SIMULATION_RESULT_VERSION } from '../../engine/lineage';
-import { auditBootstrapDeterministicPayload, BOOTSTRAP_RESULT_VERSION, type BootstrapResult } from '../../engine/bootstrap';
-import { DATA_ANALYSIS_RESULT_VERSION, type DataAnalysisResult } from '../../engine/dataAnalysis';
-import { TORNADO_CANCELLED_RESULT_VERSION, TORNADO_RESULT_VERSION, type TornadoAnalysisResult } from '../../engine/tornado';
-import { DECISION_TABLE_RESULT_VERSION, type DecisionTableRunResult } from '../../engine/decisionTable';
+import { TaskExecutionFailure } from '../../../src/platform/application/modelAudit';
+import { sameDesign } from '../../../src/engine/hypergeometric';
+import { auditPinnedRiskRun, RISK_RESULT_VERSION, type RiskRun } from '../../../src/platform/riskGridContract';
+import { PlatformDomainError } from '../../../src/platform/errors';
+import { requirePermission, type TaskApplicationService, type TaskServicePrincipal } from '../../../src/platform/application/taskService';
+import type { QueueLease, TaskQueuePort } from '../../../src/platform/queue';
+import type { SimulationResult } from '../../../src/engine/types';
+import { TWO_DIMENSIONAL_RESULT_VERSION, type TwoDimensionalSimulationResult } from '../../../src/engine/twoDimensional';
+import { SIMULATION_RESULT_VERSION } from '../../../src/engine/lineage';
+import { auditBootstrapDeterministicPayload, BOOTSTRAP_RESULT_VERSION, type BootstrapResult } from '../../../src/engine/bootstrap';
+import { DATA_ANALYSIS_RESULT_VERSION, type DataAnalysisResult } from '../../../src/engine/dataAnalysis';
+import { TORNADO_CANCELLED_RESULT_VERSION, TORNADO_RESULT_VERSION, type TornadoAnalysisResult } from '../../../src/engine/tornado';
+import { DECISION_TABLE_RESULT_VERSION, type DecisionTableRunResult } from '../../../src/engine/decisionTable';
 import {
-  buildDistributionFittingSeries,
-  distributionFittingSourceHash,
-  DISTRIBUTION_FITTING_RESULT_VERSION,
-  type DistributionFittingResult,
-} from '../../engine/fitting';
-import { parseOpenModelDocument } from '../../model/openModel';
-import { auditDecisionTableSnapshot } from '../../model/decisionTableSnapshot';
-import { extractAnalysisRangeTable } from '../../model/rangeData';
-import { assertBootstrapResult, assertDecisionTableResult, assertDataAnalysisResult, assertDistributionFittingResult, assertOptimizationResult, assertPredictorResult, assertSimulationResultTrialIndexes, assertTwoDimensionalResult, assertTornadoResult, auditDistributionFittingDeterministicPayload, auditOptimizationDeterministicPayload, auditPredictorDeterministicPayload, auditTornadoDeterministicPayload, PREDICTOR_RESULT_VERSION, RESULT_CONTRACT_VERSION, type SimulationResultRecord, type SimulationResultStore, type TaskComputationResult } from '../results';
-import { parseTaskComputationMetadata } from '../httpContract';
+buildDistributionFittingSeries,
+distributionFittingSourceHash,
+DISTRIBUTION_FITTING_RESULT_VERSION,
+type DistributionFittingResult,
+} from '../../../src/engine/fitting';
+import { parseOpenModelDocument } from '../../../src/model/openModel';
+import { auditDecisionTableSnapshot } from '../../../src/model/decisionTableSnapshot';
+import { extractAnalysisRangeTable } from '../../../src/model/rangeData';
+import { assertBootstrapResult, assertDecisionTableResult, assertDataAnalysisResult, assertDistributionFittingResult, assertOptimizationResult, assertPredictorResult, assertSimulationResultTrialIndexes, assertTwoDimensionalResult, assertTornadoResult, auditDistributionFittingDeterministicPayload, auditOptimizationDeterministicPayload, auditPredictorDeterministicPayload, auditTornadoDeterministicPayload, PREDICTOR_RESULT_VERSION, RESULT_CONTRACT_VERSION, type SimulationResultRecord, type SimulationResultStore, type TaskComputationResult } from '../../../src/platform/results';
+import { parseTaskComputationMetadata } from '../../../src/platform/httpContract';
 import {
-  assertValidTaskErrorDiagnosticInput,
-  type SimulationTask,
-  type TaskErrorDiagnosticInput,
-  type TaskId,
-} from '../task';
-import type { JsonValue } from '../serialization';
-import type { ModelPersistenceRecord } from '../persistence';
-import { VersionApplicationService } from './versionService';
-import { hashRuntimeModel } from '../../engine/lineage';
-import { OPTIMIZATION_RESULT_VERSION, type OptimizationResult } from '../../engine/optimization';
-import { PREDICTOR_AUTO_WORK_UNITS } from '../../engine/timeSeries';
-import { buildPredictorResultFromDocument, createOptimizationEvaluator, createFormulaRuntime, toWorkbookModel } from './openModelTaskExecutor';
-import type { PredictorResult } from '../../engine/timeSeries';
+type SimulationTask,
+type TaskErrorDiagnosticInput,
+type TaskId
+} from '../../../src/platform/task';
+import type { JsonValue } from '../../../src/platform/serialization';
+import type { ModelPersistenceRecord } from '../../../src/platform/persistence';
+import { VersionApplicationService } from '../../../src/platform/application/versionService';
+import { hashRuntimeModel } from '../../../src/engine/lineage';
+import { OPTIMIZATION_RESULT_VERSION, type OptimizationResult } from '../../../src/engine/optimization';
+import { PREDICTOR_AUTO_WORK_UNITS } from '../../../src/engine/timeSeries';
+import { buildPredictorResultFromDocument, createOptimizationEvaluator, createFormulaRuntime, toWorkbookModel } from '../../../src/platform/application/modelAudit';
+import type { PredictorResult } from '../../../src/engine/timeSeries';
 
 export type TaskExecutionProgress = {
   completedTrials: number;
@@ -59,18 +59,6 @@ export type TaskExecutionContext = {
 
 export interface TaskExecutionPort {
   execute(context: TaskExecutionContext): Promise<void>;
-}
-
-/** A calculation adapter may use this error to expose an approved diagnostic. */
-export class TaskExecutionFailure extends Error {
-  readonly diagnostic: TaskErrorDiagnosticInput;
-
-  constructor(diagnostic: TaskErrorDiagnosticInput) {
-    assertValidTaskErrorDiagnosticInput(diagnostic);
-    super(diagnostic.message);
-    this.name = 'TaskExecutionFailure';
-    this.diagnostic = structuredClone(diagnostic);
-  }
 }
 
 export type TaskWorkerRunResult =

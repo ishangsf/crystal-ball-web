@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -108,13 +109,13 @@ function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex').toUpperCase();
 }
 
-const evidence = JSON.parse(readFileSync(evidencePath, 'utf8')) as BrowserEvidence;
+const evidence = readArtifactJson(evidencePath) as BrowserEvidence;
 const replay = parseOpenModelDocument(readFileSync(replayPath, 'utf8')).results.simulation!;
 const pixelPath = [binary64PixelPath, legacyPixelPath]
   .find((candidate) => sha256(candidate) === evidence.source.sha256
     || sha256(candidate) === evidence.source.oraclePixelConformanceSha256)
   ?? binary64PixelPath;
-const pixel = JSON.parse(readFileSync(pixelPath, 'utf8')) as PixelConformance;
+const pixel = readArtifactJson(pixelPath) as PixelConformance;
 const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const svgNames = [
   'frequency-column',

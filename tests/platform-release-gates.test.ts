@@ -76,7 +76,7 @@ describe('国产化发布绑定与健康探针门禁', () => {
     const metricsText = await metrics.text();
     expect(metricsText).toContain('# TYPE cbw_http_requests_total counter');
     expect(metricsText).toContain('# TYPE cbw_http_request_duration_milliseconds_sum counter');
-    expect(metricsText).toContain('cbw_sse_connections 0');
+    expect(metricsText).not.toContain('cbw_sse_connections');
   });
 
   it('持久化不可用时就绪端点返回 503 和诊断，而健康端点仍可用', async () => {

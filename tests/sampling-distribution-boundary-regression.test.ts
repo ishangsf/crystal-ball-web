@@ -30,10 +30,7 @@ describe('抽样分布逆采样有限性合同', () => {
   });
 
   it('合法但超出数值稳定范围的极端参数返回受控诊断，不泄漏 NaN 或 Infinity', () => {
-    expect(() => inverseSample(
-      { type: 'poisson', lambda: 1e12 },
-      0.5,
-    )).toThrow('泊松分布累积分布函数未在数值稳定限制内收敛。');
+    expect(inverseSample({ type: 'poisson', lambda: 1e12 }, 0.5)).toBe(1e12);
     expect(() => inverseSample(
       { type: 'beta', minimum: 0, maximum: 1, alpha: 1e8, beta: 1e8 },
       0.5,

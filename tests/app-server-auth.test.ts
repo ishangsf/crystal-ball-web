@@ -47,7 +47,29 @@ describe('HTTP 认证边界', () => {
     expect(await metrics.text()).toContain('status="4xx"');
   });
 
-  it('显式开发头模式可创建任务，日志和指标不记录身份值或任务标识', async () => {
+  it('历史任务仅可读，旧环境变量不能重新启用计算或订阅', async () => {
+    const runtime = await createTaskRuntime({ CBW_WORKER_ENABLED: 'true', CBW_WORKER_BATCH_SIZE: 'invalid' });
+    try {
+      expect(runtime).not.toHaveProperty('worker');
+      expect(runtime).not.toHaveProperty('runWorkerOnce');
+      expect(Object.keys(runtime.service).sort()).toEqual(['get', 'getWithAuditTrail', 'list']);
+    } finally { await runtime.close(); }
+
+    const app = await start(new TrustedHeaderAuthenticator());
+    const headers = { 'x-principal-id': 'reader', 'x-principal-roles': 'model_designer' };
+    const url = app.baseUrl + '/api/v1/tasks';
+    for (const suffix of ['', '/old/retry', '/old/cancel', '/old/scenarios', '/old/sensitivity', '/old/sensitivities']) {
+      const response = await fetch(url + suffix, { method: 'POST', headers });
+      expect(response.status).toBe(405);
+      expect(await response.json()).toMatchObject({ error: { code: 'METHOD_NOT_ALLOWED' } });
+    }
+    expect((await fetch(url + '/old/events', { headers })).status).toBe(404);
+    const response = await fetch(url, { headers });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ tasks: [] });
+  });
+
+  it('显式开发头模式也不可创建任务，日志和指标不记录身份值或任务标识', async () => {
     const app = await start(new TrustedHeaderAuthenticator());
     const versionHeaders = {
       'content-type': 'application/json',
@@ -83,9 +105,9 @@ describe('HTTP 认证边界', () => {
       }),
     });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(405);
     expect(response.headers.get('x-request-id')).toBe('request-safe');
-    await expect(response.json()).resolves.toMatchObject({ task: { id: 'private-task', status: 'queued' } });
+    await expect(response.json()).resolves.toMatchObject({ error: { code: 'METHOD_NOT_ALLOWED' } });
     const logText = app.logs();
     const metrics = app.metrics.render();
     expect(logText).not.toContain('private-designer');
@@ -93,7 +115,7 @@ describe('HTTP 认证边界', () => {
     expect(logText).not.toContain('private-task');
     expect(metrics).not.toContain('private-analyst');
     expect(metrics).not.toContain('private-task');
-    expect(metrics).toContain('cbw_task_events_total 1');
+    expect(metrics).not.toContain('cbw_task_events_total');
   });
 
   it('认证器内部异常统一返回安全 401，不泄露原始错误', async () => {

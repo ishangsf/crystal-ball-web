@@ -14,7 +14,7 @@ const designer: TaskServicePrincipal = {
 };
 
 const auditor: TaskServicePrincipal = {
-  id: 'auditor-1',
+  id: 'designer-1',
   roles: ['auditor'],
 };
 

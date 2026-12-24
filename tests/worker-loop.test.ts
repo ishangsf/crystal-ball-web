@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { startWorkerLoop } from '../server/workerLoop';
+import { startWorkerLoop } from './fixtures/legacy/workerLoop';
 import type { StructuredLogRecord } from '../server/observability';
 
 function loggerFixture() {

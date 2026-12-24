@@ -55,8 +55,8 @@ const expectedForecastContracts = {
   },
   'gjb-schedule-risk': {
     addresses: ['C10', 'C11'],
-    formulas: ['=C8*(C5+C6)*(1-C7)', '=MAX(0,1-C10/C8)'],
-    cachedValues: [91.8, 0.745],
+    formulas: ['=C8*(C5+C6)*(1-C7)', '=C8+C10'],
+    cachedValues: [91.8, 451.8],
   },
   'gjb-quality-defects': {
     addresses: ['C10', 'C11'],

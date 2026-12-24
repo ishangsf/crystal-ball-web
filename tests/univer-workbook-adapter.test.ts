@@ -18,7 +18,7 @@ describe('Univer OSS 工作表适配器', () => {
 
     expect(document.id).toMatch(/^workbook-[0-9a-f]{8}$/);
     expect(sheet.name).toBe('项目策划模拟');
-    expect(sheet.rowCount).toBe(100);
+    expect(sheet.rowCount).toBe(1000);
     expect(sheet.columnCount).toBe(26);
     expect(sheet.cellData?.[4]?.[2]).toMatchObject({ v: 18, s: { bg: { rgb: '#e7f1fd' } } });
     expect(sheet.cellData?.[7]?.[2]).toMatchObject({ v: 0.2, s: { bg: { rgb: '#fff0dc' } } });
@@ -26,11 +26,13 @@ describe('Univer OSS 工作表适配器', () => {
     expect(sheet.mergeData).toEqual([{ startRow: 0, endRow: 0, startColumn: 0, endColumn: 2 }]);
   });
 
-  it('忽略越界合并区域并保持 A1:Z100 地址边界', () => {
+  it('忽略越界列合并区域并支持 1000 行地址边界', () => {
     expect(buildUniverMergeData(['A1:C2', 'AA1:AB2', 'bad'], columns)).toEqual([{ startRow: 0, endRow: 1, startColumn: 0, endColumn: 2 }]);
     expect(gridAddressFromPosition(0, 0, columns)).toBe('A1');
     expect(gridAddressFromPosition(99, 25, columns)).toBe('Z100');
-    expect(gridAddressFromPosition(100, 25, columns)).toBeNull();
+    expect(gridAddressFromPosition(100, 25, columns)).toBe('Z101');
+    expect(gridAddressFromPosition(999, 25, columns)).toBe('Z1000');
+    expect(gridAddressFromPosition(1000, 25, columns)).toBeNull();
   });
 
   it('公式优先作为提交原值', () => {

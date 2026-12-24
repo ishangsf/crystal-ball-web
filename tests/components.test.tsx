@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 const statusCases: Array<[RunStatus, string, string]> = [
-  ['queued', '排队中', '任务等待运行资源。'],
+  ['queued', '就绪', '可在当前浏览器开始计算。'],
   ['running', '运行中', '任务正在执行。'],
   ['paused', '已暂停 / 单步', '任务已暂停，可继续运行。'],
   ['stopped', '已停止', '任务已停止，保留当前进度。'],

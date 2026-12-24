@@ -12,17 +12,17 @@ import type { RuntimeModel, SimulationResult } from '../src/engine/types';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
 import { createOpenModelDocument, type OpenModelDocument } from '../src/model/openModel';
 import {
-  InMemorySimulationResultStore,
-  InMemoryTaskQueue,
-  InMemoryTaskRepository,
-  OpenModelTaskExecutor,
-  TaskApplicationService,
-  TaskWorkerApplicationService,
-  VersionApplicationService,
-  createInMemoryPlatformPersistence,
-  type JsonObject,
-  type TaskServicePrincipal,
-} from '../src/platform';
+InMemorySimulationResultStore,
+InMemoryTaskQueue,
+InMemoryTaskRepository,
+OpenModelTaskExecutor,
+TaskApplicationService,
+TaskWorkerApplicationService,
+VersionApplicationService,
+createInMemoryPlatformPersistence,
+type JsonObject,
+type TaskServicePrincipal,
+} from './fixtures/legacy';
 import { workbooks } from '../src/fixtures';
 
 afterEach(() => {
@@ -76,7 +76,7 @@ function createDocument(): OpenModelDocument {
 async function createTaskFixture() {
   const persistence = createInMemoryPlatformPersistence();
   const versions = new VersionApplicationService(persistence.projects, persistence.models);
-  await versions.createProjectVersion(designer, {
+  await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","lineage-designer","lineage-analyst","lineage-worker"] },
     entity: { id: 'lineage-project', version: '1' },
     data: { name: '运行配置谱系项目' },
   });

@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -137,11 +138,11 @@ type PixelConformanceArtifact = {
   };
 };
 
-const graphical = JSON.parse(readFileSync(graphicalPath, 'utf8')) as GraphicalArtifact;
-const conformance = JSON.parse(readFileSync(conformancePath, 'utf8')) as ConformanceArtifact;
-const windowRunA = JSON.parse(readFileSync(windowRunAPath, 'utf8')) as WindowRunArtifact;
-const windowRunB = JSON.parse(readFileSync(windowRunBPath, 'utf8')) as WindowRunArtifact;
-const pixelConformance = JSON.parse(readFileSync(pixelConformancePath, 'utf8')) as PixelConformanceArtifact;
+const graphical = readArtifactJson(graphicalPath) as GraphicalArtifact;
+const conformance = readArtifactJson(conformancePath) as ConformanceArtifact;
+const windowRunA = readArtifactJson(windowRunAPath) as WindowRunArtifact;
+const windowRunB = readArtifactJson(windowRunBPath) as WindowRunArtifact;
+const pixelConformance = readArtifactJson(pixelConformancePath) as PixelConformanceArtifact;
 const expectedNames = [
   'frequency-column',
   'frequency-area',

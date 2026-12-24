@@ -5,7 +5,8 @@ import type { DistributionDefinition } from '../src/engine/types';
 
 const productPath = 'artifacts/product-cell-phone-comparison.json';
 const oraclePath = 'artifacts/crystal-ball-public-assumption-query-cell-phone.json';
-const outputPath = 'artifacts/cell-phone-assumption-crosscheck.json';
+const outputIndex = process.argv.indexOf('--output');
+const outputPath = outputIndex >= 0 ? process.argv[outputIndex + 1] : 'artifacts/cell-phone-assumption-crosscheck.json';
 
 type PublicAssumptionEvidence = {
   source?: { workbookPath?: string; workbookReadOnly?: boolean; workbookMacrosDisabled?: boolean; externalLinksUpdated?: boolean };

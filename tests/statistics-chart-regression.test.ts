@@ -453,17 +453,12 @@ describe('图形视图切换真实数据证据', () => {
     expect(p10).toBeGreaterThan(p90);
   });
 
-  it('普通仿真以两个相关预测的当前统计生成产品派生趋势带，不再要求 Predictor 期间元数据', async () => {
+  it('普通仿真缺少显式期间元数据时拒绝生成趋势，不回退到 Forecast 汇总统计', async () => {
     const { user, chart } = await openChart();
     await user.click(within(chart).getByRole('button', { name: '趋势' }));
-    const trend = within(chart).getByRole('img', { name: /趋势.*计算结果/ });
-    expect(trend).toHaveAttribute('data-result-origin', 'simulation');
-    expect(trend).toHaveAttribute('data-evidence-provenance', 'product-derived');
-    expect(trend).toHaveAttribute('data-trend-source', 'simulation-forecast-distributions');
-    expect(JSON.parse(trend.getAttribute('data-trend-forecast-ids') ?? 'null')).toHaveLength(2);
-    expect(trend.querySelectorAll('polygon.trend-band')).toHaveLength(1);
-    expect(trend.querySelectorAll('polyline.trend-median')).toHaveLength(1);
-    expect(within(chart).queryByText('当前预测没有可核验的期间元数据，无法生成趋势区间带')).not.toBeInTheDocument();
+    expect(within(chart).queryByRole('img', { name: '仿真显式期间趋势计算结果' })).not.toBeInTheDocument();
+    expect(within(chart).getByText(/显式期间趋势元数据/)).toBeInTheDocument();
+    expect(within(chart).getByText(/不能生成可核验的趋势图/)).toBeInTheDocument();
   });
 
   it('绑定真实 Predictor 期间元数据时才渲染中位数和 P10-P90 区间带', async () => {

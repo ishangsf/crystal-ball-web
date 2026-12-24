@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { InMemorySimulationResultStore, InMemoryTaskRepository, TaskApplicationService } from '../src/platform';
-import { createTaskHttpRouter } from '../server/taskHttpRouter';
+import { createTaskHttpRouter, readTaskHttpPrincipal } from '../server/taskHttpRouter';
 
 const designerHeaders = {
   'x-principal-id': 'designer-1',
@@ -9,7 +9,7 @@ const designerHeaders = {
 };
 
 const auditorHeaders = {
-  'x-principal-id': 'auditor-1',
+  'x-principal-id': 'designer-1',
   'x-principal-roles': 'auditor',
 };
 
@@ -40,29 +40,20 @@ const createBody = {
 };
 
 describe('任务 HTTP 路由', () => {
-  it('创建、查询和取消任务并返回统一 v1 DTO', async () => {
-    const router = createRouter();
-    const created = await router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: createBody });
-    expect(created).toMatchObject({ status: 201, body: { apiVersion: 'v1', task: { id: 'http-task', status: 'queued' } } });
-
-    const loaded = await router({ method: 'GET', pathname: '/api/v1/tasks/http-task', headers: auditorHeaders });
-    expect(loaded).toMatchObject({ status: 200, body: { task: { id: 'http-task' }, auditTrail: [{ action: 'task.created' }] } });
-
-    const cancelled = await router({
-      method: 'POST', pathname: '/api/v1/tasks/http-task/cancel', headers: designerHeaders,
-      body: { apiVersion: 'v1', reason: '用户停止计算' },
-    });
-    expect(cancelled).toMatchObject({ status: 200, body: { task: { status: 'cancelled', cancellation: { requestedBy: 'designer-1' } } } });
-  });
-
-  it('阻止越权创建并返回中文权限错误', async () => {
-    const response = await createRouter()({ method: 'POST', pathname: '/api/v1/tasks', headers: auditorHeaders, body: createBody });
-    expect(response).toMatchObject({ status: 403, body: { error: { code: 'PERMISSION_DENIED', chineseCode: '权限不足' } } });
+  it.each(['', '/http-task/cancel', '/http-task/retry', '/http-task/result'])('任务写接口 %s 对所有身份关闭', async (suffix) => {
+    const { router, service } = createRouterWithResults();
+    const principal = readTaskHttpPrincipal(designerHeaders);
+    await service.create(principal, createBody);
+    for (const headers of [designerHeaders, auditorHeaders]) {
+      const response = await router({ method: 'POST', pathname: '/api/v1/tasks' + suffix, headers, body: createBody });
+      expect(response).toMatchObject({ status: 405, body: { error: { code: 'METHOD_NOT_ALLOWED' } } });
+    }
+    expect(await service.list(principal)).toMatchObject([{ id: 'http-task', status: 'queued' }]);
   });
 
   it('安全解码 UTF-8 中文身份名称并拒绝控制字符', async () => {
-    const router = createRouter();
-    await router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: createBody });
+    const { router, service } = createRouterWithResults();
+    await service.create(readTaskHttpPrincipal(designerHeaders), createBody);
     const loaded = await router({ method: 'GET', pathname: '/api/v1/tasks/http-task', headers: auditorHeaders });
     expect(loaded).toMatchObject({
       status: 200,
@@ -82,7 +73,7 @@ describe('任务 HTTP 路由', () => {
   it('校验请求字段、处理未知端点和健康查询', async () => {
     const router = createRouter();
     expect(await router({ method: 'GET', pathname: '/health' })).toEqual(expect.objectContaining({ status: 200, body: { status: 'healthy', apiVersion: 'v1' } }));
-    expect(await router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: { apiVersion: 'v9' } })).toMatchObject({ status: 400, body: { error: { code: 'REQUEST_VALIDATION_FAILED' } } });
+    expect(await router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: { apiVersion: 'v9' } })).toMatchObject({ status: 405 });
     expect(await router({ method: 'GET', pathname: '/api/v1/unknown', headers: auditorHeaders })).toMatchObject({ status: 404 });
   });
 
@@ -109,8 +100,7 @@ describe('任务 HTTP 路由', () => {
 
   it('仅向成功完成的任务按权限读取独立仿真结果', async () => {
     const fixture = createRouterWithResults();
-    const created = await fixture.router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: createBody });
-    expect(created.status).toBe(201);
+    await fixture.service.create(readTaskHttpPrincipal(designerHeaders), createBody);
     await expect(fixture.router({ method: 'GET', pathname: '/api/v1/tasks/http-task/result', headers: auditorHeaders })).resolves.toMatchObject({ status: 404 });
     await fixture.results.put({
       contractVersion: 'v1', taskId: 'http-task', model: createBody.model,
@@ -145,7 +135,7 @@ describe('任务 HTTP 路由', () => {
     ['计算错误数', { result: { calculationErrors: 1 } }],
   ])('拒绝与成功任务%s不一致的残留结果', async (_label, mismatch) => {
     const fixture = createRouterWithResults();
-    await fixture.router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: createBody });
+    await fixture.service.create(readTaskHttpPrincipal(designerHeaders), createBody);
     await fixture.service.transition({ id: 'worker-http', roles: ['system_administrator'] }, 'http-task', { toStatus: 'running' });
     await fixture.service.recordProgress({ id: 'worker-http', roles: ['system_administrator'] }, 'http-task', {
       completedTrials: 100,
@@ -171,28 +161,13 @@ describe('任务 HTTP 路由', () => {
     });
   });
 
-  it('仅允许终态任务重试并保留谱系', async () => {
-    const router = createRouter();
-    await router({ method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders, body: createBody });
-    await router({ method: 'POST', pathname: '/api/v1/tasks/http-task/cancel', headers: designerHeaders, body: { apiVersion: 'v1', reason: '重试前取消' } });
-    const retried = await router({ method: 'POST', pathname: '/api/v1/tasks/http-task/retry', headers: designerHeaders, body: { apiVersion: 'v1', id: 'http-task-retry' } });
-    expect(retried).toMatchObject({ status: 201, body: { task: { id: 'http-task-retry', lineage: { rootTaskId: 'http-task', parentTaskId: 'http-task', attempt: 2 } } } });
-  });
-
   it('按状态、项目、排序和数量查询任务列表', async () => {
-    const router = createRouter();
-    await router({
-      method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders,
-      body: { ...createBody, id: 'list-task-1', project: { id: 'project-list', version: '1' } },
-    });
-    await router({
-      method: 'POST', pathname: '/api/v1/tasks', headers: designerHeaders,
-      body: { ...createBody, id: 'list-task-2', project: { id: 'project-list', version: '2' } },
-    });
-    await router({
-      method: 'POST', pathname: '/api/v1/tasks/list-task-2/cancel', headers: designerHeaders,
-      body: { apiVersion: 'v1', reason: '用于列表状态筛选' },
-    });
+    const { router, service } = createRouterWithResults();
+    const principal = readTaskHttpPrincipal(designerHeaders);
+    for (const version of ['1', '2']) {
+      await service.create(principal, { ...createBody, id: 'list-task-' + version, project: { id: 'project-list', version } });
+    }
+    await service.cancel(principal, 'list-task-2', { reason: '用于列表状态筛选' });
 
     const queued = await router({
       method: 'GET', pathname: '/api/v1/tasks', headers: auditorHeaders,

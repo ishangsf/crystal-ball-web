@@ -1,3 +1,4 @@
+import { readArtifactJson } from './helpers/artifactJson';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -261,10 +262,10 @@ type GraphicalConformanceEvidence = {
   };
 };
 
-const graphical = JSON.parse(readFileSync(graphicalPath, 'utf8')) as GraphicalEvidence;
-const displayedGraphical = JSON.parse(readFileSync(displayedGraphicalPath, 'utf8')) as GraphicalEvidence;
-const conformance = JSON.parse(readFileSync(conformancePath, 'utf8')) as ConformanceEvidence;
-const graphicalConformance = JSON.parse(readFileSync(graphicalConformancePath, 'utf8')) as GraphicalConformanceEvidence;
+const graphical = readArtifactJson(graphicalPath) as GraphicalEvidence;
+const displayedGraphical = readArtifactJson(displayedGraphicalPath) as GraphicalEvidence;
+const conformance = readArtifactJson(conformancePath) as ConformanceEvidence;
+const graphicalConformance = readArtifactJson(graphicalConformancePath) as GraphicalConformanceEvidence;
 const forecastColumns: Record<string, number> = {
   '项目策划模拟!C14': 1,
   '项目策划模拟!C15': 4,

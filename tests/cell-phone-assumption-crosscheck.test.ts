@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, unlinkSync, rmdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 type Comparison = {
   level: number;
@@ -29,12 +30,14 @@ type CrosscheckEvidence = {
 const repositoryRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const scriptPath = resolve(repositoryRoot, 'scripts/build-cell-phone-assumption-crosscheck.ts');
 const tsxCliPath = resolve(repositoryRoot, 'node_modules/tsx/dist/cli.mjs');
-const outputPath = resolve(repositoryRoot, 'artifacts/cell-phone-assumption-crosscheck.json');
+const outputDir = mkdtempSync(resolve(tmpdir(), 'cbw-test-'));
+const outputPath = resolve(outputDir, 'result.json');
+afterAll(() => { unlinkSync(outputPath); rmdirSync(outputDir); });
 
 let evidence: CrosscheckEvidence;
 
 beforeAll(() => {
-  execFileSync(process.execPath, [tsxCliPath, scriptPath], {
+  execFileSync(process.execPath, [tsxCliPath, scriptPath, '--output', outputPath], {
     cwd: repositoryRoot,
     stdio: 'pipe',
   });

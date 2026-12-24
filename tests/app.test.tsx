@@ -25,6 +25,15 @@ async function openModel() {
   return user;
 }
 
+async function checkLocalExecution(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getAllByRole('button', { name: /运行偏好/ })[0]!);
+  const dialog = screen.getByRole('dialog', { name: '运行偏好' });
+  await user.click(within(dialog).getByRole('tab', { name: '计算方式' }));
+  expect(within(dialog).getByText('本地计算')).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: /服务端正式模式/ })).toBeNull();
+  await user.click(within(dialog).getByRole('button', { name: '确定' }));
+}
+
 function closeDialog(user: ReturnType<typeof userEvent.setup>) {
   const dialog = screen.getByRole('dialog');
   return user.click(within(dialog).getByRole('button', { name: '关闭窗口' }));
@@ -123,6 +132,7 @@ describe('真实计算流程', () => {
 
   it('单步执行一次抽样和模型计算，重置后保留定义', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /单步/ }));
 
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
@@ -143,6 +153,7 @@ describe('真实计算流程', () => {
 
   it('完成蒙特卡洛计算并显示实际图表统计量', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
 
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
@@ -158,6 +169,7 @@ describe('真实计算流程', () => {
 
   it('完成仿真后可以下载 HTML、CSV、XLSX 和 PDF 报告', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
     await waitFor(() => expect(controlPanel).toHaveTextContent('计算完成'), { timeout: 8_000 });
@@ -192,6 +204,7 @@ describe('真实计算流程', () => {
 
   it('完成仿真后可以下载结果提取 CSV', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
     await waitFor(() => expect(controlPanel).toHaveTextContent('计算完成'), { timeout: 8_000 });
@@ -261,7 +274,7 @@ describe('分布配置与拟合', () => {
       await user.type(formulaBox, contents);
       await user.click(screen.getByRole('button', { name: '应用公式栏内容' }));
     };
-    for (const [address, value] of [['C5', '0'], ['C6', '1'], ['C7', '2'], ['C8', '3'], ['C9', '4']]) {
+    for (const [address, value] of [['C5', '0'], ['C6', '2'], ['C7', '1'], ['C8', '3'], ['C9', '4']]) {
       await setCell(address, value);
     }
     await user.click(screen.getByRole('button', { name: /定义假设/ }));
@@ -287,6 +300,14 @@ describe('分布配置与拟合', () => {
     expect(beta).toBeChecked();
     expect(weibull).toBeChecked();
     expect(poisson).toBeChecked();
+    const binomial = within(fitDialog).getByRole('checkbox', { name: /^二项分布/ });
+    expect(binomial).toBeChecked();
+    expect(within(fitDialog).getByRole('button', { name: /下一步/ })).toBeDisabled();
+    // Keep the original Poisson ranking fixture independent of fixed-trial candidates.
+    await user.click(binomial);
+    expect(within(fitDialog).getByRole('button', { name: /下一步/ })).toBeDisabled();
+    await user.click(within(fitDialog).getByRole('checkbox', { name: /^超几何分布/ }));
+    expect(within(fitDialog).getByRole('button', { name: /下一步/ })).toBeEnabled();
 
     await user.click(within(fitDialog).getByRole('button', { name: /下一步/ }));
     await user.click(within(fitDialog).getByRole('button', { name: /开始拟合/ }));
@@ -810,6 +831,7 @@ describe('Oracle Shampoo Predictor 基线证据', () => {
 describe('多条件情景分析', () => {
   it('基于真实运行新增 AND 条件、校验区间并保留至少一条条件', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
     await waitFor(() => expect(controlPanel).toHaveTextContent('计算完成'), { timeout: 8_000 });
@@ -854,6 +876,7 @@ describe('多条件情景分析', () => {
 
   it('零匹配时显示匹配/已完成分母和中文诊断，不伪造统计或成功状态', async () => {
     const user = await openModel();
+    await checkLocalExecution(user);
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
     const controlPanel = screen.getByRole('dialog', { name: '水晶球控制面板' });
     await waitFor(() => expect(controlPanel).toHaveTextContent('计算完成'), { timeout: 8_000 });

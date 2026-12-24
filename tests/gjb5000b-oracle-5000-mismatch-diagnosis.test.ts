@@ -9,7 +9,7 @@ import {
 import { buildDisplayDistributionView, buildDisplayHistogram } from '../src/engine/statistics';
 import { parseOpenModelDocument } from '../src/model/openModel';
 import { runSimulation } from '../src/engine/simulation';
-import { workbooks } from '../src/fixtures';
+import { oracleGjbReference } from './helpers/oracleGjbReference';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
 
 const oracleRunPath = 'artifacts/gjb5000b-oracle-binary64-run-a.json';
@@ -77,7 +77,7 @@ function readJson<T>(path: string): T {
 }
 
 function runtimeForGjb() {
-  const workbook = workbooks.find((item) => item.id === 'gjb-defect-density-quantification');
+  const workbook = oracleGjbReference();
   expect(workbook).toBeDefined();
   return buildRuntimeModel(workbook!, workbook!.cells);
 }

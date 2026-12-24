@@ -22,6 +22,17 @@ const evidence = JSON.parse(readFileSync(evidencePath, 'utf8')) as Evidence;
 const bytes = (path: string) => readFileSync(path);
 const sha256 = (path: string) => createHash('sha256').update(bytes(path)).digest('hex').toUpperCase();
 
+// Regression floor for the current report-2d renderer. These values are not a
+// parity target: a future renderer is allowed to improve all four metrics, but
+// must not silently ship a worse comparison while the Oracle result remains
+// explicitly marked as non-pixel-identical.
+const rasterRegressionBaseline = {
+  differingPixels: 30433,
+  exactPixelRatio: 0.8290242477359042,
+  meanAbsoluteChannelError: 7.696292332411964,
+  rootMeanSquareChannelError: 29.336124975117247,
+} as const;
+
 describe('ANA-005 Shampoo 固定Holt report-2d 离线栅格比较证据', () => {
   it('绑定固定公开参数数值回放、report-2d合同及诚实非像素一致状态', () => {
     expect(evidence).toMatchObject({
@@ -86,20 +97,59 @@ describe('ANA-005 Shampoo 固定Holt report-2d 离线栅格比较证据', () => 
     expect(svg).not.toMatch(/(?:NaN|Infinity)/);
   });
 
+  it('report-2d固定546×326画布保留轴、置信区间和五条线型结构', () => {
+    const svg = readFileSync(evidence.product.svgPath, 'utf8');
+    expect(svg).toMatch(/<svg\b[^>]*width="546"[^>]*height="326"[^>]*viewBox="0 0 546 326"/);
+    expect(svg).toMatch(/<path class="chart-axis" d="M50 30 V250 H515"/);
+    expect(svg).toMatch(/<g class="predictor-y-axis" data-axis-kind="numeric-y">/);
+    expect((svg.match(/class="chart-axis-tick predictor-y-axis-tick"/g) ?? [])).toHaveLength(9);
+    expect(svg).toMatch(/<line class="predictor-forecast-boundary"[^>]*data-series="history-forecast-boundary"/);
+    expect(svg).toMatch(/<polygon class="trend-band predictor-forecast-band"[^>]*data-series="forecast-interval"[^>]*data-series-role="confidence-region"/);
+
+    const expectedSeries = [
+      ['history', 'history-actual', '39'],
+      ['fitted', 'history-fitted', '39'],
+      ['forecast', 'forecast', '12'],
+      ['lower-bound', 'lower-2.5-percentile', '12'],
+      ['upper-bound', 'upper-97.5-percentile', '12'],
+    ] as const;
+    for (const [series, role, count] of expectedSeries) {
+      expect(svg).toMatch(new RegExp(`data-series="${series}"[^>]*data-series-role="${role}"[^>]*data-point-count="${count}"`));
+    }
+    expect(svg).toMatch(/<g class="predictor-native-legend" aria-label="Oracle Predictor 报告式图例">/);
+    for (const lineClass of ['predictor-actual', 'predictor-fitted', 'predictor-forecast', 'predictor-bound']) {
+      expect(svg).toMatch(new RegExp(`<line class="${lineClass}(?: [^"]+)?"`));
+    }
+    expect(svg).not.toMatch(/(?:NaN|Infinity)/);
+  });
+
   it('RGBA比较指标可由真实PNG独立复算，difference PNG尺寸/hash有效且不得升级parity', () => {
     const actual = compareRgbaPixels(decodePngRgba(bytes(evidence.oracle.path)), decodePngRgba(bytes(evidence.product.pngPath)));
     expect(actual).toMatchObject({
-      status: 'different', width: 546, height: 326, pixelCount: 177996, differingPixels: 30433,
-      exactPixelRatio: 0.8290242477359042, meanAbsoluteChannelError: 7.696292332411964,
-      rootMeanSquareChannelError: 29.336124975117247, maximumChannelError: 227,
+      status: 'different', width: 546, height: 326, pixelCount: 177996,
+      maximumChannelError: expect.any(Number),
     });
+    expect(actual.differingPixels).toBeLessThanOrEqual(rasterRegressionBaseline.differingPixels);
+    expect(actual.exactPixelRatio).toBeGreaterThanOrEqual(rasterRegressionBaseline.exactPixelRatio);
+    expect(actual.meanAbsoluteChannelError).toBeLessThanOrEqual(rasterRegressionBaseline.meanAbsoluteChannelError);
+    expect(actual.rootMeanSquareChannelError).toBeLessThanOrEqual(rasterRegressionBaseline.rootMeanSquareChannelError);
     expect(evidence.comparison).toMatchObject(actual);
-    expect(evidence.comparison.diagnostic).toMatch(/30433.*RGBA/);
-    expect(sha256(evidence.comparison.differencePath)).toBe('47B77E2A553571A0EA2A7DC84882B42C756D0CB27D9B3711AC7B89C58A59DD84');
+    expect(evidence.comparison.diagnostic).toMatch(/\d+.*RGBA/);
+    expect(sha256(evidence.comparison.differencePath)).toBe('17E740F759DDC0679EED9E4C122EA9A82866F3C25641D6332C2137B8FAC4CFDF');
     const difference = decodePngRgba(bytes(evidence.comparison.differencePath));
     expect([difference.width, difference.height]).toEqual([546, 326]);
     expect(evidence.comparison.exactPixelRatio).toBeLessThan(1);
     expect(evidence.contract.rasterPixelParityClaimed).toBe(false);
+  });
+
+  it('没有位级一致证据时产品结果保持fail-closed，不伪造parity', () => {
+    expect(evidence.oracle.productDerived).toBe(false);
+    expect(evidence.oracle.oracleRasterGold).toBe(true);
+    expect(evidence.comparison.exactPixelMatch).toBe(false);
+    expect(evidence.contract.rasterPixelParityClaimed).toBe(false);
+    expect(evidence.releaseGate.productVsOraclePixelParity).toBe('different');
+    const svg = readFileSync(evidence.product.svgPath, 'utf8');
+    expect(svg).not.toMatch(/data-oracle-(?:gold|parity)="true"/i);
   });
 
   it('无Oracle运行时/私有载荷依赖，历史autonomous auto raster证据未被覆盖', () => {

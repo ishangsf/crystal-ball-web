@@ -31,14 +31,14 @@ export function readWorkspaceDraft(storage: Pick<Storage, 'getItem'>, storageKey
       projects.push(book);
       sessions[book.id] = { sheetCells: document.workbook.sheetCells, definedNames: document.workbook.definedNames, mergedRanges: document.workbook.mergedRanges, xlsxPreservation: document.workbook.xlsxPreservation, assumptionDistributions: document.model.assumptionDistributions, correlationMetric: document.model.correlations[0]?.metric, correlations: correlationDefinitionsToValues(document.model.correlations) };
     }
-    return { projects, sessions, selectedProjectId: saved.selectedProjectId as string, runPrefs: saved.runPrefs as Record<string, unknown>, executionMode: saved.executionMode === 'offline' ? 'offline' as const : 'server' as const };
+    return { projects, sessions, selectedProjectId: saved.selectedProjectId as string, runPrefs: saved.runPrefs as Record<string, unknown> };
   } catch { return null; }
 }
 
-export function writeWorkspaceDraft(storage: Pick<Storage, 'setItem'>, state: ProjectState, sessions: Record<string, WorkbookSession>, runPrefs: object, executionMode: 'server' | 'offline', storageKey = WORKSPACE_DRAFT_KEY): void {
+export function writeWorkspaceDraft(storage: Pick<Storage, 'setItem'>, state: ProjectState, sessions: Record<string, WorkbookSession>, runPrefs: object, storageKey = WORKSPACE_DRAFT_KEY): void {
   const documents = state.projects.map((book) => createOpenModelDocument({ ...book, xlsxPreservation: sessions[book.id].xlsxPreservation }, { ...sessions[book.id], objects: book.objects, correlations: correlationValuesToDefinitions(sessions[book.id].correlations, sessions[book.id].correlationMetric) }, new Date(0)));
   const catalog = Object.fromEntries(state.projects.map((book) => [book.id, { category: book.category, description: book.description, file: book.file }]));
-  const raw = JSON.stringify({ version: 1, selectedProjectId: state.selectedProjectId, catalog, documents, runPrefs, executionMode });
+  const raw = JSON.stringify({ version: 1, selectedProjectId: state.selectedProjectId, catalog, documents, runPrefs });
   if (raw.length > 2_000_000) throw new Error('工作区超过自动草稿容量，请导出开放模型保存。');
   storage.setItem(storageKey, raw);
 }

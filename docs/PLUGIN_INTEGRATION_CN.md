@@ -4,7 +4,7 @@
 
 ## 同源访问与身份
 
-Web 服务通过 `CBW_API_UPSTREAM` 转发 `/api/*` 和 `/ready`，支持 POST、Bearer 头、SSE 和 Last-Event-ID。Compose、Kubernetes 和 systemd 模板已提供上游地址。生产构建不使用 VITE_CBW_PRINCIPAL_* 开发身份头。
+需要模型库时通过 `CBW_API_UPSTREAM` 转发 `/api/*` 和 `/ready`。浏览器计算可独立运行。
 
 主平台在挂载插件前提供同源桥接对象：
 
@@ -19,14 +19,14 @@ window.cbwHost = {
 
 `identitySession` 由宿主实现。令牌只由宿主保管，不写入插件草稿、构建变量或 URL。JWT 使用现有本地 JWKS RS256 验签，需包含 `sub`、`roles`、`iss`、`aud`、`exp`；组织隔离使用经签名的 `organizationId`。Web 上游与 API 的 issuer/audience/JWKS 配置须一致。
 
-每次请求重新获取访问令牌；安全的 GET/HEAD 和 SSE 在 401 后至多刷新并重试一次。写请求不会自动重放，应由 `getAccessToken` 提供有效令牌；认证失败后重新发起操作。宿主切换用户或组织时须重新挂载插件，重新提供 workspaceScope。未提供 scope 时禁用宿主模式的本地草稿，并显示导出保存提示，以免不同身份复用同一份草稿。
+每次请求重新获取访问令牌；安全的 GET/HEAD 在 401 后至多刷新并重试一次。写请求不会自动重放，应由 `getAccessToken` 提供有效令牌；认证失败后重新发起操作。宿主切换用户或组织时须重新挂载插件，重新提供 workspaceScope。未提供 scope 时禁用宿主模式的本地草稿，并显示导出保存提示，以免不同身份复用同一份草稿。
 
 ## 发布模型与运行
 
 1. 模型设计者创建项目版本；`access.memberIds` 明确声明可访问成员，访问者的经签名组织须与项目组织匹配。全局角色本身不授予其他项目权限。只有所有者和管理员可以在新项目版本上设置成员。最新发布版本的权限覆盖该项目所有历史版本、模型和任务；移除成员后不能通过旧版本继续访问。后续版本继承最新成员，管理员调整成员保留原所有者和组织。发布在持久化层比较当前版本头，拒绝并发覆盖；数据库比较及写入在同一事务锁内执行。
 2. 发布所属模型版本，`data.document` 保存规范开放模型。文档版本标识覆盖整个实际持久化文档；计算 `modelHash` 单独标识计算来源，两者允许不同。
-3. 分析人员通过“服务端模型与历史任务”查询模型标识、选择已发布版本并运行。该路径不创建项目或模型版本；修改模型后需要设计者重新发布。
-4. 通过任务 API 查询状态、SSE、结果或取消、重试；项目资源授权统一生效。历史恢复入口目前恢复普通仿真；派生分析可打开原模型后重新执行。
+3. 分析人员手动打开授权版本后在浏览器计算。启动计算不会创建项目、模型版本或远程任务。
+4. 旧任务仅支持读取。工作台可查看成功的普通仿真和随机决策记录，其他分析可打开原模型重新计算。
 
 客户端也可直接调用：
 
@@ -36,7 +36,7 @@ await api.createProjectVersion(project, projectMetadata, { memberIds });
 await api.createModelVersion(modelReference, project, {
   kind: 'cbw-model', modelHash, document,
 });
-const task = await api.createTask({ project, model: modelReference, requestedTrials, randomSeed });
+const savedModel = await api.getModelVersion(modelReference);
 ```
 
 ## 项目、阶段、基线与业务结果
@@ -60,7 +60,7 @@ const businessContext = {
 
 支持 `lte`（≤）、`gte`（≥）、`between`（闭区间，使用 `lower`/`upper`）三种目标。发布时校验项目归属、预测对象存在、指标标识唯一及有限目标数值。单位采用预测公式输出的数值尺度，插件不隐式换算单位；例如比例 0.1 与百分数 10 必须在公式与映射中统一。来源记录是宿主提供的版本引用，不代表插件已读取或核验外部原始测量记录。
 
-交互模式在挂载前设置 `window.cbwHost.businessContext`，工作区发布会使用宿主项目版本，完整业务映射参与模型版本标识。该项目版本须已由主平台建立，插件不覆盖其元数据或成员。模型 ID 为全局标识，主平台应分配唯一模型 ID；同一个模型 ID 不能跨项目复用。项目、阶段、基线、目标或身份变化后须重新挂载插件。分析人员也可从模型库打开已绑定业务映射的发布版本。
+交互模式可在挂载前设置 `window.cbwHost.businessContext`，完整业务映射参与本地版本标识。计算不会自动发布模型。该项目版本须已由主平台建立，插件不覆盖其元数据或成员。模型 ID 为全局标识，主平台应分配唯一模型 ID；同一个模型 ID 不能跨项目复用。项目、阶段、基线、目标或身份变化后须重新挂载插件。分析人员也可从模型库打开已绑定业务映射的发布版本。
 
 成功任务支持 `GET /api/v1/tasks/{taskId}/business-result`，客户端方法为 `api.getBusinessResult(taskId)`，响应为 `{ apiVersion: 'v1', prediction }`。权限与普通结果端点一致。接口仅接受完整、无计算错误、谱系一致的普通仿真，并以任务所引用的模型版本中的业务映射为准；新版本修改目标不会改写旧任务。尚未完成返回 404，未绑定业务映射或派生分析返回 409，越权返回 403。
 

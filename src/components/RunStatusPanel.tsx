@@ -36,7 +36,7 @@ export type RunStatusMetric = {
 };
 
 const statusLabels: Record<RunStatus, string> = {
-  queued: '排队中',
+  queued: '就绪',
   running: '运行中',
   paused: '已暂停 / 单步',
   stopped: '已停止',
@@ -45,7 +45,7 @@ const statusLabels: Record<RunStatus, string> = {
 };
 
 const statusDescriptions: Record<RunStatus, string> = {
-  queued: '任务等待运行资源。',
+  queued: '可在当前浏览器开始计算。',
   running: '任务正在执行。',
   paused: '任务已暂停，可继续运行。',
   stopped: '任务已停止，保留当前进度。',

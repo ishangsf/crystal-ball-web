@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "evidenceType": "oracle-chart-trend-evidence-gate",
-  "generatedAt": "2026-08-28T02:20:19.576Z",
+  "generatedAt": "2026-12-24T05:15:00.037Z",
   "status": "待复验",
   "policy": {
     "oracleChartEvidenceRequired": true,

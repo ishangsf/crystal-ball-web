@@ -73,7 +73,7 @@
 }
 .predictor-report-chart .chart-gridline{ stroke: #c7c7c7; stroke-width: 1; }
 .result-chart.predictor-report-chart[data-presentation="report-2d"]{ background: #e3e3e3; }
-.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-chart-background{ fill: #e3e3e3; stroke: #a0a0a0; }
+.result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-chart-background{ fill: #e3e3e3; stroke: #000; }
 .result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-plot-background{ fill: #fff; stroke: #a0a0a0; }
 .result-chart.predictor-report-chart[data-presentation="report-2d"] .chart-gridline{ stroke: #d3d3d3; stroke-width: 1; }
 .result-chart.predictor-report-chart[data-presentation="report-2d"] .predictor-actual{ stroke: #7f9a48; }
@@ -145,6 +145,7 @@
 }
 .result-chart[data-oracle-chart-layout-profile="oracle-cb-11.1-forecast-content-700x385-v1"]{ aspect-ratio: 700 / 385; }
 .result-chart[data-oracle-chart-layout-profile="oracle-cb-11.1-forecast-content-708x385-v1"]{ aspect-ratio: 708 / 385; }
+.result-chart[data-oracle-chart-layout-profile="oracle-cb-11.1-forecast-content-654x362-v1"]{ aspect-ratio: 654 / 362; }
 .result-chart .oracle-certainty-footer__panel-border{ fill: none; stroke: #787878; stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
 .result-chart .oracle-certainty-footer__background{ fill: #f0f0f0; stroke: #787878; stroke-width: 1; shape-rendering: crispEdges; }
 .result-chart .oracle-certainty-footer__input rect,

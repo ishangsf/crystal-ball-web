@@ -15,7 +15,6 @@ WORKDIR /opt/cbw
 ENV NODE_ENV=production
 ENV CBW_API_HOST=0.0.0.0
 ENV CBW_API_PORT=8787
-ENV CBW_WORKER_ENABLED=true
 COPY --from=build /opt/cbw/package.json /opt/cbw/pnpm-lock.yaml ./
 # API 当前以 TypeScript 入口启动，运行时需要锁定的 tsx 执行器；
 # 发布流水线仍应在离线构建阶段生成并审计依赖清单后再打包。

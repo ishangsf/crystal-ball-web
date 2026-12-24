@@ -18,7 +18,6 @@ import {
   Calculator,
   ChartNoAxesCombined,
   Check,
-  Clock3,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -36,7 +35,6 @@ import {
   Layers3,
   LineChart,
   Minus,
-  MonitorDown,
   MoreHorizontal,
   MousePointer2,
   PanelLeftClose,
@@ -46,7 +44,7 @@ import {
   RefreshCcw,
   RotateCcw,
   Save,
-  Server,
+
   Search,
   Settings2,
   SlidersHorizontal,
@@ -73,7 +71,6 @@ import {
   type RefObject,
   isValidElement,
   useEffect,
-  useCallback,
   useMemo,
   useReducer,
   useRef,
@@ -87,8 +84,8 @@ import { logisticDensity, studentDensity } from './engine/locationScale';
 import { negativeBinomialPmf } from './engine/negativeBinomial';
 import { gammaDensity, pertDensity, validGammaShape } from './engine/continuous';
 import { binomialPmf, validBinomialTrials } from './engine/binomial';
-import { SUPPORTED_FIT_DISTRIBUTIONS, buildDistributionFittingSeries, distributionFittingSourceHash, DISTRIBUTION_FITTING_RESULT_VERSION, fitDistributionsBatch, type BatchDistributionFitResult, type DistributionFitResult, type DistributionFitSeries, type DistributionFittingTable, type SupportedFitDistribution } from './engine/fitting';
-import { analyzeDecisionTable, DECISION_TABLE_ENGINE_VERSION, DECISION_TABLE_RESULT_VERSION, generateDecisionValues, type DecisionTableDefinition, type DecisionTableResult, type DecisionTableRunResult } from './engine/decisionTable';
+import { SUPPORTED_FIT_DISTRIBUTIONS, buildDistributionFittingSeries, distributionFittingSourceHash, fitDistributionsBatch, type BatchDistributionFitResult, type DistributionFitResult, type DistributionFitSeries, type DistributionFittingTable, type SupportedFitDistribution } from './engine/fitting';
+import { analyzeDecisionTable, generateDecisionValues, type DecisionTableDefinition, DECISION_TABLE_ENGINE_VERSION, DECISION_TABLE_RESULT_VERSION, type DecisionTableRunResult } from './engine/decisionTable';
 import {
   analyzeOptimizationAsync,
   createAdaptivePolicy,
@@ -115,7 +112,6 @@ import { analyzeData, auditDataAnalysisDeterministicPayload, dataAnalysisSourceH
 import { MAX_INNER_TRIALS, MAX_OUTER_TRIALS, MAX_TOTAL_TRIALS, runTwoDimensionalSimulation, TWO_DIMENSIONAL_RESULT_VERSION, type TwoDimensionalForecastSeries, type TwoDimensionalSimulationOptions, type TwoDimensionalSimulationResult } from './engine/twoDimensional';
 import { recognizeOracleCbWorkbook, type OracleCbRecognitionReport } from './import/oracleCbReader';
 import { exportStandardXlsx, importStandardXlsx } from './io/standardXlsx';
-import { validateBusinessMapping } from './platform/businessIntegration';
 import { advanceSimulation, createSimulationRun, ENGINE_VERSION, snapshotSimulation, type SimulationRun } from './engine/simulation';
 import { hasCompleteSimulationLineage, hashRuntimeModel } from './engine/lineage';
 import { expectedDistributionValue, validateDistribution } from './engine/distributions';
@@ -123,10 +119,10 @@ import { buildDisplayDistributionView, buildDistributionView, buildHistogram, pr
 import type { DistributionDefinition, DistributionView, OracleChartContract, RuntimeCorrelationDefinition, SensitivityMetric, SensitivityResult, SimulationResult, SimulationSeries, SimulationRunConfiguration } from './engine/types';
 import { buildRuntimeModel } from './model/runtimeModels';
 import { inferModelObjects } from './model/modelObjectInference';
-import { correlationDefinitionsToValues, correlationValuesToDefinitions, createOpenModelDocument, parseOpenModelDocument, type OpenModelScenarioResult } from './model/openModel';
+import { correlationDefinitionsToValues, correlationValuesToDefinitions, createOpenModelDocument, parseOpenModelDocument, OPEN_MODEL_VERSION, TYPED_OPEN_MODEL_VERSION, type OpenModelScenarioResult } from './model/openModel';
 import { auditDecisionTableSnapshot } from './model/decisionTableSnapshot';
 import { recalculateWorkbookCells } from './model/formulaEngine';
-import { excelColumnName, extractAnalysisRangeTable, extractNumericRange, extractNumericRangeTable, extractPeriodLabels, parseCellRange, predictorPeriodSourceHash, predictorSourceHash } from './model/rangeData';
+import { excelColumnName, extractAnalysisRangeTable, extractNumericRange, extractNumericRangeTable, extractPeriodLabels, parseCellRange } from './model/rangeData';
 import type { CellKind, DialogId, ModelObject, SheetCellMap, SimulationStatus, WorkbookModel } from './types';
 import CorrelationMatrixEditor from './components/CorrelationMatrixEditor';
 import RunStatusPanel, { type RunStatus } from './components/RunStatusPanel';
@@ -142,11 +138,9 @@ import { generateReportPdf } from './report/reportPdf';
 import { generateOptimizationExport } from './report/optimizationExport';
 import { generateExtraction, type ChartBinRange, type ExtractionType } from './report/extractionGenerator';
 import { auditPredictorResult } from './report/predictorResultContract';
-import { createTaskApiClient, TaskApiError, type TaskApiClient } from './platform/client/taskApi';
-import { parseTaskComputationMetadata, type PredictorTimeSeriesMethodConfig } from './platform/httpContract';
-import { auditDistributionFittingDeterministicPayload } from './platform/results';
-import type { SimulationTask, TaskStatus } from './platform/task';
-import type { JsonObject } from './platform/serialization';
+import { createTaskApiClient, type TaskApiClient } from './platform/client/taskApi';
+import { parseTaskComputationMetadata } from './platform/httpContract';
+import type { SimulationTask } from './platform/task';
 
 const UniverWorkbookGrid = lazy(() => import('./components/UniverWorkbookGrid'));
 
@@ -164,16 +158,10 @@ declare global {
   }
 }
 
-
 type Toast = { id: number; message: string; tone: 'info' | 'success' | 'warning' | 'error' };
-type ExecutionMode = 'server' | 'offline';
-type DecisionTableResultOrigin = 'server' | 'offline' | 'snapshot';
-type DecisionTableUiStatus = 'idle' | 'preparing' | 'running' | 'cancelling' | 'failed' | 'completed' | 'cancelled';
-type ServerReadinessState = {
-  status: 'unchecked' | 'checking' | 'ready' | 'unavailable';
-  message: string;
-};
-const adoptedServerSimulationTasks = new WeakMap<SimulationResult, SimulationTask>();
+
+type DecisionTableResultOrigin = 'offline' | 'snapshot';
+type DecisionTableUiStatus = 'idle' | 'failed' | 'completed';
 
 function auditDecisionTableForWorkbook(result: DecisionTableRunResult, workbook: WorkbookModel, session: Pick<WorkbookSession, 'sheetCells' | 'definedNames' | 'mergedRanges' | 'assumptionDistributions' | 'correlations' | 'correlationMetric'>, activeSheet = workbook.activeSheet): string {
   try {
@@ -192,17 +180,6 @@ function auditDecisionTableForWorkbook(result: DecisionTableRunResult, workbook:
   }
 }
 
-/**
- * Production always starts in formal server mode.  The test-only seam lets
- * legacy browser-flow tests opt into offline execution without exposing a
- * runtime switch that could silently weaken the production default.
- */
-function resolveInitialExecutionMode(): ExecutionMode {
-  if ((import.meta.env as { MODE?: unknown }).MODE !== 'test') return 'server';
-  const requested = (globalThis as typeof globalThis & { __CBW_TEST_EXECUTION_MODE__?: unknown }).__CBW_TEST_EXECUTION_MODE__;
-  return requested === 'offline' || requested === 'server' ? requested : 'server';
-}
-
 type ScenarioConditionForm = {
   id: string;
   seriesId: string;
@@ -213,7 +190,6 @@ type ScenarioConditionForm = {
 type ChartType = 'Forecast' | 'Assumption' | 'Overlay' | 'Trend' | 'Sensitivity' | 'Scatter' | 'Comparison';
 type ChartRenderProfile = 'default' | 'oracle-crystal-ball-11.1';
 type ChartValueLabelFormat = 'auto' | 'percentage';
-
 
 const kindLabels: Record<Exclude<CellKind, 'normal'>, string> = {
   assumption: '假设',
@@ -469,7 +445,7 @@ const helpTabLabels: Record<string, string> = {
 const runTabLabels: Record<string, string> = {
   Trials: '试验',
   Sampling: '抽样',
-  Speed: '速度',
+  Speed: '计算方式',
   Options: '选项',
   Statistics: '统计量',
 };
@@ -583,14 +559,13 @@ const distributionCatalog = [
 const supportedFitIds = SUPPORTED_FIT_DISTRIBUTIONS;
 const defaultFitIds: SupportedFitDistribution[] = ['normal', 'triangular', 'uniform', 'lognormal', 'beta', 'weibull', 'poisson', 'exponential'];
 
-
-
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
 function RibbonButton({
   icon,
   label,
   sublabel,
+  shortSublabel,
   onClick,
   disabled,
   split,
@@ -600,6 +575,7 @@ function RibbonButton({
   icon: ReactNode;
   label: string;
   sublabel?: string;
+  shortSublabel?: string;
   onClick: () => void;
   disabled?: boolean;
   split?: boolean;
@@ -617,7 +593,7 @@ function RibbonButton({
     >
       <span className="ribbon-command__icon" aria-hidden="true">{icon}</span>
       <span className="ribbon-command__label">{label}</span>
-      {sublabel && <span className="ribbon-command__sub">{sublabel}</span>}
+      {sublabel && <span className="ribbon-command__sub">{shortSublabel ?? sublabel}</span>}
       {split && <ChevronDown className="ribbon-command__split" size={12} aria-hidden="true" />}
     </button>
   );
@@ -1296,7 +1272,7 @@ function scenarioSummaryCsv(workbookName: string, result: SimulationResult, anal
 
 type OptimizationUiStatus = 'idle' | 'running' | 'completed' | 'cancelled' | 'error';
 type PredictorUiStatus = 'idle' | 'running' | 'completed' | 'cancelled' | 'failed';
-type PredictorResultOrigin = 'server' | 'offline' | 'snapshot';
+type PredictorResultOrigin = 'offline' | 'snapshot';
 type OptimizationAlgorithm = OptimizationResult['configuration']['algorithm'];
 type OptimizationPhase = NonNullable<OptimizationEvaluation['phase']>;
 
@@ -1314,7 +1290,7 @@ type OptimizationProgress = {
   feasible: number;
   phase: OptimizationPhase | 'preparing';
   maximum: number;
-  kind?: 'actual-evaluations' | 'task-work-units';
+  kind?: 'actual-evaluations';
 };
 
 type OptimizationResultAudit = {
@@ -1718,8 +1694,7 @@ function OptimizationResultPanel({ result, error, status, progress, context, for
     const evaluated = progress?.evaluated ?? 0;
     const maximum = progress?.maximum ?? context.maximumEvaluations;
     const percent = maximum > 0 ? Math.min(100, evaluated / maximum * 100) : 0;
-    const taskWorkUnits = progress?.kind === 'task-work-units';
-    return <div className="optimization-result" role="status" data-optimization-source={taskWorkUnits ? 'formal-server-task' : 'current-workbook-evaluator'} data-optimization-status="running" data-progress-kind={progress?.kind ?? 'actual-evaluations'} data-algorithm={context.algorithm} data-progress-phase={progress?.phase ?? 'preparing'} data-evaluated-count={taskWorkUnits ? undefined : evaluated} data-feasible-count={taskWorkUnits ? undefined : progress?.feasible ?? 0} data-completed-work-units={taskWorkUnits ? evaluated : undefined} data-requested-work-units={taskWorkUnits ? maximum : undefined} data-maximum-evaluations={context.maximumEvaluations}><div className="notice notice--info"><Info size={16} /><span><strong>{taskWorkUnits ? '正式服务端优化任务运行中' : `${audit.label} · ${optimizationPhaseLabel(progress?.phase ?? 'preparing')}`}</strong><small>{taskWorkUnits ? '这里显示任务工作单元 / 预算进度；实际评估组合数仅在成功结果通过审计后显示。' : audit.detail}</small></span></div><div className="progress-track" aria-label={taskWorkUnits ? '优化任务预算进度' : '优化评估进度'} aria-valuemin={0} aria-valuemax={maximum} aria-valuenow={evaluated} role="progressbar"><i style={{ width: `${percent}%` }} /></div><div className="control-metrics"><div><span>{taskWorkUnits ? '任务状态' : '当前阶段'}</span><strong>{taskWorkUnits ? '服务端执行' : optimizationPhaseLabel(progress?.phase ?? 'preparing')}</strong></div><div><span>{taskWorkUnits ? '已完成工作单元' : '已评估'}</span><strong>{evaluated.toLocaleString('zh-CN')}</strong></div><div><span>{taskWorkUnits ? '请求工作单元' : '可行评估'}</span><strong>{(taskWorkUnits ? maximum : progress?.feasible ?? 0).toLocaleString('zh-CN')}</strong></div><div><span>预算进度</span><strong>{percent.toFixed(1)}%</strong></div></div></div>;
+    return <div className="optimization-result" role="status" data-optimization-source={'current-workbook-evaluator'} data-optimization-status="running" data-progress-kind={progress?.kind ?? 'actual-evaluations'} data-algorithm={context.algorithm} data-progress-phase={progress?.phase ?? 'preparing'} data-evaluated-count={evaluated} data-feasible-count={progress?.feasible ?? 0} data-maximum-evaluations={context.maximumEvaluations}><div className="notice notice--info"><Info size={16} /><span><strong>{`${audit.label} · ${optimizationPhaseLabel(progress?.phase ?? 'preparing')}`}</strong><small>{audit.detail}</small></span></div><div className="progress-track" aria-label={'优化评估进度'} aria-valuemin={0} aria-valuemax={maximum} aria-valuenow={evaluated} role="progressbar"><i style={{ width: `${percent}%` }} /></div><div className="control-metrics"><div><span>{'当前阶段'}</span><strong>{optimizationPhaseLabel(progress?.phase ?? 'preparing')}</strong></div><div><span>{'已评估'}</span><strong>{evaluated.toLocaleString('zh-CN')}</strong></div><div><span>{'可行评估'}</span><strong>{(progress?.feasible ?? 0).toLocaleString('zh-CN')}</strong></div><div><span>预算进度</span><strong>{percent.toFixed(1)}%</strong></div></div></div>;
   }
   if (result && audit.status === 'no-feasible') {
     return <div className="optimization-result" data-testid="optimization-audit-result" data-optimization-source="current-workbook-evaluator" data-optimization-status={audit.status} {...optimizationAttributes(result)}><div className="section-heading"><div><span className="eyebrow">优化审计结果</span><h3>{audit.label}</h3></div><div className="optimization-export-actions" aria-label="优化审计导出"><Button onClick={() => onExport('csv')}><FileDown size={14} /> 导出 CSV</Button><Button onClick={() => onExport('html')}><FileDown size={14} /> 导出 HTML</Button></div><ResultBadge label={`${result.evaluatedCombinations.toLocaleString('zh-CN')} 次评估`} /></div><div className="notice notice--warning" role="status"><Info size={16} /><span><strong>{audit.label}</strong><small>{audit.detail} 当前仅提供同源审计导出，不展示 best、Pareto 或目标数值。</small></span></div><section className="result-lineage optimization-lineage" aria-label="优化运行谱系" {...optimizationAttributes(result)}><div className="result-lineage__heading"><strong>优化运行谱系</strong><span>{result.resultVersion}</span></div><dl><div><dt>优化运行标识</dt><dd title={result.optimizationRunId}>{result.optimizationRunId}</dd></div><div><dt>算法 / 版本</dt><dd>{optimizationAlgorithmLabel(result.configuration.algorithm)} / {result.configuration.algorithmVersion}</dd></div><div><dt>停止原因</dt><dd>{optimizationTerminationLabel(result.terminationReason)}</dd></div><div><dt>评估 / 可行</dt><dd>{result.evaluatedCombinations} / {result.feasibleCombinations}</dd></div></dl></section></div>;
@@ -1747,7 +1722,7 @@ function OptimizationResultPanel({ result, error, status, progress, context, for
 }
 
 function ScenarioResultPanel({ result, analysis, error, audit, retainedTrials, status }: { result: SimulationResult; analysis: ScenarioAnalysisResult | null; error: string; audit: ScenarioMappingAudit; retainedTrials: number; status: 'idle' | 'running' | 'completed' | 'failed' }) {
-  if (status === 'running') return <div className="notice notice--info" role="status"><Activity size={16} /><span><strong>服务端正在执行情景分析</strong><small>正在使用当前已完成仿真任务的试验序列；返回结果通过谱系复验前不会展示或导出。</small></span></div>;
+  if (status === 'running') return <div className="notice notice--info" role="status"><Activity size={16} /><span>正在分析当前仿真的试验序列…</span></div>;
   if (error) return <div className="notice notice--danger" role="alert"><Info size={16} /><span>{error}</span></div>;
   if (!analysis) return <><h3>分析说明</h3><p className="detail-copy">系统仅保留全部条件同时满足的试验，再重新汇总目标预测的统计量。</p><dl><dt>已完成试验</dt><dd>{result.completedTrials.toLocaleString('zh-CN')}</dd><dt>可对齐序列值</dt><dd>{retainedTrials.toLocaleString('zh-CN')}</dd><dt>计算错误</dt><dd>{result.calculationErrors.toLocaleString('zh-CN')}</dd></dl>{scenarioMappingNotice(audit)}<div className="notice notice--info"><Info size={16} /><span>Oracle 敏感性/情景黄金结果尚未提供；当前自主结果不代表 Crystal Ball 一致。</span></div></>;
   const pairAudit = inspectScenarioAnalysis(analysis, result, audit);
@@ -2756,13 +2731,10 @@ function App() {
   const [sideOpen, setSideOpen] = useState(true);
   const [toast, setToast] = useState<Toast | null>(null);
   const [runState, dispatchRun] = useReducer(runStateReducer, undefined, createRunState);
-  const [executionMode, setExecutionMode] = useState<ExecutionMode>(() => restoredWorkspace?.executionMode ?? resolveInitialExecutionMode());
-  const [serverTaskState, setServerTaskState] = useState<{ task: SimulationTask | null; loading: boolean; error: string }>({ task: null, loading: false, error: '' });
+
   const [hostBusinessContext] = useState(() => window.cbwHost?.businessContext ? structuredClone(window.cbwHost.businessContext) : undefined);
   const [serverLibraryOpen, setServerLibraryOpen] = useState(false);
-  const [publishedBinding, setPublishedBinding] = useState<{ workbookId: string; modelReference: SimulationTask['model']; projectReference: SimulationTask['project']; fingerprint?: string } | null>(null);
-  const [pendingHistoryTask, setPendingHistoryTask] = useState<SimulationTask | null>(null);
-  const [serverReadiness, setServerReadiness] = useState<ServerReadinessState>({ status: 'checking', message: '' });
+
   const taskApi = useMemo<TaskApiClient>(() => createTaskApiClient({
     baseUrl: import.meta.env.VITE_CBW_TASK_API_BASE_URL?.trim() || '/api/v1',
     getAuthHeaders: async () => {
@@ -2780,46 +2752,7 @@ function App() {
     },
     refreshAuthHeaders: () => hostAuthHeaders(true),
   }), []);
-  const serverTaskAbortRef = useRef<AbortController | null>(null);
-  const serverTaskGenerationRef = useRef(0);
-  const serverReadinessAbortRef = useRef<AbortController | null>(null);
-  const serverReadinessGenerationRef = useRef(0);
-  const checkServerReadiness = useCallback(() => {
-    const generation = serverReadinessGenerationRef.current + 1;
-    serverReadinessGenerationRef.current = generation;
-    serverReadinessAbortRef.current?.abort();
-    const controller = new AbortController();
-    serverReadinessAbortRef.current = controller;
-    setServerReadiness({ status: 'checking', message: '' });
-    void taskApi.getReadiness({ signal: controller.signal }).then(() => {
-      if (controller.signal.aborted || serverReadinessGenerationRef.current !== generation) return;
-      setServerReadiness({ status: 'ready', message: '' });
-    }).catch((error) => {
-      if (controller.signal.aborted || serverReadinessGenerationRef.current !== generation) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '无法检查任务服务就绪状态。';
-      setServerReadiness({ status: 'unavailable', message });
-    }).finally(() => {
-      if (serverReadinessAbortRef.current === controller) serverReadinessAbortRef.current = null;
-    });
-  }, [taskApi]);
-  useEffect(() => {
-    if (executionMode !== 'server') {
-      serverReadinessGenerationRef.current += 1;
-      serverReadinessAbortRef.current?.abort();
-      serverReadinessAbortRef.current = null;
-      setServerReadiness({ status: 'unchecked', message: '' });
-      return;
-    }
-    checkServerReadiness();
-    return () => {
-      serverReadinessGenerationRef.current += 1;
-      serverReadinessAbortRef.current?.abort();
-      serverReadinessAbortRef.current = null;
-    };
-  }, [checkServerReadiness, executionMode]);
-  // State updates are asynchronous: guard the submission pipeline itself so
-  // two immediate clicks cannot enqueue duplicate server tasks.
-  const serverTaskLaunchRef = useRef(false);
+
   const [chartType, setChartType] = useState<ChartType>('Forecast');
   const [zoom, setZoom] = useState(100);
   const [distributionId, setDistributionId] = useState('normal');
@@ -2845,12 +2778,9 @@ function App() {
   const [fitBatchResults, setFitBatchResults] = useState<BatchDistributionFitResult[]>([]);
   const [fitSeriesId, setFitSeriesId] = useState('');
   const [fitResultSignature, setFitResultSignature] = useState('');
-  const [fitServerTask, setFitServerTask] = useState<SimulationTask | null>(null);
-  const [fitExecutionStatus, setFitExecutionStatus] = useState<'idle' | 'running' | 'cancelling' | 'failed' | 'completed'>('idle');
-  const [fitExecutionError, setFitExecutionError] = useState('');
-  const fitServerTaskRef = useRef<SimulationTask | null>(null);
-  const fitServerAbortRef = useRef<AbortController | null>(null);
-  const fitExecutionGenerationRef = useRef(0);
+
+  const [fitExecutionStatus, setFitExecutionStatus] = useState<'idle' | 'failed' | 'completed'>('idle');
+
   const fitExecutionContextRef = useRef('');
   const [scenarioName, setScenarioName] = useState('新建情景');
   const [scenarioTargetId, setScenarioTargetId] = useState('');
@@ -2868,12 +2798,11 @@ function App() {
   const [tornadoUiStatus, setTornadoUiStatus] = useState<TornadoUiStatus>('idle');
   const [tornadoProgress, setTornadoProgress] = useState<TornadoAsyncProgress | null>(null);
   const [tornadoAnalysisError, setTornadoAnalysisError] = useState('');
-  const [tornadoServerTask, setTornadoServerTask] = useState<SimulationTask | null>(null);
+
   const [pendingTornadoRestore, setPendingTornadoRestore] = useState<TornadoAnalysisResult | null>(null);
   const tornadoRunTokenRef = useRef(0);
   const tornadoCancelRef = useRef(false);
-  const tornadoServerAbortRef = useRef<AbortController | null>(null);
-  const tornadoServerTaskRef = useRef<SimulationTask | null>(null);
+
   const restoringTornadoSourceRef = useRef<string | null>(null);
   const restoringScenarioSourceRef = useRef<string | null>(null);
   useEffect(() => {
@@ -2886,17 +2815,13 @@ function App() {
     }
     tornadoCancelRef.current = true;
     tornadoRunTokenRef.current += 1;
-    tornadoServerAbortRef.current?.abort();
-    const activeTornadoTask = tornadoServerTaskRef.current;
-    if (activeTornadoTask && ['queued', 'running', 'paused'].includes(activeTornadoTask.status)) void taskApi.cancelTask(activeTornadoTask.id, { reason: '龙卷风来源任务或执行模式已变化。' }).catch(() => undefined);
-    tornadoServerTaskRef.current = null;
-    setTornadoServerTask(null);
+
     setPendingTornadoRestore(null);
     setTornadoResult(null);
     setTornadoProgress(null);
     setTornadoUiStatus('idle');
     setTornadoAnalysisError('');
-  }, [executionMode, serverTaskState.task?.id, serverTaskState.task?.status, runState.status, runState.result?.runId, runState.result?.modelHash, runState.result?.resultVersion, runState.result?.completedTrials, runState.result?.calculationErrors]);
+  }, [runState.status, runState.result?.runId, runState.result?.modelHash, runState.result?.resultVersion, runState.result?.completedTrials, runState.result?.calculationErrors]);
   useEffect(() => {
     if (!pendingTornadoRestore || runState.status !== 'completed' || !runState.result) return;
     const { targetForecastId, lowPercentile, highPercentile } = pendingTornadoRestore.configuration;
@@ -2955,11 +2880,11 @@ function App() {
   const hasUnsavedEdits = Object.entries(editSignatures).some(([id, signature]) => exportedSignatures[id] !== signature);
   const [draftError, setDraftError] = useState('');
   useEffect(() => {
-    const save = () => { try { if (!workspaceStorageKey) throw new Error('主平台尚未提供用户草稿范围，请导出开放模型保存。'); writeWorkspaceDraft(window.localStorage, projectState, sessions, runPrefs, executionMode, workspaceStorageKey); setDraftError(''); } catch (error) { setDraftError(error instanceof Error ? error.message : '自动草稿保存失败，请导出开放模型。'); } };
+    const save = () => { try { if (!workspaceStorageKey) throw new Error('主平台尚未提供用户草稿范围，请导出开放模型保存。'); writeWorkspaceDraft(window.localStorage, projectState, sessions, runPrefs, workspaceStorageKey); setDraftError(''); } catch (error) { setDraftError(error instanceof Error ? error.message : '自动草稿保存失败，请导出开放模型。'); } };
     const timer = window.setTimeout(save, 300);
     window.addEventListener('pagehide', save);
     return () => { window.clearTimeout(timer); window.removeEventListener('pagehide', save); };
-  }, [projectState, sessions, runPrefs, executionMode, workspaceStorageKey]);
+  }, [projectState, sessions, runPrefs, workspaceStorageKey]);
   const configuredTrials = Math.max(1, Number(runPrefs.trials) || 5000);
   const simulation = {
     status: (runState.status === 'completed' || runState.status === 'failed' ? 'stopped' : runState.status) as SimulationStatus,
@@ -2968,10 +2893,13 @@ function App() {
     hasResults: Boolean(runState.result),
     result: runState.result,
   };
-  const serverTaskActive = executionMode === 'server' && Boolean(serverTaskState.task && (serverTaskState.task.status === 'queued' || serverTaskState.task.status === 'running' || serverTaskState.task.status === 'paused'));
-  const displayedTrial = executionMode === 'server' ? serverTaskState.task?.completedTrials ?? 0 : simulation.trial;
-  const displayedMaxTrials = executionMode === 'server' ? serverTaskState.task?.requestedTrials ?? configuredTrials : simulation.maxTrials;
-  const displayedErrors = executionMode === 'server' ? serverTaskState.task?.errorCount ?? 0 : runState.errors;
+
+  const canResume = (runState.status === 'paused' || runState.status === 'stopped')
+    && simulation.trial > 0 && simulation.trial < simulation.maxTrials;
+  const runButtonLabel = canResume ? '继续' : simulation.hasResults ? '重新运行' : '开始';
+  const displayedTrial = simulation.trial;
+  const displayedMaxTrials = simulation.maxTrials;
+  const displayedErrors = runState.errors;
   const simulationResultDiagnostic = runState.result
     ? !hasCompleteSimulationLineage(runState.result)
       ? '当前结果谱系不完整，不能作为可用计算结果。'
@@ -2987,15 +2915,7 @@ function App() {
     && hasUsableSimulationResult && runState.result?.samplingVersion === SAMPLING_VERSION && !runState.result.calculationErrors
     && runState.result.completedTrials === runState.result.requestedTrials
     ? scheduleAttainment(runState.result.forecasts[durationObject.id]?.values ?? [],durationSheet.C9?.value) : undefined;
-  const runContextLabel = executionMode === 'server' && serverTaskState.task
-    ? serverTaskStatusLabels[serverTaskState.task.status]
-    : executionMode === 'server' && serverTaskState.error
-      ? '服务端任务失败'
-      : executionMode === 'server' && serverReadiness.status === 'checking'
-        ? '正在检查服务端'
-        : executionMode === 'server' && serverReadiness.status === 'unavailable'
-          ? '服务端不可用'
-      : runState.status === 'running'
+  const runContextLabel = runState.status === 'running'
     ? `运行中 ${runState.trial.toLocaleString('zh-CN')}`
     : runState.status === 'paused'
       ? '运行已暂停'
@@ -3008,15 +2928,7 @@ function App() {
             : runState.status === 'stopped'
               ? '运行已停止'
               : '模型编辑';
-  const statusbarRunLabel = executionMode === 'server' && serverTaskState.task
-    ? serverTaskStatusLabels[serverTaskState.task.status]
-    : executionMode === 'server' && serverTaskState.error
-      ? '服务端任务失败'
-      : executionMode === 'server' && serverReadiness.status === 'checking'
-        ? '检查服务端'
-        : executionMode === 'server' && serverReadiness.status === 'unavailable'
-          ? '服务端不可用'
-      : runState.status === 'idle'
+  const statusbarRunLabel = runState.status === 'idle'
     ? '就绪'
     : runState.status === 'running'
       ? '计算中'
@@ -3044,16 +2956,12 @@ function App() {
   const [decisionTableTargetId, setDecisionTableTargetId] = useState('');
   const [decisionTableRanges, setDecisionTableRanges] = useState<Record<string, { lower: string; upper: string; step: string }>>({});
   const [decisionTableMaximumCombinations, setDecisionTableMaximumCombinations] = useState('10000');
-  const [decisionTableResult, setDecisionTableResult] = useState<DecisionTableResult | null>(null);
+  const [decisionTableResult, setDecisionTableResult] = useState<DecisionTableRunResult | null>(null);
   const [decisionTableResultOrigin, setDecisionTableResultOrigin] = useState<DecisionTableResultOrigin | null>(null);
-  const [decisionTableServerTask, setDecisionTableServerTask] = useState<SimulationTask | null>(null);
+
   const [decisionTableUiStatus, setDecisionTableUiStatus] = useState<DecisionTableUiStatus>('idle');
   const [decisionTableExecutionError, setDecisionTableExecutionError] = useState('');
-  const decisionTableServerTaskRef = useRef<SimulationTask | null>(null);
-  const decisionTableServerAbortRef = useRef<AbortController | null>(null);
-  const decisionTableRunTokenRef = useRef(0);
-  const decisionTableLaunchRef = useRef(false);
-  const decisionTableRequestRef = useRef<{ definition: DecisionTableDefinition; maximumCombinations: number; modelHash: string; modelVersion: string; projectReference: SimulationTask['project'] } | null>(null);
+
   const [optimizationName, setOptimizationName] = useState('新建优化');
   const [optimizationTargetId, setOptimizationTargetId] = useState('');
   const [optimizationDirection, setOptimizationDirection] = useState<'maximize' | 'minimize' | 'target'>('maximize');
@@ -3076,9 +2984,7 @@ function App() {
   const [pendingOptimizationRestore, setPendingOptimizationRestore] = useState<{ result: OptimizationResult; configurationApplied: boolean } | null>(null);
   const optimizationCancelRef = useRef(false);
   const optimizationRunTokenRef = useRef(0);
-  const [optimizationServerTask, setOptimizationServerTask] = useState<SimulationTask | null>(null);
-  const optimizationServerTaskRef = useRef<SimulationTask | null>(null);
-  const optimizationServerAbortRef = useRef<AbortController | null>(null);
+
   const [optTab, setOptTab] = useState('Welcome');
   const [predictorTab, setPredictorTab] = useState('Welcome');
   const [predictorMode, setPredictorMode] = useState<'time-series' | 'regression'>('time-series');
@@ -3118,9 +3024,7 @@ function App() {
   const [predictorResultOrigin, setPredictorResultOrigin] = useState<PredictorResultOrigin | null>(null);
   const [predictorUiStatus, setPredictorUiStatus] = useState<PredictorUiStatus>('idle');
   const [predictorExecutionError, setPredictorExecutionError] = useState('');
-  const [predictorServerTask, setPredictorServerTask] = useState<SimulationTask | null>(null);
-  const predictorServerTaskRef = useRef<SimulationTask | null>(null);
-  const predictorServerAbortRef = useRef<AbortController | null>(null);
+
   const predictorRunTokenRef = useRef(0);
   const [bootstrapResult, setBootstrapResult] = useState<BootstrapResult | null>(null);
   const [dataAnalysisResult, setDataAnalysisResult] = useState<DataAnalysisResult | null>(null);
@@ -3136,6 +3040,7 @@ function App() {
   useEffect(() => {
     if (previousRunPrefsSignature.current === runPrefsSignature) return;
     previousRunPrefsSignature.current = runPrefsSignature;
+    clearDecisionTableResult();
     simulationRunRef.current = null;
     dispatchRun({ type: 'reset' });
     setPredictorResult(null);
@@ -3150,75 +3055,19 @@ function App() {
   const decisions = workbook.objects.filter((item) => item.kind === 'decision');
   const forecasts = workbook.objects.filter((item) => item.kind === 'forecast');
   const currentModelHash = useMemo(() => hashRuntimeModel(buildRuntimeModel(workbook, cells, session.assumptionDistributions)), [workbook, cells, session.assumptionDistributions]);
-  const invalidateDecisionTableExecution = (reason = '决策表上下文已变化。', options: { clearResult?: boolean; notifyUser?: boolean } = {}) => {
-    const clearResult = options.clearResult ?? true;
-    const task = decisionTableServerTaskRef.current;
-    const active = Boolean(task && ['queued', 'running', 'paused'].includes(task.status));
-    decisionTableRunTokenRef.current += 1;
-    decisionTableServerAbortRef.current?.abort();
-    decisionTableServerAbortRef.current = null;
-    if (active && task) void taskApi.cancelTask(task.id, { reason }).catch(() => undefined);
-    if (active || clearResult) {
-      decisionTableServerTaskRef.current = null;
-      setDecisionTableServerTask(null);
-    }
-    if (clearResult || active) {
-      setDecisionTableUiStatus('idle');
-      setDecisionTableExecutionError('');
-    }
-    if (clearResult) {
-      setDecisionTableResult(null);
-      setDecisionTableResultOrigin(null);
-      decisionTableRequestRef.current = null;
-    }
-    if (options.notifyUser) notify(`决策表任务已失效：${reason}`, 'warning');
+  const clearDecisionTableResult = () => {
+    setDecisionTableUiStatus('idle');
+    setDecisionTableExecutionError('');
+    setDecisionTableResult(null);
+    setDecisionTableResultOrigin(null);
   };
-  const invalidateServerTask = (reason = '当前模型已变化。', notifyUser = false) => {
-    invalidateDecisionTableExecution(reason);
-    const task = serverTaskState.task;
-    serverTaskGenerationRef.current += 1;
-    serverTaskAbortRef.current?.abort();
-    serverTaskAbortRef.current = null;
-    if (task && (task.status === 'queued' || task.status === 'running' || task.status === 'paused')) {
-      void taskApi.cancelTask(task.id, { reason }).catch(() => {
-        // The local result is already invalidated; a failed best-effort cancel
-        // is surfaced only when the user explicitly requests task control.
-      });
-    }
-    setServerTaskState({ task: null, loading: false, error: '' });
-    if (notifyUser) notify(`服务端任务已失效：${reason}`, 'warning');
-  };
-  const previousServerExecutionSignature = useRef(`${executionMode}|${runPrefsSignature}`);
-  useEffect(() => {
-    const signature = `${executionMode}|${runPrefsSignature}`;
-    if (previousServerExecutionSignature.current === signature) return;
-    previousServerExecutionSignature.current = signature;
-    if (serverTaskState.task || serverTaskState.loading) invalidateServerTask(executionMode === 'server' ? '运行配置已变化。' : '已切换到离线浏览器模式。');
-    else invalidateDecisionTableExecution(executionMode === 'server' ? '运行配置已变化。' : '已切换到离线浏览器模式。');
-  }, [executionMode, runPrefsSignature]);
-  useEffect(() => () => {
-    const task = decisionTableServerTaskRef.current;
-    decisionTableRunTokenRef.current += 1;
-    decisionTableServerAbortRef.current?.abort();
-    decisionTableServerAbortRef.current = null;
-    if (task && ['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '决策表界面已卸载。' }).catch(() => undefined);
-  }, [taskApi]);
+
   const predictorExportAudit = auditPredictorForCurrentWorkbook(predictorResult, workbook, session.sheetCells);
   const predictorResultForExport = predictorExportAudit.result;
   const hasUsablePredictorResult = Boolean(predictorResultForExport);
   const predictorExecutionLineage: PredictorExecutionLineage | undefined = predictorResultForExport
-    ? predictorResultOrigin === 'offline'
-      ? { executionMode: 'offline' }
-      : predictorResultOrigin === 'server' && predictorServerTask?.status === 'succeeded'
-        ? {
-            executionMode: 'server',
-            taskId: predictorServerTask.id,
-            modelVersion: predictorServerTask.model.version,
-            requestedWorkUnits: predictorServerTask.requestedTrials,
-            completedWorkUnits: predictorServerTask.completedTrials,
-            randomSeed: 0,
-          }
-        : { executionMode: 'snapshot' }
+    ? { executionMode: predictorResultOrigin === 'offline' ? 'offline' : 'snapshot' }
+
     : undefined;
   useEffect(() => {
     if (hasUsablePredictorResult) return;
@@ -3235,8 +3084,8 @@ function App() {
   const twoDimensionalResultForExport = twoDimensionalResult && !twoDimensionalResultDiagnostic(twoDimensionalResult, currentModelHash, assumptions.map((item) => item.id), forecasts.map((item) => item.id))
     ? twoDimensionalResult
     : undefined;
-  const decisionTableResultForExport = decisionTableResult && decisionTableResultOrigin !== 'offline' && decisionTableUiStatus === 'completed'
-    ? decisionTableResult as DecisionTableRunResult
+  const decisionTableResultForExport = decisionTableResult && decisionTableUiStatus === 'completed'
+    ? decisionTableResult
     : undefined;
   const tornadoResultForExport = tornadoUiStatus === 'completed' && tornadoResult && simulation.result && runState.status === 'completed' && !tornadoResultDiagnostic(tornadoResult, simulation.result, tornadoTargetId, Number(tornadoLowPercentile) / 100, Number(tornadoHighPercentile) / 100)
     ? tornadoResult
@@ -3246,7 +3095,7 @@ function App() {
     dataAnalysis: dataAnalysisResult ? (dataAnalysisResultForExport ? '' : '数据分析结果与当前工作簿区域不一致，无法导出。') : '尚未运行数据分析。',
     twoDimensional: twoDimensionalResult ? (twoDimensionalResultForExport ? '' : '二维仿真结果未完整无错完成，无法导出。') : '尚未运行二维仿真。',
     tornado: tornadoResult ? (tornadoResultForExport ? '' : tornadoUiStatus === 'cancelled' ? '龙卷风分析已取消；部分审计不可导出或持久化。' : '龙卷风结果与当前仿真谱系或配置不一致，无法导出。') : '尚未运行龙卷风分析。',
-    decisionTable: decisionTableResult ? (decisionTableResultForExport ? '' : decisionTableResultOrigin === 'offline' ? '离线决策表结果只保留在当前会话，不会写入开放模型。' : decisionTableExecutionError || '决策表结果未完成当前模型审计，无法导出。') : '尚未运行决策表。',
+    decisionTable: decisionTableResult ? (decisionTableResultForExport ? '' : decisionTableExecutionError || '决策表结果未完成当前模型审计，无法导出。') : '尚未运行决策表。',
   };
   const optimizationModelHash = currentModelHash;
   const correlationInitialValues = useMemo(() => Object.fromEntries(
@@ -3269,7 +3118,7 @@ function App() {
   };
 
   const optimizationConfigurationSignature = JSON.stringify({
-    executionMode,
+
     workbookId: workbook.id,
     workbookName: workbook.name,
     modelHash: optimizationModelHash,
@@ -3296,18 +3145,13 @@ function App() {
     previousOptimizationConfigurationSignature.current = optimizationConfigurationSignature;
     optimizationCancelRef.current = true;
     optimizationRunTokenRef.current += 1;
-    optimizationServerAbortRef.current?.abort();
-    optimizationServerAbortRef.current = null;
-    const activeTask = optimizationServerTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '优化配置、模型或执行模式已变化。' }).catch(() => undefined);
-    optimizationServerTaskRef.current = null;
-    setOptimizationServerTask(null);
+
     setOptimizationResult(null);
     setOptimizationResultSignature('');
     setOptimizationError('');
     setOptimizationProgress(null);
     setOptimizationUiStatus('idle');
-  }, [optimizationConfigurationSignature, taskApi]);
+  }, [optimizationConfigurationSignature]);
 
   const downloadOptimizationExport = (format: 'csv' | 'html') => {
     if (optimizationResultSignature !== optimizationConfigurationSignature || optimizationUiStatus !== 'completed' || !optimizationResult) {
@@ -3337,9 +3181,7 @@ function App() {
 
   const scenarioConfigSignature = JSON.stringify({ scenarioName, scenarioTargetId, scenarioConditions });
   scenarioRequestContextRef.current = JSON.stringify({
-    executionMode,
-    taskId: serverTaskState.task?.id ?? null,
-    taskStatus: serverTaskState.task?.status ?? null,
+
     source: runState.result ? [runState.result.runId, runState.result.modelHash, runState.result.resultVersion, runState.result.completedTrials, runState.result.calculationErrors] : null,
     configuration: scenarioConfigSignature,
   });
@@ -3350,10 +3192,6 @@ function App() {
     previousScenarioConfigSignature.current = scenarioConfigSignature;
     clearScenarioAnalysis();
   }, [scenarioConfigSignature]);
-
-  useEffect(() => {
-    clearScenarioAnalysis();
-  }, [executionMode, serverTaskState.task?.id, serverTaskState.task?.status]);
 
   useEffect(() => {
     if (!pendingScenarioRestore || runState.status !== 'completed' || !runState.result) return;
@@ -3646,7 +3484,7 @@ function App() {
   };
 
   const importOpenModelFile = async (file: File) => {
-    invalidateServerTask('正在导入新的开放模型。');
+    clearDecisionTableResult();
     try {
       const json = await file.text();
       let document: ReturnType<typeof parseOpenModelDocument>;
@@ -3844,11 +3682,7 @@ function App() {
       setBootstrapResult(restoredBootstrap);
       setDataAnalysisResult(restoredDataAnalysis);
       setTwoDimensionalResult(restoredTwoDimensional);
-      decisionTableServerAbortRef.current?.abort();
-      decisionTableServerAbortRef.current = null;
-      decisionTableServerTaskRef.current = null;
-      setDecisionTableServerTask(null);
-      decisionTableRequestRef.current = null;
+
       if (restoredDecisionTable) {
         setDecisionTableResult(restoredDecisionTable);
         setDecisionTableResultOrigin('snapshot');
@@ -3879,12 +3713,7 @@ function App() {
       setOptimizationUiStatus('idle');
       optimizationCancelRef.current = true;
       optimizationRunTokenRef.current += 1;
-      optimizationServerAbortRef.current?.abort();
-      optimizationServerAbortRef.current = null;
-      const activeOptimizationTask = optimizationServerTaskRef.current;
-      if (activeOptimizationTask && ['queued', 'running', 'paused'].includes(activeOptimizationTask.status)) void taskApi.cancelTask(activeOptimizationTask.id, { reason: '导入新工作簿后优化上下文已失效。' }).catch(() => undefined);
-      optimizationServerTaskRef.current = null;
-      setOptimizationServerTask(null);
+
       setPendingOptimizationRestore(document.results.optimization ? { result: structuredClone(document.results.optimization), configurationApplied: false } : null);
       tornadoCancelRef.current = true;
       tornadoRunTokenRef.current += 1;
@@ -4001,7 +3830,7 @@ function App() {
   };
 
   const importStandardXlsxFile = async (file: File) => {
-    invalidateServerTask('正在导入新的 Excel 工作簿。');
+    clearDecisionTableResult();
     try {
       const parsed = importStandardXlsx(new Uint8Array(await file.arrayBuffer()));
       const formulaResult = recalculateWorkbookCells(parsed.sheetCells, { preserveValuesOnEvaluationError: false, definedNames: parsed.definedNames });
@@ -4053,13 +3882,18 @@ function App() {
   }, [selectedAddress, selectedCell?.formula, selectedCell?.value]);
 
   useEffect(() => {
-    if (executionMode !== 'offline' || simulation.status !== 'running') return;
+    if (simulation.status !== 'running') return;
     const timer = window.setInterval(() => {
       const run = simulationRunRef.current;
       if (!run) return;
       const batchSize = Math.max(1, Math.ceil(run.requestedTrials / 24));
-      // 计算内核会在当前批次内遇到首个错误后立即跳出，正常运行仍保持批处理吞吐。
-      advanceSimulation(run, batchSize, runPrefs.stopErrors);
+      // Keep pause and reset responsive even for large runs on slower workbooks.
+      const end = Math.min(run.requestedTrials, run.completedTrials + batchSize);
+      const deadline = performance.now() + 12;
+      do {
+        advanceSimulation(run, Math.min(64, end - run.completedTrials), runPrefs.stopErrors);
+        if (runPrefs.stopErrors && run.calculationErrors > 0) break;
+      } while (run.completedTrials < end && performance.now() < deadline);
       const stoppedByError = runPrefs.stopErrors && run.calculationErrors > 0;
       const completed = run.completedTrials >= run.requestedTrials || stoppedByError;
       const result = completed ? snapshotSimulation(run) : null;
@@ -4082,7 +3916,7 @@ function App() {
       }
     }, 24);
     return () => window.clearInterval(timer);
-  }, [executionMode, simulation.status]);
+  }, [simulation.status, runPrefs.stopErrors]);
 
   useEffect(() => {
     dialogRef.current = dialog;
@@ -4121,12 +3955,7 @@ function App() {
   const invalidateTornadoExecution = () => {
     tornadoCancelRef.current = true;
     tornadoRunTokenRef.current += 1;
-    tornadoServerAbortRef.current?.abort();
-    tornadoServerAbortRef.current = null;
-    const activeTask = tornadoServerTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '龙卷风分析配置或来源已变化。' }).catch(() => undefined);
-    tornadoServerTaskRef.current = null;
-    setTornadoServerTask(null);
+
     setPendingTornadoRestore(null);
     setTornadoResult(null);
     setTornadoProgress(null);
@@ -4137,7 +3966,7 @@ function App() {
   const switchWorkbook = (id: string) => {
     const next = availableWorkbooks.find((book) => book.id === id);
     if (!next) return;
-    invalidateServerTask('已切换工作簿。');
+    clearDecisionTableResult();
     invalidateTornadoExecution();
     dispatchProject({ type: 'select-project', projectId: id });
     setSelectedAddress(next.objects[0]?.address ?? 'A1');
@@ -4157,7 +3986,7 @@ function App() {
   const renameObject = (item: ModelObject) => {
     const next = window.prompt('输入新的对象名称', item.name)?.trim();
     if (!next || next === item.name) return;
-    invalidateServerTask('模型对象已重命名。');
+    clearDecisionTableResult();
     dispatchProject({ type: 'update-object', objectId: item.id, changes: { name: next } });
     simulationRunRef.current = null;
     dispatchRun({ type: 'reset' });
@@ -4168,7 +3997,7 @@ function App() {
 
   const deleteObject = (item: ModelObject) => {
     if (!window.confirm(`删除 ${item.name} 的 ${kindLabels[item.kind]} 定义？单元格值将保留。`)) return;
-    invalidateServerTask('模型对象已删除。');
+    clearDecisionTableResult();
     updateSession((current) => ({
       ...current,
       sheetCells: {
@@ -4251,7 +4080,7 @@ function App() {
       try { assertDecisionValue(nextObject, selectedCell?.value ?? 0); }
       catch (error) { notify((error as Error).message, 'error'); return false; }
     }
-    invalidateServerTask('模型对象定义已变化。');
+    clearDecisionTableResult();
     updateSession((current) => {
       return {
         ...current,
@@ -4273,16 +4102,21 @@ function App() {
     notify(`${selectedAddress} 已保存为${kindLabels[kind]}，将在下一次计算中生效。`, 'success');
   };
 
-  const startOfflineSimulation = () => {
+  const prepareLocalRun = (): SimulationRun => {
+    assertWorkbookBusinessInputs(workbook, session.sheetCells);
+    if (!validTrialCount(runPrefs.trials)) throw new Error('最大试验次数必须为正整数。');
+    if (!validRunSeed(runPrefs)) throw new Error('随机种子必须是安全整数。');
     invalidateTornadoExecution();
-    const max = Math.max(1, Number(runPrefs.trials) || 5000);
-    const configuredSeed = Number.isFinite(Number(runPrefs.seed)) ? Number(runPrefs.seed) : 999;
+    const max = Number(runPrefs.trials);
+    const configuredSeed = Number(runPrefs.seed);
     const seed = runPrefs.sameSequence ? configuredSeed : Date.now() % 0xffff_ffff;
     const samplingMethod = runPrefs.method === 'Latin Hypercube' ? 'latin-hypercube' as const : 'monte-carlo' as const;
     const percentileDirection = runPrefs.percentile === 'Above a value' ? 'above' as const : 'below' as const;
     const currentRun = simulationRunRef.current;
-    const canContinue = currentRun
+    const canContinue = canResume && currentRun
       && currentRun.model.id === workbook.id
+      && currentRun.modelHash === currentModelHash
+      && (!runPrefs.sameSequence || currentRun.seed === configuredSeed)
       && currentRun.requestedTrials === max
       && currentRun.samplingMethod === samplingMethod
       && currentRun.percentileDirection === percentileDirection
@@ -4296,22 +4130,27 @@ function App() {
       setPredictorResult(null);
       clearScenarioAnalysis();
     }
-    const run = simulationRunRef.current;
+    return simulationRunRef.current!;
+  };
+
+  const startLocalSimulation = () => {
+    const run = prepareLocalRun();
+    const { samplingMethod } = run;
     dispatchRun({
       type: 'start',
       modelId: workbook.id,
-      requestedTrials: max,
-      completedTrials: run?.completedTrials ?? 0,
-      errors: run?.calculationErrors ?? 0,
-      seed,
+      requestedTrials: run.requestedTrials,
+      completedTrials: run.completedTrials,
+      errors: run.calculationErrors,
+      seed: run.seed,
       samplingMethod,
       engineVersion: ENGINE_VERSION,
     });
     if (runPrefs.showPanel) setDialog('control-panel');
-    notify(`${samplingMethod === 'latin-hypercube' ? '拉丁超立方' : '蒙特卡洛'}计算已启动，采用${correlationDefinition ? '相关联合抽样' : '独立抽样'}，随机种子为 ${seed}。`);
+    notify(`${samplingMethod === 'latin-hypercube' ? '拉丁超立方' : '蒙特卡洛'}计算已启动，采用${correlationDefinition ? '相关联合抽样' : '独立抽样'}，随机种子为 ${run.seed}。`);
   };
 
-  const serverModelDocument = useMemo(() => createOpenModelDocument(workbook, {
+  const modelDocument = useMemo(() => createOpenModelDocument(workbook, {
     sheetCells: structuredClone(session.sheetCells),
     objects: structuredClone(workbook.objects),
     assumptionDistributions: structuredClone(session.assumptionDistributions),
@@ -4319,245 +4158,16 @@ function App() {
     definedNames: structuredClone(session.definedNames),
     mergedRanges: structuredClone(session.mergedRanges),
     activeSheet,
-    // Version data must be stable for an immutable model version. Results are
-    // deliberately omitted so a task can never inherit an old browser result.
+    // 本地版本标识只依赖模型定义，运行结果和时间不参与计算。
   }, new Date(0)), [workbook, session, activeSheet, runPrefs.correlations]);
-  const localModelVersion = hashModelDocument(hostBusinessContext ? { document: serverModelDocument, businessContext: hostBusinessContext } : serverModelDocument);
-  const usesPublishedVersion = publishedBinding?.workbookId === workbook.id && (!publishedBinding.fingerprint || publishedBinding.fingerprint === localModelVersion);
-  const currentModelVersion = usesPublishedVersion ? publishedBinding.modelReference.version : localModelVersion;
-  useEffect(() => {
-    if (publishedBinding?.workbookId === workbook.id && !publishedBinding.fingerprint) setPublishedBinding({ ...publishedBinding, fingerprint: localModelVersion });
-  }, [publishedBinding, workbook.id, localModelVersion]);
-  const buildServerModelDocument = () => serverModelDocument;
-
-  const buildServerRunConfiguration = () => {
-    const requestedTrials = Number(runPrefs.trials);
-    const seed = Number(runPrefs.seed);
-    if (!Number.isSafeInteger(requestedTrials) || requestedTrials < 1) throw new Error('服务端任务的试验次数必须是大于 0 的安全整数。');
-    if (runPrefs.sameSequence && !Number.isSafeInteger(seed)) throw new Error('服务端任务的固定随机种子必须是安全整数。');
-    const samplingMethod = runPrefs.method === 'Latin Hypercube' ? 'latin-hypercube' as const : 'monte-carlo' as const;
-    const randomSeed = runPrefs.sameSequence ? seed : Math.trunc(Date.now() % 0xffff_ffff);
-    const percentileDirection = runPrefs.percentile === 'Above a value' ? 'above' as const : 'below' as const;
-    return { requestedTrials, randomSeed, samplingMethod, percentileDirection };
-  };
-
-  const ensureServerModelVersion = async () => {
-    if (usesPublishedVersion) return { projectReference: publishedBinding.projectReference, modelReference: publishedBinding.modelReference };
-    const document = buildServerModelDocument();
-    const businessContext = hostBusinessContext ? validateBusinessMapping(hostBusinessContext, hostBusinessContext.project, document) : undefined;
-    const projectReference = businessContext?.project ?? { id: `project-${workbook.id}`, version: currentModelVersion };
-    const modelReference = { id: workbook.id, version: currentModelVersion };
-    const serializedDocument = JSON.parse(JSON.stringify(document)) as JsonObject;
-    if (businessContext) {
-      if (!await taskApi.getProjectVersion(projectReference)) throw new Error('主平台项目版本尚未建立，请先发布项目归属与成员权限。');
-    } else await taskApi.ensureProjectVersion(projectReference, {
-      kind: 'cbw-project', workbookId: workbook.id, workbookName: workbook.name,
-      modelHash: currentModelHash, schemaVersion: document.schemaVersion,
-    });
-    await taskApi.ensureModelVersion(modelReference, projectReference, {
-      kind: 'cbw-model', modelHash: currentModelHash, document: serializedDocument,
-      ...(businessContext ? { businessContext: JSON.parse(JSON.stringify(businessContext)) as JsonObject } : {}),
-    });
-    return { projectReference, modelReference };
-  };
-
-  const createTwoDimensionalServerTask = async (options: TwoDimensionalSimulationOptions) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createTwoDimensionalTask({
-      project: projectReference,
-      model: modelReference,
-      outerTrials: options.outerTrials,
-      innerTrials: options.innerTrials,
-      seed: options.seed,
-      uncertaintyAssumptionIds: [...options.uncertaintyAssumptionIds],
-      variabilityAssumptionIds: [...options.variabilityAssumptionIds],
-      stopOnError: options.stopOnError ?? true,
-      metadata: { kind: 'cbw-open-model-two-dimensional-simulation', modelHash: currentModelHash },
-    });
-  };
-
-  const createDataAnalysisServerTask = async (input: Omit<Parameters<TaskApiClient['createDataAnalysisTask']>[0], 'project' | 'model'>) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createDataAnalysisTask({ ...input, project: projectReference, model: modelReference });
-  };
-
-  const createTornadoServerTask = async (input: Omit<Parameters<TaskApiClient['createTornadoTask']>[0], 'project' | 'model'>) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createTornadoTask({ ...input, project: projectReference, model: modelReference });
-  };
-
-  const createDistributionFittingServerTask = async (input: Omit<Parameters<TaskApiClient['createDistributionFittingTask']>[0], 'project' | 'model'>) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createDistributionFittingTask({ ...input, project: projectReference, model: modelReference });
-  };
-
-  const createOptimizationServerTask = async (input: Omit<Parameters<TaskApiClient['createOptimizationTask']>[0], 'project' | 'model'>) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createOptimizationTask({ ...input, project: projectReference, model: modelReference });
-  };
-
-  const createPredictorServerTask = async (input: Omit<Parameters<TaskApiClient['createPredictorTask']>[0], 'project' | 'model'>) => {
-    const { projectReference, modelReference } = await ensureServerModelVersion();
-    return taskApi.createPredictorTask({ ...input, project: projectReference, model: modelReference });
-  };
-
-  const serverResultDiagnostic = (task: SimulationTask, record: Awaited<ReturnType<TaskApiClient['getResult']>>) => {
-    const result = record.result;
-    if (record.taskId !== task.id || record.model.id !== task.model.id || record.model.version !== task.model.version) return '服务端结果任务或模型版本谱系不一致。';
-    if (result.modelId !== workbook.id || result.modelName !== workbook.name) return '服务端结果与当前工作簿身份不一致。';
-    if (result.modelHash !== currentModelHash) return '服务端结果模型哈希与当前工作簿不一致。';
-    if (result.requestedTrials !== task.requestedTrials || result.completedTrials !== task.completedTrials || result.calculationErrors !== task.errorCount || result.seed !== task.randomSeed) return '服务端结果试验计数、错误数或随机种子与任务不一致。';
-    const configuration = result.runConfiguration;
-    if (!configuration || configuration.requestedTrials !== task.requestedTrials || configuration.seed !== task.randomSeed || configuration.samplingMethod !== result.samplingMethod || configuration.percentileDirection !== (result.percentileDirection ?? 'below')) return '服务端结果运行配置与任务不一致。';
-    if (!hasCompleteSimulationLineage(result)) return '服务端结果谱系不完整。';
-    return simulationSnapshotDiagnostic(result, workbook, session.sheetCells, session.assumptionDistributions);
-  };
-
-  const watchServerTask = (task: SimulationTask, generation: number) => {
-    serverTaskAbortRef.current?.abort();
-    const controller = new AbortController();
-    serverTaskAbortRef.current = controller;
-    void (async () => {
-      try {
-        const watched = await taskApi.watchTask(task.id, {
-          signal: controller.signal,
-          onTask: (next) => {
-            if (serverTaskGenerationRef.current !== generation) return;
-            setServerTaskState((current) => ({ ...current, task: next, loading: true, error: '' }));
-          },
-        });
-        if (serverTaskGenerationRef.current !== generation) return;
-        setServerTaskState((current) => ({ ...current, task: watched.task, loading: watched.task.status === 'queued' || watched.task.status === 'running' || watched.task.status === 'paused' }));
-        if (watched.task.status === 'cancelled') {
-          dispatchRun({ type: 'reset' });
-          notify('服务端任务已取消；不保留部分结果。', 'warning');
-          return;
-        }
-        if (watched.task.status === 'failed') {
-          dispatchRun({ type: 'reset' });
-          const message = watched.task.error?.message ?? '服务端任务执行失败。';
-          setServerTaskState((current) => ({ ...current, loading: false, error: message }));
-          notify(message, 'error');
-          return;
-        }
-        if (watched.task.status !== 'succeeded') return;
-        const record = await taskApi.getResult(watched.task.id);
-        if (serverTaskGenerationRef.current !== generation) return;
-        const diagnostic = serverResultDiagnostic(watched.task, record);
-        if (diagnostic) {
-          dispatchRun({ type: 'reset' });
-          setServerTaskState((current) => ({ ...current, loading: false, error: diagnostic }));
-          notify(`服务端结果未采用：${diagnostic}`, 'error');
-          return;
-        }
-        const adoptedResult = structuredClone(record.result);
-        adoptedServerSimulationTasks.set(adoptedResult, watched.task);
-        dispatchRun({ type: 'restore-completed', modelId: workbook.id, result: adoptedResult });
-        setServerTaskState((current) => ({ ...current, loading: false, error: '' }));
-        notify(`服务端计算完成：${record.result.completedTrials.toLocaleString('zh-CN')} 次试验，结果已通过谱系校验。`, 'success');
-      } catch (error) {
-        if (serverTaskGenerationRef.current !== generation || controller.signal.aborted) return;
-        const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端任务监听失败。';
-        setServerTaskState((current) => ({ ...current, loading: false, error: message }));
-        dispatchRun({ type: 'reset' });
-        notify(message, 'error');
-      } finally {
-        if (serverTaskGenerationRef.current === generation && serverTaskAbortRef.current === controller) serverTaskAbortRef.current = null;
-      }
-    })();
-  };
-
-  const startServerSimulation = async () => {
-    invalidateTornadoExecution();
-    if (serverTaskLaunchRef.current) return;
-    const existing = serverTaskState.task;
-    if (existing && (existing.status === 'queued' || existing.status === 'running' || existing.status === 'paused')) {
-      notify('已有服务端任务正在执行，请等待完成或先取消。', 'warning');
-      return;
-    }
-    serverTaskLaunchRef.current = true;
-    const generation = serverTaskGenerationRef.current + 1;
-    serverTaskGenerationRef.current = generation;
-    serverTaskAbortRef.current?.abort();
-    serverTaskAbortRef.current = null;
-    setServerTaskState({ task: null, loading: true, error: '' });
-    simulationRunRef.current = null;
-    dispatchRun({ type: 'reset' });
-    setPredictorResult(null);
-    clearScenarioAnalysis();
-    try {
-      const configuration = buildServerRunConfiguration();
-      const { projectReference, modelReference } = await ensureServerModelVersion();
-      if (serverTaskGenerationRef.current !== generation) return;
-      const task = await taskApi.createTask({
-        project: projectReference,
-        model: modelReference,
-        randomSeed: configuration.randomSeed,
-        requestedTrials: configuration.requestedTrials,
-        metadata: {
-          kind: 'cbw-open-model-simulation',
-          modelHash: currentModelHash,
-          sampling: {
-            method: configuration.samplingMethod,
-            percentileDirection: configuration.percentileDirection,
-            useSameRandomNumbers: runPrefs.sameSequence,
-            stopOnError: runPrefs.stopErrors,
-          },
-          runOptions: {
-            sampleSize: Number(runPrefs.sampleSize),
-            precisionControl: runPrefs.precision,
-            storeValues: runPrefs.storeValues,
-            assumeZeroes: runPrefs.assumeZeroes,
-            macros: false,
-            speed: runPrefs.speed,
-          },
-        } as JsonObject,
-      });
-      if (serverTaskGenerationRef.current !== generation) {
-        if (task.status === 'queued' || task.status === 'running' || task.status === 'paused') void taskApi.cancelTask(task.id, { reason: '任务已被新的模型状态取代。' }).catch(() => undefined);
-        return;
-      }
-      setServerTaskState({ task, loading: true, error: '' });
-      if (runPrefs.showPanel) setDialog('control-panel');
-      notify(`已提交服务端计算任务（${configuration.samplingMethod === 'latin-hypercube' ? '拉丁超立方' : '蒙特卡洛'}，${configuration.randomSeed}）。`);
-      watchServerTask(task, generation);
-    } catch (error) {
-      if (serverTaskGenerationRef.current !== generation) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端任务提交失败。';
-      setServerTaskState({ task: null, loading: false, error: message });
-      dispatchRun({ type: 'reset' });
-      notify(message, 'error');
-    } finally {
-      serverTaskLaunchRef.current = false;
-    }
-  };
+  const currentModelVersion = hashModelDocument(hostBusinessContext ? { document: modelDocument, businessContext: hostBusinessContext } : modelDocument);
 
   const startSimulation = () => {
-    if (executionMode === 'server') {
-      void startServerSimulation();
-      return;
-    }
-    try { assertWorkbookBusinessInputs(workbook,session.sheetCells); startOfflineSimulation(); }
+    try { startLocalSimulation(); }
     catch (error) { notify((error as Error).message, 'error'); }
   };
 
   const stopSimulation = () => {
-    if (executionMode === 'server') {
-      const task = serverTaskState.task;
-      if (!task || (task.status !== 'queued' && task.status !== 'running' && task.status !== 'paused')) return;
-      serverTaskAbortRef.current?.abort();
-      serverTaskAbortRef.current = null;
-      void taskApi.cancelTask(task.id, { reason: '用户取消服务端仿真任务。' }).then((cancelled) => {
-        setServerTaskState({ task: cancelled, loading: false, error: '' });
-        dispatchRun({ type: 'reset' });
-        notify('服务端任务已取消；不保留部分结果。', 'warning');
-      }).catch((error) => {
-        const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端任务取消失败。';
-        setServerTaskState((current) => ({ ...current, loading: false, error: message }));
-        notify(message, 'error');
-      });
-      return;
-    }
     const run = simulationRunRef.current;
     const result = run && run.completedTrials > 0 ? snapshotSimulation(run) : null;
     dispatchRun({ type: 'stop', result });
@@ -4565,25 +4175,9 @@ function App() {
   };
 
   const singleStep = () => {
-    if (executionMode === 'server') {
-      notify('正式服务端模式不支持单步，请在运行偏好中明确切换到离线浏览器模式。', 'warning');
-      return;
-    }
-    invalidateTornadoExecution();
-    const max = Math.max(1, Number(runPrefs.trials) || 5000);
-    const configuredSeed = Number.isFinite(Number(runPrefs.seed)) ? Number(runPrefs.seed) : 999;
-    const seed = runPrefs.sameSequence ? configuredSeed : Date.now() % 0xffff_ffff;
-    const samplingMethod = runPrefs.method === 'Latin Hypercube' ? 'latin-hypercube' as const : 'monte-carlo' as const;
-    const percentileDirection = runPrefs.percentile === 'Above a value' ? 'above' as const : 'below' as const;
-    let run = simulationRunRef.current;
-    if (!run || run.model.id !== workbook.id || run.samplingMethod !== samplingMethod || run.completedTrials >= run.requestedTrials) {
-      try {
-        assertWorkbookBusinessInputs(workbook,session.sheetCells);
-        run = createSimulationRun(buildRuntimeModel(workbook, cells, session.assumptionDistributions), max, seed, samplingMethod, correlationDefinition, percentileDirection, runPrefs.sameSequence);
-      } catch (error) { notify((error as Error).message, 'error'); return; }
-      simulationRunRef.current = run;
-      clearScenarioAnalysis();
-    }
+    let run: SimulationRun;
+    try { run = prepareLocalRun(); }
+    catch (error) { notify((error as Error).message, 'error'); return; }
     advanceSimulation(run, 1);
     const result = snapshotSimulation(run);
     dispatchRun({
@@ -4597,25 +4191,17 @@ function App() {
       engineVersion: ENGINE_VERSION,
       result,
     });
-    dispatchRun({ type: 'pause' });
+    if (runPrefs.stopErrors && run.calculationErrors > 0) {
+      dispatchRun({ type: 'fail', message: '计算错误触发停止条件。', result });
+      setDialog('control-panel');
+      return;
+    }
+    dispatchRun(run.completedTrials === run.requestedTrials ? { type: 'complete', result } : { type: 'pause' });
     setDialog('control-panel');
     notify('已完成 1 次实际抽样与模型计算。', 'success');
   };
 
   const resetSimulation = () => {
-    if (executionMode === 'server') {
-      const task = serverTaskState.task;
-      const active = task && (task.status === 'queued' || task.status === 'running' || task.status === 'paused');
-      if ((active || task || serverTaskState.error) && !window.confirm('重置将清除服务端任务状态和当前结果，但保留所有模型定义。继续吗？')) return;
-      invalidateServerTask('用户重置服务端任务。');
-      invalidateTornadoExecution();
-      simulationRunRef.current = null;
-      dispatchRun({ type: 'reset' });
-      setPredictorResult(null);
-      clearScenarioAnalysis();
-      notify('服务端运行状态和计算结果已重置；模型定义仍保留。', 'success');
-      return;
-    }
     if ((simulation.trial > 0 || simulation.hasResults) && !window.confirm('重置将清除本次计算结果，但保留所有模型定义。继续吗？')) return;
     invalidateTornadoExecution();
     simulationRunRef.current = null;
@@ -4625,68 +4211,40 @@ function App() {
     notify('运行状态和计算结果已重置；模型定义仍保留。', 'success');
   };
 
-  const retryServerSimulation = () => {
-    if (executionMode !== 'server') {
-      notify('重试仅适用于服务端任务；离线模式请重新开始计算。', 'warning');
-      return;
-    }
-    const previous = serverTaskState.task;
-    if (!previous || (previous.status !== 'failed' && previous.status !== 'cancelled')) {
-      notify('当前没有可重试的服务端任务。', 'warning');
-      return;
-    }
-    const generation = serverTaskGenerationRef.current + 1;
-    serverTaskGenerationRef.current = generation;
-    serverTaskAbortRef.current?.abort();
-    const controller = new AbortController();
-    serverTaskAbortRef.current = controller;
-    setServerTaskState({ task: null, loading: true, error: '' });
-    dispatchRun({ type: 'reset' });
-    void taskApi.retryTask(previous.id).then((task) => {
-      if (serverTaskGenerationRef.current !== generation || controller.signal.aborted) {
-        if (task.status === 'queued' || task.status === 'running' || task.status === 'paused') void taskApi.cancelTask(task.id, { reason: '重试任务已被当前模型状态取代。' }).catch(() => undefined);
-        return;
-      }
-      setServerTaskState({ task, loading: true, error: '' });
-      notify('已重新提交服务端任务。');
-      watchServerTask(task, generation);
-    }).catch((error) => {
-      if (serverTaskGenerationRef.current !== generation) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端任务重试失败。';
-      setServerTaskState({ task: previous, loading: false, error: message });
-      notify(message, 'error');
-    });
-  };
-
-  const openPublishedModel = async (record: PublishedModelRecord) => {
+  const openPublishedModel = async (record: PublishedModelRecord, history?: SimulationTask) => {
     if (!record.project || !record.data.document) throw new Error('该版本不包含可运行的开放模型。');
     const document = parseOpenModelDocument(JSON.stringify(record.data.document));
     if (document.metadata.id !== record.entity.id) throw new Error('模型文档标识与服务端版本不一致。');
+    if (history) {
+      if (history.status !== 'succeeded' || history.model.id !== record.entity.id || history.model.version !== record.entity.version
+        || history.project.id !== record.project.id || history.project.version !== record.project.version) throw new Error('历史记录与模型版本不一致。');
+      const saved = await taskApi.getResult(history.id);
+      const result = saved.result;
+      if (saved.taskId !== history.id || saved.model.id !== history.model.id || saved.model.version !== history.model.version
+        || result.modelId !== document.metadata.id || result.modelName !== document.metadata.name
+        || !hasCompleteSimulationLineage(result) || result.requestedTrials !== history.requestedTrials
+        || result.completedTrials !== history.completedTrials || result.calculationErrors !== history.errorCount
+        || result.seed !== history.randomSeed || (history.metadata?.modelHash !== undefined && result.modelHash !== history.metadata.modelHash)) throw new Error('历史结果与该任务记录不一致。');
+      // A stored model can predate the sampling metadata introduced by its first run.
+      if (result.samplingVersion && document.schemaVersion === OPEN_MODEL_VERSION) document.schemaVersion = TYPED_OPEN_MODEL_VERSION;
+      document.results = { simulation: result };
+    }
     const imported = await importOpenModelFile(new File([JSON.stringify(document)], `${record.entity.id}.cbw.json`, { type: 'application/json' }));
     if (!imported) throw new Error('模型版本未成功打开。');
-    setPublishedBinding({ workbookId: record.entity.id, projectReference: record.project, modelReference: record.entity });
-    setExecutionMode('server');
+
     setServerLibraryOpen(false);
   };
   const restoreHistoryTask = async (task: SimulationTask) => {
-    if (parseTaskComputationMetadata(task.metadata?.computation, task).kind !== 'simulation') throw new Error('此类派生分析请打开模型后重新执行。');
+    if (parseTaskComputationMetadata(task.metadata?.computation, task).kind !== 'simulation') throw new Error('此类派生分析请打开模型后在本地重新执行。');
     const record = await taskApi.getModelVersion(task.model);
     if (!record) throw new Error('任务引用的模型版本不存在。');
-    await openPublishedModel(record);
-    setPendingHistoryTask(task);
+    await openPublishedModel(record, task);
   };
-  useEffect(() => {
-    if (!pendingHistoryTask || !publishedBinding?.fingerprint || !usesPublishedVersion || workbook.id !== pendingHistoryTask.model.id) return;
-    const generation = ++serverTaskGenerationRef.current;
-    setPendingHistoryTask(null);
-    setServerTaskState({ task: pendingHistoryTask, loading: true, error: '' });
-    watchServerTask(pendingHistoryTask, generation);
-  }, [pendingHistoryTask, publishedBinding, usesPublishedVersion, workbook.id]);
 
   const commitWorksheetChanges = (changes: WorkbookCellChange[], context: WorkbookCommitContext) => {
     if (!changes.length) return;
     if (isFrozenStage(cells)) { notify('阶段快照为只读记录，请切换到阶段草稿编辑。', 'warning'); return; }
-    invalidateServerTask('工作表单元格已编辑。');
+    clearDecisionTableResult();
     const nextSheetCells = { ...session.sheetCells, [activeSheet]: { ...cells } };
     for (const change of changes) {
       const currentCell = nextSheetCells[activeSheet][change.address];
@@ -4738,7 +4296,7 @@ function App() {
     const source = direction === 'undo' ? editHistory.past : editHistory.future;
     const target = source[source.length - 1];
     if (!target) return;
-    invalidateServerTask('工作簿编辑已撤销或重做。');
+    clearDecisionTableResult();
     invalidateTornadoExecution();
     restoringEdit.current = true;
     const current = { projectState, sessions };
@@ -4777,7 +4335,7 @@ function App() {
         updateSession((current) => ({ ...current, sheetCells: { ...current.sheetCells, [name]: sheetCells }, mergedRanges: { ...current.mergedRanges, [name]: action === 'freeze' ? current.mergedRanges[activeSheet] ?? [] : [] } }));
         dispatchProject({ type: 'upsert-project', project: { ...workbook, sheets: [...workbook.sheets, name], activeSheet: name } });
       }
-      invalidateServerTask('工作表结构已变化。');
+      clearDecisionTableResult();
       simulationRunRef.current = null; dispatchRun({ type: 'reset' }); setPredictorResult(null); clearScenarioAnalysis();
     } catch (error) { notify(error instanceof Error ? error.message : '工作表操作失败。', 'error'); }
   };
@@ -4909,37 +4467,37 @@ function App() {
       );
     }
     return (
-        <div className="ribbon-groups" aria-label="水晶球命令">
+        <div className="ribbon-groups ribbon-groups--crystal" aria-label="水晶球命令">
         <div className="ribbon-group ribbon-group--definition" role="group" aria-label="定义命令">
           <div className="ribbon-group__commands">
-            <RibbonButton icon={<Sparkles size={25} />} label="定义假设" sublabel="配置概率分布" onClick={() => openInputDefinition('assumption')} />
+            <RibbonButton icon={<Sparkles size={25} />} label="定义假设" sublabel="配置概率分布" shortSublabel="概率分布" onClick={() => openInputDefinition('assumption')} />
             <RibbonButton icon={<SlidersHorizontal size={25} />} label="定义决策变量" sublabel="设置上下限" onClick={() => openInputDefinition('decision')} />
-            <RibbonButton icon={<Target size={25} />} label="定义预测" sublabel="配置预测对象" onClick={openForecast} />
-            <RibbonButton icon={<Layers3 size={25} />} label="相关性" sublabel="设置相关系数" onClick={() => setDialog('correlations')} compact />
+            <RibbonButton icon={<Target size={25} />} label="定义预测" sublabel="配置预测对象" shortSublabel="预测对象" onClick={openForecast} />
+            <RibbonButton icon={<Layers3 size={25} />} label="相关性" sublabel="设置相关系数" shortSublabel="相关系数" onClick={() => setDialog('correlations')} compact />
           </div>
           <span className="ribbon-group__name">定义</span>
         </div>
         <div className="ribbon-group ribbon-group--run" role="group" aria-label="运行命令">
           <div className="ribbon-group__commands">
-            <RibbonButton icon={<Play size={26} />} label={executionMode === 'server' ? serverTaskActive ? '运行中' : serverTaskState.task?.status === 'succeeded' ? '重新运行' : '开始' : simulation.status === 'paused' || (simulation.status === 'stopped' && !simulation.hasResults) ? '继续' : simulation.hasResults ? '重新运行' : '开始'} sublabel={executionMode === 'server' ? '服务端任务' : '蒙特卡洛计算'} onClick={startSimulation} disabled={executionMode === 'server' ? serverTaskActive : simulation.status === 'running'} />
-            <RibbonButton icon={<StepForward size={25} />} label="单步" sublabel={executionMode === 'server' ? '服务端模式不可用' : '逐步运行'} onClick={singleStep} disabled={executionMode === 'server' || simulation.status === 'running'} />
-            <RibbonButton icon={<Square size={25} />} label={executionMode === 'server' ? '取消任务' : '停止'} sublabel={executionMode === 'server' ? '取消服务端计算' : '停止运行'} onClick={stopSimulation} disabled={executionMode === 'server' ? !serverTaskActive : simulation.status !== 'running'} />
-            <RibbonButton icon={<RotateCcw size={24} />} label="重置" sublabel="清除本次结果" onClick={resetSimulation} disabled={executionMode === 'server' ? !serverTaskState.task && !serverTaskState.error && !runState.result : simulation.trial === 0 && !simulation.hasResults} compact />
+            <RibbonButton icon={<Play size={26} />} label={runButtonLabel} sublabel={'蒙特卡洛计算'} onClick={startSimulation} disabled={simulation.status === 'running'} />
+            <RibbonButton icon={<StepForward size={25} />} label="单步" sublabel={'逐步运行'} onClick={singleStep} disabled={simulation.status === 'running'} />
+            <RibbonButton icon={<Square size={25} />} label={'停止'} sublabel={'停止运行'} onClick={stopSimulation} disabled={simulation.status !== 'running'} />
+            <RibbonButton icon={<RotateCcw size={24} />} label="重置" sublabel="清除本次结果" shortSublabel="清除结果" onClick={resetSimulation} disabled={simulation.trial === 0 && !simulation.hasResults} compact />
             <RibbonButton icon={<Gauge size={24} />} label="运行偏好" sublabel="运行设置" onClick={() => setDialog('run-preferences')} compact />
           </div>
           <span className="ribbon-group__name">运行</span>
         </div>
         <div className="ribbon-group ribbon-group--analysis" role="group" aria-label="分析命令">
           <div className="ribbon-group__commands">
-            <RibbonButton icon={<BarChart3 size={26} />} label="查看图表" sublabel="查看结果图表" split onClick={() => {
+            <RibbonButton icon={<BarChart3 size={26} />} label="查看图表" sublabel="查看结果图表" shortSublabel="结果图表" split onClick={() => {
               if (discardedImportedSimulation?.modelId === workbook.id && !hasUsableSimulationResult && !hasUsablePredictorResult) {
                 notify(`图表未打开：${discardedImportedSimulation.diagnostic}`, 'warning');
                 return;
               }
               setDialog('charts');
             }} />
-            <RibbonButton icon={<FileBarChart size={25} />} label="创建报告" sublabel="生成结果报告" onClick={() => setDialog('report')} />
-            <RibbonButton icon={<FileDown size={25} />} label="提取数据" sublabel="提取结果数据" onClick={() => setDialog('extract-data')} />
+            <RibbonButton icon={<FileBarChart size={25} />} label="创建报告" sublabel="生成结果报告" shortSublabel="结果报告" onClick={() => setDialog('report')} />
+            <RibbonButton icon={<FileDown size={25} />} label="提取数据" sublabel="提取结果数据" shortSublabel="结果数据" onClick={() => setDialog('extract-data')} />
           </div>
           <span className="ribbon-group__name">分析</span>
         </div>
@@ -4948,7 +4506,7 @@ function App() {
             <RibbonButton icon={<Target size={25} />} label="优化求解" sublabel="优化工作流" onClick={openOptimization} />
             <RibbonButton icon={<TrendingUp size={25} />} label="时间序列" sublabel="预测工作流" accessibleLabel="时间序列预测，预测工作流" onClick={openPredictor} />
             <RibbonButton icon={<Box size={24} />} label="更多工具" sublabel="扩展工具" onClick={() => setDialog('more-tools')} compact />
-            <RibbonButton icon={<Settings2 size={24} />} label="单元格偏好" sublabel="对象显示设置" onClick={() => setDialog('cell-preferences')} compact />
+            <RibbonButton icon={<Settings2 size={24} />} label="单元格偏好" sublabel="对象显示设置" shortSublabel="显示设置" onClick={() => setDialog('cell-preferences')} compact />
           </div>
           <span className="ribbon-group__name">工具</span>
         </div>
@@ -5028,22 +4586,14 @@ function App() {
   const assumptionValid = assumptionName.trim() !== '' && !assumptionDefinitionDiagnostic;
   const forecastValid = forecastName.trim() !== '' && forecastUnits.trim() !== '';
 
-  const invalidateDistributionFittingExecution = (reason = '分布拟合配置、来源或执行模式已变化。') => {
-    fitExecutionGenerationRef.current += 1;
-    fitServerAbortRef.current?.abort();
-    fitServerAbortRef.current = null;
-    const activeTask = fitServerTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason }).catch(() => undefined);
-    fitServerTaskRef.current = null;
-    setFitServerTask(null);
+  const invalidateDistributionFittingExecution = () => {
     setFitExecutionStatus('idle');
-    setFitExecutionError('');
     setFitPreviewReady(false);
     setFitBatchResults([]);
     setFitResults([]);
   };
 
-  const fitExecutionContext = `${executionMode}|${currentModelHash}|${dialog === 'distribution-fit' ? 'open' : 'closed'}|${activeFitSignature}`;
+  const fitExecutionContext = `${currentModelHash}|${dialog === 'distribution-fit' ? 'open' : 'closed'}|${activeFitSignature}`;
   useEffect(() => {
     if (!fitExecutionContextRef.current) {
       fitExecutionContextRef.current = fitExecutionContext;
@@ -5051,92 +4601,16 @@ function App() {
     }
     if (fitExecutionContextRef.current === fitExecutionContext) return;
     fitExecutionContextRef.current = fitExecutionContext;
-    fitExecutionGenerationRef.current += 1;
-    fitServerAbortRef.current?.abort();
-    fitServerAbortRef.current = null;
-    const activeTask = fitServerTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '分布拟合配置、来源、模型、模式或对话框状态已变化。' }).catch(() => undefined);
-    fitServerTaskRef.current = null;
-    setFitServerTask(null);
-    setFitExecutionStatus('idle');
-    setFitExecutionError('');
-    setFitPreviewReady(false);
-    setFitBatchResults([]);
-    setFitResults([]);
-  }, [fitExecutionContext, taskApi]);
+    invalidateDistributionFittingExecution();
+  }, [fitExecutionContext]);
 
-  const generateDistributionFit = async () => {
+  const generateDistributionFit = () => {
     if (fitRangeError || fitDataError || fitCandidates.length === 0 || fitTrialsError || fitBinCountError) {
       notify(fitRangeError || fitDataError || fitTrialsError || fitBinCountError || '至少选择一个候选分布。', 'error');
       return;
     }
     const candidates = fitCandidates.filter((id): id is SupportedFitDistribution => supportedFitIds.includes(id as SupportedFitDistribution));
-    const configuration = { candidates, excludeOutliers: fitExcludeOutliers, confidenceLevel: Number(fitConfidence), ...(binomialTrials === undefined ? {} : { binomialTrials }), ...(hypergeometric ? { hypergeometric } : {}) };
-    if (executionMode === 'server') {
-      if (!fitSource.table || !fitSource.sourceHash || fitSource.error) {
-        notify(fitSource.error || '正式服务端分布拟合来源无法规范化。', 'error');
-        return;
-      }
-      const token = ++fitExecutionGenerationRef.current;
-      setFitExecutionStatus('running');
-      setFitExecutionError('');
-      setFitPreviewReady(false);
-      setFitBatchResults([]);
-      setFitResults([]);
-      try {
-        const previousTask = fitServerTaskRef.current;
-        const task = previousTask && ['failed', 'cancelled'].includes(previousTask.status)
-          ? await taskApi.retryTask(previousTask.id)
-          : await createDistributionFittingServerTask({ sourceWorkbookId: workbook.id, sourceWorkbookName: workbook.name, sheet: fitSource.table.sheet, range: fitSource.table.range, orientation: fitOrientation as '行' | '列', hasHeader: fitHasHeader, sourceHash: fitSource.sourceHash, ...configuration, requestedTrials: fitSeries.length, metadata: { kind: 'cbw-open-model-distribution-fitting', modelHash: currentModelHash } });
-        if (token !== fitExecutionGenerationRef.current) {
-          if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '分布拟合任务已被新的上下文取代。' }).catch(() => undefined);
-          return;
-        }
-        fitServerTaskRef.current = task;
-        setFitServerTask(task);
-        const controller = new AbortController();
-        fitServerAbortRef.current = controller;
-        const watched = await taskApi.watchTask(task.id, { signal: controller.signal, onTask: (nextTask) => {
-          if (token !== fitExecutionGenerationRef.current) return;
-          fitServerTaskRef.current = nextTask;
-          setFitServerTask(nextTask);
-        } });
-        if (token !== fitExecutionGenerationRef.current) return;
-        fitServerTaskRef.current = watched.task;
-        setFitServerTask(watched.task);
-        if (watched.task.status === 'cancelled') throw new Error('正式服务端分布拟合已取消；未采用部分排名。');
-        if (watched.task.status === 'failed') throw new Error(watched.task.error?.message ?? '正式服务端分布拟合失败。');
-        if (watched.task.status !== 'succeeded') throw new Error('正式服务端分布拟合任务未进入成功终态。');
-        const record = await taskApi.getDistributionFittingResult(watched.task.id);
-        if (token !== fitExecutionGenerationRef.current) return;
-        const next = record.result;
 
-        const lineageInvalid = record.taskId !== watched.task.id || record.model.id !== watched.task.model.id || record.model.version !== watched.task.model.version || watched.task.model.id !== workbook.id || watched.task.model.version !== currentModelVersion || watched.task.randomSeed !== 0 || watched.task.requestedTrials !== fitSeries.length || watched.task.completedTrials !== fitSeries.length || watched.task.errorCount !== 0 || next.resultVersion !== DISTRIBUTION_FITTING_RESULT_VERSION || next.modelId !== workbook.id || next.modelVersion !== currentModelVersion || next.source.workbookId !== workbook.id || next.source.workbookName !== workbook.name || next.source.sheet !== fitSource.table.sheet || next.source.range !== fitSource.table.range || next.source.orientation !== fitOrientation || next.source.hasHeader !== fitHasHeader || next.source.sourceHash !== fitSource.sourceHash || next.source.seriesCount !== fitSeries.length || next.totalSeries !== fitSeries.length || next.completedSeries !== fitSeries.length || next.calculationErrors !== 0 || JSON.stringify(next.configuration) !== JSON.stringify(configuration);
-        const deterministicDiagnostics = lineageInvalid ? ['服务端分布拟合结果的任务、模型、来源、配置或计数不一致。'] : auditDistributionFittingDeterministicPayload(next, fitSeries, configuration);
-        if (deterministicDiagnostics.length) throw new Error(deterministicDiagnostics.join('；'));
-        const selected = next.series.find((item) => item.results.length > 0) ?? next.series[0];
-        const results = selected?.results ?? [];
-        setFitBatchResults(next.series);
-        setFitSeriesId(selected?.id ?? '');
-        setFitResults(results);
-        setFitResultId(results[0]?.id ?? 'normal');
-        setFitResultSignature(activeFitSignature);
-        setFitPreviewReady(true);
-        setFitExecutionStatus('completed');
-        setFitTab('Results');
-        notify(`正式服务端已完成 ${next.completedSeries} / ${next.totalSeries} 个独立序列拟合。`, 'success');
-      } catch (error) {
-        if (token !== fitExecutionGenerationRef.current) return;
-        const message = error instanceof Error ? error.message : '正式服务端分布拟合失败。';
-        setFitPreviewReady(false);
-        setFitBatchResults([]);
-        setFitResults([]);
-        setFitExecutionError(message);
-        setFitExecutionStatus('failed');
-        notify(message, 'error');
-      }
-      return;
-    }
     try {
       const batchResults = fitDistributionsBatch(fitSeries, candidates, fitExcludeOutliers, Number(fitConfidence), binomialTrials, hypergeometric);
       const selected = batchResults.find((item) => item.results.length > 0) ?? batchResults[0];
@@ -5152,34 +4626,9 @@ function App() {
       const successfulSeries = batchResults.filter((item) => item.results.length > 0).length;
       notify(`已完成 ${batchResults.length} 个独立序列的统计拟合，其中 ${successfulSeries} 个序列产生候选结果。`, successfulSeries ? 'success' : 'warning');
     } catch (error) {
+      setFitExecutionStatus('failed');
       notify(error instanceof Error ? error.message : '分布拟合失败。', 'error');
     }
-  };
-
-  const cancelDistributionFitting = () => {
-    const task = fitServerTaskRef.current;
-    if (executionMode !== 'server' || !task || !['queued', 'running', 'paused'].includes(task.status)) return;
-    fitExecutionGenerationRef.current += 1;
-    fitServerAbortRef.current?.abort();
-    fitServerAbortRef.current = null;
-    setFitExecutionStatus('cancelling');
-    setFitExecutionError('正在取消正式服务端分布拟合；不会采用迟到结果。');
-    setFitPreviewReady(false);
-    setFitBatchResults([]);
-    setFitResults([]);
-    void taskApi.cancelTask(task.id, { reason: '用户取消正式服务端分布拟合任务。' }).then((cancelled) => {
-      if (fitServerTaskRef.current?.id !== task.id) return;
-      fitServerTaskRef.current = cancelled;
-      setFitServerTask(cancelled);
-      setFitExecutionStatus('failed');
-      setFitExecutionError('正式服务端分布拟合已取消；未采用部分排名。');
-    }).catch((error) => {
-      if (fitServerTaskRef.current?.id !== task.id) return;
-      fitServerTaskRef.current = null;
-      setFitServerTask(null);
-      setFitExecutionStatus('failed');
-      setFitExecutionError(error instanceof Error ? error.message : '取消正式服务端分布拟合失败；当前任务已失效。');
-    });
   };
 
   const selectFitSeries = (seriesId: string) => {
@@ -5244,7 +4693,7 @@ function App() {
       setDecisionTableTargetId(definition.targetForecastId);
       setDecisionTableRanges(Object.fromEntries(definition.variables.map((variable) => [variable.id, decisionTableRangeFromValues(variable.values)])));
       setDecisionTableMaximumCombinations(String(Math.max(1, decisionTableResult.totalCombinations)));
-      setDecisionTableUiStatus(decisionTableResultOrigin === 'snapshot' || decisionTableResultOrigin === 'server' || decisionTableResultOrigin === 'offline' ? 'completed' : 'idle');
+      setDecisionTableUiStatus('completed');
       setDecisionTableExecutionError('');
       setDialog('decision-table');
       return;
@@ -5311,200 +4760,6 @@ function App() {
     }));
   };
 
-  const decisionTableTaskDiagnostic = (task: SimulationTask, record: { taskId: string; model: { id: string; version: string }; result: DecisionTableRunResult }, request: { definition: DecisionTableDefinition; maximumCombinations: number; modelHash: string; modelVersion: string; projectReference: SimulationTask['project'] }): string => {
-    const result = record.result;
-    const expectedCount = request.definition.variables.reduce((total, variable) => total * variable.values.length, 1);
-    if (record.taskId !== task.id) return '结果任务标识与当前任务不一致。';
-    if (record.model.id !== task.model.id || record.model.version !== task.model.version) return '结果模型版本与当前任务不一致。';
-    if (task.model.id !== workbook.id || task.model.version !== request.modelVersion) return '当前服务端任务不是当前模型版本。';
-    if (task.project.id !== request.projectReference.id || task.project.version !== request.projectReference.version) return '当前服务端任务不是当前项目版本。';
-    if (task.randomSeed !== 0) return '决策表任务随机种子必须固定为 0。';
-    if (task.status !== 'succeeded' || task.completedTrials !== task.requestedTrials || task.errorCount !== 0) return '决策表任务未以完整、无错误状态结束。';
-    if (result.resultVersion !== DECISION_TABLE_RESULT_VERSION || result.engineVersion !== DECISION_TABLE_ENGINE_VERSION) return '结果版本或引擎版本不受支持。';
-    if (result.sourceModelId !== task.model.id || result.sourceModelVersion !== task.model.version) return '结果来源模型谱系与当前任务不一致。';
-    if (result.modelHash !== request.modelHash) return '结果模型哈希与提交时模型不一致。';
-    if (task.requestedTrials !== expectedCount || result.totalCombinations !== expectedCount || result.rows.length !== expectedCount) return '结果组合计数与提交配置不一致。';
-    if (expectedCount > request.maximumCombinations || expectedCount > 10_000) return '结果组合数超出当前组合上限。';
-    if (JSON.stringify(result.definition) !== JSON.stringify(request.definition)) return '结果定义与提交配置不一致。';
-    const computation = task.metadata?.computation;
-    if (computation && typeof computation === 'object' && !Array.isArray(computation)) {
-      const candidate = computation as Record<string, unknown>;
-      if (candidate.kind !== 'decision-table' || candidate.maximumCombinations !== request.maximumCombinations || JSON.stringify(candidate.definition) !== JSON.stringify(request.definition)) return '任务元数据与当前决策表配置不一致。';
-    }
-    const audit = auditDecisionTableForWorkbook(result, workbook, session, activeSheet);
-    return audit || '';
-  };
-
-  const watchDecisionTableTask = (task: SimulationTask, generation: number, request: { definition: DecisionTableDefinition; maximumCombinations: number; modelHash: string; modelVersion: string; projectReference: SimulationTask['project'] }) => {
-    const controller = new AbortController();
-    decisionTableServerAbortRef.current = controller;
-    void taskApi.watchTask(task.id, {
-      signal: controller.signal,
-      onTask: (next) => {
-        if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) return;
-        decisionTableServerTaskRef.current = next;
-        setDecisionTableServerTask(next);
-        if (['queued', 'running', 'paused'].includes(next.status)) setDecisionTableUiStatus('running');
-      },
-    }).then(async (watched) => {
-      if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) return;
-      decisionTableServerTaskRef.current = watched.task;
-      setDecisionTableServerTask(watched.task);
-      if (watched.task.id !== task.id) {
-        const diagnostic = 'SSE 终态任务标识与提交任务不一致。';
-        setDecisionTableUiStatus('failed');
-        setDecisionTableExecutionError(diagnostic);
-        notify(`服务端决策表结果未采用：${diagnostic}`, 'error');
-        return;
-      }
-      if (watched.task.status === 'cancelled') {
-        setDecisionTableUiStatus('cancelled');
-        setDecisionTableExecutionError('服务端决策表任务已取消；未采用部分结果。');
-        return;
-      }
-      if (watched.task.status === 'failed') {
-        const message = watched.task.error?.message ?? '服务端决策表任务执行失败。';
-        setDecisionTableUiStatus('failed');
-        setDecisionTableExecutionError(message);
-        notify(message, 'error');
-        return;
-      }
-      if (watched.task.status !== 'succeeded') return;
-      const record = await taskApi.getDecisionTableResult(watched.task.id);
-      if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) return;
-      const diagnostic = decisionTableTaskDiagnostic(watched.task, record, request);
-      if (diagnostic) {
-        setDecisionTableUiStatus('failed');
-        setDecisionTableExecutionError(`服务端结果未采用：${diagnostic}`);
-        setDecisionTableResult(null);
-        setDecisionTableResultOrigin(null);
-        notify(`服务端决策表结果未采用：${diagnostic}`, 'error');
-        return;
-      }
-      setDecisionTableResult(structuredClone(record.result));
-      setDecisionTableResultOrigin('server');
-      setDecisionTableUiStatus('completed');
-      setDecisionTableExecutionError('');
-      notify(`服务端决策表已完成 ${record.result.totalCombinations.toLocaleString('zh-CN')} 组真实组合计算。`, 'success');
-    }).catch((error) => {
-      if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端决策表任务监听失败。';
-      setDecisionTableUiStatus('failed');
-      setDecisionTableExecutionError(message);
-      notify(message, 'error');
-    }).finally(() => {
-      if (decisionTableRunTokenRef.current === generation && decisionTableServerAbortRef.current === controller) decisionTableServerAbortRef.current = null;
-    });
-  };
-
-  const startServerDecisionTable = async () => {
-    if (decisionTableLaunchRef.current) return;
-    const active = decisionTableServerTaskRef.current;
-    if (active && ['queued', 'running', 'paused'].includes(active.status)) {
-      notify('已有决策表服务端任务正在执行，请等待完成或先取消。', 'warning');
-      return;
-    }
-    if (serverReadiness.status === 'unavailable') {
-      const message = serverReadiness.message || '服务端当前不可用，请检查就绪状态后重试。';
-      setDecisionTableUiStatus('failed');
-      setDecisionTableExecutionError(message);
-      notify(message, 'error');
-      return;
-    }
-    decisionTableLaunchRef.current = true;
-    const generation = decisionTableRunTokenRef.current + 1;
-    decisionTableRunTokenRef.current = generation;
-    decisionTableServerAbortRef.current?.abort();
-    decisionTableServerAbortRef.current = null;
-    setDecisionTableServerTask(null);
-    decisionTableServerTaskRef.current = null;
-    setDecisionTableResult(null);
-    setDecisionTableResultOrigin(null);
-    setDecisionTableUiStatus('preparing');
-    setDecisionTableExecutionError('');
-    try {
-      const request = buildDecisionTableRequest();
-      decisionTableRequestRef.current = { ...request, modelHash: currentModelHash, modelVersion: currentModelVersion, projectReference: usesPublishedVersion ? publishedBinding.projectReference : { id: `project-${workbook.id}`, version: currentModelVersion } };
-      const { projectReference, modelReference } = await ensureServerModelVersion();
-      if (decisionTableRunTokenRef.current !== generation) return;
-      const task = await taskApi.createDecisionTableTask({ project: projectReference, model: modelReference, definition: request.definition, maximumCombinations: request.maximumCombinations });
-      if (decisionTableRunTokenRef.current !== generation) {
-        if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '决策表任务已被当前模型状态取代。' }).catch(() => undefined);
-        return;
-      }
-      decisionTableServerTaskRef.current = task;
-      setDecisionTableServerTask(task);
-      setDecisionTableUiStatus('running');
-      notify(`已提交服务端决策表任务（${task.requestedTrials.toLocaleString('zh-CN')} 组组合）。`);
-      watchDecisionTableTask(task, generation, { ...request, modelHash: currentModelHash, modelVersion: currentModelVersion, projectReference });
-    } catch (error) {
-      if (decisionTableRunTokenRef.current !== generation) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端决策表提交失败。';
-      setDecisionTableUiStatus('failed');
-      setDecisionTableExecutionError(message);
-      notify(message, 'error');
-    } finally {
-      decisionTableLaunchRef.current = false;
-    }
-  };
-
-  const cancelDecisionTable = () => {
-    const task = decisionTableServerTaskRef.current;
-    if (!task || !['queued', 'running', 'paused'].includes(task.status)) return;
-    const generation = decisionTableRunTokenRef.current;
-    decisionTableServerAbortRef.current?.abort();
-    decisionTableServerAbortRef.current = null;
-    setDecisionTableUiStatus('cancelling');
-    setDecisionTableExecutionError('正在取消正式服务端决策表；不会采用迟到结果。');
-    void taskApi.cancelTask(task.id, { reason: '用户取消服务端决策表任务。' }).then((cancelled) => {
-      if (decisionTableRunTokenRef.current !== generation || decisionTableServerTaskRef.current?.id !== task.id) return;
-      const merged = { ...task, ...cancelled, status: 'cancelled' as const };
-      decisionTableServerTaskRef.current = merged;
-      setDecisionTableServerTask(merged);
-      setDecisionTableUiStatus('cancelled');
-      setDecisionTableExecutionError('服务端决策表已取消；未采用部分结果。');
-      notify('服务端决策表已取消；不保留部分结果。', 'warning');
-    }).catch((error) => {
-      if (decisionTableRunTokenRef.current !== generation || decisionTableServerTaskRef.current?.id !== task.id) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '取消服务端决策表失败。';
-      setDecisionTableUiStatus('failed');
-      setDecisionTableExecutionError(message);
-    });
-  };
-
-  const retryServerDecisionTable = () => {
-    const previous = decisionTableServerTaskRef.current;
-    const request = decisionTableRequestRef.current;
-    if (!previous || !request || !['failed', 'cancelled'].includes(previous.status)) {
-      notify('当前没有可重试的服务端决策表任务。', 'warning');
-      return;
-    }
-    const generation = decisionTableRunTokenRef.current + 1;
-    decisionTableRunTokenRef.current = generation;
-    decisionTableServerAbortRef.current?.abort();
-    const controller = new AbortController();
-    decisionTableServerAbortRef.current = controller;
-    setDecisionTableUiStatus('preparing');
-    setDecisionTableExecutionError('');
-    setDecisionTableResult(null);
-    setDecisionTableResultOrigin(null);
-    void taskApi.retryTask(previous.id).then((task) => {
-      if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) {
-        if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '决策表重试已被当前模型状态取代。' }).catch(() => undefined);
-        return;
-      }
-      decisionTableServerTaskRef.current = task;
-      setDecisionTableServerTask(task);
-      setDecisionTableUiStatus('running');
-      watchDecisionTableTask(task, generation, request);
-    }).catch((error) => {
-      if (decisionTableRunTokenRef.current !== generation || controller.signal.aborted) return;
-      const message = error instanceof TaskApiError ? error.message : error instanceof Error ? error.message : '服务端决策表重试失败。';
-      setDecisionTableUiStatus('failed');
-      setDecisionTableExecutionError(message);
-    });
-  };
-
   const runDecisionTable = () => {
     if (Object.values(decisionTableErrors).some(Boolean)) return;
     let request: { definition: DecisionTableDefinition; maximumCombinations: number };
@@ -5517,14 +4772,20 @@ function App() {
       setDecisionTableExecutionError(error instanceof Error ? error.message : '决策表配置无效。');
       return;
     }
-    if (executionMode === 'server') {
-      void startServerDecisionTable();
-      return;
-    }
-    invalidateDecisionTableExecution('已开始新的离线决策表计算。');
+
+    clearDecisionTableResult();
     try {
       const result = analyzeDecisionTable(request.definition, evaluateDecisionTableWithFormulaEngine, { maximumCombinations: request.maximumCombinations });
-      setDecisionTableResult(result);
+      setDecisionTableResult({
+        ...result,
+        resultVersion: DECISION_TABLE_RESULT_VERSION,
+        engineVersion: DECISION_TABLE_ENGINE_VERSION,
+        runId: request.definition.id,
+        modelHash: currentModelHash,
+        sourceModelId: workbook.id,
+        sourceModelVersion: currentModelVersion,
+        createdAt: new Date().toISOString(),
+      });
       setDecisionTableResultOrigin('offline');
       setDecisionTableUiStatus('completed');
       setDecisionTableExecutionError('');
@@ -5567,12 +4828,7 @@ function App() {
     setOptimizationUiStatus('idle');
     optimizationCancelRef.current = false;
     optimizationRunTokenRef.current += 1;
-    optimizationServerAbortRef.current?.abort();
-    optimizationServerAbortRef.current = null;
-    const activeTask = optimizationServerTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '优化界面已重置。' }).catch(() => undefined);
-    optimizationServerTaskRef.current = null;
-    setOptimizationServerTask(null);
+
     setOptTab('Welcome');
     setDialog('optquest');
   };
@@ -5772,61 +5028,36 @@ function App() {
   if (predictorMethod === 'auto' && predictorObservationCount >= 3) {
     predictorErrors.arima = '';
   }
-  const predictorFormalRangeError = executionMode === 'server' && predictorMode === 'time-series' && predictorRangeParsed && predictorRangeParsed.startColumn !== predictorRangeParsed.endColumn
-    ? '正式服务端单序列预测要求历史数据区域为单列连续区域。'
-    : '';
-  const canRunPredictor = !predictorFormalRangeError && !Object.entries(predictorErrors).some(([key, value]) => value && !(predictorMethod === 'auto' && key === 'arima'));
-  const predictorExecutionContext = [executionMode, currentModelHash, workbook.id, workbook.name, predictorMode, predictorName, predictorRange, predictorPeriodLabelRange, selectedPeriodColumn, selectedDependentColumn, activeDriverColumns.join(','), predictorHorizon, predictorConfidence, predictorMethod, predictorMovingWindow, predictorSeasonLength, predictorArimaOrder, predictorArimaIncludeConstant, predictorArimaParameterMode, predictorHoltParameterMode, predictorHoltAlpha, predictorHoltBeta, predictorSeasonalAr, predictorSeasonalDifferenceOrder, predictorSeasonalMa, predictorSeasonalP, predictorSeasonalDifference, predictorSeasonalMovingAverage, predictorFixedIntercept, predictorFixedNonSeasonalAr.join(','), predictorFixedNonSeasonalMa.join(','), predictorFixedSeasonalAr.join(','), predictorFixedSeasonalMa.join(',')].join('|');
+
+  const canRunPredictor = !Object.entries(predictorErrors).some(([key, value]) => value && !(predictorMethod === 'auto' && key === 'arima'));
+  const predictorExecutionContext = [currentModelHash, workbook.id, workbook.name, predictorMode, predictorName, predictorRange, predictorPeriodLabelRange, selectedPeriodColumn, selectedDependentColumn, activeDriverColumns.join(','), predictorHorizon, predictorConfidence, predictorMethod, predictorMovingWindow, predictorSeasonLength, predictorArimaOrder, predictorArimaIncludeConstant, predictorArimaParameterMode, predictorHoltParameterMode, predictorHoltAlpha, predictorHoltBeta, predictorSeasonalAr, predictorSeasonalDifferenceOrder, predictorSeasonalMa, predictorSeasonalP, predictorSeasonalDifference, predictorSeasonalMovingAverage, predictorFixedIntercept, predictorFixedNonSeasonalAr.join(','), predictorFixedNonSeasonalMa.join(','), predictorFixedSeasonalAr.join(','), predictorFixedSeasonalMa.join(',')].join('|');
   const previousPredictorExecutionContext = useRef(predictorExecutionContext);
   useEffect(() => {
     if (previousPredictorExecutionContext.current === predictorExecutionContext) return;
     previousPredictorExecutionContext.current = predictorExecutionContext;
-    const activeTask = predictorServerTaskRef.current;
+
     // Import restoration applies the snapshot and its source/method controls in
     // one batch. Those control updates must not erase the audited historical
     // snapshot; subsequent user edits already clear it in their handlers.
-    if (predictorResultOrigin === 'snapshot' && !activeTask && predictorUiStatus !== 'running') return;
-    if (!activeTask && predictorUiStatus !== 'running' && !predictorResult) return;
+    if (predictorResultOrigin === 'snapshot' && predictorUiStatus !== 'running') return;
+    if (predictorUiStatus !== 'running' && !predictorResult) return;
     predictorRunTokenRef.current += 1;
-    predictorServerAbortRef.current?.abort();
-    predictorServerAbortRef.current = null;
-    predictorServerTaskRef.current = null;
-    setPredictorServerTask(null);
+
     setPredictorResult(null);
     setPredictorResultOrigin(null);
     setPredictorUiStatus('idle');
     setPredictorExecutionError('');
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: 'Predictor 配置或工作簿上下文已变化。' }).catch(() => undefined);
+
   }, [predictorExecutionContext]);
-  const predictorMethodSpecification = (): PredictorTimeSeriesMethodConfig => {
-    if (predictorMethod === 'moving-average' || predictorMethod === 'double-moving-average') return { method: predictorMethod, movingWindow: Number(predictorMovingWindow) };
-    if (predictorMethod === 'seasonal-naive' || predictorMethod === 'holt-winters-additive' || predictorMethod === 'holt-winters-multiplicative') return { method: predictorMethod, seasonLength: Number(predictorSeasonLength) };
-    if (predictorMethod === 'holt') return { method: predictorMethod, parameters: predictorHoltParameterMode === 'fixed' ? { source: 'fixed', parameters: { alpha: Number(predictorHoltAlpha), beta: Number(predictorHoltBeta) } } : { source: 'estimated' } };
-    if (predictorMethod === 'arima') {
-      const parsedOrder = parseArimaOrder(predictorArimaOrder, predictorArimaIncludeConstant);
-      const order = { p: parsedOrder.p, d: parsedOrder.d, q: parsedOrder.q, includeConstant: parsedOrder.includeConstant };
-      return { method: predictorMethod, order, parameters: predictorArimaParameterMode === 'fixed' ? { source: 'fixed', parameters: fixedParameters } : { source: 'estimated' } };
-    }
-    if (predictorMethod === 'seasonal-arima') {
-      const parsedOrder = supportedSeasonalArimaOrder(Number(predictorSeasonLength), { p: seasonalArimaP, d: seasonalArimaD, q: seasonalArimaQ, seasonalP: seasonalArimaSeasonalP, seasonalD: seasonalDifference, seasonalQ: seasonalMovingAverage });
-      const order = { p: parsedOrder.p, d: parsedOrder.d, q: parsedOrder.q, seasonalP: parsedOrder.seasonalP, seasonalD: parsedOrder.seasonalD, seasonalQ: parsedOrder.seasonalQ, seasonLength: parsedOrder.seasonLength, includeConstant: predictorArimaIncludeConstant };
-      return { method: predictorMethod, order, parameters: predictorArimaParameterMode === 'fixed' ? { source: 'fixed', parameters: fixedParameters } : { source: 'estimated' } };
-    }
-    return { method: predictorMethod } as PredictorTimeSeriesMethodConfig;
-  };
   const cancelPredictor = (close = false) => {
-    const activeTask = predictorServerTaskRef.current;
+
     predictorRunTokenRef.current += 1;
-    predictorServerAbortRef.current?.abort();
-    predictorServerAbortRef.current = null;
-    predictorServerTaskRef.current = null;
-    setPredictorServerTask(null);
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: close ? '预测器已关闭。' : '用户取消预测。' }).catch(() => undefined);
+
     if (!close) {
       setPredictorResult(null);
       setPredictorResultOrigin(null);
       setPredictorUiStatus('cancelled');
-      setPredictorExecutionError('正式服务端预测已取消；未采用任何部分结果。');
+      setPredictorExecutionError('预测已取消；未采用任何部分结果。');
     }
     if (close) setDialog(null);
   };
@@ -5847,66 +5078,7 @@ function App() {
           : {};
       const source = { workbookId: workbook.id, sheet: sourceSheet, range: sourceRange, seriesId: sourceSeriesId, ...periodLabelSource };
       const regressionDependent = predictorTableColumns.find((item) => item.column === selectedDependentColumn);
-      if (executionMode === 'server') {
-        const parsed = parseCellRange(sourceRange)!;
-        const normalizedSourceRange = `${parsed.sheet}!${excelColumnName(parsed.startColumn)}${parsed.startRow}:${excelColumnName(parsed.endColumn)}${parsed.endRow}`;
-        const sourceIdentityWithoutHash = { workbookId: workbook.id, workbookName: workbook.name, sheet: parsed.sheet, range: normalizedSourceRange };
-        const sourceIdentity = { ...sourceIdentityWithoutHash, sourceHash: predictorSourceHash(session.sheetCells, sourceIdentityWithoutHash) };
-        const periodRange = predictorMode === 'time-series' && predictorPeriodLabelRange.trim()
-          ? predictorPeriodLabelRange.trim()
-          : predictorMode === 'regression' && regressionPeriodLabels.length
-            ? `${parsed.sheet}!${selectedPeriodColumn}${parsed.startRow + 1}:${selectedPeriodColumn}${parsed.endRow}`
-            : '';
-        const parsedPeriod = periodRange ? parseCellRange(periodRange) : null;
-        const normalizedPeriodRange = parsedPeriod ? `${parsedPeriod.sheet}!${excelColumnName(parsedPeriod.startColumn)}${parsedPeriod.startRow}:${excelColumnName(parsedPeriod.endColumn)}${parsedPeriod.endRow}` : '';
-        const period = parsedPeriod ? { kind: 'range' as const, sheet: parsedPeriod.sheet, range: normalizedPeriodRange, sourceHash: predictorPeriodSourceHash(session.sheetCells, { sheet: parsedPeriod.sheet, range: normalizedPeriodRange }) } : { kind: 'none' as const };
-        const specification = predictorMethodSpecification();
-        const computation = (predictorMode === 'regression'
-          ? {
-            mode: 'regression', source: sourceIdentity, hasHeader: true, periodColumn: selectedPeriodColumn || null,
-            dependentColumn: selectedDependentColumn,
-            predictorColumns: activeDriverColumns.map((column) => ({ column, id: column, name: predictorTableColumns.find((item) => item.column === column)!.header, forecast: specification })),
-            includeIntercept: true, horizon: Number(predictorHorizon), confidenceLevel: Number(predictorConfidence), period,
-          }
-          : { mode: 'time-series', source: sourceIdentity, valueColumn: excelColumnName(parsed.startColumn), period, seriesId: sourceSeriesId, seriesName: predictorName.trim(), horizon: Number(predictorHorizon), confidenceLevel: Number(predictorConfidence), specification }) as Parameters<TaskApiClient['createPredictorTask']>[0]['computation'];
-        const token = ++predictorRunTokenRef.current;
-        predictorServerAbortRef.current?.abort();
-        setPredictorResult(null);
-        setPredictorResultOrigin(null);
-        setPredictorExecutionError('');
-        setPredictorUiStatus('running');
-        setPredictorTab('Results');
-        let task = predictorServerTaskRef.current;
-        if (task && ['failed', 'cancelled'].includes(task.status)) task = await taskApi.retryTask(task.id);
-        else task = await createPredictorServerTask({ computation, metadata: { kind: 'cbw-predictor', modelHash: currentModelHash } });
-        if (token !== predictorRunTokenRef.current) { if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '预测配置已失效。' }).catch(() => undefined); return; }
-        predictorServerTaskRef.current = task;
-        setPredictorServerTask(task);
-        const controller = new AbortController();
-        predictorServerAbortRef.current = controller;
-        const watched = await taskApi.watchTask(task.id, { signal: controller.signal, onTask: (next) => { if (token === predictorRunTokenRef.current) { predictorServerTaskRef.current = next; setPredictorServerTask(next); } } });
-        if (token !== predictorRunTokenRef.current) return;
-        predictorServerTaskRef.current = watched.task;
-        setPredictorServerTask(watched.task);
-        if (watched.task.status === 'cancelled') throw new Error('正式服务端预测已取消；未采用任何部分结果。');
-        if (watched.task.status !== 'succeeded') throw new Error(watched.task.error?.message ?? '正式服务端预测未成功完成。');
-        if (watched.task.completedTrials !== watched.task.requestedTrials || watched.task.errorCount !== 0 || watched.task.randomSeed !== 0) throw new Error('服务端预测任务工作单元或错误计数无效。');
-        const record = await taskApi.getPredictorResult(watched.task.id);
-        if (token !== predictorRunTokenRef.current) return;
-        if (record.taskId !== watched.task.id || record.model.id !== workbook.id || record.model.version !== currentModelVersion || watched.task.model.id !== workbook.id || watched.task.model.version !== currentModelVersion) throw new Error('服务端 Predictor 任务或模型版本谱系不一致。');
-        const metadataComputation = watched.task.metadata?.computation;
-        if (!metadataComputation || typeof metadataComputation !== 'object') throw new Error('服务端 Predictor 请求指纹缺失。');
-        const actualComputation = Object.fromEntries(Object.entries(metadataComputation as Record<string, unknown>).filter(([key]) => key !== 'apiVersion' && key !== 'kind'));
-        if (JSON.stringify(actualComputation) !== JSON.stringify(computation)) throw new Error('服务端 Predictor 请求配置与当前界面不一致。');
-        const audit = auditPredictorForCurrentWorkbook(record.result, workbook, session.sheetCells);
-        if (!audit.result) throw new Error(audit.diagnostic || '服务端 Predictor 结果未通过当前工作簿审计。');
-        setPredictorResult(audit.result);
-        setPredictorResultOrigin('server');
-        setPredictorUiStatus('completed');
-        setChartType('Trend');
-        notify('正式服务端 Predictor 任务已完成并通过来源审计。', 'success');
-        return;
-      }
+
       const result = predictorMode === 'regression'
         ? forecastMultipleLinearRegression({
           id: `${workbook.id}-predictor-regression-${Date.now()}`,
@@ -5962,14 +5134,14 @@ function App() {
       setPredictorUiStatus('completed');
       setPredictorTab('Results');
       setChartType('Trend');
-            notify(result.selectedMethod === 'multiple-linear-regression' ? '多元线性回归预测已完成。' : `时间序列预测已完成，采用${result.selectedMethod === 'seasonal-arima' ? '季节 ARIMA' : result.selectedMethod === 'linear-trend' ? '线性趋势' : result.selectedMethod === 'moving-average' ? '移动平均' : result.selectedMethod === 'double-moving-average' ? '双重移动平均' : result.selectedMethod === 'single-exponential' ? '单指数平滑' : result.selectedMethod === 'holt-winters-additive' ? 'Holt-Winters 加法' : result.selectedMethod === 'holt-winters-multiplicative' ? 'Holt-Winters 乘法' : result.selectedMethod === 'damped-trend' ? '阻尼趋势' : result.selectedMethod === 'seasonal-naive' ? '季节性朴素' : result.selectedMethod === 'holt' ? 'Holt 双指数' : result.selectedMethod === 'arima' ? 'ARIMA' : '朴素'}方法。`, 'success');
+      notify(result.selectedMethod === 'multiple-linear-regression' ? '多元线性回归预测已完成。' : `时间序列预测已完成，采用${result.selectedMethod === 'seasonal-arima' ? '季节 ARIMA' : result.selectedMethod === 'linear-trend' ? '线性趋势' : result.selectedMethod === 'moving-average' ? '移动平均' : result.selectedMethod === 'double-moving-average' ? '双重移动平均' : result.selectedMethod === 'single-exponential' ? '单指数平滑' : result.selectedMethod === 'holt-winters-additive' ? 'Holt-Winters 加法' : result.selectedMethod === 'holt-winters-multiplicative' ? 'Holt-Winters 乘法' : result.selectedMethod === 'damped-trend' ? '阻尼趋势' : result.selectedMethod === 'seasonal-naive' ? '季节性朴素' : result.selectedMethod === 'holt' ? 'Holt 双指数' : result.selectedMethod === 'arima' ? 'ARIMA' : '朴素'}方法。`, 'success');
     } catch (error) {
       setPredictorResult(null);
       setPredictorResultOrigin(null);
       const message = error instanceof Error ? error.message : '时间序列预测失败。';
       setPredictorExecutionError(message);
       setPredictorUiStatus(message.includes('已取消') ? 'cancelled' : 'failed');
-      predictorServerAbortRef.current = null;
+
       notify(message, message.includes('已取消') ? 'warning' : 'error');
     }
   };
@@ -6082,7 +5254,7 @@ function App() {
     setOptimizationResult(null);
     setOptimizationResultSignature('');
     setOptimizationError('');
-    setOptimizationProgress({ evaluated: 0, feasible: 0, phase: 'preparing', maximum: optimizationMaximumEvaluations, kind: executionMode === 'server' ? 'task-work-units' : 'actual-evaluations' });
+    setOptimizationProgress({ evaluated: 0, feasible: 0, phase: 'preparing', maximum: optimizationMaximumEvaluations, kind: 'actual-evaluations' });
     setOptimizationUiStatus('running');
     setOptTab('Results');
     try {
@@ -6117,61 +5289,7 @@ function App() {
           ...(optimizationConstraintOperator === 'between' ? { upperValue: Number(optimizationConstraintUpper) } : {}),
         }] : [],
       };
-      if (executionMode === 'server') {
-        const existingTask = optimizationServerTaskRef.current;
-        const submitted = existingTask && ['failed', 'cancelled'].includes(existingTask.status)
-          ? await taskApi.retryTask(existingTask.id)
-          : await createOptimizationServerTask({ algorithm: optimizationAlgorithm, maximumEvaluations: optimizationMaximumEvaluations, definition, metadata: { kind: 'cbw-open-model-optimization', modelHash: optimizationModelHash } });
-        if (token !== optimizationRunTokenRef.current) {
-          if (['queued', 'running', 'paused'].includes(submitted.status)) void taskApi.cancelTask(submitted.id, { reason: '优化任务已被新的上下文取代。' }).catch(() => undefined);
-          return;
-        }
-        optimizationServerTaskRef.current = submitted;
-        setOptimizationServerTask(submitted);
-        setOptimizationProgress({ evaluated: submitted.completedTrials, feasible: 0, phase: 'preparing', maximum: submitted.requestedTrials, kind: 'task-work-units' });
-        const controller = new AbortController();
-        optimizationServerAbortRef.current?.abort();
-        optimizationServerAbortRef.current = controller;
-        const watched = await taskApi.watchTask(submitted.id, { signal: controller.signal, onTask: (task) => {
-          if (token !== optimizationRunTokenRef.current) return;
-          optimizationServerTaskRef.current = task;
-          setOptimizationServerTask(task);
-          setOptimizationProgress({ evaluated: task.completedTrials, feasible: 0, phase: 'preparing', maximum: task.requestedTrials, kind: 'task-work-units' });
-        } });
-        if (token !== optimizationRunTokenRef.current) return;
-        optimizationServerTaskRef.current = watched.task;
-        setOptimizationServerTask(watched.task);
-        if (watched.task.status === 'cancelled') throw new Error('正式服务端优化已取消；未采用部分评估、best 或 Pareto 前沿。');
-        if (watched.task.status === 'failed') throw new Error(watched.task.error?.message ?? '正式服务端优化任务失败。');
-        if (watched.task.status !== 'succeeded') throw new Error('正式服务端优化任务未进入成功终态。');
-        if (watched.task.completedTrials !== watched.task.requestedTrials || watched.task.errorCount !== 0 || watched.task.randomSeed !== 0) throw new Error('正式服务端优化任务的完成、错误或随机种子计数无效。');
-        const record = await taskApi.getOptimizationResult(watched.task.id);
-        if (token !== optimizationRunTokenRef.current) return;
-        const result = record.result;
-        const lineageInvalid = record.computationKind !== 'optimization'
-          || record.taskId !== watched.task.id
-          || record.model.id !== watched.task.model.id
-          || record.model.version !== watched.task.model.version
-          || watched.task.model.id !== workbook.id
-          || watched.task.model.version !== currentModelVersion
-          || result.sourceModelId !== workbook.id
-          || result.sourceModelName !== workbook.name
-          || result.modelHash !== optimizationModelHash
-          || result.engineVersion !== ENGINE_VERSION
-          || result.configuration.algorithm !== optimizationAlgorithm
-          || result.configuration.maximumEvaluations !== optimizationMaximumEvaluations
-          || JSON.stringify(result.definition) !== JSON.stringify(definition);
-        const audit = lineageInvalid
-          ? { status: 'invalid' as const, label: '优化结果来源不一致', detail: '服务端优化结果的任务、模型、定义或配置与当前运行不一致。' }
-          : inspectOptimizationResult(result, 'completed', optimizationResultContext);
-        if (audit.status !== 'completed' && audit.status !== 'no-feasible') throw new Error(audit.detail);
-        setOptimizationProgress({ evaluated: result.evaluatedCombinations, feasible: result.feasibleCombinations, phase: result.evaluations[result.evaluations.length - 1]?.phase ?? 'preparing', maximum: result.configuration.maximumEvaluations, kind: 'actual-evaluations' });
-        setOptimizationResult(result);
-        setOptimizationResultSignature(optimizationConfigurationSignature);
-        setOptimizationUiStatus('completed');
-        notify(audit.detail, audit.status === 'no-feasible' ? 'warning' : 'success');
-        return;
-      }
+
       const result = await analyzeOptimizationAsync(definition, (values) => {
         const runtime = buildRuntimeModel(workbook, cells, session.assumptionDistributions, values);
         const sampled = Object.fromEntries(runtime.assumptions.map((item) => [item.id, expectedDistributionValue(item.distribution)]));
@@ -6231,35 +5349,7 @@ function App() {
 
   const cancelOptimization = (closeDialog = false) => {
     optimizationCancelRef.current = true;
-    if (executionMode === 'server') {
-      const task = optimizationServerTaskRef.current;
-      const active = optimizationUiStatus === 'running' || Boolean(task && ['queued', 'running', 'paused'].includes(task.status));
-      if (active) {
-        optimizationRunTokenRef.current += 1;
-        optimizationServerAbortRef.current?.abort();
-        optimizationServerAbortRef.current = null;
-        setOptimizationResult(null);
-        setOptimizationResultSignature('');
-        setOptimizationProgress(null);
-        setOptimizationUiStatus('cancelled');
-        setOptimizationError('正式服务端优化取消请求已发出；不采用任何迟到或部分结果。');
-      }
-      if (active && task && ['queued', 'running', 'paused'].includes(task.status)) {
-        void taskApi.cancelTask(task.id, { reason: closeDialog ? '优化对话框已关闭。' : '用户取消正式服务端优化任务。' }).then((cancelled) => {
-          if (optimizationServerTaskRef.current?.id !== task.id) return;
-          optimizationServerTaskRef.current = cancelled;
-          setOptimizationServerTask(cancelled);
-        }).catch((error) => {
-          if (optimizationServerTaskRef.current?.id !== task.id) return;
-          optimizationServerTaskRef.current = null;
-          setOptimizationServerTask(null);
-          setOptimizationUiStatus('error');
-          setOptimizationError(error instanceof Error ? error.message : '取消正式服务端优化失败；当前运行已失效。');
-        });
-      }
-      if (closeDialog) setDialog(null);
-      return;
-    }
+
     if (optimizationUiStatus === 'running') {
       setOptimizationError('');
       setOptimizationUiStatus('cancelled');
@@ -6363,19 +5453,18 @@ function App() {
           title="分布拟合"
           subtitle={`${fitRange || '尚未选择数据'} · 统计拟合`}
           icon={<Activity size={20} />}
-          onClose={() => { invalidateDistributionFittingExecution('分布拟合对话框已关闭。'); setDialog(null); }}
+          onClose={() => { invalidateDistributionFittingExecution(); setDialog(null); }}
           size="large"
           footer={<>
             <Button onClick={() => setDialog('gallery')}><ChevronLeft size={14} /> 返回分布库</Button>
             <span className="footer-spacer" />
             <Button disabled={fitTabIndex <= 0} onClick={() => setFitTab(fitTabs[Math.max(0, fitTabIndex - 1)])}>上一步</Button>
             {fitTabIndex < fitTabs.length - 2 && <Button variant="primary" disabled={!canContinueFit} onClick={() => setFitTab(fitTabs[fitTabIndex + 1])}>下一步 <ChevronRight size={14} /></Button>}
-            {executionMode === 'server' && fitExecutionStatus === 'running' && <Button onClick={cancelDistributionFitting}>取消拟合</Button>}
-            {fitTab === 'Options' && <Button variant="primary" disabled={!canContinueFit || fitExecutionStatus === 'running' || fitExecutionStatus === 'cancelling'} onClick={() => { void generateDistributionFit(); }}><ChartNoAxesCombined size={14} /> {fitExecutionStatus === 'running' ? '拟合中…' : fitExecutionStatus === 'cancelling' ? '正在取消…' : fitExecutionStatus === 'failed' && fitServerTask ? '重试拟合' : '开始拟合'}</Button>}
+            {fitTab === 'Options' && <Button variant="primary" disabled={!canContinueFit} onClick={() => { void generateDistributionFit(); }}><ChartNoAxesCombined size={14} /> {fitExecutionStatus === 'failed' ? '重试拟合' : '开始拟合'}</Button>}
             {fitTab === 'Results' && <Button variant="primary" disabled={!fitResultsMatchCurrentInput || !selectedBatchFit?.results.length || !bestFit} onClick={applyBestFit}><Check size={14} /> 采用排名第一</Button>}
           </>}
         >
-          <div className="fit-layout" data-execution-mode={executionMode} data-task-source={executionMode === 'server' ? 'formal-server-task' : 'explicit-offline'} data-task-id={fitServerTask?.id ?? ''} data-task-status={fitServerTask?.status ?? fitExecutionStatus} data-completed-series={fitServerTask?.completedTrials ?? 0} data-total-series={fitServerTask?.requestedTrials ?? fitSeries.length} data-source-hash={fitSource.sourceHash}>
+          <div className="fit-layout" data-execution-mode="local" data-task-source="local" data-task-status={fitExecutionStatus} data-completed-series={fitBatchResults.length} data-total-series={fitSeries.length} data-source-hash={fitSource.sourceHash}>
             <aside className="fit-steps" role="tablist" aria-label="分布拟合步骤">
               {fitTabs.map((item, index) => <button key={item} type="button" id={`fit-${item.toLowerCase()}-tab`} role="tab" aria-controls="fit-panel" aria-selected={fitTab === item} tabIndex={fitTab === item ? 0 : -1} disabled={item === 'Results' && !fitPreviewReady} className={fitTab === item ? 'is-active' : ''} onClick={() => setFitTab(item)} onKeyDown={(event) => navigateTabList(event, index, fitTabs, setFitTab)}><span>{index + 1}</span><div><strong>{fitTabLabels[item]}</strong><small>{item === 'Data' ? '选择工作表区域' : item === 'Candidates' ? '设置比较范围' : item === 'Options' ? '选择排序方法' : '查看拟合结果'}</small></div></button>)}
             </aside>
@@ -6413,8 +5502,7 @@ function App() {
                 <div className="form-grid form-grid--2"><Field label="排序检验"><select value={fitMetric} onChange={(event) => { setFitMetric(event.target.value); setFitPreviewReady(false); }}><option>柯尔莫哥洛夫-斯米尔诺夫</option></select></Field><Field label="检验置信水平"><select value={fitConfidence} onChange={(event) => { setFitConfidence(event.target.value); setFitPreviewReady(false); }}><option value="0.9">90%</option><option value="0.95">95%</option><option value="0.99">99%</option></select></Field><Field label="参数处理"><select value={fitParameterMode} onChange={(event) => setFitParameterMode(event.target.value)}><option>自动估计</option></select></Field><Field label="直方图分箱数" error={fitBinCountError}><input type="number" min="5" max="50" step="1" value={fitBinCount} onChange={(event) => { setFitBinCount(event.target.value); setFitPreviewReady(false); }} /></Field></div>
                 <label className="toggle-row"><span><strong>排除极端值</strong><small>使用四分位距规则过滤异常值</small></span><input type="checkbox" checked={fitExcludeOutliers} onChange={(event) => setFitExcludeOutliers(event.target.checked)} /></label>
                 <div className="fit-method-summary"><div><span>排序标准</span><strong>{fitMetric}</strong></div><div><span>候选分布</span><strong>{fitCandidates.length}</strong></div><div><span>参数方式</span><strong>{fitParameterMode}</strong></div><div><span>异常值</span><strong>{fitExcludeOutliers ? '排除' : '保留'}</strong></div></div>
-                <div className="notice notice--info"><Info size={16} /><span>{executionMode === 'server' ? '正式模式仅提交当前版本化工作簿的区域身份、来源哈希和拟合配置；不上传数值或浏览器拟合结果，也不会回退本地或 Oracle 计算。' : '拟合将估计每个候选分布的参数，并按 K-S 统计量从小到大排序。'}</span></div>
-                {executionMode === 'server' && <div className="notice notice--neutral" role={fitExecutionStatus === 'failed' ? 'alert' : 'status'} data-execution-mode="server" data-task-source="formal-server-task" data-task-id={fitServerTask?.id ?? ''} data-task-status={fitServerTask?.status ?? fitExecutionStatus} data-completed-series={fitServerTask?.completedTrials ?? 0} data-total-series={fitServerTask?.requestedTrials ?? fitSeries.length} data-source-hash={fitSource.sourceHash}><Info size={16} /><span>{fitExecutionStatus === 'running' ? `正式服务端已完成 ${fitServerTask?.completedTrials ?? 0} / ${fitServerTask?.requestedTrials ?? fitSeries.length} 个序列；成功前不显示排名或预览。` : fitExecutionStatus === 'cancelling' ? fitExecutionError : fitExecutionStatus === 'failed' ? fitExecutionError : '等待提交正式服务端分布拟合任务。'}</span></div>}
+                <div className="notice notice--info"><Info size={16} /><span>{'拟合将估计每个候选分布的参数，并按 K-S 统计量从小到大排序。'}</span></div>
               </>}
               {fitTab === 'Results' && (fitResultsMatchCurrentInput ? <>
                 <div className="section-heading"><div><span className="eyebrow">步骤 4</span><h3>拟合结果</h3></div><ResultBadge label="统计拟合结果" /></div>
@@ -6500,7 +5588,7 @@ function App() {
                 notify(error instanceof Error ? error.message : '相关性配置无效。', 'error');
                 return;
               }
-              invalidateServerTask('相关性配置已变化。');
+              clearDecisionTableResult();
               updateSession((current) => ({ ...current, correlations: values, correlationMetric: 'spearman' }));
               simulationRunRef.current = null;
               dispatchRun({ type: 'reset' });
@@ -6516,12 +5604,12 @@ function App() {
     }
     if (dialog === 'run-preferences') {
       return (
-        <Modal title="运行偏好" subtitle="设置下一次蒙特卡洛计算参数" icon={<Gauge size={20} />} onClose={() => setDialog(null)} size="large" footer={footer(() => { if (executionMode === 'server') invalidateServerTask('运行偏好已应用。'); simulationRunRef.current = null; dispatchRun({ type: 'reset' }); setPredictorResult(null); clearScenarioAnalysis(); notify('运行偏好已应用到下一次计算；旧计算结果已清除。', 'success'); }, Number(runPrefs.trials) > 0, () => setRunPrefs((current) => ({ ...current, trials: '5000', seed: '999', sampleSize: '500', method: 'Monte Carlo', speed: 'Normal' })))}>
+        <Modal title="运行偏好" subtitle="设置下一次蒙特卡洛计算参数" icon={<Gauge size={20} />} onClose={() => setDialog(null)} size="large" footer={footer(() => {  simulationRunRef.current = null; dispatchRun({ type: 'reset' }); setPredictorResult(null); clearScenarioAnalysis(); notify('运行偏好已应用到下一次计算；旧计算结果已清除。', 'success'); }, validTrialCount(runPrefs.trials) && validRunSeed(runPrefs), () => setRunPrefs((current) => ({ ...current, trials: '5000', seed: '999', sampleSize: '500', method: 'Monte Carlo', speed: 'Normal' })))}>
           <Tabs items={Object.keys(runTabLabels)} value={runTab} onChange={setRunTab} label="运行偏好页面" />
           <div className="tab-page run-preferences-page">
             {runTab === 'Trials' && <PreferenceTrials prefs={runPrefs} setPrefs={setRunPrefs} />}
             {runTab === 'Sampling' && <PreferenceSampling prefs={runPrefs} setPrefs={setRunPrefs} />}
-            {runTab === 'Speed' && <PreferenceSpeed prefs={runPrefs} setPrefs={setRunPrefs} executionMode={executionMode} setExecutionMode={setExecutionMode} />}
+            {runTab === 'Speed' && <PreferenceSection title="本地计算" description="仿真及分析在当前浏览器中运行。"><div className="notice notice--info"><Info size={16} /><span>计算期间请保持页面打开。需要保留结果时，请导出开放模型。</span></div></PreferenceSection>}
             {runTab === 'Options' && <PreferenceOptions prefs={runPrefs} setPrefs={setRunPrefs} />}
             {runTab === 'Statistics' && <PreferenceStatistics prefs={runPrefs} setPrefs={setRunPrefs} />}
           </div>
@@ -6529,9 +5617,7 @@ function App() {
       );
     }
     if (dialog === 'control-panel') {
-      if (executionMode === 'server') {
-        return <Modal title="水晶球控制面板" subtitle={`${workbook.name} · 服务端后台计算`} icon={<Activity size={20} />} onClose={() => setDialog(null)} size="small"><ServerTaskStatusPanel task={serverTaskState.task} loading={serverTaskState.loading} error={serverTaskState.error} readiness={serverReadiness} onStart={startSimulation} onCheckReadiness={checkServerReadiness} onCancel={stopSimulation} onRetry={retryServerSimulation} onReset={resetSimulation} onOpenPreferences={() => setDialog('run-preferences')} /></Modal>;
-      }
+
       const panelStatus: RunStatus = simulation.status === 'idle'
         ? 'queued'
         : simulation.status === 'running'
@@ -6556,7 +5642,7 @@ function App() {
             samplingMethod={panelSamplingMethod === 'latin-hypercube' ? '拉丁超立方' : '蒙特卡洛'}
             engineVersion={simulation.result?.engineVersion ?? ENGINE_VERSION}
             actions={{
-              primary: { label: simulation.trial && !simulation.hasResults ? '继续' : simulation.hasResults ? '重新运行' : '开始', onClick: startSimulation, disabled: simulation.status === 'running' },
+              primary: { label: runButtonLabel, onClick: startSimulation, disabled: simulation.status === 'running' },
               singleStep: { label: '单步', onClick: singleStep, disabled: simulation.status === 'running' },
               stop: { label: '停止', onClick: stopSimulation, disabled: simulation.status !== 'running' },
               reset: { label: '重置', onClick: resetSimulation, disabled: simulation.trial === 0 && !simulation.hasResults },
@@ -6594,7 +5680,7 @@ function App() {
           {hasUsableSimulationResult && !runState.result?.samplingVersion && !runState.result?.executionMode &&
             <p role="note">历史抽样结果待复核，不能直接归档。请核对输入后使用当前版本重算。</p>}
           {schedule && <p>承诺工期 {String(durationSheet?.C9?.value)} 天 · 按期完成 {schedule.attained} / {schedule.total} · 达标概率 {(100 * schedule.probability).toFixed(2)}%</p>}
-          {canShowPredictorTrend ? <PredictorTrendWorkspace type={chartType} setType={setChartType} result={predictorResult} diagnosticOverride={predictorResultForExport ? undefined : predictorExportAudit.diagnostic} /> : !simulation.hasResults || !simulation.result ? <ResultsGate onStart={startSimulation} /> : <ChartWorkspace type={chartType} setType={setChartType} forecasts={forecasts} assumptions={assumptions} result={simulation.result} predictorResult={predictorResult} executionStatus={runState.status} executionMode={executionMode} serverTaskId={serverTaskState.task?.id} serverTaskStatus={serverTaskState.task?.status} requestServerSensitivity={taskApi.analyzeTaskSensitivity} />}
+          {canShowPredictorTrend ? <PredictorTrendWorkspace type={chartType} setType={setChartType} result={predictorResult} diagnosticOverride={predictorResultForExport ? undefined : predictorExportAudit.diagnostic} /> : !simulation.hasResults || !simulation.result ? <ResultsGate onStart={startSimulation} /> : <ChartWorkspace type={chartType} setType={setChartType} forecasts={forecasts} assumptions={assumptions} result={simulation.result} predictorResult={predictorResult} executionStatus={runState.status}     />}
         </Modal>
       );
     }
@@ -6621,7 +5707,7 @@ function App() {
       );
     }
     if (dialog === 'more-tools') {
-      return <Modal title="更多工具" subtitle="水晶球扩展工具入口" icon={<Box size={20} />} onClose={() => setDialog(null)} size="large"><ToolsGallery selection={toolSelection} setSelection={setToolSelection} onBack={() => setDialog(null)} hasResults={hasUsableSimulationResult} simulationResult={simulation.result} canRunDecisionTable={decisions.length > 0 && forecasts.length > 0} assumptions={assumptions} forecasts={forecasts} workbookId={workbook.id} key={currentModelVersion} serverModelVersion={currentModelVersion} twoDimensionalModelKey={currentModelHash} workbookName={workbook.name} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={session.sheetCells} bootstrapResult={bootstrapResult} onBootstrapResult={setBootstrapResult} dataAnalysisResult={dataAnalysisResult} onDataAnalysisResult={setDataAnalysisResult} twoDimensionalResult={twoDimensionalResult} onTwoDimensionalResult={setTwoDimensionalResult} twoDimensionalExecutionMode={executionMode} twoDimensionalTaskApi={taskApi} onCreateTwoDimensionalTask={createTwoDimensionalServerTask} onCreateDataAnalysisTask={createDataAnalysisServerTask} onRunTwoDimensional={(options) => runTwoDimensionalSimulation(buildRuntimeModel(workbook, cells, session.assumptionDistributions), options)} onRunFit={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }} onRunDecisionTable={openDecisionTable} onRunScenario={() => { const initialSeriesId = assumptions[0]?.id ?? forecasts[0]?.id ?? ''; if (!scenarioResult && !pendingScenarioRestore) { setScenarioTargetId(forecasts[0]?.id ?? ''); setScenarioConditions([{ id: `condition-${Date.now()}`, seriesId: initialSeriesId, operator: 'greater-than-or-equal', lower: '0', upper: '100' }]); setScenarioAnalysisError(''); } setDialog('scenario-analysis'); }} onRunTornado={() => { const source = runState.status === 'completed' ? simulation.result : null; const low = Number(tornadoLowPercentile) / 100; const high = Number(tornadoHighPercentile) / 100; const diagnostic = tornadoResult && source && tornadoUiStatus === 'completed' && Number.isFinite(low) && Number.isFinite(high) ? tornadoResultDiagnostic(tornadoResult, source, tornadoTargetId, low, high) : '没有可保留的当前龙卷风结果。'; if (!diagnostic) { setDialog('tornado-analysis'); return; } invalidateTornadoExecution(); setTornadoTargetId(forecasts[0]?.id ?? ''); setDialog('tornado-analysis'); }} /></Modal>;
+      return <Modal title="更多工具" subtitle="水晶球扩展工具入口" icon={<Box size={20} />} onClose={() => setDialog(null)} size="large"><ToolsGallery selection={toolSelection} setSelection={setToolSelection} onBack={() => setDialog(null)} hasResults={hasUsableSimulationResult} simulationResult={simulation.result} canRunDecisionTable={decisions.length > 0 && forecasts.length > 0} assumptions={assumptions} forecasts={forecasts} workbookId={workbook.id} key={currentModelVersion}  twoDimensionalModelKey={currentModelHash} workbookName={workbook.name} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={session.sheetCells} bootstrapResult={bootstrapResult} onBootstrapResult={setBootstrapResult} dataAnalysisResult={dataAnalysisResult} onDataAnalysisResult={setDataAnalysisResult} twoDimensionalResult={twoDimensionalResult} onTwoDimensionalResult={setTwoDimensionalResult}     onRunTwoDimensional={(options) => runTwoDimensionalSimulation(buildRuntimeModel(workbook, cells, session.assumptionDistributions), options)} onRunFit={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }} onRunDecisionTable={openDecisionTable} onRunScenario={() => { const initialSeriesId = assumptions[0]?.id ?? forecasts[0]?.id ?? ''; if (!scenarioResult && !pendingScenarioRestore) { setScenarioTargetId(forecasts[0]?.id ?? ''); setScenarioConditions([{ id: `condition-${Date.now()}`, seriesId: initialSeriesId, operator: 'greater-than-or-equal', lower: '0', upper: '100' }]); setScenarioAnalysisError(''); } setDialog('scenario-analysis'); }} onRunTornado={() => { const source = runState.status === 'completed' ? simulation.result : null; const low = Number(tornadoLowPercentile) / 100; const high = Number(tornadoHighPercentile) / 100; const diagnostic = tornadoResult && source && tornadoUiStatus === 'completed' && Number.isFinite(low) && Number.isFinite(high) ? tornadoResultDiagnostic(tornadoResult, source, tornadoTargetId, low, high) : '没有可保留的当前龙卷风结果。'; if (!diagnostic) { setDialog('tornado-analysis'); return; } invalidateTornadoExecution(); setTornadoTargetId(forecasts[0]?.id ?? ''); setDialog('tornado-analysis'); }} /></Modal>;
     }
     if (dialog === 'risk-decision' || dialog === 'risk-optimization') {
       const optimization = dialog === 'risk-optimization';
@@ -6630,13 +5716,8 @@ function App() {
       const source = { ...workbook, activeSheet, sheetCells: { ...session.sheetCells, [activeSheet]: cells }, definedNames: session.definedNames };
       return <Modal title="随机决策表与风险优化" subtitle={workbook.name} icon={<Table2 size={20} />} size="wide"
         onClose={back} footer={<Button onClick={back}>返回确定性模式</Button>}>
-        <RiskGridPanel key={executionMode + currentModelVersion + currentModelHash} decisions={decisions} forecasts={forecasts}
-          server={executionMode === 'server' ? {
-            api: taskApi, document: serverModelDocument,
-            model: usesPublishedVersion ? publishedBinding.modelReference : { id: workbook.id, version: currentModelVersion },
-            project: usesPublishedVersion ? publishedBinding.projectReference : hostBusinessContext?.project ?? { id: 'project-' + workbook.id, version: currentModelVersion },
-            modelHash: hashRuntimeModel(buildRuntimeModel(source, cells, session.assumptionDistributions)), prepare: ensureServerModelVersion,
-          } : undefined}
+        <RiskGridPanel key={currentModelVersion + currentModelHash} decisions={decisions} forecasts={forecasts}
+
           target={optimization ? optimizationTargetId : decisionTableTargetId}
           initialDirection={optimization && optimizationDirection === 'maximize' ? 'maximize' : 'minimize'}
           ranges={Object.fromEntries(decisions.map(item => [item.id, inputs[item.id] ?? getDecisionTableRange(item)]))}
@@ -6654,41 +5735,23 @@ function App() {
         if (!Number.isFinite(step) || step <= 0) return { id: item.id, message: '步长必须大于 0。' };
         return { id: item.id, message: '' };
       });
-      const canRunDecisionTable = !Object.values(decisionTableErrors).some(Boolean) && !rangeErrors.some((item) => item.message) && !(executionMode === 'server' && serverReadiness.status === 'unavailable');
-      const decisionTableTaskActive = Boolean(decisionTableServerTask && ['queued', 'running', 'paused'].includes(decisionTableServerTask.status));
-      const decisionTableBusy = executionMode === 'server' && (decisionTableTaskActive || decisionTableUiStatus === 'preparing' || decisionTableUiStatus === 'cancelling');
-      const decisionTableStatusLabel = decisionTableUiStatus === 'preparing'
-        ? '正在准备版本化模型…'
-        : decisionTableUiStatus === 'running'
-          ? `服务端已完成 ${decisionTableServerTask?.completedTrials ?? 0} / ${decisionTableServerTask?.requestedTrials ?? 0} 组组合。`
-          : decisionTableUiStatus === 'cancelling'
-            ? '正在取消服务端决策表…'
-            : decisionTableUiStatus === 'completed' && decisionTableResult
-              ? decisionTableResultOrigin === 'snapshot'
-                ? `已恢复 ${decisionTableResult.totalCombinations} 组已校验结果快照；没有活动任务。`
-                : `服务端已完成 ${decisionTableResult.totalCombinations} / ${decisionTableResult.totalCombinations} 组组合。`
-            : decisionTableUiStatus === 'failed' || decisionTableUiStatus === 'cancelled'
-              ? `${decisionTableUiStatus === 'failed' ? '失败：' : '已取消：'}${decisionTableExecutionError}`
-              : '等待提交正式服务端决策表任务。';
-      const decisionTablePrimaryLabel = decisionTableBusy
-        ? decisionTableUiStatus === 'preparing' ? '准备中…' : decisionTableUiStatus === 'cancelling' ? '正在取消…' : '计算中…'
-        : executionMode === 'server' && (decisionTableUiStatus === 'failed' || decisionTableUiStatus === 'cancelled') && decisionTableServerTask
-          ? '重试决策表'
-          : decisionTableResult ? '重新计算' : '执行决策表';
-      return <Modal title="决策表" subtitle={`${workbook.name} · ${executionMode === 'server' ? '正式服务端离散组合重算' : '离线离散组合重算'}`} icon={<Table2 size={20} />} onClose={() => { invalidateDecisionTableExecution('决策表窗口已关闭。', { clearResult: false }); setDialog(null); }} size="large" footer={<><Button onClick={() => { invalidateDecisionTableExecution('决策表窗口已关闭。', { clearResult: false }); setDialog('more-tools'); }}>返回更多工具</Button><span className="footer-spacer" />{decisionTableBusy && executionMode === 'server' && <Button onClick={cancelDecisionTable}>取消计算</Button>}<Button onClick={() => { invalidateDecisionTableExecution('决策表窗口已关闭。', { clearResult: false }); setDialog(null); }}>关闭</Button><Button variant="primary" disabled={!canRunDecisionTable || decisionTableBusy} onClick={() => { if (executionMode === 'server' && (decisionTableUiStatus === 'failed' || decisionTableUiStatus === 'cancelled') && decisionTableServerTask) retryServerDecisionTable(); else runDecisionTable(); }}>{decisionTablePrimaryLabel}</Button></>}>
-        <div className="decision-table-layout" data-execution-mode={executionMode} data-task-source={decisionTableResultOrigin === 'snapshot' ? 'historical-snapshot' : executionMode === 'server' ? 'formal-server-task' : 'explicit-offline'} data-task-id={decisionTableServerTask?.id ?? ''} data-task-status={decisionTableServerTask?.status ?? decisionTableUiStatus} data-completed-combinations={decisionTableServerTask?.completedTrials ?? decisionTableResult?.totalCombinations ?? 0} data-requested-combinations={decisionTableServerTask?.requestedTrials ?? decisionTableResult?.totalCombinations ?? ''} data-result-origin={decisionTableResultOrigin ?? ''}>
+      const canRunDecisionTable = !Object.values(decisionTableErrors).some(Boolean) && !rangeErrors.some((item) => item.message);
+      const decisionTablePrimaryLabel = decisionTableResult ? '重新计算' : '执行决策表';
+
+      return <Modal title="决策表" subtitle={`${workbook.name} · 本地离散组合重算`} icon={<Table2 size={20} />} onClose={() => { setDialog(null); }} size="large" footer={<><Button onClick={() => { setDialog('more-tools'); }}>返回更多工具</Button><span className="footer-spacer" /><Button onClick={() => { setDialog(null); }}>关闭</Button><Button variant="primary" disabled={!canRunDecisionTable} onClick={runDecisionTable}>{decisionTablePrimaryLabel}</Button></>}>
+        <div className="decision-table-layout" data-execution-mode="local" data-task-source={decisionTableResultOrigin === 'snapshot' ? 'historical-snapshot' : 'local'} data-task-status={decisionTableUiStatus} data-completed-combinations={decisionTableResult?.totalCombinations ?? 0} data-requested-combinations={decisionTableResult?.totalCombinations ?? ''} data-result-origin={decisionTableResultOrigin ?? ''}>
           <section className="decision-table-config form-stack">
             <div className="section-heading"><div><span className="eyebrow">确定性组合分析</span><h3>配置决策变量范围</h3></div>{decisionTableResult && <ResultBadge label={`${decisionTableResult.totalCombinations.toLocaleString('zh-CN')} 组结果`} />}</div>
-            <Button disabled={decisionTableBusy} onClick={() => setDialog('risk-decision')}>切换到逐方案仿真</Button>
-            <Field label="决策表名称" error={decisionTableErrors.name}><input value={decisionTableName} onChange={(event) => { invalidateDecisionTableExecution('决策表名称已变化。'); setDecisionTableName(event.target.value); }} /></Field>
-            <Field label="目标预测" error={decisionTableErrors.target}><select value={decisionTableTargetId} onChange={(event) => { invalidateDecisionTableExecution('决策表目标预测已变化。'); setDecisionTableTargetId(event.target.value); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
-            <div className="decision-table-variable-grid"><div className="data-row data-row--header"><span>决策变量</span><span>下限</span><span>上限</span><span>步长</span></div>{variableRows.map(({ item, range }, index) => <div className="decision-table-variable-row" key={item.id}><strong>{item.name}</strong><input aria-label={`下限 · ${item.name}`} type="number" value={range.lower} onChange={(event) => { const value = event.target.value; invalidateDecisionTableExecution('决策变量范围已变化。'); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, lower: value } })); }} /><input aria-label={`上限 · ${item.name}`} type="number" value={range.upper} onChange={(event) => { const value = event.target.value; invalidateDecisionTableExecution('决策变量范围已变化。'); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, upper: value } })); }} /><input aria-label={`步长 · ${item.name}`} type="number" min="0" value={range.step} onChange={(event) => { const value = event.target.value; invalidateDecisionTableExecution('决策变量范围已变化。'); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, step: value } })); }} />{rangeErrors[index].message && <span className="field__error" role="alert">{rangeErrors[index].message}</span>}</div>)}</div>
+            <Button onClick={() => setDialog('risk-decision')}>切换到逐方案仿真</Button>
+            <Field label="决策表名称" error={decisionTableErrors.name}><input value={decisionTableName} onChange={(event) => { clearDecisionTableResult(); setDecisionTableName(event.target.value); }} /></Field>
+            <Field label="目标预测" error={decisionTableErrors.target}><select value={decisionTableTargetId} onChange={(event) => { clearDecisionTableResult(); setDecisionTableTargetId(event.target.value); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
+            <div className="decision-table-variable-grid"><div className="data-row data-row--header"><span>决策变量</span><span>下限</span><span>上限</span><span>步长</span></div>{variableRows.map(({ item, range }, index) => <div className="decision-table-variable-row" key={item.id}><strong>{item.name}</strong><input aria-label={`下限 · ${item.name}`} type="number" value={range.lower} onChange={(event) => { const value = event.target.value; clearDecisionTableResult(); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, lower: value } })); }} /><input aria-label={`上限 · ${item.name}`} type="number" value={range.upper} onChange={(event) => { const value = event.target.value; clearDecisionTableResult(); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, upper: value } })); }} /><input aria-label={`步长 · ${item.name}`} type="number" min="0" value={range.step} onChange={(event) => { const value = event.target.value; clearDecisionTableResult(); setDecisionTableRanges((current) => ({ ...current, [item.id]: { ...range, step: value } })); }} />{rangeErrors[index].message && <span className="field__error" role="alert">{rangeErrors[index].message}</span>}</div>)}</div>
             {!decisions.length && <p className="field__error" role="alert">{decisionTableErrors.variables}</p>}
-            <Field label="最大组合数" error={decisionTableErrors.maximum} hint="默认最多计算 10,000 组"><input type="number" min="1" step="1" value={decisionTableMaximumCombinations} onChange={(event) => { invalidateDecisionTableExecution('决策表组合上限已变化。'); setDecisionTableMaximumCombinations(event.target.value); }} /></Field>
-            <div className="notice notice--info"><Info size={16} /><span>{executionMode === 'server' ? '正式模式仅提交当前版本化工作簿、决策表定义和组合上限；结果成功前不会展示组合明细，也不会回退到浏览器计算。' : '每组组合使用当前假设分布的期望值，并通过公式引擎重新计算预测；不会读取静态结果。'}</span></div>
-            {executionMode === 'server' && <div className="notice notice--neutral" role={decisionTableUiStatus === 'failed' ? 'alert' : 'status'} data-task-status={decisionTableServerTask?.status ?? decisionTableUiStatus}><Info size={16} /><span>{decisionTableStatusLabel || '等待提交正式服务端决策表任务。'}</span></div>}
+            <Field label="最大组合数" error={decisionTableErrors.maximum} hint="默认最多计算 10,000 组"><input type="number" min="1" step="1" value={decisionTableMaximumCombinations} onChange={(event) => { clearDecisionTableResult(); setDecisionTableMaximumCombinations(event.target.value); }} /></Field>
+            <div className="notice notice--info"><Info size={16} /><span>{'每组组合使用当前假设分布的期望值，并通过公式引擎重新计算预测；不会读取静态结果。'}</span></div>
+
           </section>
-          <aside className="dialog-summary decision-table-summary">{decisionTableResult ? <><h3>真实计算结果</h3><p className="detail-copy">目标预测：{forecasts.find((item) => item.id === decisionTableResult.definition.targetForecastId)?.name ?? decisionTableResult.definition.targetForecastId}</p><div className="decision-table-results" style={{ '--decision-columns': decisionTableResult.definition.variables.length + 1 } as React.CSSProperties}><div className="decision-table-results__head">{decisionTableResult.definition.variables.map((item) => <span key={item.id}>{item.name}</span>)}<span>目标预测</span></div>{decisionTableResult.rows.map((row, index) => <div key={index}>{decisionTableResult.definition.variables.map((item) => <span key={item.id}>{formatResultNumber(row.values[item.id])}</span>)}<strong>{formatResultNumber(row.targetValue)}</strong></div>)}</div><div className="notice notice--success"><Check size={16} /><span>已完成 {decisionTableResult.rows.length.toLocaleString('zh-CN')} 组组合，结果来自{decisionTableResultOrigin === 'server' ? '正式服务端' : decisionTableResultOrigin === 'snapshot' ? '开放模型快照' : '当前工作簿 evaluator'}。</span></div></> : executionMode === 'server' && (decisionTableUiStatus === 'running' || decisionTableUiStatus === 'preparing' || decisionTableUiStatus === 'cancelling' || decisionTableUiStatus === 'failed' || decisionTableUiStatus === 'cancelled') ? <><h3>{decisionTableUiStatus === 'failed' || decisionTableUiStatus === 'cancelled' ? '决策表结果不可用' : '正在计算决策表'}</h3><p className="detail-copy">{decisionTableStatusLabel}</p><div className="notice notice--neutral"><Info size={16} /><span>服务端任务成功完成并通过模型、配置和行级审计前，不展示组合结果。</span></div></> : <><h3>分析说明</h3><p className="detail-copy">决策表适合比较离散取值组合对目标预测的确定性影响。</p><dl><dt>决策变量</dt><dd>{decisions.length}</dd><dt>目标预测</dt><dd>{forecasts.length}</dd><dt>计算方式</dt><dd>期望值 + 逐组合重算</dd></dl></>}</aside>
+          <aside className="dialog-summary decision-table-summary">{decisionTableResult ? <><h3>真实计算结果</h3><p className="detail-copy">目标预测：{forecasts.find((item) => item.id === decisionTableResult.definition.targetForecastId)?.name ?? decisionTableResult.definition.targetForecastId}</p><div className="decision-table-results" style={{ '--decision-columns': decisionTableResult.definition.variables.length + 1 } as React.CSSProperties}><div className="decision-table-results__head">{decisionTableResult.definition.variables.map((item) => <span key={item.id}>{item.name}</span>)}<span>目标预测</span></div>{decisionTableResult.rows.map((row, index) => <div key={index}>{decisionTableResult.definition.variables.map((item) => <span key={item.id}>{formatResultNumber(row.values[item.id])}</span>)}<strong>{formatResultNumber(row.targetValue)}</strong></div>)}</div><div className="notice notice--success"><Check size={16} /><span>已完成 {decisionTableResult.rows.length.toLocaleString('zh-CN')} 组组合，结果来自{decisionTableResultOrigin === 'snapshot' ? '开放模型快照' : '当前工作簿 evaluator'}。</span></div></> : <><h3>分析说明</h3><p className="detail-copy">决策表适合比较离散取值组合对目标预测的确定性影响。</p><dl><dt>决策变量</dt><dd>{decisions.length}</dd><dt>目标预测</dt><dd>{forecasts.length}</dd><dt>计算方式</dt><dd>期望值 + 逐组合重算</dd></dl></>}</aside>
         </div>
       </Modal>;
     }
@@ -6718,10 +5781,8 @@ function App() {
         return '';
       });
       const hasConditions = scenarioConditions.length > 0;
-      const scenarioServerGate = executionMode === 'server' && (!serverTaskState.task?.id || serverTaskState.task.status !== 'succeeded')
-        ? '正式服务端模式需要当前仿真任务成功完成后才能执行情景分析。'
-        : '';
-      const canAnalyze = Boolean(result && scenarioName.trim() && target && hasConditions && !conditionErrors.some(Boolean) && !scenarioAlignmentError && !scenarioServerGate && !['invalid', 'inconsistent'].includes(scenarioMappingAudit.status));
+
+      const canAnalyze = Boolean(result && scenarioName.trim() && target && hasConditions && !conditionErrors.some(Boolean) && !scenarioAlignmentError && !['invalid', 'inconsistent'].includes(scenarioMappingAudit.status));
       const updateScenarioCondition = (id: string, patch: Partial<ScenarioConditionForm>) => {
         setScenarioConditions((current) => current.map((condition) => condition.id === id ? { ...condition, ...patch } : condition));
         clearScenarioAnalysis();
@@ -6749,25 +5810,9 @@ function App() {
         setScenarioAnalysisError('');
         setScenarioAnalysisStatus('running');
         try {
-          const response = executionMode === 'server'
-            ? await taskApi.analyzeTaskScenario(serverTaskState.task!.id, definition)
-            : analyzeScenario(result, definition);
+          const analysis = analyzeScenario(result, definition);
           if (scenarioRequestTokenRef.current !== token || scenarioRequestContextRef.current !== requestContext) return;
-          let analysis: ScenarioAnalysisResult = response;
-          if (executionMode === 'server') {
-            if (!scenarioDefinitionMatchesForm(response.definition, definition.name, definition.targetForecastId, scenarioConditions)) throw new Error('服务端情景分析响应定义与当前配置不一致。');
-            const responseDiagnostic = scenarioSnapshotDiagnostic(response, result);
-            if (responseDiagnostic) throw new Error(`情景分析响应未通过当前仿真复验：${responseDiagnostic}`);
-            analysis = {
-              ...response,
-              sourceRunId: result.runId,
-              modelHash: result.modelHash,
-              resultVersion: result.resultVersion,
-              runConfiguration: structuredClone(result.runConfiguration),
-            } as ScenarioAnalysisResult;
-            const boundDiagnostic = scenarioSnapshotDiagnostic(analysis, result);
-            if (boundDiagnostic) throw new Error(`情景分析绑定结果未通过当前仿真复验：${boundDiagnostic}`);
-          }
+
           setScenarioResult(analysis);
           setScenarioAnalysisError('');
           setScenarioAnalysisStatus('completed');
@@ -6794,7 +5839,7 @@ function App() {
         notify(`已生成 ${anchor.download}。`, 'success');
       };
       return <Modal title="情景分析" subtitle={`${workbook.name} · 基于实际仿真序列`} icon={<Layers3 size={20} />} onClose={() => setDialog(null)} size="wide" footer={<><Button disabled={!scenarioResult || scenarioAnalysisStatus === 'running'} onClick={downloadScenarioSummary}><FileDown size={14} /> 导出情景摘要</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>关闭</Button><Button variant="primary" disabled={!canAnalyze || scenarioAnalysisStatus === 'running'} onClick={() => { void runScenario(); }}>{scenarioAnalysisStatus === 'running' ? '分析中' : '执行分析'}</Button></>}>
-        {!hasUsableSimulationResult ? <SimulationResultGate result={result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <div className="scenario-layout"><section className="form-stack"><Field label="情景名称" error={!scenarioName.trim() ? '名称不能为空。' : undefined}><input value={scenarioName} onChange={(event) => { setScenarioName(event.target.value); clearScenarioAnalysis(); }} /></Field><Field label="目标预测" error={!target ? '请选择当前运行中的目标预测。' : undefined}><select value={scenarioTargetId} onChange={(event) => { setScenarioTargetId(event.target.value); clearScenarioAnalysis(); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="section-heading"><div><span className="eyebrow">筛选条件</span><h3>全部条件同时满足</h3></div><Button onClick={addScenarioCondition} disabled={!variableOptions.length || scenarioAnalysisStatus === 'running'}>新增条件</Button></div>{!hasConditions && <p className="field__error" role="alert">至少需要一个情景条件。</p>}{scenarioAlignmentError && <p className="field__error" role="alert">{scenarioAlignmentError}</p>}{scenarioServerGate && <p className="field__error" role="alert">{scenarioServerGate}</p>}{scenarioConditions.map((condition, index) => <section className="scenario-condition" key={condition.id} aria-label={`情景条件 ${index + 1}`}><div className="scenario-condition__heading"><strong>条件 {index + 1}</strong>{scenarioConditions.length > 1 && <Button onClick={() => removeScenarioCondition(condition.id)} disabled={scenarioAnalysisStatus === 'running'}>删除</Button>}</div><Field label="筛选序列" error={conditionErrors[index]}><select value={condition.seriesId} onChange={(event) => updateScenarioCondition(condition.id, { seriesId: event.target.value })} disabled={scenarioAnalysisStatus === 'running'}><option value="">请选择</option>{variableOptions.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.kind === 'assumption' ? '假设' : '预测'}</option>)}</select></Field><Field label="比较条件"><select value={condition.operator} onChange={(event) => updateScenarioCondition(condition.id, { operator: event.target.value as ScenarioOperator })} disabled={scenarioAnalysisStatus === 'running'}><option value="greater-than">大于</option><option value="greater-than-or-equal">大于等于</option><option value="less-than">小于</option><option value="less-than-or-equal">小于等于</option><option value="equal">等于</option><option value="between">介于</option></select></Field><div className="form-grid form-grid--2"><Field label={condition.operator === 'between' ? '下限' : '阈值'}><input type="number" value={condition.lower} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, lower: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>{condition.operator === 'between' && <Field label="上限"><input type="number" value={condition.upper} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, upper: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>}</div></section>)}</section><aside className="dialog-summary"><ScenarioResultPanel result={result!} analysis={scenarioResult} error={scenarioAnalysisError} audit={scenarioMappingAudit} retainedTrials={retainedScenarioTrials} status={scenarioAnalysisStatus} /></aside></div>}
+        {!hasUsableSimulationResult ? <SimulationResultGate result={result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <div className="scenario-layout"><section className="form-stack"><Field label="情景名称" error={!scenarioName.trim() ? '名称不能为空。' : undefined}><input value={scenarioName} onChange={(event) => { setScenarioName(event.target.value); clearScenarioAnalysis(); }} /></Field><Field label="目标预测" error={!target ? '请选择当前运行中的目标预测。' : undefined}><select value={scenarioTargetId} onChange={(event) => { setScenarioTargetId(event.target.value); clearScenarioAnalysis(); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="section-heading"><div><span className="eyebrow">筛选条件</span><h3>全部条件同时满足</h3></div><Button onClick={addScenarioCondition} disabled={!variableOptions.length || scenarioAnalysisStatus === 'running'}>新增条件</Button></div>{!hasConditions && <p className="field__error" role="alert">至少需要一个情景条件。</p>}{scenarioAlignmentError && <p className="field__error" role="alert">{scenarioAlignmentError}</p>}{scenarioConditions.map((condition, index) => <section className="scenario-condition" key={condition.id} aria-label={`情景条件 ${index + 1}`}><div className="scenario-condition__heading"><strong>条件 {index + 1}</strong>{scenarioConditions.length > 1 && <Button onClick={() => removeScenarioCondition(condition.id)} disabled={scenarioAnalysisStatus === 'running'}>删除</Button>}</div><Field label="筛选序列" error={conditionErrors[index]}><select value={condition.seriesId} onChange={(event) => updateScenarioCondition(condition.id, { seriesId: event.target.value })} disabled={scenarioAnalysisStatus === 'running'}><option value="">请选择</option>{variableOptions.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.kind === 'assumption' ? '假设' : '预测'}</option>)}</select></Field><Field label="比较条件"><select value={condition.operator} onChange={(event) => updateScenarioCondition(condition.id, { operator: event.target.value as ScenarioOperator })} disabled={scenarioAnalysisStatus === 'running'}><option value="greater-than">大于</option><option value="greater-than-or-equal">大于等于</option><option value="less-than">小于</option><option value="less-than-or-equal">小于等于</option><option value="equal">等于</option><option value="between">介于</option></select></Field><div className="form-grid form-grid--2"><Field label={condition.operator === 'between' ? '下限' : '阈值'}><input type="number" value={condition.lower} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, lower: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>{condition.operator === 'between' && <Field label="上限"><input type="number" value={condition.upper} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, upper: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>}</div></section>)}</section><aside className="dialog-summary"><ScenarioResultPanel result={result!} analysis={scenarioResult} error={scenarioAnalysisError} audit={scenarioMappingAudit} retainedTrials={retainedScenarioTrials} status={scenarioAnalysisStatus} /></aside></div>}
       </Modal>;
     }
     if (dialog === 'tornado-analysis') {
@@ -6804,38 +5849,14 @@ function App() {
       const percentileError = !Number.isFinite(low) || !Number.isFinite(high) || !(low >= 0 && low < high && high <= 1)
         ? '请输入满足 0 ≤ 低分位 < 高分位 ≤ 100 的数值。'
         : '';
-      const formalSourceTask = executionMode === 'server' ? serverTaskState.task : null;
-      const formalSourceError = executionMode === 'server' && (!result || !formalSourceTask || formalSourceTask.status !== 'succeeded' || formalSourceTask.model.version !== currentModelVersion || formalSourceTask.completedTrials !== formalSourceTask.requestedTrials || formalSourceTask.errorCount !== 0 || adoptedServerSimulationTasks.get(result) !== formalSourceTask)
-        ? '正式服务端龙卷风分析只能绑定当前已采用、完整成功且模型版本一致的普通服务端仿真任务；导入或离线快照仅可展示和导出。'
-        : '';
+
       const baseTornadoSourceError = runState.status !== 'completed' ? '当前仿真尚未以成功终态完成。' : tornadoSourceDiagnostic(result, tornadoTargetId);
       const tornadoSourceError = baseTornadoSourceError;
-      const canAnalyze = Boolean(!formalSourceError && !tornadoSourceError && result && result.assumptions && Object.keys(result.assumptions).length && result.forecasts[tornadoTargetId] && !percentileError && !(executionMode === 'server' && tornadoServerTask && ['queued', 'running', 'paused'].includes(tornadoServerTask.status)));
+      const canAnalyze = Boolean(!tornadoSourceError && result && result.assumptions && Object.keys(result.assumptions).length && result.forecasts[tornadoTargetId] && !percentileError);
       const invalidateTornado = () => invalidateTornadoExecution();
       const cancelTornado = () => {
         if (tornadoUiStatus !== 'running') return;
-        if (executionMode === 'server') {
-          const task = tornadoServerTaskRef.current;
-          if (!task) return;
-          tornadoRunTokenRef.current += 1;
-          tornadoServerAbortRef.current?.abort();
-          setTornadoUiStatus('cancelling');
-          void taskApi.cancelTask(task.id, { reason: '用户取消正式服务端龙卷风分析任务。' }).then((cancelled) => {
-            if (tornadoServerTaskRef.current?.id !== cancelled.id) return;
-            tornadoServerTaskRef.current = cancelled;
-            setTornadoServerTask(cancelled);
-            setTornadoResult(null); setTornadoProgress(null);
-            setTornadoAnalysisError('正式服务端龙卷风分析已取消；不采用部分结果。');
-            setTornadoUiStatus('failed');
-          }).catch((cancelError) => {
-            if (tornadoServerTaskRef.current?.id !== task.id) return;
-            tornadoServerTaskRef.current = null;
-            setTornadoServerTask(null); setTornadoResult(null); setTornadoProgress(null);
-            setTornadoAnalysisError(cancelError instanceof Error ? cancelError.message : '取消正式服务端龙卷风分析失败。');
-            setTornadoUiStatus('failed');
-          });
-          return;
-        }
+
         tornadoCancelRef.current = true;
         setTornadoUiStatus('cancelling');
         setTornadoAnalysisError('');
@@ -6860,48 +5881,7 @@ function App() {
         setTornadoProgress({ completedItems: 0, totalItems: expectedTotalItems, phase: 'validating', percent: 0 });
         setTornadoAnalysisError('');
         setTornadoUiStatus('running');
-        if (executionMode === 'server') {
-          if (!formalSourceTask) return;
-          const existingTask = tornadoServerTaskRef.current;
-          const submit = existingTask && ['failed', 'cancelled'].includes(existingTask.status)
-            ? taskApi.retryTask(existingTask.id)
-            : createTornadoServerTask({ sourceTaskId: formalSourceTask.id, requestedTrials: expectedTotalItems, targetForecastId: runTargetId, lowPercentile: runLow, highPercentile: runHigh, metadata: { kind: 'cbw-open-model-tornado', modelHash: currentModelHash } });
-          try {
-            const task = await submit;
-            if (token !== tornadoRunTokenRef.current) {
-              if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '龙卷风任务已被新的上下文取代。' }).catch(() => undefined);
-              return;
-            }
-            tornadoServerTaskRef.current = task;
-            setTornadoServerTask(task);
-            const controller = new AbortController();
-            tornadoServerAbortRef.current?.abort();
-            tornadoServerAbortRef.current = controller;
-            const watched = await taskApi.watchTask(task.id, { signal: controller.signal, onTask: (nextTask) => {
-              if (token !== tornadoRunTokenRef.current) return;
-              tornadoServerTaskRef.current = nextTask;
-              setTornadoServerTask(nextTask);
-              setTornadoProgress({ completedItems: nextTask.completedTrials, totalItems: nextTask.requestedTrials, phase: nextTask.status === 'succeeded' ? 'completed' : 'items', percent: nextTask.requestedTrials ? nextTask.completedTrials / nextTask.requestedTrials * 100 : 0 });
-            } });
-            if (token !== tornadoRunTokenRef.current) return;
-            tornadoServerTaskRef.current = watched.task;
-            setTornadoServerTask(watched.task);
-            if (watched.task.status === 'cancelled') { setTornadoResult(null); setTornadoAnalysisError('正式服务端龙卷风分析已取消；不采用部分结果。'); setTornadoUiStatus('failed'); return; }
-            if (watched.task.status === 'failed') { setTornadoResult(null); setTornadoAnalysisError(watched.task.error?.message ?? '正式服务端龙卷风任务失败。'); setTornadoUiStatus('failed'); return; }
-            if (watched.task.status !== 'succeeded') throw new Error('服务端龙卷风任务未进入成功终态。');
-            const record = await taskApi.getTornadoResult(watched.task.id);
-            if (token !== tornadoRunTokenRef.current) return;
-            const next = record.result;
-            const lineageDiagnostic = record.taskId !== watched.task.id || record.model.id !== watched.task.model.id || record.model.version !== watched.task.model.version || watched.task.model.version !== currentModelVersion || watched.task.randomSeed !== 0 || watched.task.requestedTrials !== expectedTotalItems || watched.task.completedTrials !== expectedTotalItems || watched.task.errorCount !== 0 || next.sourceRunId !== result.runId || next.configuration.targetForecastId !== runTargetId || next.configuration.lowPercentile !== runLow || next.configuration.highPercentile !== runHigh || next.processedItems !== watched.task.completedTrials || next.totalItems !== watched.task.requestedTrials ? '服务端龙卷风结果的任务、模型、来源、配置或计数不一致。' : undefined;
-            const diagnostic = lineageDiagnostic ?? tornadoResultDiagnostic(next, result, runTargetId, runLow, runHigh);
-            setTornadoResult(diagnostic ? null : next); setTornadoAnalysisError(diagnostic ?? ''); setTornadoUiStatus(diagnostic ? 'failed' : 'completed');
-            if (!diagnostic) setTornadoProgress({ completedItems: expectedTotalItems, totalItems: expectedTotalItems, phase: 'completed', percent: 100 });
-          } catch (serverError) {
-            if (token !== tornadoRunTokenRef.current) return;
-            setTornadoResult(null); setTornadoProgress(null); setTornadoAnalysisError(serverError instanceof Error ? serverError.message : '正式服务端龙卷风分析失败。'); setTornadoUiStatus('failed');
-          }
-          return;
-        }
+
         try {
           const next = await analyzeTornadoAsync(result, { targetForecastId: runTargetId, lowPercentile: runLow, highPercentile: runHigh }, {
             yieldEvery,
@@ -6952,10 +5932,9 @@ function App() {
           notify(message, 'error');
         }
       };
-      if (executionMode === 'server' && result && (tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling')) return <Modal title="龙卷风图" subtitle={`${workbook.name} · 正式服务端任务`} icon={<ChartNoAxesCombined size={20} />} onClose={closeTornado} size="wide" footer={<><Button onClick={cancelTornado} disabled={tornadoUiStatus !== 'running'}>{tornadoUiStatus === 'cancelling' ? '正在取消…' : '取消分析'}</Button><span className="footer-spacer" /><Button onClick={closeTornado}>关闭</Button></>}><div data-execution-mode="server" data-task-source="formal-server-task" data-task-id={tornadoServerTask?.id ?? ''} data-task-status={tornadoServerTask?.status ?? 'preparing'} data-source-task-id={formalSourceTask?.id ?? ''} data-completed-items={tornadoServerTask?.completedTrials ?? 0} data-requested-items={tornadoServerTask?.requestedTrials ?? Object.keys(result.assumptions).length}><TornadoResultView analysis={null} source={result} targetId={tornadoTargetId} lowPercentile={low} highPercentile={high} status={tornadoUiStatus} error={tornadoAnalysisError} progress={tornadoProgress} /></div></Modal>;
-      if (executionMode === 'server' && formalSourceError && !(tornadoResult && tornadoUiStatus === 'completed')) return <Modal title="龙卷风图" subtitle={`${workbook.name} · 正式服务端来源门禁`} icon={<ChartNoAxesCombined size={20} />} onClose={closeTornado} size="wide" footer={<><span className="footer-spacer" /><Button onClick={closeTornado}>关闭</Button></>}><div className="notice notice--warning" role="alert" data-execution-mode="server" data-task-source="unavailable"><Info size={16} /><span>{formalSourceError}</span></div></Modal>;
+
       return <Modal title="龙卷风图" subtitle={`${workbook.name} · 基于真实试验序列`} icon={<ChartNoAxesCombined size={20} />} onClose={closeTornado} size="wide" footer={<><Button onClick={cancelTornado} disabled={tornadoUiStatus !== 'running'}>{tornadoUiStatus === 'cancelling' ? '正在取消…' : '取消分析'}</Button><span className="footer-spacer" /><Button onClick={closeTornado}>关闭</Button><Button variant="primary" disabled={!canAnalyze || tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling'} onClick={() => { void runTornado(); }}>{tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling' ? '分析中…' : tornadoUiStatus === 'completed' || tornadoUiStatus === 'cancelled' ? '重新执行分析' : '执行分析'}</Button></>}>
-        {tornadoSourceError || !result ? <SimulationResultGate result={result} diagnostic={tornadoSourceError} onStart={startSimulation} /> : <div className="tornado-layout"><section className="form-stack"><Field label="目标预测"><select value={tornadoTargetId} onChange={(event) => { setTornadoTargetId(event.target.value); invalidateTornado(); }}>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="form-grid form-grid--2"><Field label="低分位（%）" error={percentileError}><input type="number" min="0" max="99" value={tornadoLowPercentile} onChange={(event) => { setTornadoLowPercentile(event.target.value); invalidateTornado(); }} /></Field><Field label="高分位（%）"><input type="number" min="1" max="100" value={tornadoHighPercentile} onChange={(event) => { setTornadoHighPercentile(event.target.value); invalidateTornado(); }} /></Field></div>{formalSourceError && <div className="notice notice--warning" role="status" data-execution-mode="server" data-task-source="historical-snapshot"><Info size={16} /><span>{formalSourceError}</span></div>}<div className="notice notice--info"><Info size={16} /><span>每个假设分别取低/高分位试验子集，以目标预测整体均值为零轴，按影响绝对值降序显示。异步执行按假设边界响应取消；自主结果不声明 Oracle 一致。</span></div></section><aside className="dialog-summary tornado-summary"><TornadoResultView analysis={tornadoResult} source={result} targetId={tornadoTargetId} lowPercentile={low} highPercentile={high} status={tornadoUiStatus} error={tornadoAnalysisError} progress={tornadoProgress} /></aside></div>}
+        {tornadoSourceError || !result ? <SimulationResultGate result={result} diagnostic={tornadoSourceError} onStart={startSimulation} /> : <div className="tornado-layout"><section className="form-stack"><Field label="目标预测"><select value={tornadoTargetId} onChange={(event) => { setTornadoTargetId(event.target.value); invalidateTornado(); }}>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="form-grid form-grid--2"><Field label="低分位（%）" error={percentileError}><input type="number" min="0" max="99" value={tornadoLowPercentile} onChange={(event) => { setTornadoLowPercentile(event.target.value); invalidateTornado(); }} /></Field><Field label="高分位（%）"><input type="number" min="1" max="100" value={tornadoHighPercentile} onChange={(event) => { setTornadoHighPercentile(event.target.value); invalidateTornado(); }} /></Field></div><div className="notice notice--info"><Info size={16} /><span>每个假设分别取低/高分位试验子集，以目标预测整体均值为零轴，按影响绝对值降序显示。异步执行按假设边界响应取消；自主结果不声明 Oracle 一致。</span></div></section><aside className="dialog-summary tornado-summary"><TornadoResultView analysis={tornadoResult} source={result} targetId={tornadoTargetId} lowPercentile={low} highPercentile={high} status={tornadoUiStatus} error={tornadoAnalysisError} progress={tornadoProgress} /></aside></div>}
       </Modal>;
     }
     if (dialog === 'optquest') {
@@ -6969,7 +5948,7 @@ function App() {
             {optTab === 'Objectives' && <div className="form-stack"><Field label="目标预测" error={optimizationErrors.target}><select value={optimizationTargetId} onChange={(event) => { setOptimizationTargetId(event.target.value); setOptimizationResult(null); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><Field label="目标方向"><select value={optimizationDirection} onChange={(event) => { setOptimizationDirection(event.target.value as typeof optimizationDirection); setOptimizationResult(null); }}><option value="maximize">最大化</option><option value="minimize">最小化</option><option value="target">接近目标值</option></select></Field>{optimizationDirection === 'target' && <Field label="目标值" error={objectiveError}><input type="number" value={optimizationTargetValue} onChange={(event) => setOptimizationTargetValue(event.target.value)} /></Field>}<div className="section-heading"><div><span className="eyebrow">可选</span><h3>第二目标</h3></div><span>用于 Pareto 前沿</span></div><Field label="第二目标预测" error={optimizationErrors.additionalTarget}><select value={optimizationAdditionalTargetId} onChange={(event) => { setOptimizationAdditionalTargetId(event.target.value); setOptimizationResult(null); }}><option value="">不启用</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>{optimizationAdditionalTargetId && <Field label="第二目标方向"><select value={optimizationAdditionalDirection} onChange={(event) => { setOptimizationAdditionalDirection(event.target.value as typeof optimizationAdditionalDirection); setOptimizationResult(null); }}><option value="maximize">最大化</option><option value="minimize">最小化</option></select></Field>}</div>}
             {optTab === 'Constraints' && <div className="form-stack"><label className="toggle-row"><span><strong>启用约束</strong><small>只保留满足约束的组合</small></span><input type="checkbox" checked={optimizationConstraintEnabled} onChange={(event) => setOptimizationConstraintEnabled(event.target.checked)} /></label>{optimizationConstraintEnabled && <><Field label="约束预测" error={optimizationErrors.constraintForecast}><select value={optimizationConstraintForecastId} onChange={(event) => setOptimizationConstraintForecastId(event.target.value)}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><Field label="运算符"><select value={optimizationConstraintOperator} onChange={(event) => setOptimizationConstraintOperator(event.target.value as typeof optimizationConstraintOperator)}><option value="less-than-or-equal">小于等于</option><option value="greater-than-or-equal">大于等于</option><option value="equal">等于</option><option value="between">介于</option></select></Field><div className="form-grid form-grid--2"><Field label={optimizationConstraintOperator === 'between' ? '下限' : '限制值'} error={optimizationErrors.constraintValue}><input type="number" value={optimizationConstraintValue} onChange={(event) => setOptimizationConstraintValue(event.target.value)} /></Field>{optimizationConstraintOperator === 'between' && <Field label="上限" error={optimizationErrors.constraintUpper}><input type="number" value={optimizationConstraintUpper} onChange={(event) => setOptimizationConstraintUpper(event.target.value)} /></Field>}</div></>}</div>}
             {optTab === 'Options' && <div className="form-stack"><Field label="搜索算法" hint="网格保持旧版默认；自适应支持连续范围与评估预算"><select value={optimizationAlgorithm} onChange={(event) => setOptimizationAlgorithm(event.target.value as OptimizationAlgorithm)}><option value="deterministic-grid">确定性网格搜索（默认）</option><option value="deterministic-adaptive">确定性自适应搜索</option></select></Field><Field label="最大评估次数" error={optimizationErrors.maximum} hint={optimizationAlgorithm === 'deterministic-grid' ? '网格候选数超过上限时不会开始计算' : '自适应搜索达到此预算后正常停止'}><input type="number" min="1" step="1" value={optimizationMaxEvaluations} onChange={(event) => setOptimizationMaxEvaluations(event.target.value)} /></Field><div className="notice notice--neutral"><Info size={16} /><span>最终算法：{optimizationAlgorithmLabel(optimizationAlgorithm)}。{optimizationAlgorithm === 'deterministic-grid' ? '按模型变量顺序完整评估离散网格。' : '按确定性锚点、低差异探索和局部细化顺序评估；结果默认非穷举。'}</span></div></div>}
-            {optTab === 'Results' && <div data-execution-mode={executionMode} data-task-source={executionMode === 'server' ? 'formal-server-task' : 'explicit-offline'} data-task-id={optimizationServerTask?.id ?? ''} data-task-status={optimizationServerTask?.status ?? optimizationUiStatus} data-completed-work-units={optimizationServerTask?.completedTrials ?? ''} data-requested-work-units={optimizationServerTask?.requestedTrials ?? ''}><OptimizationResultPanel result={optimizationResultSignature === optimizationConfigurationSignature ? optimizationResult : null} error={optimizationError} status={optimizationResultSignature && optimizationResultSignature !== optimizationConfigurationSignature ? 'idle' : optimizationUiStatus} progress={optimizationProgress} context={optimizationResultContext} forecasts={forecasts} onExport={downloadOptimizationExport} /></div>}
+            {optTab === 'Results' && <div data-execution-mode="local" data-task-source="local" data-task-status={optimizationUiStatus}><OptimizationResultPanel result={optimizationResultSignature === optimizationConfigurationSignature ? optimizationResult : null} error={optimizationError} status={optimizationResultSignature && optimizationResultSignature !== optimizationConfigurationSignature ? 'idle' : optimizationUiStatus} progress={optimizationProgress} context={optimizationResultContext} forecasts={forecasts} onExport={downloadOptimizationExport} /></div>}
           </section>
         </div>
       </Modal>;
@@ -6983,17 +5962,16 @@ function App() {
         ? derivePredictorFuturePeriodLabels(predictorResult.source.periodLabels, predictorHistoryLength, predictorResult.forecasts)
         : null;
       const predictorTaskRunning = predictorUiStatus === 'running';
-      const predictorTaskCompleted = predictorServerTask?.completedTrials ?? 0;
-      const predictorTaskRequested = predictorServerTask?.requestedTrials ?? 0;
+
       const closePredictor = () => predictorTaskRunning ? cancelPredictor(true) : setDialog(null);
-      return <Modal title="时间序列预测器" subtitle={`${workbook.name} · ${executionMode === 'server' ? '正式服务端自主预测' : '离线自主预测算法'}`} icon={<TrendingUp size={20} />} onClose={closePredictor} size="large" footer={<>{predictorTaskRunning && <Button onClick={() => cancelPredictor()}>取消预测</Button>}<span className="footer-spacer" /><Button onClick={closePredictor}>返回工作区</Button><Button variant="primary" disabled={!canRunPredictor || predictorTaskRunning} onClick={() => { void runPredictor(); }}>{predictorTaskRunning ? '预测任务运行中…' : predictorResult ? '重新预测' : '开始预测'}</Button></>}>
-        <div className="predictor-layout" data-execution-mode={executionMode} data-task-source={predictorResultOrigin === 'snapshot' ? 'historical-snapshot' : predictorResultOrigin === 'server' || (executionMode === 'server' && predictorServerTask) ? 'formal-server-task' : executionMode === 'server' ? 'formal-server-ready' : 'explicit-offline'} data-task-id={predictorServerTask?.id ?? ''} data-task-status={predictorServerTask?.status ?? predictorUiStatus} data-completed-work-units={predictorTaskCompleted} data-requested-work-units={predictorTaskRequested}>
+      return <Modal title="时间序列预测器" subtitle={`${workbook.name} · 本地预测`} icon={<TrendingUp size={20} />} onClose={closePredictor} size="large" footer={<>{predictorTaskRunning && <Button onClick={() => cancelPredictor()}>取消预测</Button>}<span className="footer-spacer" /><Button onClick={closePredictor}>返回工作区</Button><Button variant="primary" disabled={!canRunPredictor || predictorTaskRunning} onClick={() => { void runPredictor(); }}>{predictorTaskRunning ? '预测任务运行中…' : predictorResult ? '重新预测' : '开始预测'}</Button></>}>
+        <div className="predictor-layout" data-execution-mode="local" data-task-source={predictorResultOrigin === 'snapshot' ? 'historical-snapshot' : 'local'} data-task-status={predictorUiStatus}>
           <aside className="optimization-steps" role="tablist" aria-label="预测步骤">{['Welcome', 'Input Data', 'Methods', 'Options', 'Results'].map((item, index, items) => <button key={item} type="button" id={`predictor-${item.toLowerCase().replace(/ /g, '-')}-tab`} role="tab" aria-controls="predictor-panel" aria-selected={predictorTab === item} tabIndex={predictorTab === item ? 0 : -1} className={predictorTab === item ? 'is-active' : ''} onClick={() => setPredictorTab(item)} onKeyDown={(event) => navigateTabList(event, index, items, setPredictorTab)}><span>{index + 1}</span>{wizardTabLabels[item]}</button>)}</aside>
           <section className="optimization-page" id="predictor-panel" role="tabpanel" aria-labelledby={`predictor-${predictorTab.toLowerCase().replace(/ /g, '-')}-tab`} tabIndex={0}>
-            {predictorTab === 'Results' && predictorTaskRunning && <div className="predictor-result" role="status" aria-live="polite"><div className="section-heading"><div><span className="eyebrow">正式服务端 Predictor</span><h3>{predictorServerTask ? serverTaskStatusLabels[predictorServerTask.status] : '正在准备版本化模型'}</h3></div><ResultBadge label={`${predictorTaskCompleted.toLocaleString('zh-CN')} / ${predictorTaskRequested.toLocaleString('zh-CN')} 工作单元`} /></div><progress aria-label="Predictor 服务端任务工作单元进度" value={predictorTaskCompleted} max={Math.max(1, predictorTaskRequested)} /><div className="notice notice--info"><Activity size={16} /><span>当前显示任务工作单元进度；成功采用结果后才显示实际预测、回测统计和图形。正式模式不会在浏览器执行预测或静默回退。</span></div></div>}
+
             {predictorTab === 'Results' && predictorExecutionError && !predictorResult && <div className="notice notice--warning" role="alert"><Info size={16} /><span>{predictorExecutionError}</span></div>}
             {predictorTab === 'Welcome' && <><span className="module-status">真实计算能力可用</span><h3>配置预测模型</h3><p className="detail-copy">从当前工作簿读取单序列或多变量历史数据，执行自主预测并生成预测区间。</p><fieldset className="segmented-field"><legend>模型类型</legend><div className="segmented"><button type="button" className={predictorMode === 'time-series' ? 'is-active' : ''} onClick={() => { setPredictorMode('time-series'); setPredictorResult(null); }}>单序列</button><button type="button" className={predictorMode === 'regression' ? 'is-active' : ''} onClick={() => { setPredictorMode('regression'); setPredictorResult(null); setPredictorPeriodColumn(''); setPredictorDependentColumn(''); setPredictorDriverColumns([]); }}>多元回归</button></div></fieldset><Field label="预测名称" error={predictorErrors.name}><input value={predictorName} onChange={(event) => { setPredictorName(event.target.value); setPredictorResult(null); }} /></Field><div className="notice notice--info"><Info size={16} /><span>{predictorMode === 'regression' ? '回归模式先预测各驱动变量，再用真实 OLS 模型计算因变量预测值和预测区间。' : '预测结果包含回测 MAE、RMSE、MAPE 和每个未来周期的上下区间。'}</span></div></>}
-            {predictorTab === 'Input Data' && <div className="form-stack"><Field label={predictorMode === 'regression' ? '含标题的多变量区域' : '历史数据区域'} error={predictorErrors.range || predictorFormalRangeError} hint={predictorMode === 'regression' ? `已识别 ${predictorTable?.rowCount ?? 0} 行、${predictorTableColumns.length} 列` : `已识别 ${predictorValues.length} 个数值`}><input value={predictorRange} onChange={(event) => { setPredictorRangeTouched(true); setPredictorRange(event.target.value); setPredictorResult(null); setPredictorPeriodColumn(''); setPredictorDependentColumn(''); setPredictorDriverColumns([]); }} /></Field>{predictorMode === 'time-series' && <Field label="期间标签区域" error={predictorErrors.periodLabels} hint={predictorPeriodLabelRange.trim() ? `已识别 ${predictorPeriodLabels.length} 个标签，须与历史数值逐行对应` : '可选；留空时图表使用连续序号 1、2、3…'}><input value={predictorPeriodLabelRange} placeholder="例如：Sheet1!A2:A13" onChange={(event) => { setPredictorPeriodLabelRange(event.target.value); setPredictorResult(null); }} /></Field>}{predictorMode === 'regression' && predictorTable && predictorTableColumns.length >= 3 ? <><div className="form-grid form-grid--2"><Field label="期间列"><select value={selectedPeriodColumn} onChange={(event) => { setPredictorPeriodColumn(event.target.value); setPredictorDriverColumns([]); setPredictorResult(null); }}>{predictorTableColumns.map((item) => <option key={item.column} value={item.column}>{item.column} · {item.header}</option>)}</select></Field><Field label="因变量"><select value={selectedDependentColumn} onChange={(event) => { setPredictorDependentColumn(event.target.value); setPredictorDriverColumns([]); setPredictorResult(null); }}>{predictorTableColumns.filter((item) => item.column !== selectedPeriodColumn).map((item) => <option key={item.column} value={item.column}>{item.column} · {item.header}</option>)}</select></Field></div><fieldset className="segmented-field"><legend>驱动变量</legend><div className="radio-list">{predictorTableColumns.filter((item) => item.column !== selectedPeriodColumn && item.column !== selectedDependentColumn).map((item) => <label key={item.column}><input type="checkbox" checked={activeDriverColumns.includes(item.column)} onChange={(event) => { const current = activeDriverColumns; setPredictorDriverColumns(event.target.checked ? [...new Set([...current, item.column])] : current.filter((column) => column !== item.column)); setPredictorResult(null); }} />{item.column} · {item.header}</label>)}</div></fieldset><div className="fit-data-preview"><div className="fit-data-preview__heading"><strong>数据列</strong><span>{predictorTable.rowCount} 行完整观测</span></div><div className="fit-values">{predictorTableColumns.map((item) => <span key={item.column}><i>{item.column}</i>{item.header}</span>)}</div></div></> : <div className="fit-data-preview"><div className="fit-data-preview__heading"><strong>数据预览</strong><span>按区域顺序读取</span></div><div className="fit-values">{predictorValues.slice(0, 12).map((value, index) => <span key={`${value}-${index}`}><i>{index + 1}</i>{formatResultNumber(value)}</span>)}</div></div>}</div>}
+            {predictorTab === 'Input Data' && <div className="form-stack"><Field label={predictorMode === 'regression' ? '含标题的多变量区域' : '历史数据区域'} error={predictorErrors.range} hint={predictorMode === 'regression' ? `已识别 ${predictorTable?.rowCount ?? 0} 行、${predictorTableColumns.length} 列` : `已识别 ${predictorValues.length} 个数值`}><input value={predictorRange} onChange={(event) => { setPredictorRangeTouched(true); setPredictorRange(event.target.value); setPredictorResult(null); setPredictorPeriodColumn(''); setPredictorDependentColumn(''); setPredictorDriverColumns([]); }} /></Field>{predictorMode === 'time-series' && <Field label="期间标签区域" error={predictorErrors.periodLabels} hint={predictorPeriodLabelRange.trim() ? `已识别 ${predictorPeriodLabels.length} 个标签，须与历史数值逐行对应` : '可选；留空时图表使用连续序号 1、2、3…'}><input value={predictorPeriodLabelRange} placeholder="例如：Sheet1!A2:A13" onChange={(event) => { setPredictorPeriodLabelRange(event.target.value); setPredictorResult(null); }} /></Field>}{predictorMode === 'regression' && predictorTable && predictorTableColumns.length >= 3 ? <><div className="form-grid form-grid--2"><Field label="期间列"><select value={selectedPeriodColumn} onChange={(event) => { setPredictorPeriodColumn(event.target.value); setPredictorDriverColumns([]); setPredictorResult(null); }}>{predictorTableColumns.map((item) => <option key={item.column} value={item.column}>{item.column} · {item.header}</option>)}</select></Field><Field label="因变量"><select value={selectedDependentColumn} onChange={(event) => { setPredictorDependentColumn(event.target.value); setPredictorDriverColumns([]); setPredictorResult(null); }}>{predictorTableColumns.filter((item) => item.column !== selectedPeriodColumn).map((item) => <option key={item.column} value={item.column}>{item.column} · {item.header}</option>)}</select></Field></div><fieldset className="segmented-field"><legend>驱动变量</legend><div className="radio-list">{predictorTableColumns.filter((item) => item.column !== selectedPeriodColumn && item.column !== selectedDependentColumn).map((item) => <label key={item.column}><input type="checkbox" checked={activeDriverColumns.includes(item.column)} onChange={(event) => { const current = activeDriverColumns; setPredictorDriverColumns(event.target.checked ? [...new Set([...current, item.column])] : current.filter((column) => column !== item.column)); setPredictorResult(null); }} />{item.column} · {item.header}</label>)}</div></fieldset><div className="fit-data-preview"><div className="fit-data-preview__heading"><strong>数据列</strong><span>{predictorTable.rowCount} 行完整观测</span></div><div className="fit-values">{predictorTableColumns.map((item) => <span key={item.column}><i>{item.column}</i>{item.header}</span>)}</div></div></> : <div className="fit-data-preview"><div className="fit-data-preview__heading"><strong>数据预览</strong><span>按区域顺序读取</span></div><div className="fit-values">{predictorValues.slice(0, 12).map((value, index) => <span key={`${value}-${index}`}><i>{index + 1}</i>{formatResultNumber(value)}</span>)}</div></div>}</div>}
             {predictorTab === 'Methods' && <div className="form-stack"><Field label={predictorMode === 'regression' ? '驱动变量预测方法' : '预测方法'}><select value={predictorMethod} onChange={(event) => { setPredictorMethod(event.target.value as TimeSeriesMethod); setPredictorResult(null); }}>{(Object.entries(methodLabels) as Array<[string, string]>).filter(([id]) => id !== 'multiple-linear-regression').map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></Field>{predictorMode === 'time-series' && predictorMethod === 'holt' && <div className="form-stack" aria-label="Holt 参数配置"><Field label="参数来源"><select aria-label="Holt 参数来源" value={predictorHoltParameterMode} onChange={(event) => { setPredictorHoltParameterMode(event.target.value as 'estimated' | 'fixed'); setPredictorResult(null); }}><option value="estimated">自主估计</option><option value="fixed">固定参数复放</option></select></Field>{predictorHoltParameterMode === 'fixed' && <><div className="form-grid form-grid--2" aria-label="固定 Holt 参数"><Field label="Alpha" error={predictorErrors.holtParameters}><input aria-label="固定 Holt alpha" type="number" min="0" max="1" step="any" value={predictorHoltAlpha} onChange={(event) => { setPredictorHoltAlpha(event.target.value); setPredictorResult(null); }} /></Field><Field label="Beta"><input aria-label="固定 Holt beta" type="number" min="0" max="1" step="any" value={predictorHoltBeta} onChange={(event) => { setPredictorHoltBeta(event.target.value); setPredictorResult(null); }} /></Field></div><div className="notice notice--neutral"><Info size={16} /><span>固定参数复放会跳过自主 Holt 参数估计；用于可移植复算，不等于自动优化器或 Oracle parity。</span></div></>}</div>}{predictorMethod === 'arima' && <><Field label="ARIMA 阶数"><select value={predictorArimaOrder} onChange={(event) => { setPredictorArimaOrder(event.target.value as SupportedArimaOrderValue); setPredictorResult(null); }}>{predictorArimaOrderOptions.map((order) => <option value={order} key={order}>ARIMA({order})</option>)}</select></Field><label className="check-row"><input type="checkbox" checked={predictorArimaIncludeConstant} onChange={(event) => { setPredictorArimaIncludeConstant(event.target.checked); setPredictorResult(null); }} /> 估计差分常数项</label></>}{predictorMethod === 'seasonal-arima' && <><div className="notice notice--info sarima-order-summary" data-sarima-order={`SARIMA(${seasonalArimaP},${seasonalArimaD},${seasonalArimaQ})(${seasonalArimaSeasonalP},${seasonalDifference},${seasonalMovingAverage})[${predictorSeasonLength}]`}><Info size={16} /><span>当前配置：SARIMA({seasonalArimaP},{seasonalArimaD},{seasonalArimaQ})({seasonalArimaSeasonalP},{seasonalDifference},{seasonalMovingAverage})[{predictorSeasonLength}]。</span><span>非季节 p、q 与季节 P、Q 取 0、1、2；差分 d、D 取 0、1。所有阶数均由自主内核校验。</span></div><div className="form-grid form-grid--2 sarima-order-grid"><Field label="非季节 AR 阶数 p"><select value={predictorSeasonalAr} onChange={(event) => { setPredictorSeasonalAr(event.target.value as '0' | '1' | '2'); setPredictorResult(null); }}><option value="0">0</option><option value="1">1（默认）</option><option value="2">2</option></select></Field><Field label="非季节差分阶数 d"><select value={predictorSeasonalDifferenceOrder} onChange={(event) => { setPredictorSeasonalDifferenceOrder(event.target.value as '0' | '1'); setPredictorResult(null); }}><option value="0">0（默认）</option><option value="1">1</option></select></Field><Field label="非季节 MA 阶数 q"><select value={predictorSeasonalMa} onChange={(event) => { setPredictorSeasonalMa(event.target.value as '0' | '1' | '2'); setPredictorResult(null); }}><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></Field><Field label="季节 AR 阶数 P"><select value={predictorSeasonalP} onChange={(event) => { setPredictorSeasonalP(event.target.value as '0' | '1' | '2'); setPredictorResult(null); }}><option value="0">0</option><option value="1">1（默认）</option><option value="2">2</option></select></Field><Field label="季节差分"><select value={predictorSeasonalDifference} onChange={(event) => { setPredictorSeasonalDifference(event.target.value as '0' | '1'); setPredictorResult(null); }}><option value="0">不使用季节差分 · SARIMA(1,0,0)(1,0,0)[s]</option><option value="1">使用季节差分 · SARIMA(1,0,0)(1,1,0)[s]</option></select></Field><Field label="季节移动平均"><select value={predictorSeasonalMovingAverage} onChange={(event) => { setPredictorSeasonalMovingAverage(event.target.value as '0' | '1' | '2'); setPredictorResult(null); }}><option value="0">不使用季节 MA · SARIMA(1,0,0)(1,D,0)[s]</option><option value="1">使用一阶季节 MA SARIMA(1,0,0)(1,D,1)[s]</option><option value="2">使用二阶季节 MA SARIMA(1,0,0)(1,D,2)[s]</option></select></Field></div>{predictorErrors.seasonalOrder && <div className="notice notice--warning" role="alert"><Info size={16} /><span>{predictorErrors.seasonalOrder}</span></div>}</> }<Field label="季节周期" error={predictorErrors.season} hint="自动比较、季节性朴素法和季节 ARIMA 使用此周期"><input type="number" min="2" value={predictorSeasonLength} onChange={(event) => { setPredictorSeasonLength(event.target.value); setPredictorResult(null); }} /></Field><Field label="移动平均窗口" error={predictorErrors.movingWindow}><input type="number" min="1" value={predictorMovingWindow} onChange={(event) => { setPredictorMovingWindow(event.target.value); setPredictorResult(null); }} /></Field><div className="notice notice--neutral"><Info size={16} />{predictorMethod === 'arima' ? <><span>当前自主实现支持非季节性 ARIMA(1,0,0)、ARIMA(2,0,0)、ARIMA(0,1,1) 和 ARIMA(1,1,2)，使用条件最小二乘拟合并按多步误差累积生成预测区间。</span><span>同时支持 p、q 为 0..2 且 d 为 0..1 的其他低阶组合；超过边界会返回中文诊断。</span><span>关闭常数项可复现无漂移的 Custom ARIMA 配置。</span></> : predictorMethod === 'seasonal-arima' ? <><span>当前自主实现支持季节 ARIMA(1,0,0)(1,0,0)[s]、季节差分 SARIMA(1,0,0)(1,1,0)[s] 和一阶季节移动平均 SARIMA(1,0,0)(1,D,1)[s]；使用显式季节周期和条件最小二乘拟合。</span><span>当前配置的 SARIMA 阶数会原样传入自主通用内核；p、q、P、Q 为 0..2，d、D 为 0..1。</span><span>不支持的高阶规格或季节差分后样本不足会显示中文诊断。</span></> : <span>{predictorMode === 'regression' ? '驱动变量按所选方法分别预测；因变量使用含截距的 OLS 回归及 Student-t 预测区间。' : '自动比较按回测 RMSE 选择方法；季节性检测使用周期自相关。'}</span>}</div>{(predictorMethod === 'arima' || predictorMethod === 'seasonal-arima') && <div className="form-stack" aria-label="ARIMA 参数配置"><Field label="参数来源"><select aria-label="ARIMA 参数来源" value={predictorArimaParameterMode} onChange={(event) => { setPredictorArimaParameterMode(event.target.value as 'estimated' | 'fixed'); setPredictorResult(null); }}><option value="estimated">自主估计</option><option value="fixed">固定参数复放</option></select></Field>{predictorMethod === 'seasonal-arima' && <label className="check-row"><input type="checkbox" checked={predictorArimaIncludeConstant} onChange={(event) => { setPredictorArimaIncludeConstant(event.target.checked); setPredictorResult(null); }} /> 包含常数项</label>}{predictorArimaParameterMode === 'fixed' && <div className="form-grid form-grid--2" aria-label="固定 ARIMA 参数"><Field label="截距" error={predictorErrors.fixedParameters}><input aria-label="固定 ARIMA 截距" type="number" step="any" disabled={!predictorArimaIncludeConstant} value={predictorArimaIncludeConstant ? predictorFixedIntercept : '0'} onChange={(event) => { setPredictorFixedIntercept(event.target.value); setPredictorResult(null); }} /></Field>{predictorFixedNonSeasonalAr.map((value, index) => <Field label={`非季节 AR(${index + 1})`} key={`ar-${index}`}><input aria-label={`固定非季节 AR 参数 ${index + 1}`} type="number" step="any" value={value} onChange={(event) => { setPredictorFixedNonSeasonalAr((values) => values.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setPredictorResult(null); }} /></Field>)}{predictorFixedNonSeasonalMa.map((value, index) => <Field label={`非季节 MA(${index + 1})`} key={`ma-${index}`}><input aria-label={`固定非季节 MA 参数 ${index + 1}`} type="number" step="any" value={value} onChange={(event) => { setPredictorFixedNonSeasonalMa((values) => values.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setPredictorResult(null); }} /></Field>)}{predictorFixedSeasonalAr.map((value, index) => <Field label={`季节 AR(${index + 1})`} key={`sar-${index}`}><input aria-label={`固定季节 AR 参数 ${index + 1}`} type="number" step="any" value={value} onChange={(event) => { setPredictorFixedSeasonalAr((values) => values.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setPredictorResult(null); }} /></Field>)}{predictorFixedSeasonalMa.map((value, index) => <Field label={`季节 MA(${index + 1})`} key={`sma-${index}`}><input aria-label={`固定季节 MA 参数 ${index + 1}`} type="number" step="any" value={value} onChange={(event) => { setPredictorFixedSeasonalMa((values) => values.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setPredictorResult(null); }} /></Field>)}</div>}{predictorArimaParameterMode === 'fixed' && <div className="notice notice--neutral"><Info size={16} /><span>固定参数复放会跳过自主参数估计；它用于可移植复算，不等于自动估计或 Oracle parity。</span></div>}</div>}</div>}
             {predictorTab === 'Options' && <div className="form-stack"><Field label="预测周期数" error={predictorErrors.horizon}><input type="number" min="1" max="1000" value={predictorHorizon} onChange={(event) => { setPredictorHorizon(event.target.value); setPredictorResult(null); }} /></Field><Field label="置信水平" error={predictorErrors.confidence} hint="使用 0 到 1 之间的小数"><input type="number" min="0.01" max="0.99" step="0.01" value={predictorConfidence} onChange={(event) => { setPredictorConfidence(event.target.value); setPredictorResult(null); }} /></Field></div>}
             {predictorTab === 'Results' && (predictorResult && predictorResultForExport ? <div className="predictor-result"><div className="section-heading"><div><span className="eyebrow">预测结果</span><h3>{predictorResult.selectedMethod === 'arima' ? `ARIMA(${predictorResult.definition.arimaOrder?.p ?? 1},${predictorResult.definition.arimaOrder?.d ?? 0},${predictorResult.definition.arimaOrder?.q ?? 0})` : methodLabels[predictorResult.selectedMethod]}</h3></div><ResultBadge label={`${predictorResult.forecasts.length} 个未来周期`} /></div><dl className="optimization-summary"><dt>MAE</dt><dd>{formatResultNumber(predictorResult.metrics.mae)}</dd><dt>RMSE</dt><dd>{formatResultNumber(predictorResult.metrics.rmse)}</dd><dt>MAPE</dt><dd>{predictorResult.metrics.mape.toFixed(2)}%</dd>{predictorResult.selectedMethod === 'multiple-linear-regression' ? <><dt>R²</dt><dd>{formatResultNumber(predictorResult.rSquared)}</dd><dt>调整 R²</dt><dd>{formatResultNumber(predictorResult.adjustedRSquared)}</dd><dt>残差标准误</dt><dd>{formatResultNumber(predictorResult.residualStandardError)}</dd><dt>残差自由度</dt><dd>{predictorResult.degreesOfFreedom.toLocaleString('zh-CN')}</dd></> : <><dt>季节性</dt><dd>{predictorResult.seasonalDetected ? '已识别' : '未识别'}</dd></>}</dl>{predictorResult.selectedMethod === 'multiple-linear-regression' && <><div className="optimization-evaluations"><div><span>变量</span><span>系数</span><span>t 统计量</span></div>{predictorResult.coefficients.map((coefficient) => <div key={coefficient.predictorId}><span>{coefficient.predictorName}</span><strong>{formatResultNumber(coefficient.value)}</strong><span>{formatResultNumber(coefficient.tStatistic)}</span></div>)}</div><div className="notice notice--neutral"><Info size={16} /><span>系数表与拟合统计均来自当前区域的 OLS 回归；每个未来因变量预测均使用对应驱动变量的真实预测值。</span></div></>}<div className="optimization-evaluations"><div><span>周期</span><span>预测值</span><span>区间</span></div>{predictorResult.forecasts.map((point, index) => <div key={point.period}><span>{predictorFuturePeriodLabels?.[index] ?? point.period}</span><strong>{formatResultNumber(point.value)}</strong><span>{formatResultNumber(point.lower)} 至 {formatResultNumber(point.upper)}</span></div>)}</div><PredictorLineage result={predictorResult} /><div className="notice notice--success"><Check size={16} /><span>{predictorResult.selectedMethod === 'multiple-linear-regression' ? '预测结果来自当前工作簿历史数据和自主多元线性回归算法。' : '预测结果来自当前工作簿历史数据和自主时间序列算法。'}</span></div></div> : predictorResult ? <div className="trend-diagnostic predictor-result-diagnostic" role="status"><TrendingUp size={26} /><p>{predictorExportAudit.diagnostic}</p></div> : <EmptyState icon={<TrendingUp size={28} />} title="尚未生成预测" text="完成数据源、方法和选项配置后点击“开始预测”。" />)}
@@ -7013,7 +5991,8 @@ function App() {
       <header className="titlebar">
         <button className="app-mark" onClick={() => setDialog('welcome')} title="打开项目选择"><Sparkles size={16} /><strong>水晶球网页版</strong><span>风险分析与决策平台</span></button>
         <div className="quick-access" aria-label="快速访问工具栏">{draftError && <span role="alert">{draftError}</span>}{restoredWorkspace && <span data-testid="workspace-restored">已恢复本地草稿</span>}<IconButton label="导出开放模型" onClick={exportCurrentModel}><Save size={14} /></IconButton><IconButton label="导出 Excel 工作簿" onClick={exportCurrentWorkbookXlsx}><FileDown size={14} /></IconButton><IconButton label="撤销" disabled={!editHistory.past.length} onClick={() => restoreEdit('undo')}><Undo2 size={14} /></IconButton><IconButton label="重做" disabled={!editHistory.future.length} onClick={() => restoreEdit('redo')}><Redo2 size={14} /></IconButton></div>
-        <button type="button" onClick={() => setServerLibraryOpen(true)}>服务端模型与历史任务</button><div className="document-title"><strong>{workbook.file}</strong><span>{hostBusinessContext ? `${hostBusinessContext.project.id} · ${hostBusinessContext.stage.name} · ${hostBusinessContext.baseline.version}` : '开放模型 · 当前项目'}</span></div>
+        <button type="button" className="server-library-button" onClick={() => setServerLibraryOpen(true)}>服务端模型与历史任务</button>
+        <div className="document-title"><strong>{workbook.file}</strong><span>{hostBusinessContext ? `${hostBusinessContext.project.id} · ${hostBusinessContext.stage.name} · ${hostBusinessContext.baseline.version}` : '开放模型 · 当前项目'}</span></div>
         <div className="window-actions"><IconButton label="帮助" onClick={() => setDialog('help')}><HelpCircle size={15} /></IconButton><IconButton label="最小化" disabled><Minus size={15} /></IconButton><IconButton label="最大化" disabled><Square size={13} /></IconButton><IconButton label="关闭当前项目" onClick={() => setDialog('welcome')}><X size={15} /></IconButton></div>
       </header>
       <nav className="ribbon-tabs" aria-label="功能区选项卡">
@@ -7040,7 +6019,7 @@ function App() {
           kindShort={kindShort}
           onCollapse={() => setSideOpen(false)}
           onSelectWorkbook={switchWorkbook}
-          onSelectSheet={(sheet) => { if (sheet !== activeSheet) invalidateServerTask('已切换工作表。'); dispatchProject({ type: 'select-sheet', sheet }); }}
+          onSelectSheet={(sheet) => { if (sheet !== activeSheet) clearDecisionTableResult(); dispatchProject({ type: 'select-sheet', sheet }); }}
           onSelectObject={selectObject}
           onRenameObject={renameObject}
           onDeleteObject={deleteObject}
@@ -7063,10 +6042,10 @@ function App() {
               </Suspense>
             </GridRendererBoundary>
           </div>
-          <WorkbookSheetTabs onAddSheet={() => manageWorksheet('add')} onRenameSheet={() => manageWorksheet('rename')} onDeleteSheet={() => manageWorksheet('delete')} onFreezeStage={() => manageWorksheet('freeze')} sheets={workbook.sheets} activeSheet={activeSheet} onSelectSheet={(sheet) => { if (sheet !== activeSheet) invalidateServerTask('已切换工作表。'); dispatchProject({ type: 'select-sheet', sheet }); }} />
+          <WorkbookSheetTabs onAddSheet={() => manageWorksheet('add')} onRenameSheet={() => manageWorksheet('rename')} onDeleteSheet={() => manageWorksheet('delete')} onFreezeStage={() => manageWorksheet('freeze')} sheets={workbook.sheets} activeSheet={activeSheet} onSelectSheet={(sheet) => { if (sheet !== activeSheet) clearDecisionTableResult(); dispatchProject({ type: 'select-sheet', sheet }); }} />
         </section>
       </main>
-      <footer className="statusbar" aria-live="polite"><div><span className={cx('status-dot', executionMode === 'server' ? serverTaskState.task?.status ?? (serverTaskState.error ? 'failed' : 'queued') : runState.status)} />{statusbarRunLabel}{schedule && <strong> · 按期率 {(100*schedule.probability).toFixed(2)}%（{schedule.attained}/{schedule.total}）</strong>}{hasUsableSimulationResult && !runState.result?.samplingVersion && <strong> · 历史结果待复核</strong>}<span className="status-divider" />试验 {displayedTrial.toLocaleString()} / {displayedMaxTrials.toLocaleString()}<span className="status-divider" />错误 {displayedErrors.toLocaleString()}<span className="status-divider" />假设 {assumptions.length} · 决策 {decisions.length} · 预测 {forecasts.length}</div><div className="status-engine">{executionMode === 'server' ? '服务端任务 · 自主计算内核' : '离线自主计算内核'} {simulation.result?.engineVersion ?? ENGINE_VERSION}</div><div className="zoom-control"><IconButton label="缩小" onClick={() => setZoom((value) => Math.max(80, value - 10))}><ZoomOut size={14} /></IconButton><input type="range" min="80" max="130" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} aria-label="工作表缩放" /><span>{zoom}%</span><IconButton label="放大" onClick={() => setZoom((value) => Math.min(130, value + 10))}><ZoomIn size={14} /></IconButton></div></footer>
+      <footer className="statusbar" aria-live="polite"><div><span className={cx('status-dot', runState.status)} />{statusbarRunLabel}{schedule && <strong> · 按期率 {(100*schedule.probability).toFixed(2)}%（{schedule.attained}/{schedule.total}）</strong>}{hasUsableSimulationResult && !runState.result?.samplingVersion && <strong> · 历史结果待复核</strong>}<span className="status-divider" />试验 {displayedTrial.toLocaleString()} / {displayedMaxTrials.toLocaleString()}<span className="status-divider" />错误 {displayedErrors.toLocaleString()}<span className="status-divider" />假设 {assumptions.length} · 决策 {decisions.length} · 预测 {forecasts.length}</div><div className="status-engine">{'本地自主计算内核'} {simulation.result?.engineVersion ?? ENGINE_VERSION}</div><div className="zoom-control"><IconButton label="缩小" onClick={() => setZoom((value) => Math.max(80, value - 10))}><ZoomOut size={14} /></IconButton><input type="range" min="80" max="130" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} aria-label="工作表缩放" /><span>{zoom}%</span><IconButton label="放大" onClick={() => setZoom((value) => Math.min(130, value + 10))}><ZoomIn size={14} /></IconButton></div></footer>
       {toast && <div className={cx('toast', `toast--${toast.tone}`)} role="status" key={toast.id}><span>{toast.message}</span><IconButton label="关闭通知" onClick={() => setToast(null)}><X size={14} /></IconButton></div>}
       {renderDialog()}{serverLibraryOpen && <Modal title="服务端模型与历史任务" onClose={() => setServerLibraryOpen(false)} size="large"><ServerLibrary api={taskApi} modelId={workbook.id} onModel={openPublishedModel} onTask={restoreHistoryTask} /></Modal>}
     </div>
@@ -7109,83 +6088,29 @@ function SimulationResultGate({ result, diagnostic, onStart }: { result?: Simula
   return <div className="chart-frame" role="status" aria-live="polite"><ResultLineage result={result} compact /><div className="chart-data-diagnostic"><ChartNoAxesCombined size={26} /><div><strong>当前结果不可用</strong><p>{diagnostic ?? '当前运行没有可用于报告或提取的完整结果。'}</p><small>完成试验 {result.completedTrials.toLocaleString('zh-CN')} / {result.requestedTrials.toLocaleString('zh-CN')} · 计算错误 {result.calculationErrors.toLocaleString('zh-CN')}</small></div></div><div className="result-gate-actions"><Button variant="primary" onClick={onStart}><Play size={15} /> 重新计算</Button></div></div>;
 }
 
-const serverTaskStatusLabels: Record<TaskStatus, string> = {
-  queued: '排队中',
-  running: '运行中',
-  paused: '已暂停（服务端）',
-  cancelled: '已取消',
-  succeeded: '计算完成',
-  failed: '执行失败',
-};
-
-function ServerTaskStatusPanel({
-  task,
-  loading,
-  error,
-  readiness,
-  onStart,
-  onCheckReadiness,
-  onCancel,
-  onRetry,
-  onReset,
-  onOpenPreferences,
-}: {
-  task: SimulationTask | null;
-  loading: boolean;
-  error: string;
-  readiness: ServerReadinessState;
-  onStart: () => void;
-  onCheckReadiness: () => void;
-  onCancel: () => void;
-  onRetry: () => void;
-  onReset: () => void;
-  onOpenPreferences: () => void;
-}) {
-  const status = task?.status;
-  const active = status === 'queued' || status === 'running' || status === 'paused';
-  const progress = task && task.requestedTrials > 0 ? Math.min(100, Math.max(0, task.completedTrials / task.requestedTrials * 100)) : 0;
-  const idleLabel = loading ? '正在提交任务' : readiness.status === 'checking' ? '正在检查服务端' : readiness.status === 'ready' ? '服务端就绪' : '服务端不可用';
-  const label = status ? serverTaskStatusLabels[status] : error ? '服务端任务不可用' : idleLabel;
-  const idleDescription = loading
-    ? '正在登记项目与模型版本并提交后台任务。'
-    : readiness.status === 'checking'
-      ? '正在读取服务端 /ready 状态。'
-      : readiness.status === 'ready'
-        ? '任务服务及其持久化依赖已通过就绪检查。'
-        : '任务服务尚未通过就绪检查；请查看下方诊断。';
-  const headerDescription = !task && error ? '服务端任务请求失败；请查看下方诊断后重试。' : idleDescription;
-  const idleError = !task && readiness.status === 'unavailable' ? readiness.message || '任务服务尚未就绪。' : '';
-  const canStart = !active && !loading && readiness.status === 'ready' && status !== 'failed' && status !== 'cancelled';
-  return <section className="server-task-status" aria-label="服务端运行状态" data-server-task-status={status ?? readiness.status}>
-    <header className="server-task-status__header"><span className={cx('server-task-status__mark', (active || loading || readiness.status === 'checking') && 'is-active', (status === 'failed' || (!task && readiness.status === 'unavailable')) && 'is-error', (status === 'succeeded' || (!task && readiness.status === 'ready')) && 'is-success')} aria-hidden="true">{active || loading || readiness.status === 'checking' ? <Activity size={25} /> : status === 'succeeded' || (!task && readiness.status === 'ready') ? <Check size={25} /> : status === 'failed' || (!task && readiness.status === 'unavailable') ? <Info size={25} /> : <Clock3 size={25} />}</span><div><h2>{label}</h2><p>{task ? `试验 ${task.completedTrials.toLocaleString('zh-CN')} / ${task.requestedTrials.toLocaleString('zh-CN')} · 错误 ${task.errorCount.toLocaleString('zh-CN')}` : headerDescription}</p></div></header>
-    {task && <><div className="server-task-status__progress" role="progressbar" aria-label={`服务端任务进度 ${Math.round(progress)}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`已完成 ${task.completedTrials} / ${task.requestedTrials}`}><i style={{ width: `${progress}%` }} /></div><dl className="server-task-status__details"><div><dt>任务标识</dt><dd title={task.id}>{task.id}</dd></div><div><dt>运行谱系</dt><dd>{task.lineage.attempt} / {task.lineage.rootTaskId}</dd></div><div><dt>随机种子</dt><dd>{task.randomSeed}</dd></div><div><dt>状态</dt><dd>{label}</dd></div></dl></>}
-    {error && <div className="notice notice--danger" role="alert"><Info size={16} /><span>{error}</span></div>}
-    {idleError && !error && <div className="notice notice--danger" role="alert"><Info size={16} /><span>{idleError}</span></div>}
-    {status === 'succeeded' && !error && <div className="notice notice--success" role="status"><Check size={16} /><span>服务端结果已通过谱系校验并进入结果区域。</span></div>}
-    {status === 'cancelled' && <div className="notice notice--warning" role="status"><Info size={16} /><span>任务已取消，不保留部分结果；如需计算请重新启动或重试。</span></div>}
-    {status === 'paused' && <div className="notice notice--info" role="status"><Info size={16} /><span>正式服务端模式不提供暂停/继续或单步控制；请等待任务完成或取消任务。</span></div>}
-    <div className="server-task-status__actions">{(status === undefined || status === 'succeeded') && <Button variant="primary" onClick={onStart} disabled={!canStart}><Play size={15} /> {status === 'succeeded' ? '重新计算' : '开始计算'}</Button>}{!task && readiness.status === 'unavailable' && <Button onClick={onCheckReadiness}><RefreshCcw size={15} /> 重新检查</Button>}<Button variant={active ? 'primary' : undefined} onClick={onCancel} disabled={!active}><Square size={15} /> 取消任务</Button><Button variant={status === 'failed' || status === 'cancelled' ? 'primary' : undefined} onClick={onRetry} disabled={status !== 'failed' && status !== 'cancelled'}><RefreshCcw size={15} /> 重试</Button><Button onClick={onReset} disabled={!task && !error}><RotateCcw size={15} /> 重置</Button></div>
-    <div className="panel-footer-link"><button type="button" className="text-button" onClick={onOpenPreferences}><Settings2 size={16} /> <span>运行偏好</span></button><span className="server-task-status__mode">服务端正式模式 · 无浏览器静默回退</span></div>
-  </section>;
-}
-
 type RunPrefs = {
   trials: string; seed: string; sampleSize: string; method: string; speed: string; stopErrors: boolean; precision: boolean; sameSequence: boolean; storeValues: boolean; correlations: boolean; assumeZeroes: boolean; macros: boolean; showPanel: boolean; leaveOpen: boolean; percentile: string; format: string; capability: boolean;
 };
+function validTrialCount(value: string) {
+  return Number.isSafeInteger(Number(value)) && Number(value) > 0;
+}
+
+function validRunSeed(prefs: RunPrefs) {
+  return !prefs.sameSequence || (prefs.seed.trim() !== '' && Number.isSafeInteger(Number(prefs.seed)));
+}
+
 type SetRunPrefs = React.Dispatch<React.SetStateAction<RunPrefs>>;
 
 function PreferenceSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return <section className="preference-section"><div><h3>{title}</h3><p>{description}</p></div><div className="preference-section__content">{children}</div></section>;
 }
 function PreferenceTrials({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <><PreferenceSection title="试验控制" description="设置蒙特卡洛计算的最大试验次数。"><Field label="最大试验次数" error={Number(prefs.trials) <= 0 ? '必须大于 0。' : undefined}><input type="number" value={prefs.trials} onChange={(e) => setPrefs((p) => ({ ...p, trials: e.target.value }))} /></Field></PreferenceSection><PreferenceSection title="停止条件" description="计算错误可立即终止当前任务。"><label className="check-row"><input type="checkbox" checked={prefs.stopErrors} onChange={(e) => setPrefs((p) => ({ ...p, stopErrors: e.target.checked }))} /> 计算错误时停止</label><label className="check-row"><input type="checkbox" checked={prefs.precision} disabled /> 精度收敛控制（统计增强阶段）</label></PreferenceSection></>;
+  return <><PreferenceSection title="试验控制" description="设置蒙特卡洛计算的最大试验次数。"><Field label="最大试验次数" error={validTrialCount(prefs.trials) ? undefined : '必须为正整数。'}><input type="number" value={prefs.trials} onChange={(e) => setPrefs((p) => ({ ...p, trials: e.target.value }))} /></Field></PreferenceSection><PreferenceSection title="停止条件" description="计算错误可立即终止当前任务。"><label className="check-row"><input type="checkbox" checked={prefs.stopErrors} onChange={(e) => setPrefs((p) => ({ ...p, stopErrors: e.target.checked }))} /> 计算错误时停止</label><label className="check-row"><input type="checkbox" checked={prefs.precision} disabled /> 精度收敛控制（统计增强阶段）</label></PreferenceSection></>;
 }
 function PreferenceSampling({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <><PreferenceSection title="抽样方法" description="选择可复现的蒙特卡洛或拉丁超立方抽样。"><fieldset className="radio-list"><label><input type="radio" name="sampling" checked={prefs.method === 'Monte Carlo'} onChange={() => setPrefs((p) => ({ ...p, method: 'Monte Carlo' }))} /> 蒙特卡洛</label><label><input type="radio" name="sampling" checked={prefs.method === 'Latin Hypercube'} onChange={() => setPrefs((p) => ({ ...p, method: 'Latin Hypercube' }))} /> 拉丁超立方</label></fieldset></PreferenceSection><PreferenceSection title="随机序列" description="固定随机种子可使计算结果完全复现。"><div className="form-grid form-grid--2"><Field label="随机种子"><input type="number" value={prefs.seed} disabled={!prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, seed: e.target.value }))} /></Field><Field label="每批样本数量"><input type="number" value={prefs.sampleSize} disabled /></Field></div><label className="check-row"><input type="checkbox" checked={prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, sameSequence: e.target.checked }))} /> 使用相同随机数序列</label></PreferenceSection></>;
+  return <><PreferenceSection title="抽样方法" description="选择可复现的蒙特卡洛或拉丁超立方抽样。"><fieldset className="radio-list"><label><input type="radio" name="sampling" checked={prefs.method === 'Monte Carlo'} onChange={() => setPrefs((p) => ({ ...p, method: 'Monte Carlo' }))} /> 蒙特卡洛</label><label><input type="radio" name="sampling" checked={prefs.method === 'Latin Hypercube'} onChange={() => setPrefs((p) => ({ ...p, method: 'Latin Hypercube' }))} /> 拉丁超立方</label></fieldset></PreferenceSection><PreferenceSection title="随机序列" description="固定随机种子可使计算结果完全复现。"><div className="form-grid form-grid--2"><Field label="随机种子" error={validRunSeed(prefs) ? undefined : '必须为安全整数。'}><input type="number" value={prefs.seed} disabled={!prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, seed: e.target.value }))} /></Field><Field label="每批样本数量"><input type="number" value={prefs.sampleSize} disabled /></Field></div><label className="check-row"><input type="checkbox" checked={prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, sameSequence: e.target.checked }))} /> 使用相同随机数序列</label></PreferenceSection></>;
 }
-function PreferenceSpeed({ executionMode, setExecutionMode, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs; executionMode: ExecutionMode; setExecutionMode: React.Dispatch<React.SetStateAction<ExecutionMode>> }) {
-  return <PreferenceSection title="运行模式" description="正式模式默认提交任务服务；浏览器计算仅在明确选择离线模式后启用。"><div className="option-cards execution-mode-cards"><button type="button" className={executionMode === 'server' ? 'is-selected' : ''} aria-pressed={executionMode === 'server'} onClick={() => { setExecutionMode('server'); setPrefs((p) => ({ ...p, speed: 'Normal' })); }}><Server size={21} /><strong>服务端正式模式</strong><span>版本化模型、后台 Worker、SSE 进度</span></button><button type="button" className={executionMode === 'offline' ? 'is-selected' : ''} aria-pressed={executionMode === 'offline'} onClick={() => { setExecutionMode('offline'); setPrefs((p) => ({ ...p, speed: 'Normal' })); }}><MonitorDown size={21} /><strong>离线浏览器模式</strong><span>仅主动选择后在当前浏览器分批计算</span></button></div><div className="notice notice--info"><Info size={16} /><span>{executionMode === 'server' ? '当前为服务端正式模式。服务不可用、认证失败或谱系不一致时会明确失败，不会静默切换到离线计算。' : '当前为离线模式；结果只保留在本次浏览器会话中，不代表服务端任务结果。'}</span></div></PreferenceSection>;
-}
+
 function PreferenceOptions({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
   return <PreferenceSection title="常规选项" description="运行控制和结果存储行为。"><div className="toggle-list"><label className="toggle-row"><span><strong>保留假设值</strong><small>用于敏感性、散点和结果追溯</small></span><input type="checkbox" checked disabled /></label><label className="toggle-row"><span><strong>显示控制面板</strong><small>开始计算时自动打开进度窗口</small></span><input type="checkbox" checked={prefs.showPanel} onChange={(e) => setPrefs((p) => ({ ...p, showPanel: e.target.checked }))} /></label><label className="toggle-row"><span><strong>启用相关性</strong><small>高斯 Copula 支持蒙特卡洛与拉丁超立方抽样</small></span><input type="checkbox" checked={prefs.correlations} onChange={(e) => setPrefs((p) => ({ ...p, correlations: e.target.checked }))} /></label><label className="toggle-row"><span><strong>运行宏</strong><small>为保障安全，网页端不执行 VBA</small></span><input type="checkbox" checked={false} disabled /></label></div></PreferenceSection>;
 }
@@ -7806,10 +6731,7 @@ function inspectOracleAxisTicks(value: unknown, requireZeroMinimum: boolean): bo
   return isIntegral(intervalCount) && isIntegral(minimumStep) && isIntegral(maximumStep);
 }
 
-type ServerSensitivityResponse = Awaited<ReturnType<TaskApiClient['analyzeTaskSensitivity']>>;
-type SensitivityAnalysisStatus = 'idle' | 'running' | 'completed' | 'failed';
-
-function ChartWorkspace({ type, setType, forecasts, assumptions, result, predictorResult, executionStatus = 'completed', executionMode, serverTaskId, serverTaskStatus, requestServerSensitivity }: {
+function ChartWorkspace({ type, setType, forecasts, assumptions, result, predictorResult, executionStatus = 'completed' }: {
   type: ChartType;
   setType: (type: ChartType) => void;
   forecasts: ModelObject[];
@@ -7817,10 +6739,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
   result: SimulationResult;
   predictorResult?: PredictorResult | null;
   executionStatus?: string;
-  executionMode: ExecutionMode;
-  serverTaskId?: string;
-  serverTaskStatus?: TaskStatus;
-  requestServerSensitivity: TaskApiClient['analyzeTaskSensitivity'];
+
 }) {
   const workspaceRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState('Probability');
@@ -7839,11 +6758,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
   const [comparisonBaseId, setComparisonBaseId] = useState(forecasts[0]?.id ?? '');
   const [comparisonScenarioId, setComparisonScenarioId] = useState(forecasts[1]?.id ?? forecasts[0]?.id ?? '');
   const [sensitivityMetric, setSensitivityMetric] = useState<SensitivityMetric>('contribution-to-variance');
-  const [serverSensitivityResponse, setServerSensitivityResponse] = useState<{ context: string; response: ServerSensitivityResponse } | null>(null);
-  const [sensitivityAnalysisStatus, setSensitivityAnalysisStatus] = useState<SensitivityAnalysisStatus>('idle');
-  const [sensitivityAnalysisError, setSensitivityAnalysisError] = useState('');
-  const sensitivityRequestTokenRef = useRef(0);
-  const sensitivityRequestContextRef = useRef('');
+
   const predictorSeriesId = predictorResult?.seriesId ?? predictorResult?.source?.seriesId;
   const resultExecutionMode = (result as SimulationResult & { executionMode?: unknown }).executionMode;
   const externalForecastSequenceLoaded = resultExecutionMode === 'external-forecast-sequence';
@@ -7953,77 +6868,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
       label: `敏感性全局试验映射${sensitivityMappingAuditBase.status === 'missing' ? '缺失' : sensitivityMappingAuditBase.status === 'invalid' ? '无效' : '不一致'}`,
       detail: `敏感性分析要求目标预测与全部参与假设逐位置共享同一全局试验映射；${sensitivityMappingAuditBase.detail}`,
     };
-  const sensitivityRequestContext = JSON.stringify({
-    executionMode,
-    taskId: serverTaskId ?? null,
-    taskStatus: serverTaskStatus ?? null,
-    targetForecastId: sensitivityTargetId,
-    assumptions: assumptions.map((item) => [item.id, item.name]),
-    source: [result.runId, result.modelHash, result.resultVersion, result.createdAt, result.engineVersion, result.completedTrials, result.runConfiguration],
-    mappingStatus: sensitivityMappingAudit.status,
-  });
-  sensitivityRequestContextRef.current = sensitivityRequestContext;
-  useEffect(() => {
-    const token = ++sensitivityRequestTokenRef.current;
-    setServerSensitivityResponse(null);
-    setSensitivityAnalysisError('');
-    if (executionMode !== 'server' || type !== 'Sensitivity') {
-      setSensitivityAnalysisStatus('idle');
-      return () => { sensitivityRequestTokenRef.current += 1; };
-    }
-    if (!serverTaskId || serverTaskStatus !== 'succeeded') {
-      setSensitivityAnalysisStatus('failed');
-      setSensitivityAnalysisError('服务端敏感性分析要求当前仿真任务已成功完成。');
-      return () => { sensitivityRequestTokenRef.current += 1; };
-    }
-    if (!sensitivityTargetId) {
-      setSensitivityAnalysisStatus('failed');
-      setSensitivityAnalysisError('请选择有效的目标预测后再执行服务端敏感性分析。');
-      return () => { sensitivityRequestTokenRef.current += 1; };
-    }
-    if (sensitivityMappingAudit.status !== 'provided') {
-      setSensitivityAnalysisStatus('idle');
-      return () => { sensitivityRequestTokenRef.current += 1; };
-    }
-    const requestContext = sensitivityRequestContext;
-    setSensitivityAnalysisStatus('running');
-    void requestServerSensitivity(serverTaskId, sensitivityTargetId).then((response) => {
-      if (token !== sensitivityRequestTokenRef.current || sensitivityRequestContextRef.current !== requestContext) return;
-      const source = response.source;
-      const sourceMatches = source.runId === result.runId
-        && source.modelHash === result.modelHash
-        && source.resultVersion === result.resultVersion
-        && source.createdAt === result.createdAt
-        && source.engineVersion === result.engineVersion
-        && source.completedTrials === result.completedTrials
-        && source.targetForecastId === sensitivityTargetId
-        && sameScenarioRunConfiguration(source.runConfiguration, result.runConfiguration);
-      if (!sourceMatches) {
-        setSensitivityAnalysisStatus('failed');
-        setSensitivityAnalysisError('服务端敏感性分析来源谱系与当前仿真结果或目标预测不一致，结果已拒绝。');
-        return;
-      }
-      const expectedLabels = assumptions.map((item) => item.name);
-      const responseLabels = response.results.map((item) => item.label);
-      const resultContractMatches = responseLabels.length === expectedLabels.length
-        && expectedLabels.every((label) => Boolean(label.trim()))
-        && new Set(expectedLabels).size === expectedLabels.length
-        && new Set(responseLabels).size === responseLabels.length
-        && responseLabels.every((label, index) => label === expectedLabels[index]);
-      if (!resultContractMatches) {
-        setSensitivityAnalysisStatus('failed');
-        setSensitivityAnalysisError('服务端敏感性分析结果与当前参与假设的数量或顺序不一致，结果已拒绝。');
-        return;
-      }
-      setServerSensitivityResponse({ context: requestContext, response });
-      setSensitivityAnalysisStatus('completed');
-    }).catch((error: unknown) => {
-      if (token !== sensitivityRequestTokenRef.current || sensitivityRequestContextRef.current !== requestContext) return;
-      setSensitivityAnalysisStatus('failed');
-      setSensitivityAnalysisError(error instanceof Error ? `服务端敏感性分析失败：${error.message}` : '服务端敏感性分析失败。');
-    });
-    return () => { sensitivityRequestTokenRef.current += 1; };
-  }, [executionMode, type, serverTaskId, serverTaskStatus, sensitivityTargetId, sensitivityRequestContext, sensitivityMappingAudit.status, requestServerSensitivity, result]);
+
   const selectedSeries = type === 'Overlay' || type === 'Trend'
     ? selectedForecastIds.map(getSeries).filter((item): item is SimulationSeries => Boolean(item))
     : type === 'Scatter'
@@ -8033,9 +6878,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
         : type === 'Sensitivity'
           ? sensitivitySeries ? [sensitivitySeries] : []
         : primarySeries ? [primarySeries] : [];
-  const sensitivities = executionMode === 'server'
-    ? serverSensitivityResponse?.context === sensitivityRequestContext ? serverSensitivityResponse.response.results : []
-    : sensitivitySeries && sensitivityMappingAudit.status === 'provided'
+  const sensitivities = sensitivitySeries && sensitivityMappingAudit.status === 'provided'
       ? sensitivityResults(
         assumptions.map((item) => ({ label: item.name, values: result.assumptions[item.id]!.values })),
         sensitivitySeries.values,
@@ -8125,17 +6968,13 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
                     ? trendSeriesDiagnostic
                     : type === 'Trend' && !trendData
                     ? '所选预测缺少显式期间趋势元数据，或其期间标签、P10、中位数、P90、单位彼此不一致，不能生成可核验的趋势图。'
-               : type === 'Sensitivity' && executionMode === 'server' && sensitivityAnalysisStatus === 'running'
-                ? '服务端正在执行敏感性分析，请稍候。'
-                : type === 'Sensitivity' && executionMode === 'server' && sensitivityAnalysisStatus === 'failed'
-                  ? sensitivityAnalysisError || '服务端敏感性分析失败。'
-               : type === 'Sensitivity' && executionMode === 'server' && sensitivityAnalysisStatus !== 'completed'
-                ? '当前尚无已完成且谱系匹配的服务端敏感性分析结果。'
                : type === 'Sensitivity' && !sensitivityPairCounts.some((count) => count >= 2)
                 ? '敏感性图至少需要两个同时有效的输入与预测试验值。'
                 : type === 'Sensitivity' && sensitivityMetric !== 'data' && renderableSensitivities.length === 0
                   ? '当前敏感性结果缺少可核验的有限等级相关与方差贡献，不能显示方向条形图。'
-                  : type === 'Sensitivity' ? undefined : chartSeriesDiagnostic(selectedSeries, { type, view }, result.percentileDirection));
+                  : type === 'Sensitivity' ? undefined : chartSeriesDiagnostic(selectedSeries, { type, view }, result.percentileDirection)
+
+);
   const chartDataAvailable = finiteSeries && !chartDataReason;
   const canShowCertaintyRange = (type === 'Forecast' || type === 'Assumption') && lineageComplete && chartDataAvailable && !runResultDiagnostic;
   const missingOverlaySelection = type === 'Overlay' && selectedForecastIds.length < 2;
@@ -8164,7 +7003,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
           {type === 'Comparison' && <><Field label="基准预测"><select value={comparisonBaseId} onChange={(event) => setComparisonBaseId(event.target.value)}>{forecasts.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></Field><Field label="情景预测"><select value={comparisonScenarioId} onChange={(event) => setComparisonScenarioId(event.target.value)}>{forecasts.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></Field></>}
         </div>
         {type === 'Sensitivity' && <div className="notice notice--neutral" role="note" data-sensitivity-guidance data-recommended-trials="10000" data-completed-trials={result.completedTrials}><Info size={16} /><span>方差贡献是等级相关系数平方后归一化得到的近似方差贡献；条形长度表示贡献比例，左右方向沿用等级相关符号。敏感性分析建议至少 10,000 次试验。{result.completedTrials < 10_000 ? `当前运行 ${result.completedTrials.toLocaleString('zh-CN')} 次，低于建议值；仍可查看当前结果。` : ''}</span></div>}
-        {type === 'Sensitivity' && <div className="notice notice--neutral" data-sensitivity-analysis-source={executionMode === 'server' ? 'server-task' : 'offline-browser'} data-sensitivity-analysis-status={executionMode === 'server' ? sensitivityAnalysisStatus : sensitivityMappingAudit.status === 'provided' ? 'completed' : 'idle'}><Server size={16} /><span>{executionMode === 'server' ? sensitivityAnalysisStatus === 'running' ? '服务端正在执行敏感性分析。' : sensitivityAnalysisStatus === 'completed' ? '当前图表与数据表来自服务端敏感性分析；结果已与当前任务、运行谱系和目标预测复验，不代表 Oracle 一致。' : sensitivityAnalysisStatus === 'failed' ? sensitivityAnalysisError : '等待有效的服务端敏感性分析条件。' : '当前图表与数据表来自显式离线浏览器敏感性分析；不代表服务端任务结果或 Oracle 一致。'}</span></div>}
+        {type === 'Sensitivity' && <div className="notice notice--neutral" data-sensitivity-analysis-source={'offline-browser'} data-sensitivity-analysis-status={sensitivityMappingAudit.status === 'provided' ? 'completed' : 'idle'}><Info size={16} /><span>{'敏感性分析使用当前仿真的本地试验序列。'}</span></div>}
         <div className="chart-toolbar">
           {(type === 'Forecast' || type === 'Assumption') && <div className="chart-toolbar__views">
             <div className="segmented compact">{['Frequency', 'Probability', 'Density', 'Cumulative', 'Reverse Cumulative', 'Statistics', 'Percentiles'].map((item) => <button key={item} className={view === item ? 'is-active' : ''} onClick={() => setView(item)}>{viewLabels[item]}</button>)}</div>
@@ -9462,7 +8301,7 @@ function TwoDimensionalResultPanel({ status, result, error, assumptions, forecas
   return <div className="two-dimensional-results"><div className="section-heading"><div><span className="eyebrow">真实二维仿真结果</span><h3>全部内层预测汇总与外层均值分布</h3></div><ResultBadge label="自主计算结果" /></div><TwoDimensionalLineage result={result} /><Field label="查看预测结果"><select value={series?.id ?? ''} onChange={(event) => onSelectForecast(event.target.value)}>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="notice notice--neutral" role="note"><Info size={16} /><span>本产品自主实现一次计算当前模型的全部预测；此选择器只切换当前运行结果，不改变已执行配置。左侧汇总全部外层状态下的内层预测值，不解释为固定外层下的纯变异性分布；右侧仅使用每个外层的内层预测均值。</span></div>{!hasValidSeries ? <div className="notice notice--danger" role="alert"><Info size={16} /><span>{seriesDiagnostic ?? '当前二维仿真没有可展示的预测序列。'}</span></div> : <div className="two-dimensional-distributions"><article><div><span className="eyebrow">跨外层汇总</span><h4>{series!.name} · 全部内层预测值</h4></div><TwoDimensionalHistogram bins={series!.histogram} label="全部内层预测" result={result} series={series!} scope="pooled-inner-values" sampleCount={series!.values.length} /><TwoDimensionalStatistics label={`${series!.name}全部内层预测`} series={series!} result={result} outer={false} /></article><article><div><span className="eyebrow">外层不确定性</span><h4>{series!.name} · 各外层的内层预测均值</h4></div><TwoDimensionalHistogram bins={series!.outerHistogram} label="各外层的内层预测均值" result={result} series={series!} scope="outer-inner-means" sampleCount={series!.outerValues.length} /><TwoDimensionalStatistics label={`${series!.name}各外层的内层预测均值`} series={series!} result={result} outer /></article></div>}{hasValidSeries && (result.perOuter ? <section className="two-dimensional-per-outer" aria-label="二维仿真逐外层结果"><div className="section-heading"><div><span className="eyebrow">逐外层审计结果</span><h4>外层风险曲线叠加</h4></div><span>{result.perOuter.length.toLocaleString('zh-CN')} 个外层试验</span></div><TwoDimensionalRiskCurveOverlay result={result} series={series!} /><div className="notice notice--neutral" role="note" data-curve-display-budget="100" data-point-display-budget-per-curve="512"><Info size={16} /><span>图形显示抽样仅影响 SVG：按外层索引均匀显示最多 100 条曲线，每条最多 512 个保留首尾的经验 CDF 点；逐外层表和统计仍使用完整数据。</span></div><h4>每外层结果表</h4><TwoDimensionalPerOuterTable result={result} series={series!} assumptions={assumptions} /><div className="notice notice--neutral" role="note"><Info size={16} /><span>公开资料确认二维仿真可展示百分位趋势带，但当前没有可核验的上下界构造合同；本版本不生成趋势带，避免猜测 Oracle 私有数值。</span></div></section> : <div className="notice notice--warning" role="note"><Info size={16} /><span>旧快照不含逐外层风险曲线/表格；仅保留上方经校验的跨外层汇总与外层均值结果，不从扁平序列猜测逐外层记录。</span></div>)}{hasValidSeries && <div className="notice notice--success"><Check size={16} /><span>外层与内层试验均已完成，结果来自当前工作簿 evaluator；运行未产生计算错误。</span></div>}<div className="notice notice--neutral"><Info size={16} /><span>当前结果为产品自主二维仿真证据；未采集 Oracle RNG、Chart Bins 或 SVG 黄金，不声明 Oracle 一致。</span></div>{result.diagnostics.length ? <div className="two-dimensional-diagnostics"><strong>运行诊断</strong><ul>{result.diagnostics.map((item) => <li key={item}>{item}</li>)}</ul></div> : <div className="two-dimensional-diagnostics"><strong>运行诊断</strong><span>无诊断。</span></div>}</div>;
 }
 
-function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serverModelVersion, executionMode, taskApi, onCreateTask, onRun, initialResult, onResult }: { assumptions: ModelObject[]; forecasts: ModelObject[]; modelKey: string; serverModelVersion: string; executionMode: ExecutionMode; taskApi: TaskApiClient; onCreateTask: (options: TwoDimensionalSimulationOptions) => Promise<SimulationTask>; onRun: (options: TwoDimensionalSimulationOptions) => TwoDimensionalSimulationResult; initialResult?: TwoDimensionalSimulationResult | null; onResult?: (result: TwoDimensionalSimulationResult | null) => void }) {
+function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, onRun, initialResult, onResult }: { assumptions: ModelObject[]; forecasts: ModelObject[]; modelKey: string; onRun: (options: TwoDimensionalSimulationOptions) => TwoDimensionalSimulationResult; initialResult?: TwoDimensionalSimulationResult | null; onResult?: (result: TwoDimensionalSimulationResult | null) => void }) {
   const [groups, setGroups] = useState<Record<string, TwoDimensionalGroup>>(() => initialTwoDimensionalGroups(assumptions));
   const [outerTrials, setOuterTrials] = useState('50');
   const [innerTrials, setInnerTrials] = useState('200');
@@ -9471,15 +8310,14 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
   const [status, setStatus] = useState<TwoDimensionalUiStatus>('idle');
   const [result, setResult] = useState<TwoDimensionalSimulationResult | null>(null);
   const [error, setError] = useState('');
-  const [serverTask, setServerTask] = useState<SimulationTask | null>(null);
+
   const [selectedForecastId, setSelectedForecastId] = useState(forecasts[0]?.id ?? '');
   const runToken = useRef(0);
-  const watchAbortRef = useRef<AbortController | null>(null);
-  const activeTaskRef = useRef<SimulationTask | null>(null);
+
   const restoredResultRunIdRef = useRef<string | null>(null);
   const assumptionKey = assumptions.map((item) => item.id).join('|');
   const forecastKey = forecasts.map((item) => item.id).join('|');
-  const contextKey = `${executionMode}|${modelKey}|${assumptionKey}|${forecastKey}`;
+  const contextKey = `${modelKey}|${assumptionKey}|${forecastKey}`;
   const previousContextKey = useRef(contextKey);
   const onResultRef = useRef(onResult);
   useEffect(() => { onResultRef.current = onResult; }, [onResult]);
@@ -9488,11 +8326,7 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
     previousContextKey.current = contextKey;
     restoredResultRunIdRef.current = initialResult?.runId ?? null;
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && (activeTask.status === 'queued' || activeTask.status === 'running' || activeTask.status === 'paused')) void taskApi.cancelTask(activeTask.id, { reason: '二维仿真上下文已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setGroups(initialTwoDimensionalGroups(assumptions));
     setSelectedForecastId(forecasts[0]?.id ?? '');
     setStatus('idle');
@@ -9518,12 +8352,7 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
     setError('');
     setStatus('completed');
   }, [initialResult, onResult, modelKey, assumptionKey, forecastKey]);
-  useEffect(() => () => {
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && (activeTask.status === 'queued' || activeTask.status === 'running' || activeTask.status === 'paused')) void taskApi.cancelTask(activeTask.id, { reason: '二维仿真界面已关闭。' }).catch(() => undefined);
-  }, [taskApi]);
+
   const uncertaintyIds = assumptions.filter((item) => groups[item.id] === 'uncertainty').map((item) => item.id);
   const variabilityIds = assumptions.filter((item) => groups[item.id] === 'variability').map((item) => item.id);
   const outerCount = Number(outerTrials);
@@ -9554,77 +8383,11 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
                   : undefined;
   const invalidate = () => {
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && (activeTask.status === 'queued' || activeTask.status === 'running' || activeTask.status === 'paused')) void taskApi.cancelTask(activeTask.id, { reason: '二维仿真配置已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setStatus('idle'); setResult(null); setError(''); onResult?.(null);
   };
   const updateGroup = (id: string, group: TwoDimensionalGroup) => { setGroups((current) => ({ ...current, [id]: group })); invalidate(); };
-  const adoptServerTask = async (task: SimulationTask, options: TwoDimensionalSimulationOptions, token: number) => {
-    activeTaskRef.current = task;
-    setServerTask(task);
-    const controller = new AbortController();
-    watchAbortRef.current?.abort();
-    watchAbortRef.current = controller;
-    try {
-      const watched = await taskApi.watchTask(task.id, {
-        signal: controller.signal,
-        onTask: (nextTask) => {
-          if (token !== runToken.current) return;
-          activeTaskRef.current = nextTask;
-          setServerTask(nextTask);
-        },
-      });
-      if (token !== runToken.current) return;
-      activeTaskRef.current = watched.task;
-      setServerTask(watched.task);
-      if (watched.task.status === 'cancelled') {
-        setError('正式服务端二维仿真任务已取消；不采用部分结果。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status === 'failed') {
-        setError(watched.task.error?.message ?? '正式服务端二维仿真任务执行失败。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status !== 'succeeded') throw new Error('服务端二维仿真任务未进入成功终态。');
-      const record = await taskApi.getTwoDimensionalResult(watched.task.id);
-      if (token !== runToken.current) return;
-      const next = record.result;
-      const lineageDiagnostic = record.taskId !== watched.task.id
-        || record.model.id !== watched.task.model.id
-        || record.model.version !== watched.task.model.version
-        || watched.task.model.version !== serverModelVersion
-        ? '服务端二维仿真结果的任务或模型版本谱系不一致。'
-        : next.requestedOuterTrials !== options.outerTrials
-          || next.requestedInnerTrials !== options.innerTrials
-          || next.requestedTrials !== watched.task.requestedTrials
-          || next.completedTrials !== watched.task.completedTrials
-          || next.calculationErrors !== watched.task.errorCount
-          || next.seed !== options.seed
-          || next.uncertaintyAssumptionIds.join('|') !== options.uncertaintyAssumptionIds.join('|')
-          || next.variabilityAssumptionIds.join('|') !== options.variabilityAssumptionIds.join('|')
-          ? '服务端二维仿真结果与已提交配置或任务计数不一致。'
-          : undefined;
-      const diagnostic = lineageDiagnostic ?? twoDimensionalResultDiagnostic(next, modelKey, assumptions.map((item) => item.id), forecasts.map((item) => item.id));
-      setResult(diagnostic ? null : structuredClone(next));
-      onResult?.(diagnostic ? null : structuredClone(next));
-      if (!diagnostic) setSelectedForecastId((current) => next.forecasts[current] ? current : Object.keys(next.forecasts)[0] ?? '');
-      setError(diagnostic ?? '');
-      setStatus(diagnostic ? 'failed' : 'completed');
-    } catch (runError) {
-      if (token !== runToken.current || controller.signal.aborted) return;
-      setResult(null);
-      onResult?.(null);
-      setError(runError instanceof Error ? runError.message : '服务端二维仿真任务失败。');
-      setStatus('failed');
-    } finally {
-      if (watchAbortRef.current === controller) watchAbortRef.current = null;
-    }
-  };
+
   const start = () => {
     if (configDiagnostic || status === 'running') return;
     const token = ++runToken.current;
@@ -9632,22 +8395,9 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
     setResult(null);
     onResult?.(null);
     setError('');
-    setServerTask(null);
+
     const options = { outerTrials: outerCount, innerTrials: innerCount, seed: seedValue, uncertaintyAssumptionIds: uncertaintyIds, variabilityAssumptionIds: variabilityIds, stopOnError };
-    if (executionMode === 'server') {
-      void onCreateTask(options).then((task) => {
-        if (token !== runToken.current) {
-          if (task.status === 'queued' || task.status === 'running' || task.status === 'paused') void taskApi.cancelTask(task.id, { reason: '二维仿真任务已被新的上下文取代。' }).catch(() => undefined);
-          return;
-        }
-        void adoptServerTask(task, options, token);
-      }).catch((runError) => {
-        if (token !== runToken.current) return;
-        setError(runError instanceof Error ? runError.message : '服务端二维仿真任务提交失败。');
-        setStatus('failed');
-      });
-      return;
-    }
+
     window.setTimeout(() => {
       if (token !== runToken.current) return;
       try {
@@ -9668,48 +8418,7 @@ function TwoDimensionalSimulationPanel({ assumptions, forecasts, modelKey, serve
       }
     }, 0);
   };
-  const cancel = () => {
-    const task = activeTaskRef.current;
-    if (!task || !['queued', 'running', 'paused'].includes(task.status)) return;
-    // Cancellation is itself a new generation boundary. Invalidate the
-    // watcher before requesting cancellation so a concurrently delivered
-    // succeeded event cannot trigger a result fetch or adoption.
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    void taskApi.cancelTask(task.id, { reason: '用户取消正式服务端二维仿真任务。' }).then((cancelled) => {
-      if (activeTaskRef.current?.id !== cancelled.id) return;
-      activeTaskRef.current = cancelled;
-      setServerTask(cancelled);
-      setResult(null);
-      onResult?.(null);
-      setError('正式服务端二维仿真任务已取消；不采用部分结果。');
-      setStatus('failed');
-    }).catch((cancelError) => setError(cancelError instanceof Error ? cancelError.message : '取消正式服务端二维仿真任务失败。'));
-  };
-  const retry = () => {
-    const previous = activeTaskRef.current;
-    if (!previous || (previous.status !== 'failed' && previous.status !== 'cancelled')) return;
-    const token = ++runToken.current;
-    const options = { outerTrials: outerCount, innerTrials: innerCount, seed: seedValue, uncertaintyAssumptionIds: uncertaintyIds, variabilityAssumptionIds: variabilityIds, stopOnError };
-    setStatus('running'); setResult(null); setError(''); onResult?.(null);
-    void taskApi.retryTask(previous.id).then((task) => {
-      if (token !== runToken.current) return;
-      void adoptServerTask(task, options, token);
-    }).catch((retryError) => {
-      if (token !== runToken.current) return;
-      setError(retryError instanceof Error ? retryError.message : '服务端二维仿真任务重试失败。');
-      setStatus('failed');
-    });
-  };
-  if (executionMode === 'server' && status === 'running') {
-    const completed = serverTask?.completedTrials ?? 0;
-    const requested = serverTask?.requestedTrials ?? outerCount * innerCount;
-    const progress = requested > 0 ? Math.min(100, Math.max(0, completed / requested * 100)) : 0;
-    return <div className="two-dimensional-panel two-dimensional-panel--server-task" role="status" aria-live="polite" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask?.id ?? ''} data-task-status={serverTask?.status ?? 'preparing'} data-completed-trials={completed} data-requested-trials={requested} data-progress-percent={progress}><div className="section-heading"><div><span className="eyebrow">正式服务端二维仿真</span><h3>{serverTask ? serverTaskStatusLabels[serverTask.status] : '正在准备版本化模型'}</h3></div><span className="module-status">{progress.toFixed(1)}%</span></div><div className="notice notice--info"><Activity size={16} /><span>{serverTask ? `任务 ${serverTask.id} 已完成 ${completed.toLocaleString('zh-CN')} / ${requested.toLocaleString('zh-CN')} 次内层试验；完成前不展示图形或统计量。` : '正在准备当前项目与模型版本并提交队列；正式模式不会调用浏览器本地二维仿真或隐式回退。'}</span></div><progress value={completed} max={Math.max(1, requested)} aria-label="二维仿真服务端任务进度" /><div className="tool-actions"><Button onClick={cancel} disabled={!serverTask || !['queued', 'running', 'paused'].includes(serverTask.status)}>取消二维仿真</Button></div></div>;
-  }
-  if (executionMode === 'server' && status === 'failed' && serverTask && (serverTask.status === 'failed' || serverTask.status === 'cancelled')) {
-    return <div className="two-dimensional-panel two-dimensional-panel--server-task" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask.id} data-task-status={serverTask.status} data-completed-trials={serverTask.completedTrials} data-requested-trials={serverTask.requestedTrials}><div className="notice notice--danger" role="alert"><Info size={16} /><span><strong>{serverTask.status === 'cancelled' ? '正式服务端二维仿真已取消' : '正式服务端二维仿真失败'}</strong><small>{error || serverTask.error?.message || '未采用任何结果。'}</small></span></div><p>取消、失败或不完整任务不会展示、保存或导出部分二维仿真结果。</p><div className="tool-actions"><Button variant="primary" onClick={retry}>重试服务端任务</Button></div></div>;
-  }
+
   return <div className="two-dimensional-panel"><div className="section-heading"><div><span className="eyebrow">二维仿真</span><h3>不确定性与变异性分层计算</h3></div><span className={cx('module-status', status === 'completed' && 'is-complete')}>{status === 'running' ? '运行中' : status === 'completed' ? '结果可用' : status === 'failed' ? '运行失败' : '等待配置'}</span></div><p className="detail-copy">外层不确定性表示因信息不足而未知、理论上可通过更多信息降低的变化；内层变异性表示总体或过程固有、不能靠更多信息消除的差异。外层假设每个外层试验抽样一次并冻结，内层假设在该外层下逐次重采样。所有假设必须且仅能归入一个组。</p><SessionResultNotice moduleName="二维仿真" /><div className="two-dimensional-layout"><section className="two-dimensional-config"><fieldset className="two-dimensional-groups"><legend>假设分组</legend><div className="two-dimensional-groups__header"><span>假设</span><span>外层不确定性</span><span>内层变异性</span></div>{assumptions.map((item) => <div key={item.id}><span><strong>{item.name}</strong><small>{item.sheet}!{item.address}</small></span><label><input type="radio" name={`two-dimensional-${item.id}`} checked={groups[item.id] === 'uncertainty'} onChange={() => updateGroup(item.id, 'uncertainty')} /><span>外层</span></label><label><input type="radio" name={`two-dimensional-${item.id}`} checked={groups[item.id] === 'variability'} onChange={() => updateGroup(item.id, 'variability')} /><span>内层</span></label></div>)}</fieldset><div className="notice notice--neutral" role="note"><Info size={16} /><span>假设初始均归入外层不确定性；请依据模型含义，将至少一个固有变异假设改为内层变异性。系统不会按排列顺序自动推断类型。</span></div><div className="form-grid form-grid--2"><Field label="外层仿真次数"><input type="number" min="1" max={MAX_OUTER_TRIALS} step="1" value={outerTrials} onChange={(event) => { setOuterTrials(event.target.value); invalidate(); }} /></Field><Field label="内层仿真次数"><input type="number" min="1" max={MAX_INNER_TRIALS} step="1" value={innerTrials} onChange={(event) => { setInnerTrials(event.target.value); invalidate(); }} /></Field><Field label="随机种子"><input type="number" step="1" value={seed} onChange={(event) => { setSeed(event.target.value); invalidate(); }} /></Field><Field label="总内层试验"><input value={Number.isSafeInteger(outerCount * innerCount) && outerCount > 0 && innerCount > 0 ? (outerCount * innerCount).toLocaleString('zh-CN') : '配置无效'} title={`上限 ${MAX_TOTAL_TRIALS.toLocaleString('zh-CN')} 次`} readOnly /></Field></div><label className="check-row"><input type="checkbox" checked={stopOnError} onChange={(event) => { setStopOnError(event.target.checked); invalidate(); }} /> 遇到计算错误立即停止</label>{configDiagnostic ? <div className="notice notice--warning" role="alert"><Info size={16} /><span>{configDiagnostic}</span></div> : <div className="notice notice--info"><Info size={16} /><span>已分组：外层 {uncertaintyIds.length} 个，内层 {variabilityIds.length} 个；将执行 {(outerCount * innerCount).toLocaleString('zh-CN')} 次内层计算（上限 {MAX_TOTAL_TRIALS.toLocaleString('zh-CN')} 次）。</span></div>}<div className="tool-actions"><Button onClick={() => { invalidate(); setGroups(initialTwoDimensionalGroups(assumptions)); }}>重置配置</Button><Button variant="primary" disabled={Boolean(configDiagnostic) || status === 'running'} onClick={start}>{status === 'running' ? <><Activity size={14} /> 运行中</> : <><Play size={14} /> 运行二维仿真</>}</Button></div></section><section className="two-dimensional-result"><TwoDimensionalResultPanel status={status} result={result} error={error} assumptions={assumptions} forecasts={forecasts} selectedForecastId={selectedForecastId} onSelectForecast={setSelectedForecastId} /></section></div></div>;
 }
 
@@ -9756,7 +8465,7 @@ function BootstrapResultPanel({ status, result, error, sourceResult }: { status:
   return <div className="bootstrap-results" data-testid="bootstrap-result" data-evidence-provenance="product-derived" data-bootstrap-run-id={result.bootstrapRunId} data-source-run-id={result.sourceRunId} data-source-kind={result.source.kind} data-source-id={result.source.id} data-source-trial-index-status="provided" data-source-trial-index-count={result.source.trialIndexes.length} data-model-hash={result.modelHash} data-result-version={result.resultVersion} data-source-result-version={result.sourceResultVersion} data-engine-version={result.engineVersion} data-source-seed={result.sourceRunConfiguration.seed} data-source-requested-trials={result.sourceRunConfiguration.requestedTrials} data-source-completed-trials={result.sourceCompletedTrials} data-bootstrap-seed={result.configuration.seed} data-requested-resamples={result.configuration.requestedResamples} data-sample-size={result.configuration.sampleSize} data-confidence-level={result.configuration.confidenceLevel} data-statistic={result.configuration.statistic} data-statistic-unit={result.source.unit ?? ''} data-completed-resamples={result.completedResamples} data-failed-resamples={result.failedResamples}><div className="section-heading"><div><span className="eyebrow">真实 Bootstrap 结果</span><h3>{result.source.name} · {statisticLabel}</h3></div><ResultBadge label="自主重采样结果" /></div><section className="result-lineage bootstrap-lineage" aria-label="Bootstrap 运行谱系"><div className="result-lineage__heading"><strong>Bootstrap 运行谱系</strong><span>{result.resultVersion}</span></div><dl><div><dt>Bootstrap 运行标识</dt><dd title={result.bootstrapRunId}>{result.bootstrapRunId}</dd></div><div><dt>来源运行标识</dt><dd title={result.sourceRunId}>{result.sourceRunId}</dd></div><div><dt>来源序列</dt><dd>{result.source.kind === 'forecast' ? '预测' : '假设'} {result.source.id} · {result.source.trialIndexes.length.toLocaleString('zh-CN')} 个全局试验索引</dd></div><div><dt>模型哈希</dt><dd title={result.modelHash}>{result.modelHash}</dd></div><div><dt>引擎版本</dt><dd>{result.engineVersion}</dd></div><div><dt>来源结果版本</dt><dd>{result.sourceResultVersion}</dd></div><div><dt>生成时间</dt><dd title={result.createdAt}>{result.createdAt}</dd></div><div><dt>完成 / 请求 / 失败</dt><dd>{result.completedResamples.toLocaleString('zh-CN')} / {result.configuration.requestedResamples.toLocaleString('zh-CN')} / {result.failedResamples.toLocaleString('zh-CN')}</dd></div><div><dt>置信水平</dt><dd>{(result.configuration.confidenceLevel * 100).toFixed(1)}%</dd></div></dl></section><BootstrapHistogram result={result} /><dl className="bootstrap-summary"><dt>观测统计量</dt><dd>{formatResultNumber(result.observedStatistic)}</dd><dt>Bootstrap 均值</dt><dd>{formatResultNumber(result.bootstrapMean)}</dd><dt>偏差</dt><dd>{formatResultNumber(result.bias)}</dd><dt>标准误</dt><dd>{formatResultNumber(result.standardError)}</dd><dt>百分位法置信区间</dt><dd>[{formatResultNumber(result.confidenceInterval.lower)}, {formatResultNumber(result.confidenceInterval.upper)}]</dd><dt>重采样次数</dt><dd>{result.completedResamples.toLocaleString('zh-CN')} / {result.configuration.requestedResamples.toLocaleString('zh-CN')}</dd><dt>每次样本量</dt><dd>{result.configuration.sampleSize.toLocaleString('zh-CN')}</dd><dt>统计量单位</dt><dd>{result.source.unit ?? '来源未提供'}</dd><dt>随机种子</dt><dd>{result.configuration.seed.toLocaleString('zh-CN')}</dd></dl><div className="notice notice--neutral"><Info size={16} /><span>当前结果为产品自主有放回重采样证据；未采集 Oracle Bootstrap RNG、统计口径或图形黄金，不声明 Oracle 一致。</span></div></div>;
 }
 
-function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResult, executionMode, taskApi, modelKey, serverModelVersion }: { result: SimulationResult | null; assumptions: ModelObject[]; forecasts: ModelObject[]; initialResult: BootstrapResult | null; onResult: (result: BootstrapResult | null) => void; executionMode: ExecutionMode; taskApi: TaskApiClient; modelKey: string; serverModelVersion: string }) {
+function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResult, modelKey }: { result: SimulationResult | null; assumptions: ModelObject[]; forecasts: ModelObject[]; initialResult: BootstrapResult | null; onResult: (result: BootstrapResult | null) => void; modelKey: string}) {
   const [sourceKind, setSourceKind] = useState<BootstrapSourceKind>('forecast');
   const [sourceId, setSourceId] = useState(forecasts[0]?.id ?? '');
   const [resamples, setResamples] = useState('200');
@@ -9768,12 +8477,10 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
   const [status, setStatus] = useState<BootstrapUiStatus>('idle');
   const [bootstrapResult, setBootstrapResult] = useState<BootstrapResult | null>(null);
   const [error, setError] = useState('');
-  const [serverTask, setServerTask] = useState<SimulationTask | null>(null);
+
   const runToken = useRef(0);
-  const watchAbortRef = useRef<AbortController | null>(null);
-  const activeTaskRef = useRef<SimulationTask | null>(null);
-  const sourceServerTask = result ? adoptedServerSimulationTasks.get(result) ?? null : null;
-  const sourceContextKey = `${executionMode}|${result?.runId ?? ''}|${result?.modelHash ?? ''}|${sourceServerTask?.id ?? ''}|${modelKey}`;
+
+  const sourceContextKey = `${result?.runId ?? ''}|${result?.modelHash ?? ''}|${modelKey}`;
   const previousSourceContextKeyRef = useRef(sourceContextKey);
   const sourceContextInvalidatedRef = useRef(false);
   const variables = sourceKind === 'forecast' ? forecasts : assumptions;
@@ -9798,10 +8505,8 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
   const seedValue = Number(seed);
   const percentileValue = Number(percentile);
   const confidenceValue = Number(confidenceLevel);
-  const serverSourceDiagnostic = executionMode === 'server' && (!sourceServerTask || sourceServerTask.status !== 'succeeded')
-    ? '正式服务端 Bootstrap 只能绑定当前已采用的成功普通服务端仿真任务；当前结果来自离线、导入或缺少服务端任务身份。'
-    : undefined;
-  const configDiagnostic = serverSourceDiagnostic ?? (sourceDiagnostic
+
+  const configDiagnostic = (sourceDiagnostic
     ? `当前来源序列不可用于自助法：${sourceDiagnostic}`
       : !Number.isSafeInteger(resampleCount) || resampleCount < 2 || resampleCount > 100_000
         ? '重采样次数必须是 2 到 100,000 之间的整数。'
@@ -9818,11 +8523,7 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
                   : undefined);
   const invalidate = () => {
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: 'Bootstrap 配置或来源已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setStatus('idle'); setBootstrapResult(null); setError(''); onResult(null);
   };
   useEffect(() => {
@@ -9830,16 +8531,12 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
     previousSourceContextKeyRef.current = sourceContextKey;
     sourceContextInvalidatedRef.current = true;
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: 'Bootstrap 来源仿真已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setStatus('idle');
     setBootstrapResult(null);
     setError('');
     onResult(null);
-  }, [sourceContextKey, onResult, taskApi]);
+  }, [sourceContextKey, onResult]);
   useEffect(() => {
     if (!initialResult) return;
     if (sourceContextInvalidatedRef.current) {
@@ -9865,12 +8562,7 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
     setError('');
     setStatus('completed');
   }, [initialResult, result, onResult]);
-  useEffect(() => () => {
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: 'Bootstrap 界面已关闭。' }).catch(() => undefined);
-  }, [taskApi]);
+
   const changeSourceKind = (kind: BootstrapSourceKind) => {
     const nextVariables = kind === 'forecast' ? forecasts : assumptions;
     setSourceKind(kind);
@@ -9878,74 +8570,7 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
     setSampleSize('');
     invalidate();
   };
-  const adoptServerBootstrapTask = async (task: SimulationTask, configuration: { sourceKind: BootstrapSourceKind; sourceId: string; resamples: number; sampleSize: number; seed: number; statistic: BootstrapStatistic; percentile?: number; confidenceLevel: number }, token: number) => {
-    activeTaskRef.current = task;
-    setServerTask(task);
-    const controller = new AbortController();
-    watchAbortRef.current?.abort();
-    watchAbortRef.current = controller;
-    try {
-      const watched = await taskApi.watchTask(task.id, {
-        signal: controller.signal,
-        onTask: (nextTask) => {
-          if (token !== runToken.current) return;
-          activeTaskRef.current = nextTask;
-          setServerTask(nextTask);
-        },
-      });
-      if (token !== runToken.current) return;
-      activeTaskRef.current = watched.task;
-      setServerTask(watched.task);
-      if (watched.task.status === 'cancelled') {
-        setError('正式服务端 Bootstrap 任务已取消；不采用部分结果。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status === 'failed') {
-        setError(watched.task.error?.message ?? '正式服务端 Bootstrap 任务执行失败。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status !== 'succeeded') throw new Error('服务端 Bootstrap 任务未进入成功终态。');
-      const record = await taskApi.getBootstrapResult(watched.task.id);
-      if (token !== runToken.current || !result || !sourceServerTask) return;
-      const next = record.result;
-      const expectedPercentile = configuration.statistic === 'percentile' ? configuration.percentile : undefined;
-      const lineageDiagnostic = record.taskId !== watched.task.id
-        || record.model.id !== watched.task.model.id
-        || record.model.version !== watched.task.model.version
-        || watched.task.model.version !== serverModelVersion
-        || sourceServerTask.id === watched.task.id
-        ? '服务端 Bootstrap 结果的任务、来源任务或模型版本谱系不一致。'
-        : next.sourceRunId !== result.runId
-          || next.configuration.requestedResamples !== configuration.resamples
-          || next.configuration.sampleSize !== configuration.sampleSize
-          || next.configuration.seed !== configuration.seed
-          || next.configuration.statistic !== configuration.statistic
-          || next.configuration.percentile !== expectedPercentile
-          || next.configuration.confidenceLevel !== configuration.confidenceLevel
-          || next.source.kind !== configuration.sourceKind
-          || next.source.id !== configuration.sourceId
-          || next.completedResamples !== watched.task.completedTrials
-          || next.configuration.requestedResamples !== watched.task.requestedTrials
-          || next.failedResamples !== watched.task.errorCount
-          ? '服务端 Bootstrap 结果与来源、提交配置或任务计数不一致。'
-          : undefined;
-      const diagnostic = lineageDiagnostic ?? bootstrapResultDiagnostic(next, result);
-      setBootstrapResult(diagnostic ? null : structuredClone(next));
-      onResult(diagnostic ? null : structuredClone(next));
-      setError(diagnostic ?? '');
-      setStatus(diagnostic ? 'failed' : 'completed');
-    } catch (runError) {
-      if (token !== runToken.current || controller.signal.aborted) return;
-      setBootstrapResult(null);
-      onResult(null);
-      setError(runError instanceof Error ? runError.message : '服务端 Bootstrap 任务失败。');
-      setStatus('failed');
-    } finally {
-      if (watchAbortRef.current === controller) watchAbortRef.current = null;
-    }
-  };
+
   const run = () => {
     if (!result || configDiagnostic || status === 'running') return;
     const token = ++runToken.current;
@@ -9953,40 +8578,8 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
     setBootstrapResult(null);
     onResult(null);
     setError('');
-    setServerTask(null);
-    const configuration = { sourceKind, sourceId, resamples: resampleCount, sampleSize: sampleCount, seed: seedValue, statistic, ...(statistic === 'percentile' ? { percentile: percentileValue / 100 } : {}), confidenceLevel: confidenceValue / 100 };
-    if (executionMode === 'server') {
-      if (!sourceServerTask) {
-        setError('正式服务端 Bootstrap 缺少已采用的来源服务端任务。');
-        setStatus('failed');
-        return;
-      }
-      void taskApi.createBootstrapTask({
-        project: sourceServerTask.project,
-        model: sourceServerTask.model,
-        sourceTaskId: sourceServerTask.id,
-        sourceKind,
-        sourceId,
-        requestedResamples: resampleCount,
-        sampleSize: sampleCount,
-        seed: seedValue,
-        statistic,
-        ...(statistic === 'percentile' ? { percentile: percentileValue / 100 } : {}),
-        confidenceLevel: confidenceValue / 100,
-        metadata: { kind: 'cbw-open-model-bootstrap', modelHash: modelKey },
-      }).then((task) => {
-        if (token !== runToken.current) {
-          if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: 'Bootstrap 任务已被新的上下文取代。' }).catch(() => undefined);
-          return;
-        }
-        void adoptServerBootstrapTask(task, configuration, token);
-      }).catch((runError) => {
-        if (token !== runToken.current) return;
-        setError(runError instanceof Error ? runError.message : '服务端 Bootstrap 任务提交失败。');
-        setStatus('failed');
-      });
-      return;
-    }
+
+
     window.setTimeout(() => {
       if (token !== runToken.current) return;
       try {
@@ -10006,45 +8599,7 @@ function BootstrapPanel({ result, assumptions, forecasts, initialResult, onResul
       }
     }, 0);
   };
-  const cancelServerBootstrap = () => {
-    const task = activeTaskRef.current;
-    if (!task || !['queued', 'running', 'paused'].includes(task.status)) return;
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    void taskApi.cancelTask(task.id, { reason: '用户取消正式服务端 Bootstrap 任务。' }).then((cancelled) => {
-      if (activeTaskRef.current?.id !== cancelled.id) return;
-      activeTaskRef.current = cancelled;
-      setServerTask(cancelled);
-      setBootstrapResult(null);
-      onResult(null);
-      setError('正式服务端 Bootstrap 任务已取消；不采用部分结果。');
-      setStatus('failed');
-    }).catch((cancelError) => setError(cancelError instanceof Error ? cancelError.message : '取消正式服务端 Bootstrap 任务失败。'));
-  };
-  const retryServerBootstrap = () => {
-    const previous = activeTaskRef.current;
-    if (!previous || !['failed', 'cancelled'].includes(previous.status)) return;
-    const token = ++runToken.current;
-    const configuration = { sourceKind, sourceId, resamples: resampleCount, sampleSize: sampleCount, seed: seedValue, statistic, ...(statistic === 'percentile' ? { percentile: percentileValue / 100 } : {}), confidenceLevel: confidenceValue / 100 };
-    setStatus('running'); setBootstrapResult(null); setError(''); onResult(null);
-    void taskApi.retryTask(previous.id).then((task) => {
-      if (token !== runToken.current) return;
-      void adoptServerBootstrapTask(task, configuration, token);
-    }).catch((retryError) => {
-      if (token !== runToken.current) return;
-      setError(retryError instanceof Error ? retryError.message : '服务端 Bootstrap 任务重试失败。');
-      setStatus('failed');
-    });
-  };
-  if (executionMode === 'server' && status === 'running') {
-    const completed = serverTask?.completedTrials ?? 0;
-    const requested = serverTask?.requestedTrials ?? resampleCount;
-    const progress = requested > 0 ? Math.min(100, Math.max(0, completed / requested * 100)) : 0;
-    return <div className="bootstrap-panel bootstrap-panel--server-task" role="status" aria-live="polite" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask?.id ?? ''} data-source-task-id={sourceServerTask?.id ?? ''} data-task-status={serverTask?.status ?? 'preparing'} data-completed-resamples={completed} data-requested-resamples={requested} data-progress-percent={progress}><div className="section-heading"><div><span className="eyebrow">正式服务端 Bootstrap</span><h3>{serverTask ? serverTaskStatusLabels[serverTask.status] : '正在提交任务'}</h3></div><span className="module-status">{progress.toFixed(1)}%</span></div><div className="notice notice--info"><Activity size={16} /><span>{serverTask ? `任务 ${serverTask.id} 已完成 ${completed.toLocaleString('zh-CN')} / ${requested.toLocaleString('zh-CN')} 次重采样；成功前不显示图形或统计量。` : '正在绑定当前已采用的普通服务端仿真任务并提交 Bootstrap；不会上传离线结果或回退到浏览器计算。'}</span></div><progress value={completed} max={Math.max(1, requested)} aria-label="Bootstrap 服务端任务进度" /><div className="tool-actions"><Button onClick={cancelServerBootstrap} disabled={!serverTask || !['queued', 'running', 'paused'].includes(serverTask.status)}>取消 Bootstrap</Button></div></div>;
-  }
-  if (executionMode === 'server' && status === 'failed' && serverTask && ['failed', 'cancelled'].includes(serverTask.status)) {
-    return <div className="bootstrap-panel bootstrap-panel--server-task" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask.id} data-source-task-id={sourceServerTask?.id ?? ''} data-task-status={serverTask.status} data-completed-resamples={serverTask.completedTrials} data-requested-resamples={serverTask.requestedTrials}><div className="notice notice--danger" role="alert"><Info size={16} /><span><strong>{serverTask.status === 'cancelled' ? '正式服务端 Bootstrap 已取消' : '正式服务端 Bootstrap 失败'}</strong><small>{error || serverTask.error?.message || '未采用任何结果。'}</small></span></div><p>取消、失败或不完整任务不会展示、保存或导出部分 Bootstrap 结果。</p><div className="tool-actions"><Button variant="primary" onClick={retryServerBootstrap}>重试服务端任务</Button></div></div>;
-  }
+
   return <div className="bootstrap-panel"><div className="section-heading"><div><span className="eyebrow">自助法</span><h3>当前仿真序列有放回重采样</h3></div><span className={cx('module-status', status === 'completed' && 'is-complete')}>{status === 'running' ? '运行中' : status === 'completed' ? '结果可用' : status === 'failed' ? '运行失败' : sourceValid ? '可执行' : '来源不可用'}</span></div><p className="detail-copy">从当前无错误仿真结果中重复有放回抽样，估计所选统计量的分布、偏差、标准误与百分位法置信区间。</p><SessionResultNotice moduleName="自助法" /><div className="bootstrap-layout"><section className="bootstrap-config"><div className="form-grid form-grid--2"><Field label="来源类型"><select value={sourceKind} onChange={(event) => changeSourceKind(event.target.value as BootstrapSourceKind)}><option value="forecast">预测</option><option value="assumption">假设</option></select></Field><Field label="来源序列"><select value={sourceId} onChange={(event) => { setSourceId(event.target.value); setSampleSize(''); invalidate(); }}>{variables.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><Field label="重采样次数"><input type="number" min="2" max="100000" step="1" value={resamples} onChange={(event) => { setResamples(event.target.value); invalidate(); }} /></Field><Field label="每次样本量" hint={`留空使用来源序列的 ${sourceSeries?.values.length ?? 0} 个值`}><input type="number" min="1" step="1" placeholder={String(sourceSeries?.values.length ?? '')} value={sampleSize} onChange={(event) => { setSampleSize(event.target.value); invalidate(); }} /></Field><Field label="随机种子"><input type="number" step="1" value={seed} onChange={(event) => { setSeed(event.target.value); invalidate(); }} /></Field><Field label="统计量"><select value={statistic} onChange={(event) => { setStatistic(event.target.value as BootstrapStatistic); invalidate(); }}>{Object.entries(bootstrapStatisticLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>{statistic === 'percentile' && <Field label="百分位（%）"><input type="number" min="0" max="100" value={percentile} onChange={(event) => { setPercentile(event.target.value); invalidate(); }} /></Field>}<Field label="置信水平（%）"><input type="number" min="0" max="100" value={confidenceLevel} onChange={(event) => { setConfidenceLevel(event.target.value); invalidate(); }} /></Field></div><TrialIndexAuditNotice audit={sourceAudit} /><div className="notice notice--neutral" role="note"><Info size={16} /><span>公开用户指南的重采样默认值为 200 次。{statistic === 'percentile' ? '分析百分位数时建议至少使用 1,000 次重采样、每次至少 1,000 个试验值；此建议不自动改变当前配置。' : ''}</span></div>{configDiagnostic ? <div className="notice notice--warning" role="alert"><Info size={16} /><span>{configDiagnostic}</span></div> : <div className="notice notice--info"><Info size={16} /><span>将从 {sourceSeries!.values.length.toLocaleString('zh-CN')} 个真实试验值中执行 {resampleCount.toLocaleString('zh-CN')} 次重采样，每次样本量 {sampleCount.toLocaleString('zh-CN')}。</span></div>}<div className="tool-actions"><Button variant="primary" disabled={Boolean(configDiagnostic) || status === 'running'} onClick={run}>{status === 'running' ? <><Activity size={14} /> 运行中</> : <><Play size={14} /> 运行自助法</>}</Button></div></section><section className="bootstrap-result"><BootstrapResultPanel status={status} result={bootstrapResult} error={error} sourceResult={result} /></section></div></div>;
 }
 
@@ -10159,7 +8714,7 @@ function DataAnalysisResultPanel({ status, result, error, selectedColumnId, onSe
   return <div className="data-analysis-results" data-testid="data-analysis-result" {...attributes}><div className="section-heading"><div><span className="eyebrow">确定性数据分析结果</span><h3>{result.sheet} · {displayRange}</h3></div><ResultBadge label="自主分析结果" /></div><section className="result-lineage data-analysis-lineage" aria-label="数据分析来源与谱系" {...attributes}><div className="result-lineage__heading"><strong>来源与无随机性谱系</strong><span>{result.resultVersion}</span></div><dl><div><dt>分析运行标识</dt><dd title={result.analysisRunId}>{result.analysisRunId}</dd></div><div><dt>来源哈希</dt><dd title={result.sourceHash}>{result.sourceHash}</dd></div><div><dt>工作簿</dt><dd>{result.sourceWorkbookName}</dd></div><div><dt>工作表 / 区域</dt><dd title={result.range}>{result.sheet}!{displayRange}</dd></div><div><dt>引擎版本</dt><dd>{result.engineVersion}</dd></div><div><dt>结果版本</dt><dd>{result.resultVersion}</dd></div><div><dt>生成时间</dt><dd title={result.createdAt}>{result.createdAt}</dd></div><div><dt>随机性</dt><dd>无</dd></div><div><dt>数据行 / 原始列</dt><dd>{result.configuration.rowCount} / {result.configuration.columnCount}</dd></div><div><dt>有限数值列 / 原始列</dt><dd>{result.columns.length} / {result.configuration.columnCount}</dd></div><div><dt>箱数 / IQR 倍数</dt><dd>{result.configuration.binCount} / {result.configuration.outlierFenceMultiplier}</dd></div></dl></section><div className="data-analysis-table-wrap"><table className="statistics-table" aria-label="数据分析列质量" {...attributes}><thead><tr><th>列</th><th>区域</th><th>有效</th><th>缺失</th><th>非数值</th><th>非有限</th><th>唯一值</th><th>异常值</th></tr></thead><tbody>{result.columns.map((item) => <tr key={item.id} data-column-id={item.id} data-column-row-count={item.rowCount} data-valid-count={item.validCount} data-missing-count={item.missingCount} data-non-numeric-count={item.nonNumericCount} data-non-finite-count={item.nonFiniteCount}><th scope="row">{item.name}</th><td>{item.address}</td><td>{item.validCount}</td><td>{item.missingCount}</td><td>{item.nonNumericCount}</td><td>{item.nonFiniteCount}</td><td>{item.uniqueCount}</td><td>{item.outliers.count}</td></tr>)}</tbody></table></div><Field label="直方图列"><select value={column.id} onChange={(event) => onSelectColumn(event.target.value)}>{result.columns.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.validCount} 个有效值</option>)}</select></Field><DataAnalysisHistogram result={result} columnId={column.id} /><div className="data-analysis-table-wrap"><table className="statistics-table" aria-label="数据分析描述统计" {...attributes} data-column-id={column.id} data-valid-count={column.validCount} data-column-row-count={column.rowCount}><tbody><tr><th scope="row">有效数</th><td>{column.statistics.count}</td><th scope="row">均值</th><td>{formatResultNumber(column.statistics.mean)}</td></tr><tr><th scope="row">中位数</th><td>{formatResultNumber(column.statistics.median)}</td><th scope="row">样本标准差</th><td>{formatResultNumber(column.statistics.standardDeviation)}</td></tr><tr><th scope="row">方差</th><td>{formatResultNumber(column.statistics.variance)}</td><th scope="row">变异系数</th><td>{formatResultNumber(column.statistics.coefficientOfVariation)}</td></tr><tr><th scope="row">均值标准误</th><td>{formatResultNumber(column.statistics.meanStandardError)}</td><th scope="row">极差</th><td>{formatResultNumber(column.statistics.range)}</td></tr><tr><th scope="row">最小值</th><td>{formatResultNumber(column.statistics.minimum)}</td><th scope="row">最大值</th><td>{formatResultNumber(column.statistics.maximum)}</td></tr><tr><th scope="row">偏度</th><td>{formatResultNumber(column.statistics.skewness)}</td><th scope="row">峰度</th><td>{formatResultNumber(column.statistics.kurtosis)}</td></tr><tr><th scope="row">P10</th><td>{formatResultNumber(column.statistics.percentiles.p10)}</td><th scope="row">P25</th><td>{formatResultNumber(column.statistics.percentiles.p25)}</td></tr><tr><th scope="row">P50</th><td>{formatResultNumber(column.statistics.percentiles.p50)}</td><th scope="row">P75</th><td>{formatResultNumber(column.statistics.percentiles.p75)}</td></tr><tr><th scope="row">P90</th><td>{formatResultNumber(column.statistics.percentiles.p90)}</td><th scope="row">IQR 异常值数</th><td>{column.outliers.count}</td></tr><tr><th scope="row">IQR 下界</th><td>{formatResultNumber(column.outliers.lowerFence)}</td><th scope="row">IQR 上界</th><td>{formatResultNumber(column.outliers.upperFence)}</td></tr></tbody></table></div><div className="data-analysis-table-wrap"><table className="statistics-table" aria-label="数据分析成对相关" {...attributes}><thead><tr><th>左列</th><th>右列</th><th>同时有效样本</th><th>Pearson</th><th>Spearman</th><th>诊断</th></tr></thead><tbody>{result.correlations.length ? result.correlations.map((item) => <tr key={`${item.leftId}-${item.rightId}`} data-left-column-id={item.leftId} data-right-column-id={item.rightId} data-pair-count={item.pairCount} data-source-row-count={result.configuration.rowCount}><th scope="row">{item.leftName}</th><th scope="row">{item.rightName}</th><td>{item.pairCount} / {result.configuration.rowCount}</td><td>{item.pearson === null ? '不可用' : formatResultNumber(item.pearson)}</td><td>{item.spearman === null ? '不可用' : formatResultNumber(item.spearman)}</td><td>{item.diagnostic ?? '可计算'}</td></tr>) : <tr><td colSpan={6}>有效数值列少于两列，没有可计算的成对相关。</td></tr>}</tbody></table></div><div className="notice notice--neutral"><Info size={16} /><span>{result.diagnostics.join('；')}</span></div></div>;
 }
 
-function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddress, sheetCells, initialResult, onResult, executionMode, taskApi, modelKey, serverModelVersion, onCreateServerTask }: { workbookId: string; workbookName: string; activeSheet: string; selectedAddress: string; sheetCells: SheetCellMap; initialResult: DataAnalysisResult | null; onResult: (result: DataAnalysisResult | null) => void; executionMode: ExecutionMode; taskApi: TaskApiClient; modelKey: string; serverModelVersion: string; onCreateServerTask: (input: Omit<Parameters<TaskApiClient['createDataAnalysisTask']>[0], 'project' | 'model'>) => Promise<SimulationTask> }) {
+function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddress, sheetCells, initialResult, onResult, modelKey }: { workbookId: string; workbookName: string; activeSheet: string; selectedAddress: string; sheetCells: SheetCellMap; initialResult: DataAnalysisResult | null; onResult: (result: DataAnalysisResult | null) => void; modelKey: string}) {
   const proposedRange = useMemo(() => defaultAnalysisRange(activeSheet, selectedAddress, sheetCells), [activeSheet, selectedAddress, sheetCells]);
   const [range, setRange] = useState(proposedRange);
   const [hasHeader, setHasHeader] = useState(true);
@@ -10168,11 +8723,10 @@ function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddr
   const [status, setStatus] = useState<DataAnalysisUiStatus>('idle');
   const [result, setResult] = useState<DataAnalysisResult | null>(null);
   const [error, setError] = useState('');
-  const [serverTask, setServerTask] = useState<SimulationTask | null>(null);
+
   const [selectedColumnId, setSelectedColumnId] = useState('');
   const runToken = useRef(0);
-  const watchAbortRef = useRef<AbortController | null>(null);
-  const activeTaskRef = useRef<SimulationTask | null>(null);
+
   const extracted = useMemo(() => {
     try { return { table: extractAnalysisRangeTable(sheetCells, range, hasHeader), error: '' }; }
     catch (rangeError) { return { table: null, error: rangeError instanceof Error ? rangeError.message : '无法读取数据分析区域。' }; }
@@ -10183,7 +8737,7 @@ function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddr
     try { return dataAnalysisSourceHash(dataset); }
     catch { return ''; }
   }, [dataset]);
-  const sourceContextRef = useRef({ executionMode, modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells });
+  const sourceContextRef = useRef({ modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells });
   const sourceContextInvalidatedRef = useRef(false);
   const parsed = parseCellRange(range);
   const bins = Number(binCount);
@@ -10206,11 +8760,7 @@ function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddr
                 : '';
   const invalidate = () => {
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '数据分析配置已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setStatus('idle'); setResult(null); setError(''); setSelectedColumnId(''); onResult(null);
   };
   useEffect(() => {
@@ -10239,129 +8789,27 @@ function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddr
   }, [initialResult, onResult]);
   useEffect(() => {
     const previous = sourceContextRef.current;
-    if (previous.executionMode === executionMode && previous.modelKey === modelKey && previous.workbookId === workbookId && previous.workbookName === workbookName && previous.activeSheet === activeSheet && previous.proposedRange === proposedRange && previous.sheetCells === sheetCells) return;
-    sourceContextRef.current = { executionMode, modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells };
+    if (previous.modelKey === modelKey && previous.workbookId === workbookId && previous.workbookName === workbookName && previous.activeSheet === activeSheet && previous.proposedRange === proposedRange && previous.sheetCells === sheetCells) return;
+    sourceContextRef.current = { modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells };
     sourceContextInvalidatedRef.current = true;
     const hadCurrentResult = Boolean(result || initialResult);
     runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '数据分析来源或执行模式已变化。' }).catch(() => undefined);
-    activeTaskRef.current = null;
-    setServerTask(null);
+
     setRange(proposedRange);
     setResult(null);
     setSelectedColumnId('');
     onResult(null);
     setError(hadCurrentResult ? '当前工作簿、工作表或区域内容已变化；旧数据分析结果已失效，请重新运行。' : '');
     setStatus(hadCurrentResult ? 'failed' : 'idle');
-  }, [executionMode, modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells, result, initialResult, onResult, taskApi]);
-  useEffect(() => () => {
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    const activeTask = activeTaskRef.current;
-    if (activeTask && ['queued', 'running', 'paused'].includes(activeTask.status)) void taskApi.cancelTask(activeTask.id, { reason: '数据分析界面已关闭。' }).catch(() => undefined);
-  }, [taskApi]);
-  const adoptServerDataAnalysisTask = async (task: SimulationTask, submittedDataset: DataAnalysisDataset, submittedSourceHash: string, submittedBins: number, submittedMultiplier: number, token: number) => {
-    activeTaskRef.current = task;
-    setServerTask(task);
-    const controller = new AbortController();
-    watchAbortRef.current?.abort();
-    watchAbortRef.current = controller;
-    try {
-      const watched = await taskApi.watchTask(task.id, {
-        signal: controller.signal,
-        onTask: (nextTask) => {
-          if (token !== runToken.current) return;
-          activeTaskRef.current = nextTask;
-          setServerTask(nextTask);
-        },
-      });
-      if (token !== runToken.current) return;
-      activeTaskRef.current = watched.task;
-      setServerTask(watched.task);
-      if (watched.task.status === 'cancelled') {
-        setError('正式服务端数据分析任务已取消；不采用部分结果。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status === 'failed') {
-        setError(watched.task.error?.message ?? '正式服务端数据分析任务执行失败。');
-        setStatus('failed');
-        return;
-      }
-      if (watched.task.status !== 'succeeded') throw new Error('服务端数据分析任务未进入成功终态。');
-      const record = await taskApi.getDataAnalysisResult(watched.task.id);
-      if (token !== runToken.current) return;
-      const next = record.result;
-      const lineageDiagnostic = record.taskId !== watched.task.id
-        || record.model.id !== watched.task.model.id
-        || record.model.version !== watched.task.model.version
-        || watched.task.model.version !== serverModelVersion
-        || watched.task.randomSeed !== 0
-        || watched.task.requestedTrials !== 1
-        || watched.task.completedTrials !== 1
-        || watched.task.errorCount !== 0
-        ? '服务端数据分析结果的任务、模型版本或完成计数谱系不一致。'
-        : next.sourceWorkbookId !== submittedDataset.sourceWorkbookId
-          || next.sourceWorkbookName !== submittedDataset.sourceWorkbookName
-          || next.sheet !== submittedDataset.sheet
-          || next.range !== submittedDataset.range
-          || next.sourceHash !== submittedSourceHash
-          || next.configuration.hasHeader !== submittedDataset.hasHeader
-          || next.configuration.binCount !== submittedBins
-          || next.configuration.outlierFenceMultiplier !== submittedMultiplier
-          || next.randomness !== 'none'
-          ? '服务端数据分析结果与提交的来源区域、哈希或配置不一致。'
-          : undefined;
-      // This local recomputation is a fail-closed result audit only; the
-      // production analysis itself has already completed on the server.
-      const diagnostic = lineageDiagnostic ?? dataAnalysisResultDiagnostic(next, submittedDataset);
-      setResult(diagnostic ? null : structuredClone(next));
-      onResult(diagnostic ? null : structuredClone(next));
-      setSelectedColumnId(diagnostic ? '' : next.columns[0]?.id ?? '');
-      setError(diagnostic ?? '');
-      setStatus(diagnostic ? 'failed' : 'completed');
-    } catch (runError) {
-      if (token !== runToken.current || controller.signal.aborted) return;
-      setResult(null); onResult(null);
-      setError(runError instanceof Error ? runError.message : '服务端数据分析任务失败。');
-      setStatus('failed');
-    } finally {
-      if (watchAbortRef.current === controller) watchAbortRef.current = null;
-    }
-  };
+  }, [modelKey, workbookId, workbookName, activeSheet, proposedRange, sheetCells, result, initialResult, onResult]);
+
   const run = () => {
     if (!extracted.table || !dataset || !sourceHash || configDiagnostic || status === 'running') return;
     const token = ++runToken.current;
     setStatus('running');
     setResult(null);
     setError('');
-    setServerTask(null);
-    if (executionMode === 'server') {
-      void onCreateServerTask({
-        sourceWorkbookId: workbookId,
-        sourceWorkbookName: workbookName,
-        sheet: dataset.sheet,
-        range: dataset.range,
-        sourceHash,
-        hasHeader,
-        binCount: bins,
-        outlierFenceMultiplier: multiplier,
-        metadata: { kind: 'cbw-open-model-data-analysis', modelHash: modelKey },
-      }).then((task) => {
-        if (token !== runToken.current) {
-          if (['queued', 'running', 'paused'].includes(task.status)) void taskApi.cancelTask(task.id, { reason: '数据分析任务已被新的上下文取代。' }).catch(() => undefined);
-          return;
-        }
-        void adoptServerDataAnalysisTask(task, dataset, sourceHash, bins, multiplier, token);
-      }).catch((runError) => {
-        if (token !== runToken.current) return;
-        setError(runError instanceof Error ? runError.message : '服务端数据分析任务提交失败。');
-        setStatus('failed');
-      });
-      return;
-    }
+
     window.setTimeout(() => {
       if (token !== runToken.current) return;
       try {
@@ -10382,54 +8830,11 @@ function DataAnalysisPanel({ workbookId, workbookName, activeSheet, selectedAddr
       }
     }, 0);
   };
-  const cancelServerDataAnalysis = () => {
-    const task = activeTaskRef.current;
-    if (!task || !['queued', 'running', 'paused'].includes(task.status)) return;
-    runToken.current += 1;
-    watchAbortRef.current?.abort();
-    void taskApi.cancelTask(task.id, { reason: '用户取消正式服务端数据分析任务。' }).then((cancelled) => {
-      if (activeTaskRef.current?.id !== cancelled.id) return;
-      activeTaskRef.current = cancelled;
-      setServerTask(cancelled);
-      setResult(null); onResult(null);
-      setError('正式服务端数据分析任务已取消；不采用部分结果。');
-      setStatus('failed');
-    }).catch((cancelError) => {
-      if (activeTaskRef.current?.id !== task.id) return;
-      activeTaskRef.current = null;
-      setServerTask(null);
-      setResult(null); onResult(null);
-      setError(cancelError instanceof Error ? cancelError.message : '取消正式服务端数据分析任务失败。');
-      setStatus('failed');
-    });
-  };
-  const retryServerDataAnalysis = () => {
-    const previous = activeTaskRef.current;
-    if (!previous || !dataset || !sourceHash || !['failed', 'cancelled'].includes(previous.status)) return;
-    const token = ++runToken.current;
-    setStatus('running'); setResult(null); setError(''); onResult(null);
-    void taskApi.retryTask(previous.id).then((task) => {
-      if (token !== runToken.current) return;
-      void adoptServerDataAnalysisTask(task, dataset, sourceHash, bins, multiplier, token);
-    }).catch((retryError) => {
-      if (token !== runToken.current) return;
-      setError(retryError instanceof Error ? retryError.message : '服务端数据分析任务重试失败。');
-      setStatus('failed');
-    });
-  };
-  if (executionMode === 'server' && status === 'running') {
-    const completed = serverTask?.completedTrials ?? 0;
-    const requested = serverTask?.requestedTrials ?? 1;
-    const progress = requested > 0 ? Math.min(100, Math.max(0, completed / requested * 100)) : 0;
-    return <div className="data-analysis-panel data-analysis-panel--server-task" role="status" aria-live="polite" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask?.id ?? ''} data-task-status={serverTask?.status ?? 'preparing'} data-completed-units={completed} data-requested-units={requested} data-progress-percent={progress} data-source-hash={sourceHash}><div className="section-heading"><div><span className="eyebrow">正式服务端数据分析</span><h3>{serverTask ? serverTaskStatusLabels[serverTask.status] : '正在准备版本化模型'}</h3></div><span className="module-status">{progress.toFixed(1)}%</span></div><div className="notice notice--info"><Activity size={16} /><span>{serverTask ? `任务 ${serverTask.id} 已完成 ${completed.toLocaleString('zh-CN')} / ${requested.toLocaleString('zh-CN')} 个分析单元；成功前不显示图表或统计量。` : '正在提交当前版本化工作簿区域；正式模式不会调用浏览器本地数据分析或 Oracle 运行时。'}</span></div><progress value={completed} max={Math.max(1, requested)} aria-label="数据分析服务端任务进度" /><div className="tool-actions"><Button onClick={cancelServerDataAnalysis} disabled={!serverTask || !['queued', 'running', 'paused'].includes(serverTask.status)}>取消数据分析</Button></div></div>;
-  }
-  if (executionMode === 'server' && status === 'failed' && serverTask && ['failed', 'cancelled'].includes(serverTask.status)) {
-    return <div className="data-analysis-panel data-analysis-panel--server-task" data-execution-mode="server" data-task-source="formal-server-task" data-task-id={serverTask.id} data-task-status={serverTask.status} data-completed-units={serverTask.completedTrials} data-requested-units={serverTask.requestedTrials} data-source-hash={sourceHash}><div className="notice notice--danger" role="alert"><Info size={16} /><span><strong>{serverTask.status === 'cancelled' ? '正式服务端数据分析已取消' : '正式服务端数据分析失败'}</strong><small>{error || serverTask.error?.message || '未采用任何结果。'}</small></span></div><p>取消、失败或不完整任务不会展示、保存或导出部分数据分析结果。</p><div className="tool-actions"><Button variant="primary" onClick={retryServerDataAnalysis}>重试服务端任务</Button></div></div>;
-  }
+
   return <div className="data-analysis-panel"><div className="section-heading"><div><span className="eyebrow">ANA-009 数据分析</span><h3>真实工作表区域统计与质量分析</h3></div><span className={cx('module-status', status === 'completed' && 'is-complete')}>{status === 'running' ? '运行中' : status === 'completed' ? '结果可用' : status === 'failed' ? '运行失败' : configDiagnostic ? '配置待修正' : '可执行'}</span></div><p className="detail-copy">按工作表原始行号保留缺失值与文本位置，避免各列独立压缩后产生错误的成对相关。</p><SessionResultNotice moduleName="数据分析" /><div className="data-analysis-layout"><section className="data-analysis-config" aria-label="数据分析配置"><Field label="连续区域" error={configDiagnostic || undefined} hint={extracted.table ? `${extracted.table.rowNumbers.length} 行 × ${extracted.table.columns.length} 列；${finiteColumns} 列含有限数值` : '例如：Sheet1!A1:D100'}><input value={range} onChange={(event) => { setRange(event.target.value); invalidate(); }} /></Field><label className="check-row"><input type="checkbox" checked={hasHeader} onChange={(event) => { setHasHeader(event.target.checked); invalidate(); }} /> 首行包含标题</label><div className="form-grid form-grid--2"><Field label="直方图箱数"><input type="number" min="1" max="200" step="1" value={binCount} onChange={(event) => { setBinCount(event.target.value); invalidate(); }} /></Field><Field label="IQR 异常值倍数"><input type="number" min="0" max="100" step="0.1" value={iqrMultiplier} onChange={(event) => { setIqrMultiplier(event.target.value); invalidate(); }} /></Field></div>{configDiagnostic ? <div className="notice notice--warning"><Info size={16} /><span>{configDiagnostic}</span></div> : <div className="notice notice--info"><Info size={16} /><span>将分析 {extracted.table!.range} 的真实单元格；该过程不使用随机数。</span></div>}<div className="tool-actions"><Button variant="primary" disabled={Boolean(configDiagnostic) || status === 'running'} onClick={run}>{status === 'running' ? <><Activity size={14} /> 运行中</> : <><Play size={14} /> 运行数据分析</>}</Button></div></section><section className="data-analysis-result"><DataAnalysisResultPanel status={status} result={result} error={error} selectedColumnId={selectedColumnId} onSelectColumn={setSelectedColumnId} /></section></div></div>;
 }
 
-function ToolsGallery({ selection, setSelection, onBack, onRunFit, onRunDecisionTable, onRunScenario, onRunTornado, onRunTwoDimensional, twoDimensionalExecutionMode, twoDimensionalTaskApi, onCreateTwoDimensionalTask, onCreateDataAnalysisTask, assumptions, forecasts, workbookId, twoDimensionalModelKey, serverModelVersion, workbookName, activeSheet, selectedAddress, sheetCells, hasResults, simulationResult, canRunDecisionTable, bootstrapResult, onBootstrapResult, dataAnalysisResult, onDataAnalysisResult, twoDimensionalResult, onTwoDimensionalResult }: { selection: string; setSelection: (value: string) => void; onBack: () => void; onRunFit: () => void; onRunDecisionTable: () => void; onRunScenario: () => void; onRunTornado: () => void; onRunTwoDimensional: (options: TwoDimensionalSimulationOptions) => TwoDimensionalSimulationResult; twoDimensionalExecutionMode: ExecutionMode; twoDimensionalTaskApi: TaskApiClient; onCreateTwoDimensionalTask: (options: TwoDimensionalSimulationOptions) => Promise<SimulationTask>; onCreateDataAnalysisTask: (input: Omit<Parameters<TaskApiClient['createDataAnalysisTask']>[0], 'project' | 'model'>) => Promise<SimulationTask>; assumptions: ModelObject[]; forecasts: ModelObject[]; workbookId: string; twoDimensionalModelKey: string; serverModelVersion: string; workbookName: string; activeSheet: string; selectedAddress: string; sheetCells: SheetCellMap; hasResults: boolean; simulationResult: SimulationResult | null; canRunDecisionTable: boolean; bootstrapResult: BootstrapResult | null; onBootstrapResult: (result: BootstrapResult | null) => void; dataAnalysisResult: DataAnalysisResult | null; onDataAnalysisResult: (result: DataAnalysisResult | null) => void; twoDimensionalResult: TwoDimensionalSimulationResult | null; onTwoDimensionalResult: (result: TwoDimensionalSimulationResult | null) => void }) {
+function ToolsGallery({ selection, setSelection, onBack, onRunFit, onRunDecisionTable, onRunScenario, onRunTornado, onRunTwoDimensional, assumptions, forecasts, workbookId, twoDimensionalModelKey, workbookName, activeSheet, selectedAddress, sheetCells, hasResults, simulationResult, canRunDecisionTable, bootstrapResult, onBootstrapResult, dataAnalysisResult, onDataAnalysisResult, twoDimensionalResult, onTwoDimensionalResult }: { selection: string; setSelection: (value: string) => void; onBack: () => void; onRunFit: () => void; onRunDecisionTable: () => void; onRunScenario: () => void; onRunTornado: () => void; onRunTwoDimensional: (options: TwoDimensionalSimulationOptions) => TwoDimensionalSimulationResult; assumptions: ModelObject[]; forecasts: ModelObject[]; workbookId: string; twoDimensionalModelKey: string; workbookName: string; activeSheet: string; selectedAddress: string; sheetCells: SheetCellMap; hasResults: boolean; simulationResult: SimulationResult | null; canRunDecisionTable: boolean; bootstrapResult: BootstrapResult | null; onBootstrapResult: (result: BootstrapResult | null) => void; dataAnalysisResult: DataAnalysisResult | null; onDataAnalysisResult: (result: DataAnalysisResult | null) => void; twoDimensionalResult: TwoDimensionalSimulationResult | null; onTwoDimensionalResult: (result: TwoDimensionalSimulationResult | null) => void }) {
   const tools = ['Batch Fit', 'Bootstrap', 'Decision Table', 'Two-Dimensional Simulation', 'Scenario Analysis', 'Tornado', 'Data Analysis', 'EPM'];
   const descriptions: Record<string, string> = { 'Batch Fit': '读取当前工作表区域，估计候选概率分布参数并按 K-S 统计量排序。', Bootstrap: '通过重复重采样评估统计量稳定性。', 'Decision Table': '枚举决策变量组合并比较预测结果。', 'Scenario Analysis': '筛选满足目标条件的试验场景。', Tornado: '展示关键输入对目标结果的影响排序。', 'Data Analysis': '执行描述统计与数据质量分析。', EPM: '企业绩效管理系统连接适配。' };
   const fitAvailable = selection === 'Batch Fit';
@@ -10439,9 +8844,9 @@ function ToolsGallery({ selection, setSelection, onBack, onRunFit, onRunDecision
   const available = fitAvailable || decisionTableAvailable || scenarioAvailable || tornadoAvailable;
   const needsResults = selection === 'Scenario Analysis' || selection === 'Tornado';
   const navigation = <aside>{tools.map((tool) => <button key={tool} className={selection === tool ? 'is-active' : ''} onClick={() => setSelection(tool)}><Calculator size={17} />{toolLabels[tool]}</button>)}</aside>;
-  if (selection === 'Bootstrap') return <div className="tools-layout tools-layout--bootstrap">{navigation}<section><BootstrapPanel result={simulationResult} assumptions={assumptions} forecasts={forecasts} initialResult={bootstrapResult} onResult={onBootstrapResult} executionMode={twoDimensionalExecutionMode} taskApi={twoDimensionalTaskApi} modelKey={twoDimensionalModelKey} serverModelVersion={serverModelVersion} /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
-  if (selection === 'Data Analysis') return <div className="tools-layout tools-layout--data-analysis">{navigation}<section><DataAnalysisPanel workbookId={workbookId} workbookName={workbookName} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={sheetCells} initialResult={dataAnalysisResult} onResult={onDataAnalysisResult} executionMode={twoDimensionalExecutionMode} taskApi={twoDimensionalTaskApi} modelKey={twoDimensionalModelKey} serverModelVersion={serverModelVersion} onCreateServerTask={onCreateDataAnalysisTask} /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
-  if (selection === 'Two-Dimensional Simulation') return <div className="tools-layout tools-layout--two-dimensional">{navigation}<section><TwoDimensionalSimulationPanel assumptions={assumptions} forecasts={forecasts} modelKey={twoDimensionalModelKey} serverModelVersion={serverModelVersion} executionMode={twoDimensionalExecutionMode} taskApi={twoDimensionalTaskApi} onCreateTask={onCreateTwoDimensionalTask} onRun={onRunTwoDimensional} initialResult={twoDimensionalResult} onResult={onTwoDimensionalResult} /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
+  if (selection === 'Bootstrap') return <div className="tools-layout tools-layout--bootstrap">{navigation}<section><BootstrapPanel result={simulationResult} assumptions={assumptions} forecasts={forecasts} initialResult={bootstrapResult} onResult={onBootstrapResult}   modelKey={twoDimensionalModelKey}  /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
+  if (selection === 'Data Analysis') return <div className="tools-layout tools-layout--data-analysis">{navigation}<section><DataAnalysisPanel workbookId={workbookId} workbookName={workbookName} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={sheetCells} initialResult={dataAnalysisResult} onResult={onDataAnalysisResult}   modelKey={twoDimensionalModelKey}   /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
+  if (selection === 'Two-Dimensional Simulation') return <div className="tools-layout tools-layout--two-dimensional">{navigation}<section><TwoDimensionalSimulationPanel assumptions={assumptions} forecasts={forecasts} modelKey={twoDimensionalModelKey}     onRun={onRunTwoDimensional} initialResult={twoDimensionalResult} onResult={onTwoDimensionalResult} /><div className="tool-actions tools-back"><Button onClick={onBack}>返回工作区</Button></div></section></div>;
   return <div className="tools-layout">{navigation}<section><span className="module-status">{available ? '计算能力可用' : needsResults ? '需要计算结果' : selection === 'Decision Table' ? '需要决策变量和预测' : '当前功能未启用'}</span><h3>{toolLabels[selection]}</h3><p>{descriptions[selection]}</p><div className="tool-wireframe"><div><span>输入来源</span><code>{needsResults ? (hasResults ? '当前仿真试验序列' : '尚无计算结果') : selection === 'Decision Table' ? '当前工作簿决策变量和预测' : selection === 'EPM' ? '连接配置' : '当前工作簿选区'}</code></div><div><span>{fitAvailable ? '拟合方法' : decisionTableAvailable ? '分析方法' : scenarioAvailable ? '分析方法' : tornadoAvailable ? '分析方法' : '计算能力'}</span><code>{fitAvailable ? '参数估计 + K-S 排序' : decisionTableAvailable ? '离散组合 + 逐组重算' : scenarioAvailable ? '条件筛选 + 统计汇总' : tornadoAvailable ? '低/高分位影响排序' : '未接入真实计算能力'}</code></div><div><span>{available ? '结果状态' : '可用状态'}</span><code>{available ? '真实数据驱动' : '入口已禁用'}</code></div></div><div className="notice notice--info"><Info size={16} /><span>{fitAvailable ? '拟合结果来自当前模型中的数值，并可将排名第一的分布参数保存到假设。' : decisionTableAvailable ? '决策表结果来自当前工作簿 evaluator 的逐组合计算。' : scenarioAvailable ? '分析结果来自当前运行的实际试验序列，不读取历史缓存。' : tornadoAvailable ? '分析结果来自当前假设和目标预测的真实试验序列。' : '该功能尚未接入真实计算能力，当前配置不会生成结果。'}</span></div><div className="tool-actions"><Button onClick={onBack}>返回工作区</Button>{fitAvailable && <Button variant="primary" onClick={onRunFit}>开始拟合</Button>}{selection === 'Decision Table' && <Button variant="primary" disabled={!canRunDecisionTable} onClick={onRunDecisionTable}>{canRunDecisionTable ? '配置决策表' : '先定义变量'}</Button>}{selection === 'Scenario Analysis' && <Button variant="primary" disabled={!scenarioAvailable} onClick={onRunScenario}>{scenarioAvailable ? '配置情景' : '先完成计算'}</Button>}{selection === 'Tornado' && <Button variant="primary" disabled={!tornadoAvailable} onClick={onRunTornado}>{tornadoAvailable ? '配置龙卷风图' : '先完成计算'}</Button>}{!available && !needsResults && selection !== 'Decision Table' && <Button variant="primary" disabled>暂不可用</Button>}</div></section></div>;
 }
 

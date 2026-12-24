@@ -19,7 +19,9 @@ describe('Predictor 方法比较契约', () => {
       method: 'auto',
     });
 
-    expect(result.methodComparisons).toHaveLength(9);
+    expect(result.methodComparisons).toHaveLength(10);
+    expect(result.methodComparisons?.filter((item) => item.method === 'seasonal-arima')).toHaveLength(2);
+    expect(result.methodComparisons?.filter((item) => item.method === 'seasonal-arima').every((item) => item.status === 'unavailable')).toBe(true);
     expect(result.methodComparisons?.find((item) => item.arimaOrder?.p === 2 && item.arimaOrder.d === 1 && item.arimaOrder.q === 1)).toMatchObject({
       status: 'unavailable',
       diagnostic: 'ARIMA(2,1,1) 自动比较至少需要 60 个观测值；仍可由用户显式选择。',
@@ -31,8 +33,8 @@ describe('Predictor 方法比较契约', () => {
 
     render(createElement(PredictorTrendWorkspace, { type: 'Trend', setType: vi.fn(), result }));
     const gallery = screen.getByRole('region', { name: '预测方法比较' });
-    expect(gallery).toHaveAttribute('data-method-gallery-count', '9');
-    expect(gallery.querySelectorAll('tbody tr')).toHaveLength(9);
+    expect(gallery).toHaveAttribute('data-method-gallery-count', '10');
+    expect(gallery.querySelectorAll('tbody tr')).toHaveLength(10);
     expect(gallery.querySelector('[data-method-selected="true"]')).toHaveTextContent('最佳方法');
     expect(gallery).toHaveTextContent('不可用：');
   });

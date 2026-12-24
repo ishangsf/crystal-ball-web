@@ -22,7 +22,7 @@ function fixture() {
 describe('项目与模型不可变版本服务', () => {
   it('模型设计者创建项目版本和所属模型版本，并可无损读取', async () => {
     const { versions } = fixture();
-    const project = await versions.createProjectVersion(designer, {
+    const project = await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] },
       entity: { id: 'project-1', version: '2026.08' }, data: { name: '现金流项目', owner: '风险团队' },
     });
     const model = await versions.createModelVersion(designer, {
@@ -38,12 +38,12 @@ describe('项目与模型不可变版本服务', () => {
 
   it('拒绝分析人员写版本、重复版本和不存在的项目引用', async () => {
     const { versions } = fixture();
-    await expect(versions.createProjectVersion(analyst, {
+    await expect(versions.createProjectVersion(analyst, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] },
       entity: { id: 'project-1', version: '1' }, data: {},
     })).rejects.toMatchObject({ code: 'PERMISSION_DENIED' });
 
-    await versions.createProjectVersion(designer, { entity: { id: 'project-1', version: '1' }, data: {} });
-    await expect(versions.createProjectVersion(designer, { entity: { id: 'project-1', version: '1' }, data: {} }))
+    await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-1', version: '1' }, data: {} });
+    await expect(versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-1', version: '1' }, data: {} }))
       .rejects.toMatchObject({ code: 'TASK_ALREADY_EXISTS' });
     await expect(versions.createModelVersion(designer, {
       entity: { id: 'model-1', version: '1' }, project: { id: 'missing', version: '1' }, data: {},
@@ -52,8 +52,8 @@ describe('项目与模型不可变版本服务', () => {
 
   it('任务创建必须引用存在且归属一致的项目和模型版本', async () => {
     const { versions, tasks } = fixture();
-    await versions.createProjectVersion(designer, { entity: { id: 'project-1', version: '1' }, data: {} });
-    await versions.createProjectVersion(designer, { entity: { id: 'project-2', version: '1' }, data: {} });
+    await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-1', version: '1' }, data: {} });
+    await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-2', version: '1' }, data: {} });
     await versions.createModelVersion(designer, {
       entity: { id: 'model-1', version: '1' }, project: { id: 'project-1', version: '1' }, data: {},
     });
@@ -76,9 +76,9 @@ describe('项目与模型不可变版本服务', () => {
     let time = Date.parse('2026-08-12T02:00:00.000Z');
     const persistence = createInMemoryPlatformPersistence({ clock: () => new Date(time).toISOString() });
     const versions = new VersionApplicationService(persistence.projects, persistence.models, () => new Date(time).toISOString());
-    await versions.createProjectVersion(designer, { entity: { id: 'project-list', version: '1' }, data: {} });
+    await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-list', version: '1' }, data: {} });
     time += 1_000;
-    await versions.createProjectVersion(designer, { entity: { id: 'project-list', version: '2' }, data: {} });
+    await versions.createProjectVersion(designer, { access: { memberIds: ["analyst","auditor","model_designer","system_administrator","designer-version","analyst-version"] }, entity: { id: 'project-list', version: '2' }, data: {} });
 
     await expect(versions.listProjectVersions(analyst, { id: 'project-list', newestFirst: true, limit: 1 }))
       .resolves.toMatchObject([{ entity: { version: '2' } }]);

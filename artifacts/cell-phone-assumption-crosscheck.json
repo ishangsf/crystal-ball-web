@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "evidenceType": "cell-phone-assumption-definition-crosscheck",
-  "generatedAt": "2026-08-28T02:20:26.744Z",
+  "generatedAt": "2026-10-19T09:26:24.512Z",
   "status": "已核对分布定义",
   "safety": {
     "workbookReadOnly": true,

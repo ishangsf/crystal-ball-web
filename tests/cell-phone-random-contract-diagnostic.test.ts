@@ -1,13 +1,16 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, unlinkSync, rmdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const scriptPath = resolve(repositoryRoot, 'scripts/build-cell-phone-input-contract-evidence.ts');
 const tsxCliPath = resolve(repositoryRoot, 'node_modules/tsx/dist/cli.mjs');
-const outputPath = resolve(repositoryRoot, 'artifacts/cell-phone-input-contract-investigation.json');
+const outputDir = mkdtempSync(resolve(tmpdir(), 'cbw-test-'));
+const outputPath = resolve(outputDir, 'result.json');
+afterAll(() => { unlinkSync(outputPath); rmdirSync(outputDir); });
 
 type Diagnostic = {
   schemaVersion: string;
@@ -35,7 +38,7 @@ type Diagnostic = {
 let diagnostic: Diagnostic;
 
 beforeAll(() => {
-  execFileSync(process.execPath, [tsxCliPath, scriptPath], { cwd: repositoryRoot, stdio: 'pipe' });
+  execFileSync(process.execPath, [tsxCliPath, scriptPath, '--output', outputPath], { cwd: repositoryRoot, stdio: 'pipe' });
   diagnostic = JSON.parse(readFileSync(outputPath, 'utf8')) as Diagnostic;
 });
 

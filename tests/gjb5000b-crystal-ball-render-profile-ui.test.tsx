@@ -86,7 +86,11 @@ describe('GJB 5000B Crystal Ball 11.1 兼容渲染配置', () => {
     expect(compatibilitySvg).toHaveAttribute('data-display-include-maximum', 'true');
     expect(compatibilitySvg).toHaveAttribute('data-oracle-native-crop-width', '674');
     expect(compatibilitySvg).toHaveAttribute('data-oracle-native-crop-height', '364');
-    expect(compatibilitySvg.querySelector('.compatibility-canvas-background')).not.toBeNull();
+    const compatibilityFrame = compatibilitySvg.querySelector<SVGRectElement>('.compatibility-canvas-background');
+    expect(compatibilityFrame).toMatchObject({
+      outerHTML: expect.stringMatching(/x="0" y="0" width="674" height="364" fill="#F0F0F0".*data-profile-canvas-background="oracle-crystal-ball-11\.1"/),
+    });
+    expect(stylesSource).toMatch(/\.result-chart\[data-render-profile="oracle-crystal-ball-11\.1"\] \.compatibility-canvas-background\s*\{[^}]*stroke:\s*#787878;[^}]*stroke-width:\s*1;/);
     expect(compatibilitySvg.querySelector('.axis-title')).toBeNull();
     expect(compatibilitySvg.querySelector('.distribution-profile-title')).not.toBeNull();
     expect(compatibilitySvg.querySelector('.distribution-baseline-handles')).not.toBeNull();
@@ -315,6 +319,7 @@ describe('GJB 5000B Crystal Ball 11.1 兼容渲染配置', () => {
     expect(svg).toHaveAttribute('data-render-data-source', 'product-runtime');
     expect(svg).toHaveAttribute('data-oracle-replay-available', 'false');
     expect(svg).toHaveAttribute('data-view-box', '0 0 640 290');
+    expect(svg.querySelector('.compatibility-canvas-background')).toBeNull();
   });
 
   it('窄宽度开发验收图表保持工具栏分组、按钮标签不换行且不暴露兼容配置选择器', async () => {

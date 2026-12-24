@@ -34,8 +34,6 @@ export class PlatformMetrics {
   private readonly requestTotals = new Map<MetricKey, number>();
   private readonly requestDurationMilliseconds = new Map<MetricKey, number>();
   private activeRequests = 0;
-  private taskEvents = 0;
-  private sseConnections = 0;
 
   requestStarted(): void {
     this.activeRequests += 1;
@@ -46,18 +44,6 @@ export class PlatformMetrics {
     const key = labels({ method: normalizeMethod(method), route: normalizeRoute(route), status: statusClass(status) });
     this.requestTotals.set(key, (this.requestTotals.get(key) ?? 0) + 1);
     this.requestDurationMilliseconds.set(key, (this.requestDurationMilliseconds.get(key) ?? 0) + finiteDuration(durationMs));
-  }
-
-  taskEventRecorded(): void {
-    this.taskEvents += 1;
-  }
-
-  sseOpened(): void {
-    this.sseConnections += 1;
-  }
-
-  sseClosed(): void {
-    this.sseConnections = Math.max(0, this.sseConnections - 1);
   }
 
   render(): string {
@@ -71,12 +57,6 @@ export class PlatformMetrics {
       '# HELP cbw_http_active_requests 当前处理中的 HTTP 请求数。',
       '# TYPE cbw_http_active_requests gauge',
       `cbw_http_active_requests ${this.activeRequests}`,
-      '# HELP cbw_task_events_total 本进程记录的任务事件数。',
-      '# TYPE cbw_task_events_total counter',
-      `cbw_task_events_total ${this.taskEvents}`,
-      '# HELP cbw_sse_connections 当前 SSE 连接数。',
-      '# TYPE cbw_sse_connections gauge',
-      `cbw_sse_connections ${this.sseConnections}`,
     ];
     return `${lines.join('\n')}\n`;
   }

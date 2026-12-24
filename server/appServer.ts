@@ -1,11 +1,8 @@
 import { createServer, type Server } from 'node:http';
 import {
-  createApiErrorEnvelope,
   isPersistenceHealth,
   PERSISTENCE_CONTRACT_VERSION,
-  toApiErrorEnvelope,
   type PersistenceHealth,
-  type TaskApplicationService,
 } from '../src/platform';
 import {
   AuthenticationError,
@@ -16,13 +13,11 @@ import {
   JsonLineLogger,
   PlatformMetrics,
   beginRequestObservation,
-  normalizeRoute,
   writeMetrics,
   type StructuredLogger,
 } from './observability';
 import { createTaskHttpRouter } from './taskHttpRouter';
 import type { TaskRuntime } from './taskRuntime';
-import { streamTaskEvents } from './taskSse';
 import { routeVersionRequest } from './versionHttpRouter';
 
 export type AppServerOptions = {
@@ -34,8 +29,7 @@ export type AppServerOptions = {
 };
 
 export function createAppServer(options: AppServerOptions): Server {
-  const taskService: TaskApplicationService = options.runtime.service;
-  const router = createTaskHttpRouter(taskService, options.runtime.results, options.runtime.versions);
+  const router = createTaskHttpRouter(options.runtime.service, options.runtime.results, options.runtime.versions);
   const logger = options.logger ?? new JsonLineLogger();
   const metrics = options.metrics ?? new PlatformMetrics();
   const maxBodyBytes = options.maxBodyBytes ?? 1024 * 1024;
@@ -76,33 +70,6 @@ export function createAppServer(options: AppServerOptions): Server {
         ? { 'www-authenticate': 'Bearer realm="cbw-risk-platform"' }
         : {});
       observation.finish(status, authenticationError.code);
-      return;
-    }
-
-    const sseMatch = url.pathname.match(/^\/api\/v1\/tasks\/([^/]+)\/events$/);
-    if (request.method === 'GET' && sseMatch) {
-      metrics.sseOpened();
-      try {
-        const taskId = decodeURIComponent(sseMatch[1]);
-        const handled = await streamTaskEvents(request, response, taskService, principal, taskId, {
-          lastEventId: normalizedHeaders['last-event-id'],
-        });
-        if (!handled) {
-          writeJson(response, 404, createApiErrorEnvelope('TASK_NOT_FOUND'));
-          observation.finish(404, 'TASK_NOT_FOUND');
-        } else {
-          observation.finish(response.statusCode || 200);
-        }
-      } catch (error) {
-        const envelope = toApiErrorEnvelope(error);
-        const status = httpStatusFor(envelope.error.code);
-        if (response.headersSent) {
-          if (!response.destroyed) response.end(`event: error\ndata: ${JSON.stringify(envelope)}\n\n`);
-        } else writeJson(response, status, envelope);
-        observation.finish(status, envelope.error.code);
-      } finally {
-        metrics.sseClosed();
-      }
       return;
     }
 
@@ -151,7 +118,6 @@ export function createAppServer(options: AppServerOptions): Server {
     response.writeHead(result.status, result.headers);
     response.end(JSON.stringify(result.body));
     const errorCode = readErrorCode(result.body);
-    if (result.status < 400 && isTaskMutation(request.method ?? '', normalizeRoute(url.pathname))) metrics.taskEventRecorded();
     observation.finish(result.status, errorCode);
   });
 }
@@ -224,14 +190,6 @@ function writeJson(response: import('node:http').ServerResponse, status: number,
   response.end(JSON.stringify(body));
 }
 
-function httpStatusFor(code: string): number {
-  if (code === 'PERMISSION_DENIED') return 403;
-  if (code === 'TASK_NOT_FOUND') return 404;
-  if (code === 'TASK_ALREADY_EXISTS') return 409;
-  if (code === 'INTERNAL_CONTRACT_ERROR') return 500;
-  return 400;
-}
-
 function collectQuery(searchParams: URLSearchParams): Record<string, string | string[]> {
   const query: Record<string, string | string[]> = {};
   for (const [key, value] of searchParams) {
@@ -249,12 +207,4 @@ function readErrorCode(body: unknown): string | undefined {
   if (!error || typeof error !== 'object') return undefined;
   const code = (error as { code?: unknown }).code;
   return typeof code === 'string' ? code : undefined;
-}
-
-function isTaskMutation(method: string, route: string): boolean {
-  return method.toUpperCase() === 'POST' && (
-    route === '/api/v1/tasks'
-    || route === '/api/v1/tasks/:taskId/cancel'
-    || route === '/api/v1/tasks/:taskId/retry'
-  );
 }

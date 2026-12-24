@@ -49,8 +49,10 @@ describe('ANA-005/GFX-004 时间序列核心缺口', () => {
       expect(Number.isFinite(point.lower)).toBe(true);
       expect(Number.isFinite(point.upper)).toBe(true);
     });
-    // 95% 区间使用修正后的尾部正态分位数，避免旧的过窄区间回归。
-    expect(result.forecasts[0]!.upper - result.forecasts[0]!.lower).toBeCloseTo(16.139413592009504, 12);
+    // Python statistics.NormalDist().inv_cdf(.975) 与 df=5 的三阶展开，
+    // 乘 2 * stdev([10, 20/3, 10/3] * 2) * sqrt(1 + 1/9)。
+    const width = result.forecasts[0]!.upper - result.forecasts[0]!.lower;
+    expect(width).toBeCloseTo(16.139413552577803, 12);
   });
 
   it('GFX-004 结果拥有可核验的真实运行谱系和来源合同', () => {

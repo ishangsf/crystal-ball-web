@@ -2,12 +2,12 @@ import { EventEmitter } from 'node:events';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it } from 'vitest';
 import {
-  InMemoryTaskRepository,
-  TaskApplicationService,
-  createTaskProgressEvent,
-  type TaskServicePrincipal,
+InMemoryTaskRepository,
+TaskApplicationService,
+createTaskProgressEvent,
+type TaskServicePrincipal,
 } from '../src/platform';
-import { formatTaskSseEvent, readTaskSseSnapshot, streamTaskEvents } from '../server/taskSse';
+import { formatTaskSseEvent, readTaskSseSnapshot, streamTaskEvents } from './fixtures/legacy/taskSse';
 
 const analyst: TaskServicePrincipal = { id: 'analyst-sse', roles: ['analyst'] };
 const worker: TaskServicePrincipal = { id: 'worker-sse', roles: ['system_administrator'] };

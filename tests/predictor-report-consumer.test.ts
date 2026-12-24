@@ -94,6 +94,15 @@ function reportNumber(value: number): string {
 }
 
 describe('Predictor 报告消费', () => {
+  it('区分 server/offline/snapshot 执行谱系并拒绝伪服务端完成状态', () => {
+    const predictorResult = timeSeriesResult(); const base = { result: simulationResult, workbookName: 'Predictor 报告测试模型', reportType: 'Predictor', sections: ['Predictor'], predictorResult };
+    const server = buildReportRows({ ...base, predictorExecutionLineage: { executionMode: 'server', taskId: 'predictor-task', modelVersion: 'fnv1a64:0123456789abcdef', requestedWorkUnits: 10, completedWorkUnits: 10, randomSeed: 0 } });
+    expect(server.filter(([section]) => section === '预测任务谱系')).toEqual([
+      ['预测任务谱系', predictorResult.definition.name, 'executionMode', 'server'], ['预测任务谱系', predictorResult.definition.name, 'taskId', 'predictor-task'], ['预测任务谱系', predictorResult.definition.name, 'modelVersion', 'fnv1a64:0123456789abcdef'], ['预测任务谱系', predictorResult.definition.name, 'workUnits', '10 / 10'], ['预测任务谱系', predictorResult.definition.name, 'randomSeed', '0（确定性，无随机性）'],
+    ]);
+    for (const executionMode of ['offline', 'snapshot'] as const) expect(buildReportRows({ ...base, predictorExecutionLineage: { executionMode } }).filter(([section]) => section === '预测任务谱系')).toEqual([['预测任务谱系', predictorResult.definition.name, 'executionMode', executionMode]]);
+    for (const lineage of [{ executionMode: 'server', taskId: '', modelVersion: 'v', requestedWorkUnits: 10, completedWorkUnits: 10, randomSeed: 0 }, { executionMode: 'server', taskId: 't', modelVersion: 'v', requestedWorkUnits: 10, completedWorkUnits: 9, randomSeed: 0 }, { executionMode: 'server', taskId: 't', modelVersion: 'v', requestedWorkUnits: 10, completedWorkUnits: 10, randomSeed: 1 }]) expect(() => buildReportRows({ ...base, predictorExecutionLineage: lineage as never })).toThrow(/服务端任务谱系无效/);
+  });
   it.each([
     ['单序列', timeSeriesResult()],
     ['多元回归', regressionResult()],
