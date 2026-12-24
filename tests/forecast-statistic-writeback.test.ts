@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { recognizeOracleCbWorkbook, extractForecastStatisticBindings } from '../src/import/oracleCbReader';
 import { importXlsxForCompatibilityValidation } from '../src/io/standardXlsx';
 import { buildRuntimeModel } from '../src/model/runtimeModels';
-import { applyForecastStatisticWritebacks, createSimulationRun, runSimulation, snapshotSimulation } from '../src/engine/simulation';
+import { advanceSimulation, applyForecastStatisticWritebacks, createSimulationRun, runSimulation, snapshotSimulation } from '../src/engine/simulation';
 import { addOnlineStatistics } from '../src/engine/statistics';
 import type { WorkbookModel } from '../src/types';
 
@@ -258,7 +258,7 @@ describe('B-03 ForecastCellRef 统计回写与 CB.GetForeStatFN 动态更新', (
           B20: { value: 'Mean' },
           C20: { value: 0 },
           D20: { value: 0, formula: '=$C$20+1' },
-          E20: { value: 0, formula: '=CB.GetRunPrefsFN(1)' },
+          E20: { value: 0, formula: '=CB.GetRunPrefsFN(1)+$C$20*0' },
         },
         Report: {
           B2: { value: 0, formula: '=Model!$D$20*10' },
@@ -297,7 +297,19 @@ describe('B-03 ForecastCellRef 统计回写与 CB.GetForeStatFN 动态更新', (
     }
     applyForecastStatisticWritebacks(run);
     expect(withinOracleTolerance(Number(run.model.sourceIdentity!.sheetCells.Report.B3.value), meanC10)).toBe(true);
+    expect(Number(run.model.sourceIdentity!.sheetCells.Model.E20.value)).toBe(40);
     // Unrelated C2 was NOT falsely flattened into a constant by C20 writeback.
     expect(result.forecasts['f-c2'].statistics.standardDeviation!).toBeGreaterThan(0);
+
+    // Batched advanceSimulation produces identical final writeback once requestedTrials is reached,
+    // while not prematurely finalizing writeback mid-run.
+    const batchedRun = createSimulationRun(model, 40, 777);
+    advanceSimulation(batchedRun, 15);
+    expect(batchedRun.completedTrials).toBe(15);
+    expect(Number(batchedRun.model.sourceIdentity!.sheetCells.Model.C20.value)).toBe(0);
+    advanceSimulation(batchedRun, 25);
+    const batchedResult = snapshotSimulation(batchedRun);
+    expect(withinOracleTolerance(batchedResult.forecasts['f-b2'].statistics.mean, (meanC10 + 1) * 10)).toBe(true);
+    expect(Number(batchedRun.model.sourceIdentity!.sheetCells.Model.E20.value)).toBe(40);
   });
 });

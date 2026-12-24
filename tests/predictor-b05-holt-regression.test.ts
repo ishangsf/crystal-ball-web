@@ -59,4 +59,63 @@ describe('B-05 Predictor.Net Holt and StandardRegression numeric replay', () => 
       });
     },
   );
+
+  it('covers includeConstant routing boundary and high-dimension (5+ params) unified ULS Nelder-Mead SARIMA', () => {
+    const shampoo = readEvidence('pred-shampoo-arima.json').payload;
+    const noConst = forecastTimeSeries({
+      id: 'shampoo-no-const',
+      name: 'Shampoo No Const',
+      values: shampoo.values,
+      horizon: 4,
+      method: 'arima',
+      arimaOrder: { p: 1, d: 1, q: 2, includeConstant: false },
+      confidenceLevel: 0.95,
+    });
+    const withConst = forecastTimeSeries({
+      id: 'shampoo-with-const',
+      name: 'Shampoo With Const',
+      values: shampoo.values,
+      horizon: 4,
+      method: 'arima',
+      arimaOrder: { p: 1, d: 1, q: 2, includeConstant: true },
+      confidenceLevel: 0.95,
+    });
+    const defaultConst = forecastTimeSeries({
+      id: 'shampoo-default-const',
+      name: 'Shampoo Default Const',
+      values: shampoo.values,
+      horizon: 4,
+      method: 'arima',
+      arimaOrder: { p: 1, d: 1, q: 2 },
+      confidenceLevel: 0.95,
+    });
+    expect(noConst.forecasts).toHaveLength(4);
+    expect(withConst.forecasts).toHaveLength(4);
+    expect(defaultConst.forecasts).toHaveLength(4);
+    expect(noConst.fittedValues.every(Number.isFinite)).toBe(true);
+    expect(withConst.fittedValues.every(Number.isFinite)).toBe(true);
+    expect(Math.abs(noConst.forecasts[0]!.value - withConst.forecasts[0]!.value)).toBeGreaterThan(1e-3);
+
+    // 5 dynamic parameters: AR(2) + MA(1) + SAR(1) + SMA(1) with seasonLength=12
+    const syntheticSeasonal = Array.from({ length: 72 }, (_, i) => (
+      100 + 0.8 * i + 12 * Math.sin((2 * Math.PI * i) / 12) + 3 * Math.cos((4 * Math.PI * i) / 12) + ((i % 5) - 2) * 0.7
+    ));
+    const highDim = forecastTimeSeries({
+      id: 'high-dim-sarima',
+      name: 'High Dim SARIMA',
+      values: syntheticSeasonal,
+      horizon: 6,
+      method: 'seasonal-arima',
+      seasonalArimaOrder: { p: 2, d: 1, q: 1, seasonalP: 1, seasonalD: 0, seasonalQ: 1, seasonLength: 12, includeConstant: false },
+      confidenceLevel: 0.95,
+    });
+    expect(highDim.forecasts).toHaveLength(6);
+    expect(highDim.fittedValues.every(Number.isFinite)).toBe(true);
+    expect(highDim.residuals.every(Number.isFinite)).toBe(true);
+    highDim.forecasts.forEach((pt) => {
+      expect(Number.isFinite(pt.value)).toBe(true);
+      expect(pt.lower).toBeLessThan(pt.value);
+      expect(pt.upper).toBeGreaterThan(pt.value);
+    });
+  });
 });

@@ -1584,7 +1584,7 @@ function fitGenericArima(values: number[], specification: GenericArimaSpecificat
 
   let best: number[] = ywStart;
   let bestScore = Number.POSITIVE_INFINITY;
-  const usePredictorNelderMead = !specification.includeConstant && dynamicParameterCount > 0 && dynamicParameterCount <= 4;
+  const usePredictorNelderMead = !specification.includeConstant && dynamicParameterCount > 0;
   if (usePredictorNelderMead) {
     const startReduced = pack(ywStart);
     const primarySteps = activeIndices.map((idx) => (idx === 0 ? -0.1 * scale : -0.1));
