@@ -227,7 +227,8 @@ export function fitLogisticMaximumLikelihood(
 ): { mean: number; scale: number; logLikelihood: number } {
   const values = requireValues(sourceValues, '逻辑斯蒂最大似然');
   let mean = values.reduce((sum, value) => sum + value, 0) / values.length;
-  const variance = values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
+  // SharedMath.Statistics.StandardDeviation uses the sample divisor (n - 1).
+  const variance = values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1);
   let scale = Math.sqrt(3 * variance) / Math.PI;
   if (!(scale > 0)) scale = 1;
   const logLikelihoodAt = (m: number, s: number) => {

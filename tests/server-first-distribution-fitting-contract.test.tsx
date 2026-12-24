@@ -20,8 +20,8 @@ it.each([
   ['几何分布', 'geometric', /成功概率/, 0.4],
   ['超几何分布', 'hypergeometric', /总体成功个数/, 10],
   ['帕累托分布', 'pareto', /下界/, 1],
-  ['最大极值分布', 'maximum-extreme', /最可能值/, 1.9968252172180028],
-  ['最小极值分布', 'minimum-extreme', /最可能值/, 3.003174782781997],
+  ['最大极值分布', 'maximum-extreme', /最可能值/, 1.918983807422765],
+  ['最小极值分布', 'minimum-extreme', /最可能值/, 3.081016192577235],
 ] as const)('%s 桌面拟合、预览并采用结果', async (name, id, field, expected) => {
   const { user, dialog } = await openOptions(true);
   const view = within(dialog);

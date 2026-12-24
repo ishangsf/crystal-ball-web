@@ -37,7 +37,7 @@
 
 ### P1 核心算法与统计对齐
 - [ ] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
-- [ ] **B-04** `[P1]` 依据 `SharedMath.dll` 对齐分布拟合标准差口径（正态分布采用样本标准差 `ddof=1` 并复核其他分布估计口径），使 `TESTDATA.txt` 与 `Magazine Sales.xlsx` 5 组拟合参数全部落入容差。
+- [x] **B-04** `[P1]` 依据 `SharedMath.dll` 对齐分布拟合标准差口径（正态分布采用样本标准差 `ddof=1` 并复核其他分布估计口径），使 `TESTDATA.txt` 与 `Magazine Sales.xlsx` 5 组拟合参数全部落入容差。
 - [ ] **B-05** `[P1]` 依据 `Predictor.Net.dll` 修复 9 组 Predictor 专项实验偏差：`Toledo Gas` Holt 双指数平滑趋势退化、`Shampoo Sales` `ARIMA(1,1,2)`、`Bakery` `SARIMA(1,1,1)×(1,0,1)_52` 与 `ARIMA(2,1,1)` 预测区间、`Labor Costs` 与 `Toledo Gas` 多元线性回归+Holt 外推及 95% 区间。
 
 ### P2 类型保真、自主抽样与迁移向导
@@ -55,3 +55,9 @@
 - 逐行仅写入 46 列普通假设，未把预测值作为输入。1,000 次均无诊断，J12、K12、B23 各 1,000 个有限值，直接逐点吻合分别为 0、0、114。两项 NPV 扣除共同研发费随机项后的线性关系、决策树可达结果检查均通过 1,000 次。这些检查不能证明逐点一致。
 - 现有导出缺少 `Discounted Cashflow!C43`、`Decision Tree!F52/J52/N52/E15/I11/M7` 的公式内随机值及调用次序。只读诊断中，利用现金流对 C43 的线性敏感度检查分布分位次序，前两次抽样间隔相当于 260 个 RandNum 步，第 19 次落在第 1 次之前 55 步，表明跨试验交错。未将反推值或顺序用于引擎或回归输入。独立复现原始逐点结果仍需同次运行的回调轨迹或可复现的调度证据。
 - 本地复核命令为 `npx.cmd vitest run tests/crystal-ball-functions.test.ts tests/product-launch.test.ts tests/formula-engine.test.ts tests/oracle-examples-validation.test.ts tests/visible-migration-preflight.test.ts --reporter=dot`（67/67），`npm.cmd run build` 和 `npx.cmd vitest run --reporter=dot`（353 文件、2,040 测试），均退出 0。官方样例测试依赖本机证据和工作簿，本轮已实际运行。
+
+## 5. B-04 分布拟合取证与验证记录（2026-12-24）
+
+- `rea inspect-managed-members "C:/Program Files/Oracle/Crystal Ball/Bin/SharedMath.dll" --type Decisioneering.SharedMath.Statistics --format json` 观察到 `StandardDeviation` 与 `StandardDeviationP` 是独立方法。前者的 `Statistics.StandardDeviation(double[])` 调用链进入带均值的实现并按样本分母计算，后者单独保留总体分母。证据 SHA-256 为 `f2a5b0860702366f3e638d19166bd9814acebca1a0722de0a3d75bb982dd8713`，REA evidence id 为 `ev_67c07192b800562ed94f222ec4f01a174e04c7fdc11127dbed142c4e540e66e6`。
+- `src/engine/fitting.ts` 的正态矩估计、溢出回退矩估计与对数正态对数空间估计及其置信区间均改为 `n - 1`。`src/engine/oracleFitting.ts` 的逻辑斯蒂初始尺度也改用同一 SharedMath 样本方差。Gamma、Weibull、Beta、Poisson、三角和离散分布路径使用各自 MLE/边界公式，没有把总体标准差作为最终参数。
+- 对本机 `C:/Program Files/Oracle/Crystal Ball/Examples/TESTDATA.txt` 与 `Magazine Sales.xlsx` 的五组官方数据重跑 `fitDistributions(..., ['normal'])`，均值和标准差全部满足 `|项目−官方| ≤ 1e-9 + 1e-7×|官方|`，最大标准差差异为 `2.81e-12`。新增 `tests/fitting-ddof-regression.test.ts` 固化五组官方回归以及正态、对数正态和 oracle 对数正态锁定位置的 `ddof=1` 检查。

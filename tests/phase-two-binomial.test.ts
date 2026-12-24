@@ -63,8 +63,8 @@ it('拟合参数区间复用标准正态分位，覆盖中心与两端', () => {
     expect(fit.parameterConfidenceIntervals[0]?.[1]).toBeCloseTo(z * fit.parameters[1] / 2, 7);
   }
   const [log] = fitDistributions([-0.1, -0.1, 0.1, 0.1].map(Math.exp), ['lognormal']);
-  expect(log.parameterConfidenceIntervals[1]?.[0]).toBeCloseTo(0.908110263, 7);
-  expect(log.parameterConfidenceIntervals[1]?.[1]).toBeCloseTo(1.198047713, 7);
+  expect(log.parameterConfidenceIntervals[1]?.[0]).toBeCloseTo(0.894926573, 7);
+  expect(log.parameterConfidenceIntervals[1]?.[1]).toBeCloseTo(1.250344036, 7);
 });
 
 it('拟合要求已知试验次数，剔除异常值不能掩盖越界样本', () => {

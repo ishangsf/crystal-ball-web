@@ -149,7 +149,9 @@ function stableMoments(values: readonly number[]): { mean: number; standardDevia
       return sum + deviation ** 2;
     }, 0);
     if (Number.isFinite(directSquaredDeviation)) {
-      return { mean: directMean, standardDeviation: Math.sqrt(directSquaredDeviation / values.length) };
+      // Crystal Ball delegates this estimate to SharedMath.Statistics.StandardDeviation,
+      // which uses the sample divisor (n - 1), rather than StandardDeviationP.
+      return { mean: directMean, standardDeviation: Math.sqrt(directSquaredDeviation / (values.length - 1)) };
     }
   }
   const scale = values.reduce((maximum, value) => Math.max(maximum, Math.abs(value)), 0);
@@ -157,7 +159,7 @@ function stableMoments(values: readonly number[]): { mean: number; standardDevia
 
   const normalized = values.map((value) => value / scale);
   const normalizedMean = normalized.reduce((sum, value) => sum + value, 0) / normalized.length;
-  const normalizedVariance = normalized.reduce((sum, value) => sum + (value - normalizedMean) ** 2, 0) / normalized.length;
+  const normalizedVariance = normalized.reduce((sum, value) => sum + (value - normalizedMean) ** 2, 0) / (normalized.length - 1);
   const mean = saturatingScale(normalizedMean, scale);
   const standardDeviation = saturatingScale(Math.sqrt(Math.max(0, normalizedVariance)), scale);
   return {
@@ -309,7 +311,7 @@ function finiteFitResult(result: DistributionFitResult): boolean {
 function lognormalParameterIntervals(sorted: number[], parameters: number[], confidenceLevel: number): Array<[number, number]> {
   const logs = sorted.map(Math.log);
   const logMean = logs.reduce((sum, value) => sum + value, 0) / logs.length;
-  const logStandardDeviation = Math.sqrt(logs.reduce((sum, value) => sum + (value - logMean) ** 2, 0) / logs.length);
+  const logStandardDeviation = Math.sqrt(logs.reduce((sum, value) => sum + (value - logMean) ** 2, 0) / (logs.length - 1));
   const z = standardNormalQuantile((1 + confidenceLevel) / 2);
   const logMeanMargin = z * logStandardDeviation / Math.sqrt(logs.length);
   const degreesOfFreedom = Math.max(1, logs.length - 1);
@@ -714,7 +716,8 @@ export function fitDistributions(
     if (id === 'lognormal' && minimum > 0) {
       const logs = sorted.map(Math.log);
       const logMean = logs.reduce((sum, value) => sum + value, 0) / logs.length;
-      const logStandardDeviation = Math.sqrt(logs.reduce((sum, value) => sum + (value - logMean) ** 2, 0) / logs.length);
+      // The logarithmic fit follows the same SharedMath sample estimator.
+      const logStandardDeviation = Math.sqrt(logs.reduce((sum, value) => sum + (value - logMean) ** 2, 0) / (logs.length - 1));
       if (logStandardDeviation > 0) {
         const arithmeticMean = Math.exp(logMean + logStandardDeviation ** 2 / 2);
         const arithmeticStandardDeviation = Math.sqrt((Math.exp(logStandardDeviation ** 2) - 1) * Math.exp(2 * logMean + logStandardDeviation ** 2));

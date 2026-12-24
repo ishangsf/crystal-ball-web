@@ -98,7 +98,7 @@ describe('分布拟合', () => {
     expect(filterOutliers(values)).toEqual([1, 2, 3, 4, 5]);
     expect(retained?.parameters[0]).toBeCloseTo(19.1667, 3);
     expect(excluded?.parameters[0]).toBeCloseTo(3, 12);
-    expect(excluded?.parameters[1]).toBeCloseTo(Math.sqrt(2), 12);
+    expect(excluded?.parameters[1]).toBeCloseTo(Math.sqrt(2.5), 12);
     expect(excluded?.statistic).not.toBe(retained?.statistic);
   });
 
