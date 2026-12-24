@@ -1,6 +1,6 @@
 import type { CellData, WorkbookModel } from '../types';
 import type { DistributionDefinition, RuntimeModel, RuntimeSourceIdentity } from '../engine/types';
-import { recalculateWorkbookCells } from './formulaEngine';
+import { createWorkbookRecalculator } from './formulaEngine';
 import { assertWorkbookBusinessInputs } from './businessValidation';
 import { extractForecastStatisticBindings, type ForecastStatisticBinding, type OracleCbCorrelationMatrix, type OracleCbEmbeddedAssumption } from '../import/oracleCbReader';
 
@@ -218,6 +218,20 @@ export function buildRuntimeModel(
     return [item.id, { type: 'normal', mean: center, standardDeviation: Math.max(Math.abs(center) * 0.1, 0.01) } satisfies DistributionDefinition];
   }));
   const assumptions = buildAssumptions(workbook, selected?.distributions ?? distributions, effectiveCells, overrides);
+  const templateSheetCells = structuredClone(sourceIdentity.sheetCells);
+  templateSheetCells[workbook.activeSheet] = structuredClone(effectiveCells);
+  const iterativeCalculation = workbook.calculation?.iterative ? {
+    maximumIterations: workbook.calculation.maximumIterations,
+    maximumChange: workbook.calculation.maximumChange,
+    // OOXML has no initial-value flag. Cached values are Excel's
+    // starting point and preserve the imported workbook state.
+    initialValues: 'cached' as const,
+  } : undefined;
+  const recalculator = createWorkbookRecalculator(templateSheetCells, {
+    definedNames: workbook.definedNames,
+    preserveValuesOnEvaluationError: false,
+    iterativeCalculation,
+  });
   return {
     id: workbook.id,
     name: workbook.name,
@@ -225,9 +239,10 @@ export function buildRuntimeModel(
     forecasts,
     sourceIdentity,
     evaluate: (sampled, context) => {
-      const source = structuredClone(sourceIdentity.sheetCells);
-      source[workbook.activeSheet] = structuredClone(effectiveCells);
-      const recalculationInput = structuredClone(source);
+      const recalculationInput: Record<string, Record<string, CellData>> = {};
+      for (const [sheet, sheetMap] of Object.entries(templateSheetCells)) {
+        recalculationInput[sheet] = { ...sheetMap };
+      }
       for (const item of workbook.objects) {
         if (item.kind !== 'assumption' && item.kind !== 'decision') continue;
         const value = sampled[item.id] ?? (item.kind === 'decision' ? decisionOverrides[item.id] : undefined);
@@ -237,17 +252,10 @@ export function buildRuntimeModel(
         recalculationInput[item.sheet][item.address] = { ...current, value };
       }
       assertWorkbookBusinessInputs(workbook, recalculationInput);
-      const recalculated = recalculateWorkbookCells(recalculationInput, {
+      const recalculated = recalculator.recalculate(recalculationInput, {
         crystalBall: context,
-        definedNames: workbook.definedNames,
         preserveValuesOnEvaluationError: false,
-        iterativeCalculation: workbook.calculation?.iterative ? {
-          maximumIterations: workbook.calculation.maximumIterations,
-          maximumChange: workbook.calculation.maximumChange,
-          // OOXML has no initial-value flag. Cached values are Excel's
-          // starting point and preserve the imported workbook state.
-          initialValues: 'cached',
-        } : undefined,
+        iterativeCalculation,
       });
       if (recalculated.diagnostics.length) {
         throw new Error(recalculated.diagnostics[0].message);

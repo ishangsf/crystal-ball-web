@@ -21,6 +21,8 @@ type FormulaResolver = ((address: string, sheet?: string) => FormulaAtom) & {
   sheet: string;
   address: string;
   crystalBall?: CrystalBallContext;
+  callbackProbabilityCache?: Map<string, number>;
+  nextCallbackIndex?: () => number;
   isSubtotalReference?: (address: string, sheet?: string) => boolean;
 };
 
@@ -133,26 +135,49 @@ export function recalculateCells(input: Record<string, CellData>, options: Formu
   };
 }
 
-export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRecalculationOptions = {}): FormulaWorkbookRecalculationResult {
-  const iterative = normalizeIterativeOptions(options.iterativeCalculation);
-  const sheetCells = Object.fromEntries(Object.entries(input).map(([sheet, cells]) => [
-    sheet,
-    Object.fromEntries(Object.entries(cells).map(([address, cell]) => [normalizeCellAddress(address) ?? address, { ...cell }])),
-  ]));
+export type PreparedWorkbookRecalculator = {
+  recalculate: (
+    input: SheetCellMap,
+    runtimeOptions?: Pick<FormulaRecalculationOptions, 'crystalBall' | 'preserveValuesOnEvaluationError' | 'iterativeCalculation'>,
+  ) => FormulaWorkbookRecalculationResult;
+};
+
+type CompiledWorkbookPlan = {
+  compiled: Map<string, FormulaNode>;
+  dependencies: Map<string, string[]>;
+  scalarDependencies: Map<string, string[]>;
+  parseDiagnostics: FormulaDiagnostic[];
+  parseFailedCells: Set<string>;
+  nonIterativeOrder: string[];
+  cycleNodes: Set<string>;
+  cyclePaths: Map<string, string>;
+  components: string[][];
+  cyclicComponents: Set<number>;
+  worksheetRank: Map<string, number>;
+  componentOrderHints: Map<number, string[]>;
+};
+
+function compileWorkbookPlan(
+  sheetCells: SheetCellMap,
+  options: Pick<FormulaRecalculationOptions, 'definedNames' | 'requireSupportedBranches'>,
+): CompiledWorkbookPlan {
   const compiled = new Map<string, FormulaNode>();
   const dependencies = new Map<string, string[]>();
-  const diagnostics: FormulaDiagnostic[] = [];
-  const failedCells = new Set<string>();
+  const scalarDependencies = new Map<string, string[]>();
+  const parseDiagnostics: FormulaDiagnostic[] = [];
+  const parseFailedCells = new Set<string>();
+  const definedNameIndex = indexDefinedNames(options.definedNames ?? []);
 
   for (const [sheet, cells] of Object.entries(sheetCells)) {
     for (const [address, cell] of Object.entries(cells)) {
       if (!cell.formula?.trim().startsWith('=')) continue;
       const key = createCellKey(sheet, address);
       try {
-        const calculationFormula = expandDefinedNamesInFormula(cell.formula, sheet, options.definedNames ?? []);
+        const calculationFormula = expandDefinedNamesWithIndex(cell.formula, sheet, definedNameIndex);
         const node = parseFormula(calculationFormula);
         const refs = new Set<string>();
-        collectDependencies(node, refs, sheet, options.requireSupportedBranches);
+        const scalarRefs = new Set<string>();
+        collectDependencies(node, refs, sheet, options.requireSupportedBranches, scalarRefs);
         if (options.requireSupportedBranches) {
           for (const ref of refs) {
             if (!Object.prototype.hasOwnProperty.call(sheetCells, splitCellKey(ref).sheet)) throw new FormulaSyntaxError('引用了未迁移的工作表。');
@@ -160,41 +185,34 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
         }
         compiled.set(key, node);
         dependencies.set(key, [...refs]);
+        scalarDependencies.set(key, [...scalarRefs]);
       } catch (error) {
-        diagnostics.push({
+        parseDiagnostics.push({
           sheet,
           address,
           formula: cell.formula,
           code: 'parse',
           message: error instanceof Error ? error.message : '公式语法无效。',
         });
-        cells[address] = { ...cell, value: '#公式错误' };
+        parseFailedCells.add(key);
       }
     }
   }
 
   const state = new Map<string, 'visiting' | 'visited'>();
   const cycleNodes = new Set<string>();
-  const order: string[] = [];
-  // Keep a dependency-first postorder for iterative evaluation. Object key
-  // order follows the worksheet's stored order, so cells such as H6/H10 are
-  // never reordered by lexicographic address comparison.
-  const iterativeOrder: string[] = [];
-  const iterativeOrderSet = new Set<string>();
+  const cyclePaths = new Map<string, string>();
+  const nonIterativeOrder: string[] = [];
 
   const visit = (key: string, path: string[]) => {
     if (state.get(key) === 'visited') return;
     if (state.get(key) === 'visiting') {
       const start = Math.max(0, path.indexOf(key));
+      const trace = [...path.slice(start), key].map(formatCellKey).join(' → ');
       for (const cycleKey of path.slice(start)) {
         if (cycleNodes.has(cycleKey)) continue;
         cycleNodes.add(cycleKey);
-        const { sheet, address } = splitCellKey(cycleKey);
-        const formula = sheetCells[sheet]?.[address]?.formula ?? '';
-        if (!iterative.enabled) {
-          diagnostics.push({ sheet, address, formula, code: 'cycle', message: `检测到循环引用：${[...path.slice(start), key].map(formatCellKey).join(' → ')}。` });
-          sheetCells[sheet][address] = { ...sheetCells[sheet][address], value: '#循环引用' };
-        }
+        cyclePaths.set(cycleKey, trace);
       }
       return;
     }
@@ -206,56 +224,204 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
     }
     path.pop();
     state.set(key, 'visited');
-    if (!cycleNodes.has(key)) order.push(key);
-    if (!iterativeOrderSet.has(key)) {
-      iterativeOrderSet.add(key);
-      iterativeOrder.push(key);
-    }
+    if (!cycleNodes.has(key)) nonIterativeOrder.push(key);
   };
 
   for (const key of compiled.keys()) visit(key, []);
 
-  if (iterative.enabled && cycleNodes.size) {
+  const compiledKeys = [...compiled.keys()];
+  const worksheetRank = new Map(compiledKeys.map((key, index) => [key, index] as const));
+  const components = cycleNodes.size
+    ? stronglyConnectedComponents(compiledKeys, (key) => (
+      (dependencies.get(key) ?? []).filter((dependency) => compiled.has(dependency))
+    ))
+    : [];
+  const cyclicComponents = new Set<number>();
+  components.forEach((component, index) => {
+    if (component.length > 1 || (dependencies.get(component[0]) ?? []).includes(component[0])) {
+      cyclicComponents.add(index);
+    }
+  });
+
+  return {
+    compiled,
+    dependencies,
+    scalarDependencies,
+    parseDiagnostics,
+    parseFailedCells,
+    nonIterativeOrder,
+    cycleNodes,
+    cyclePaths,
+    components,
+    cyclicComponents,
+    worksheetRank,
+    componentOrderHints: new Map<number, string[]>(),
+  };
+}
+
+function executeWorkbookPlan(
+  plan: CompiledWorkbookPlan,
+  input: SheetCellMap,
+  options: FormulaRecalculationOptions,
+): FormulaWorkbookRecalculationResult {
+  const iterative = normalizeIterativeOptions(options.iterativeCalculation);
+  // Distribution callbacks are evaluated once per call site per trial in
+  // Excel/Crystal Ball. Iterative passes may revisit a cell multiple times
+  // within one recalculation, so reuse each call site's sampled probability
+  // across iterations without ever bypassing callback evaluation with cached
+  // worksheet values.
+  const callbackProbabilityCache = iterative.enabled && options.crystalBall?.nextProbability
+    ? new Map<string, number>()
+    : undefined;
+  const sheetCells: SheetCellMap = {};
+  for (const [sheet, cells] of Object.entries(input)) {
+    const nextCells: Record<string, CellData> = {};
+    for (const [address, cell] of Object.entries(cells)) {
+      nextCells[normalizeCellAddress(address) ?? address] = { ...cell };
+    }
+    sheetCells[sheet] = nextCells;
+  }
+  const diagnostics: FormulaDiagnostic[] = [...plan.parseDiagnostics];
+  const failedCells = new Set<string>();
+  for (const key of plan.parseFailedCells) {
+    const { sheet, address } = splitCellKey(key);
+    if (sheetCells[sheet]?.[address]) {
+      sheetCells[sheet][address] = { ...sheetCells[sheet][address], value: '#公式错误' };
+    }
+  }
+
+  if (!iterative.enabled) {
+    for (const cycleKey of plan.cycleNodes) {
+      const { sheet, address } = splitCellKey(cycleKey);
+      const formula = sheetCells[sheet]?.[address]?.formula ?? '';
+      diagnostics.push({
+        sheet,
+        address,
+        formula,
+        code: 'cycle',
+        message: `检测到循环引用：${plan.cyclePaths.get(cycleKey) ?? formatCellKey(cycleKey)}。`,
+      });
+      if (sheetCells[sheet]?.[address]) {
+        sheetCells[sheet][address] = { ...sheetCells[sheet][address], value: '#循环引用' };
+      }
+    }
+    for (const key of plan.nonIterativeOrder) {
+      evaluateCompiledCell(key, plan.compiled, sheetCells, options, diagnostics, failedCells, callbackProbabilityCache);
+    }
+    return {
+      sheetCells,
+      order: plan.nonIterativeOrder,
+      diagnostics,
+      iteration: {
+        enabled: false,
+        maximumIterations: iterative.maximumIterations,
+        maximumChange: iterative.maximumChange,
+        completedIterations: 0,
+        converged: plan.cycleNodes.size === 0,
+        finalMaximumChange: 0,
+        initialValues: iterative.initialValues,
+      },
+    };
+  }
+
+  if (plan.cycleNodes.size) {
     if (iterative.initialValues === 'neutral') {
-      for (const key of cycleNodes) {
-        const { sheet, address } = splitCellKey(key);
-        sheetCells[sheet][address] = { ...sheetCells[sheet][address], value: 0 };
+      for (const componentIndex of plan.cyclicComponents) {
+        for (const key of plan.components[componentIndex]) {
+          const { sheet, address } = splitCellKey(key);
+          sheetCells[sheet][address] = { ...sheetCells[sheet][address], value: 0 };
+        }
       }
     }
+
+    const executedOrder: string[] = [];
     let completedIterations = 0;
-    let converged = false;
-    let finalMaximumChange = Number.POSITIVE_INFINITY;
-    let finalDiagnostics: FormulaDiagnostic[] = [];
-    for (let iteration = 1; iteration <= iterative.maximumIterations; iteration++) {
-      const before = new Map(iterativeOrder.map((key) => {
-        const { sheet, address } = splitCellKey(key);
-        return [key, sheetCells[sheet]?.[address]?.value ?? 0] as const;
-      }));
-      finalDiagnostics = [];
-      for (const key of iterativeOrder) evaluateCompiledCell(key, compiled, sheetCells, options, finalDiagnostics, failedCells);
-      finalMaximumChange = maximumCellChange(before, sheetCells);
-      completedIterations = iteration;
-      if (finalMaximumChange <= iterative.maximumChange) {
-        converged = true;
-        break;
+    let converged = true;
+    let finalMaximumChange = 0;
+    for (let componentIndex = 0; componentIndex < plan.components.length; componentIndex += 1) {
+      const component = plan.components[componentIndex];
+      if (!plan.cyclicComponents.has(componentIndex)) {
+        const single = component[0];
+        evaluateCompiledCell(single, plan.compiled, sheetCells, options, diagnostics, failedCells, callbackProbabilityCache);
+        executedOrder.push(single);
+        continue;
       }
-    }
-    diagnostics.push(...finalDiagnostics);
-    if (!converged) {
-      for (const key of cycleNodes) {
+      const componentSet = new Set(component);
+      const trackedKeys = new Set<string>(component);
+      for (const key of component) {
         const { sheet, address } = splitCellKey(key);
-        diagnostics.push({
-          sheet,
-          address,
-          formula: sheetCells[sheet]?.[address]?.formula ?? '',
-          code: 'cycle',
-          message: `迭代计算在 ${completedIterations} 次后未收敛；循环单元格最大变化为 ${formatIterationChange(finalMaximumChange)}。`,
-        });
+        const cell = sheetCells[sheet]?.[address];
+        if (cell?.formulaType === 'array' && cell.formulaRef) {
+          for (const targetAddress of expandFormulaReference(cell.formulaRef)) {
+            trackedKeys.add(createCellKey(sheet, targetAddress));
+          }
+        }
+      }
+      const hint = plan.componentOrderHints.get(componentIndex);
+      let currentOrder = hint
+        ? [...hint]
+        : [...component].sort((left, right) => (plan.worksheetRank.get(left) ?? 0) - (plan.worksheetRank.get(right) ?? 0));
+      let componentIterations = 0;
+      let componentConverged = false;
+      let componentChange = Number.POSITIVE_INFINITY;
+      let componentDiagnostics: FormulaDiagnostic[] = [];
+      for (let iteration = 1; iteration <= iterative.maximumIterations; iteration++) {
+        const before = new Map<string, CellValue>();
+        for (const key of trackedKeys) {
+          const { sheet, address } = splitCellKey(key);
+          before.set(key, sheetCells[sheet]?.[address]?.value ?? 0);
+        }
+        const effectiveDeps = new Map<string, Set<string>>();
+        componentDiagnostics = [];
+        for (const key of currentOrder) {
+          const readDeps = new Set<string>();
+          for (const scalarDep of plan.scalarDependencies.get(key) ?? []) {
+            if (componentSet.has(scalarDep)) readDeps.add(scalarDep);
+          }
+          effectiveDeps.set(key, readDeps);
+          evaluateCompiledCell(
+            key,
+            plan.compiled,
+            sheetCells,
+            options,
+            componentDiagnostics,
+            failedCells,
+            callbackProbabilityCache,
+            (resolvedKey) => {
+              if (componentSet.has(resolvedKey)) readDeps.add(resolvedKey);
+            },
+          );
+        }
+        componentChange = maximumCellChange(before, sheetCells);
+        componentIterations = iteration;
+        if (componentChange <= iterative.maximumChange) {
+          componentConverged = true;
+          break;
+        }
+        currentOrder = orderComponentByEffectiveDependencies(currentOrder, effectiveDeps, plan.worksheetRank);
+      }
+      plan.componentOrderHints.set(componentIndex, currentOrder);
+      executedOrder.push(...currentOrder);
+      diagnostics.push(...componentDiagnostics);
+      completedIterations = Math.max(completedIterations, componentIterations);
+      finalMaximumChange = Math.max(finalMaximumChange, componentChange);
+      if (!componentConverged) {
+        converged = false;
+        for (const key of currentOrder) {
+          const { sheet, address } = splitCellKey(key);
+          diagnostics.push({
+            sheet,
+            address,
+            formula: sheetCells[sheet]?.[address]?.formula ?? '',
+            code: 'cycle',
+            message: `迭代计算在 ${componentIterations} 次后未收敛；循环单元格最大变化为 ${formatIterationChange(componentChange)}。`,
+          });
+        }
       }
     }
     return {
       sheetCells,
-      order: iterativeOrder,
+      order: executedOrder,
       diagnostics,
       iteration: {
         enabled: true,
@@ -269,22 +435,126 @@ export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRe
     };
   }
 
-  for (const key of order) evaluateCompiledCell(key, compiled, sheetCells, options, diagnostics, failedCells);
+  for (const key of plan.nonIterativeOrder) {
+    evaluateCompiledCell(key, plan.compiled, sheetCells, options, diagnostics, failedCells, callbackProbabilityCache);
+  }
 
   return {
     sheetCells,
-    order,
+    order: plan.nonIterativeOrder,
     diagnostics,
     iteration: {
-      enabled: iterative.enabled,
+      enabled: true,
       maximumIterations: iterative.maximumIterations,
       maximumChange: iterative.maximumChange,
-      completedIterations: iterative.enabled ? 1 : 0,
-      converged: cycleNodes.size === 0,
+      completedIterations: 1,
+      converged: true,
       finalMaximumChange: 0,
       initialValues: iterative.initialValues,
     },
   };
+}
+
+export function createWorkbookRecalculator(
+  template: SheetCellMap,
+  baseOptions: FormulaRecalculationOptions = {},
+): PreparedWorkbookRecalculator {
+  const normalizedTemplate: SheetCellMap = {};
+  for (const [sheet, cells] of Object.entries(template)) {
+    const nextCells: Record<string, CellData> = {};
+    for (const [address, cell] of Object.entries(cells)) {
+      nextCells[normalizeCellAddress(address) ?? address] = { ...cell };
+    }
+    normalizedTemplate[sheet] = nextCells;
+  }
+  const plan = compileWorkbookPlan(normalizedTemplate, baseOptions);
+  return {
+    recalculate: (input, runtimeOptions) => executeWorkbookPlan(plan, input, {
+      ...baseOptions,
+      ...runtimeOptions,
+    }),
+  };
+}
+
+export function recalculateWorkbookCells(input: SheetCellMap, options: FormulaRecalculationOptions = {}): FormulaWorkbookRecalculationResult {
+  const normalizedInput: SheetCellMap = {};
+  for (const [sheet, cells] of Object.entries(input)) {
+    const nextCells: Record<string, CellData> = {};
+    for (const [address, cell] of Object.entries(cells)) {
+      nextCells[normalizeCellAddress(address) ?? address] = { ...cell };
+    }
+    normalizedInput[sheet] = nextCells;
+  }
+  const plan = compileWorkbookPlan(normalizedInput, options);
+  return executeWorkbookPlan(plan, normalizedInput, options);
+}
+
+function stronglyConnectedComponents(nodes: string[], getDependencies: (key: string) => string[]): string[][] {
+  let nextIndex = 0;
+  const indices = new Map<string, number>();
+  const lowlink = new Map<string, number>();
+  const onStack = new Set<string>();
+  const stack: string[] = [];
+  const components: string[][] = [];
+
+  for (const root of nodes) {
+    if (indices.has(root)) continue;
+    const callStack: Array<{ key: string; deps: string[]; depIndex: number }> = [];
+    const enter = (key: string) => {
+      indices.set(key, nextIndex);
+      lowlink.set(key, nextIndex);
+      nextIndex += 1;
+      stack.push(key);
+      onStack.add(key);
+      callStack.push({ key, deps: getDependencies(key), depIndex: 0 });
+    };
+    enter(root);
+    while (callStack.length) {
+      const frame = callStack[callStack.length - 1];
+      if (frame.depIndex < frame.deps.length) {
+        const dep = frame.deps[frame.depIndex++];
+        if (!indices.has(dep)) {
+          enter(dep);
+        } else if (onStack.has(dep)) {
+          lowlink.set(frame.key, Math.min(lowlink.get(frame.key)!, indices.get(dep)!));
+        }
+        continue;
+      }
+      callStack.pop();
+      if (lowlink.get(frame.key) === indices.get(frame.key)) {
+        const component: string[] = [];
+        while (true) {
+          const member = stack.pop()!;
+          onStack.delete(member);
+          component.push(member);
+          if (member === frame.key) break;
+        }
+        components.push(component);
+      }
+      if (callStack.length) {
+        const parent = callStack[callStack.length - 1];
+        lowlink.set(parent.key, Math.min(lowlink.get(parent.key)!, lowlink.get(frame.key)!));
+      }
+    }
+  }
+  return components;
+}
+
+function orderComponentByEffectiveDependencies(
+  component: string[],
+  effectiveDeps: Map<string, Set<string>>,
+  worksheetRank: Map<string, number>,
+): string[] {
+  const baseOrder = [...component].sort((left, right) => (worksheetRank.get(left) ?? 0) - (worksheetRank.get(right) ?? 0));
+  const subComponents = stronglyConnectedComponents(baseOrder, (key) => [...(effectiveDeps.get(key) ?? [])]);
+  const ordered: string[] = [];
+  for (const sub of subComponents) {
+    if (sub.length > 1) {
+      sub.sort((left, right) => (worksheetRank.get(left) ?? 0) - (worksheetRank.get(right) ?? 0));
+    }
+    ordered.push(...sub);
+  }
+  return ordered;
 }
 
 function evaluateCompiledCell(
@@ -294,6 +564,8 @@ function evaluateCompiledCell(
   options: FormulaRecalculationOptions,
   diagnostics: FormulaDiagnostic[],
   failedCells: Set<string>,
+  callbackProbabilityCache?: Map<string, number>,
+  onResolve?: (resolvedKey: string) => void,
 ): void {
     const { sheet, address } = splitCellKey(key);
     const node = compiled.get(key);
@@ -302,10 +574,13 @@ function evaluateCompiledCell(
   const previousContext = evaluationContextAddress;
   evaluationContextAddress = address;
   failedCells.delete(key);
+  let callbackCallSite = 0;
   try {
       const resolver = ((reference: string, referenceSheet?: string) => {
         const resolvedSheet = referenceSheet ?? sheet;
-        if (failedCells.has(createCellKey(resolvedSheet, reference))) {
+        const resolvedKey = createCellKey(resolvedSheet, reference);
+        onResolve?.(resolvedKey);
+        if (failedCells.has(resolvedKey)) {
           throw new Error(`${formatQualifiedAddress(resolvedSheet, reference)} 包含公式错误。`);
         }
         return resolveCellValue(sheetCells[resolvedSheet], reference, resolvedSheet);
@@ -313,6 +588,8 @@ function evaluateCompiledCell(
       resolver.sheet = sheet;
       resolver.address = address;
       resolver.crystalBall = options.crystalBall;
+      resolver.callbackProbabilityCache = callbackProbabilityCache;
+      resolver.nextCallbackIndex = () => callbackCallSite++;
       resolver.isSubtotalReference = (reference, referenceSheet) =>
         /^=\s*SUBTOTAL\s*\(/i.test(sheetCells[referenceSheet ?? sheet]?.[reference]?.formula ?? '');
       const value = evaluateNode(node, resolver);
@@ -386,56 +663,91 @@ function formatIterationChange(value: number): string {
   return Number.isFinite(value) ? value.toPrecision(8) : '非有限值';
 }
 
-function expandDefinedNameBody(source: string, currentSheet: string, definedNames: WorkbookDefinedName[], stack: string[]): string {
+type DefinedNameIndex = {
+  bySheet: Map<string, Map<string, WorkbookDefinedName>>;
+  global: Map<string, WorkbookDefinedName>;
+};
+
+function indexDefinedNames(definedNames: WorkbookDefinedName[]): DefinedNameIndex | null {
+  if (!definedNames.length) return null;
+  const bySheet = new Map<string, Map<string, WorkbookDefinedName>>();
+  const global = new Map<string, WorkbookDefinedName>();
+  for (const item of definedNames) {
+    const upper = item.name.toLocaleUpperCase('en-US');
+    if (item.scopeSheet) {
+      let sheetMap = bySheet.get(item.scopeSheet);
+      if (!sheetMap) {
+        sheetMap = new Map();
+        bySheet.set(item.scopeSheet, sheetMap);
+      }
+      if (!sheetMap.has(upper)) sheetMap.set(upper, item);
+    } else if (!global.has(upper)) {
+      global.set(upper, item);
+    }
+  }
+  return { bySheet, global };
+}
+
+function expandDefinedNamesWithIndex(formula: string, currentSheet: string, index: DefinedNameIndex | null): string {
+  if (!index) return formula;
+  const prefix = formula.trim().startsWith('=') ? '=' : '';
+  const body = prefix ? formula.trim().slice(1) : formula.trim();
+  return `${prefix}${expandDefinedNameBody(body, currentSheet, index, [])}`;
+}
+
+function expandDefinedNameBody(source: string, currentSheet: string, definedNames: WorkbookDefinedName[] | DefinedNameIndex, stack: string[]): string {
   if (stack.length > 32) throw new FormulaSyntaxError('定义名称嵌套超过 32 层。');
+  const index = Array.isArray(definedNames) ? indexDefinedNames(definedNames) : definedNames;
+  if (!index) return source;
   let output = '';
-  let index = 0;
-  while (index < source.length) {
-    const character = source[index];
+  let pos = 0;
+  while (pos < source.length) {
+    const character = source[pos];
     if (character === '"') {
-      const end = copyQuotedSegment(source, index, '"');
-      output += source.slice(index, end);
-      index = end;
+      const end = copyQuotedSegment(source, pos, '"');
+      output += source.slice(pos, end);
+      pos = end;
       continue;
     }
     if (character === "'") {
-      const end = copyQuotedSegment(source, index, "'");
-      output += source.slice(index, end);
-      index = end;
+      const end = copyQuotedSegment(source, pos, "'");
+      output += source.slice(pos, end);
+      pos = end;
       continue;
     }
 
-    const match = /^[\p{L}_\\][\p{L}\p{N}_.\\]*/u.exec(source.slice(index));
+    const match = /^[\p{L}_\\][\p{L}\p{N}_.\\]*/u.exec(source.slice(pos));
     if (!match) {
       output += character;
-      index++;
+      pos++;
       continue;
     }
 
     const candidate = match[0];
-    const previous = source[index - 1] ?? '';
-    const next = source.slice(index + candidate.length).match(/^\s*(.)/)?.[1] ?? '';
+    const previous = source[pos - 1] ?? '';
+    const next = source.slice(pos + candidate.length).match(/^\s*(.)/)?.[1] ?? '';
     if (/[\p{L}\p{N}_.\\]/u.test(previous) || next === '(' || next === '!') {
       output += candidate;
-      index += candidate.length;
+      pos += candidate.length;
       continue;
     }
 
-    const definition = findDefinedName(candidate, currentSheet, definedNames);
+    const normalized = candidate.toLocaleUpperCase('en-US');
+    const definition = index.bySheet.get(currentSheet)?.get(normalized) ?? index.global.get(normalized);
     if (!definition) {
       output += candidate;
-      index += candidate.length;
+      pos += candidate.length;
       continue;
     }
-    const key = `${definition.scopeSheet ?? '*'}\u0000${definition.name.toLocaleUpperCase('en-US')}`;
+    const key = `${definition.scopeSheet ?? '*'}\u0000${normalized}`;
     if (stack.includes(key)) throw new FormulaSyntaxError(`定义名称“${definition.name}”存在循环引用。`);
     const target = definition.formula.trim().replace(/^=/, '');
-    const expanded = expandDefinedNameBody(target, definition.scopeSheet ?? currentSheet, definedNames, [...stack, key]);
+    const expanded = expandDefinedNameBody(target, definition.scopeSheet ?? currentSheet, index, [...stack, key]);
     if (previous === '!') {
       const localReference = stripQualifiedSheetPrefix(expanded);
       output += localReference;
     } else output += `(${expanded})`;
-    index += candidate.length;
+    pos += candidate.length;
   }
   return output;
 }
@@ -461,12 +773,6 @@ function copyQuotedSegment(source: string, start: number, quote: '"' | "'") {
     return index + 1;
   }
   return source.length;
-}
-
-function findDefinedName(name: string, currentSheet: string, definedNames: WorkbookDefinedName[]) {
-  const normalized = name.toLocaleUpperCase('en-US');
-  return definedNames.find((item) => item.scopeSheet === currentSheet && item.name.toLocaleUpperCase('en-US') === normalized)
-    ?? definedNames.find((item) => !item.scopeSheet && item.name.toLocaleUpperCase('en-US') === normalized);
 }
 
 function parseFormula(formula: string) {
@@ -741,17 +1047,27 @@ const portableFunctions = new Set([
   'RADIANS', 'DEGREES', 'SIN', 'COS', 'TAN', 'ACOS', 'POWER', 'LOG',
 ]);
 
-function collectDependencies(node: FormulaNode, target: Set<string>, currentSheet?: string, requireSupportedBranches = false) {
-  if (node.kind === 'reference') target.add(dependencyKey(node.sheet, node.address, currentSheet));
+function collectDependencies(
+  node: FormulaNode,
+  target: Set<string>,
+  currentSheet?: string,
+  requireSupportedBranches = false,
+  scalarTarget?: Set<string>,
+) {
+  if (node.kind === 'reference') {
+    const key = dependencyKey(node.sheet, node.address, currentSheet);
+    target.add(key);
+    scalarTarget?.add(key);
+  }
   else if (node.kind === 'range') expandRange(node.start, node.end).forEach((address) => target.add(dependencyKey(node.sheet, address, currentSheet)));
   else if (node.kind === 'dynamic-range') {
-    collectDependencies(node.start, target, currentSheet, requireSupportedBranches);
-    collectDependencies(node.end, target, currentSheet, requireSupportedBranches);
+    collectDependencies(node.start, target, currentSheet, requireSupportedBranches, scalarTarget);
+    collectDependencies(node.end, target, currentSheet, requireSupportedBranches, scalarTarget);
   }
-  else if (node.kind === 'unary') collectDependencies(node.operand, target, currentSheet, requireSupportedBranches);
+  else if (node.kind === 'unary') collectDependencies(node.operand, target, currentSheet, requireSupportedBranches, scalarTarget);
   else if (node.kind === 'binary') {
-    collectDependencies(node.left, target, currentSheet, requireSupportedBranches);
-    collectDependencies(node.right, target, currentSheet, requireSupportedBranches);
+    collectDependencies(node.left, target, currentSheet, requireSupportedBranches, scalarTarget);
+    collectDependencies(node.right, target, currentSheet, requireSupportedBranches, scalarTarget);
   } else if (node.kind === 'call') {
     if (requireSupportedBranches && !portableFunctions.has(node.name) && !supportedCallback(node)) {
       throw new FormulaSyntaxError('不支持函数 ' + node.name + '。');
@@ -761,7 +1077,7 @@ function collectDependencies(node: FormulaNode, target: Set<string>, currentShee
     const statisticReference = node.name.replace(/^_XLL\./, '') === 'CB.GETFORESTATFN';
     node.arguments.forEach((argument, index) => {
       if (statisticReference && index === 0 && argument.kind === 'reference') return;
-      collectDependencies(argument, target, currentSheet, requireSupportedBranches);
+      collectDependencies(argument, target, currentSheet, requireSupportedBranches, scalarTarget);
     });
   }
 }
@@ -866,16 +1182,83 @@ function evaluateCallback(node: CallbackNode, resolve: FormulaResolver): Formula
   const from = low === -Infinity ? 0 : cutoffCdf(distribution, low, true);
   const to = high === Infinity ? 1 : cutoffCdf(distribution, high, false);
   if (!(from < to)) throw new Error(`${name} 的截断区间没有概率质量。`);
-  if (!context?.nextProbability) return finiteResult(expectedDistributionValue(distribution));
-  const probability = context.nextProbability({
-    sheet: resolve.sheet, address: resolve.address, name: typeof label === 'string' ? label : undefined,
-  });
+  if (!context?.nextProbability) return finiteResult(truncatedCallbackExpectedValue(distribution, low, high, from, to));
+  const labelText = typeof label === 'string' ? label : undefined;
+  const callIndex = resolve.nextCallbackIndex ? resolve.nextCallbackIndex() : 0;
+  let probability: number;
+  if (resolve.callbackProbabilityCache) {
+    const cacheKey = `${resolve.sheet}\u0000${resolve.address}\u0000${callIndex}\u0000${labelText ?? ''}`;
+    const cached = resolve.callbackProbabilityCache.get(cacheKey);
+    if (cached !== undefined) {
+      probability = cached;
+    } else {
+      probability = context.nextProbability({
+        sheet: resolve.sheet, address: resolve.address, name: labelText,
+      });
+      resolve.callbackProbabilityCache.set(cacheKey, probability);
+    }
+  } else {
+    probability = context.nextProbability({
+      sheet: resolve.sheet, address: resolve.address, name: labelText,
+    });
+  }
   if (!(probability >= 0 && probability <= 1)) throw new Error('抽样概率必须介于 0 和 1 之间。');
   const sampled = inverseSample(distribution, from + probability * (to - from));
   if (distribution.type === 'binomial' || distribution.type === 'negative-binomial') {
     return Math.max(Math.ceil(low), Math.min(Math.floor(high), sampled));
   }
   return Math.max(low, Math.min(high, sampled));
+}
+
+function truncatedCallbackExpectedValue(
+  distribution: CallbackDistribution,
+  low: number,
+  high: number,
+  from: number,
+  to: number,
+): number {
+  const mass = to - from;
+  if ((low === -Infinity && high === Infinity) || (from <= 0 && to >= 1) || !(mass > 0)) {
+    return expectedDistributionValue(distribution);
+  }
+  if (distribution.type === 'normal') {
+    const { mean, standardDeviation } = distribution;
+    const alpha = low === -Infinity ? -Infinity : (low - mean) / standardDeviation;
+    const beta = high === Infinity ? Infinity : (high - mean) / standardDeviation;
+    const phiAlpha = Number.isFinite(alpha) ? Math.exp(-0.5 * alpha * alpha) / Math.sqrt(2 * Math.PI) : 0;
+    const phiBeta = Number.isFinite(beta) ? Math.exp(-0.5 * beta * beta) / Math.sqrt(2 * Math.PI) : 0;
+    return mean + standardDeviation * (phiAlpha - phiBeta) / mass;
+  }
+  if (distribution.type === 'lognormal') {
+    const { location, logMean, logStandardDeviation } = distribution;
+    const za = low <= location ? -Infinity : (Math.log(low - location) - logMean) / logStandardDeviation;
+    const zb = high === Infinity ? Infinity : (Math.log(high - location) - logMean) / logStandardDeviation;
+    const cdfA = za === -Infinity ? 0 : standardNormalCdf(za - logStandardDeviation);
+    const cdfB = zb === Infinity ? 1 : standardNormalCdf(zb - logStandardDeviation);
+    return location + Math.exp(logMean + 0.5 * logStandardDeviation * logStandardDeviation) * (cdfB - cdfA) / mass;
+  }
+  if (distribution.type === 'binomial') {
+    const minK = Math.max(0, Number.isFinite(low) ? Math.ceil(low) : 0);
+    const maxK = Math.min(distribution.trials, Number.isFinite(high) ? Math.floor(high) : distribution.trials);
+    let weighted = 0;
+    let prevCdf = minK > 0 ? binomialCdf(minK - 1, distribution.trials, distribution.probability) : 0;
+    for (let k = minK; k <= maxK; k += 1) {
+      const nextCdf = binomialCdf(k, distribution.trials, distribution.probability);
+      weighted += k * (nextCdf - prevCdf);
+      prevCdf = nextCdf;
+    }
+    return weighted / mass;
+  }
+  const samples = 64;
+  let total = 0;
+  for (let index = 0; index < samples; index += 1) {
+    const u = from + ((index + 0.5) / samples) * mass;
+    const sampled = inverseSample(distribution, u);
+    total += distribution.type === 'negative-binomial'
+      ? Math.max(Math.ceil(low), Math.min(Math.floor(high), sampled))
+      : Math.max(low, Math.min(high, sampled));
+  }
+  return total / samples;
 }
 
 function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue {
@@ -935,9 +1318,7 @@ function evaluateNode(node: FormulaNode, resolve: FormulaResolver): FormulaValue
     requireArgumentCount(node, 2, 3);
     const condition = evaluateNode(node.arguments[0], resolve);
     if (Array.isArray(condition)) {
-      const truthy = evaluateNode(node.arguments[1], resolve);
-      const falsy = node.arguments[2] ? evaluateNode(node.arguments[2], resolve) : false;
-      return broadcastValues([condition, truthy, falsy], ([test, whenTrue, whenFalse]) => isTruthy(test) ? whenTrue : whenFalse);
+      return evaluateArrayIf(condition, node.arguments[1], node.arguments[2], resolve);
     }
     return isTruthy(condition) ? evaluateNode(node.arguments[1], resolve)
       : node.arguments[2] ? evaluateNode(node.arguments[2], resolve) : false;
@@ -1236,18 +1617,93 @@ function resolveReferenceExpression(
   };
 }
 
+function evaluateArrayIf(
+  condition: FormulaArray,
+  trueNode: FormulaNode,
+  falseNode: FormulaNode | undefined,
+  resolve: FormulaResolver,
+): FormulaArray {
+  const length = condition.length;
+  const trueAddresses = trueNode.kind === 'range' ? expandRange(trueNode.start, trueNode.end) : null;
+  const falseAddresses = falseNode?.kind === 'range' ? expandRange(falseNode.start, falseNode.end) : null;
+  if (trueAddresses && trueAddresses.length !== length) throw new Error('数组公式的各区域必须具有相同大小。');
+  if (falseAddresses && falseAddresses.length !== length) throw new Error('数组公式的各区域必须具有相同大小。');
+
+  const truthFlags = condition.map((item) => isTruthy(item));
+  const anyTrue = truthFlags.some(Boolean);
+  const anyFalse = truthFlags.some((flag) => !flag);
+
+  let evaluatedTrue: FormulaValue | undefined;
+  let evaluatedFalse: FormulaValue | undefined;
+  if (!trueAddresses && anyTrue) {
+    evaluatedTrue = evaluateNode(trueNode, resolve);
+    if (Array.isArray(evaluatedTrue) && evaluatedTrue.length !== length) throw new Error('数组公式的各区域必须具有相同大小。');
+  }
+  if (!falseAddresses && anyFalse) {
+    evaluatedFalse = falseNode ? evaluateNode(falseNode, resolve) : false;
+    if (Array.isArray(evaluatedFalse) && evaluatedFalse.length !== length) throw new Error('数组公式的各区域必须具有相同大小。');
+  }
+
+  const values: FormulaAtom[] = new Array(length);
+  for (let index = 0; index < length; index += 1) {
+    if (truthFlags[index]) {
+      values[index] = trueAddresses
+        ? resolve(trueAddresses[index], (trueNode as Extract<FormulaNode, { kind: 'range' }>).sheet)
+        : Array.isArray(evaluatedTrue) ? evaluatedTrue[index] : (evaluatedTrue as FormulaAtom);
+    } else {
+      values[index] = falseAddresses
+        ? resolve(falseAddresses[index], (falseNode as Extract<FormulaNode, { kind: 'range' }>).sheet)
+        : Array.isArray(evaluatedFalse) ? evaluatedFalse[index] : (evaluatedFalse as FormulaAtom);
+    }
+  }
+  const metadata = condition.__formulaArray
+    ?? (Array.isArray(evaluatedTrue) ? evaluatedTrue.__formulaArray : undefined)
+    ?? (Array.isArray(evaluatedFalse) ? evaluatedFalse.__formulaArray : undefined)
+    ?? { rows: 1, columns: length, startRow: 1, startColumn: 1 };
+  return createFormulaArray(values, metadata);
+}
+
 function evaluateVlookup(
   node: Extract<FormulaNode, { kind: 'call' }>,
   resolve: FormulaResolver,
 ): FormulaAtom {
   requireArgumentCount(node, 3, 4);
-  const table = rangeShape(node.arguments[1]);
+  const tableNode = node.arguments[1];
+  const table = rangeShape(tableNode);
   if (!table) throw new Error('VLOOKUP 的表区域必须是连续单元格区域。');
   const lookup = asFormulaScalar(evaluateNode(node.arguments[0], resolve));
-  const values = asVector(evaluateNode(node.arguments[1], resolve));
   const column = Math.trunc(asNumber(evaluateNode(node.arguments[2], resolve)));
   const approximate = node.arguments[3] === undefined || isTruthy(evaluateNode(node.arguments[3], resolve));
   if (column < 1 || column > table.columns) throw new Error('VLOOKUP 的列序号超出表区域。');
+  if (tableNode.kind === 'range') {
+    const startParts = addressParts(tableNode.start);
+    const endParts = addressParts(tableNode.end);
+    const minRow = Math.min(startParts.row, endParts.row);
+    const minColumn = Math.min(startParts.column, endParts.column);
+    const keyColumnLetter = numberToColumn(minColumn);
+    let row = -1;
+    for (let index = 0; index < table.rows; index++) {
+      const key = resolve(`${keyColumnLetter}${minRow + index}`, tableNode.sheet);
+      if (key === BLANK_CELL) continue;
+      const comparison = compareValues(key, lookup);
+      if (comparison === 0) {
+        row = index;
+        // Excel 的近似匹配返回排序区域中最后一个“小于等于”项；
+        // 重复键必须继续扫描。精确匹配仍返回第一个相等项。
+        if (!approximate) break;
+        continue;
+      }
+      if (approximate && comparison < 0) {
+        row = index;
+        continue;
+      }
+      if (approximate && comparison > 0) break;
+    }
+    if (row < 0) throw new FormulaEvaluationError('#N/A', 'VLOOKUP 未找到匹配值。');
+    const resultAddress = `${numberToColumn(minColumn + column - 1)}${minRow + row}`;
+    return resolve(resultAddress, tableNode.sheet);
+  }
+  const values = asVector(evaluateNode(tableNode, resolve));
   let row = -1;
   for (let index = 0; index < table.rows; index++) {
     const key = values[index * table.columns];
@@ -1255,8 +1711,6 @@ function evaluateVlookup(
     const comparison = compareValues(key, lookup);
     if (comparison === 0) {
       row = index;
-      // Excel 的近似匹配返回排序区域中最后一个“小于等于”项；
-      // 重复键必须继续扫描。精确匹配仍返回第一个相等项。
       if (!approximate) break;
       continue;
     }
@@ -1275,14 +1729,22 @@ function evaluateIndex(
   resolve: FormulaResolver,
 ): FormulaAtom {
   requireArgumentCount(node, 2, 3);
-  const shape = rangeShape(node.arguments[0]);
+  const arrayNode = node.arguments[0];
+  const shape = rangeShape(arrayNode);
   if (!shape) throw new Error('INDEX 的数组必须是连续单元格区域。');
-  const values = asVector(evaluateNode(node.arguments[0], resolve));
   let row = Math.trunc(asNumber(evaluateNode(node.arguments[1], resolve)));
   let column = node.arguments[2] ? Math.trunc(asNumber(evaluateNode(node.arguments[2], resolve))) : 1;
   if (shape.rows === 1 && column === 0) { column = row; row = 1; }
   if (shape.columns === 1 && column === 0) column = 1;
   if (row < 1 || row > shape.rows || column < 1 || column > shape.columns) throw new Error('INDEX 的行列序号超出区域。');
+  if (arrayNode.kind === 'range' || arrayNode.kind === 'reference') {
+    const startParts = addressParts(arrayNode.kind === 'reference' ? arrayNode.address : arrayNode.start);
+    const endParts = addressParts(arrayNode.kind === 'reference' ? arrayNode.address : arrayNode.end);
+    const minRow = Math.min(startParts.row, endParts.row);
+    const minColumn = Math.min(startParts.column, endParts.column);
+    return resolve(`${numberToColumn(minColumn + column - 1)}${minRow + row - 1}`, arrayNode.sheet);
+  }
+  const values = asVector(evaluateNode(arrayNode, resolve));
   return values[(row - 1) * shape.columns + column - 1] ?? BLANK_CELL;
 }
 
@@ -1639,13 +2101,21 @@ function isTruthy(value: FormulaValue) {
 }
 
 function compareValues(left: FormulaAtom, right: FormulaAtom) {
+  if (typeof left === 'number' && typeof right === 'number') {
+    return left === right ? 0 : left < right ? -1 : 1;
+  }
   const normalizedLeft = left === BLANK_CELL ? 0 : left;
   const normalizedRight = right === BLANK_CELL ? 0 : right;
+  if (typeof normalizedLeft === 'number' && typeof normalizedRight === 'number') {
+    return normalizedLeft === normalizedRight ? 0 : normalizedLeft < normalizedRight ? -1 : 1;
+  }
   const leftNumber = typeof normalizedLeft === 'boolean' ? Number(normalizedLeft) : Number(normalizedLeft);
   const rightNumber = typeof normalizedRight === 'boolean' ? Number(normalizedRight) : Number(normalizedRight);
   if (Number.isFinite(leftNumber) && Number.isFinite(rightNumber)) return leftNumber === rightNumber ? 0 : leftNumber < rightNumber ? -1 : 1;
-  const leftText = String(normalizedLeft).toLocaleLowerCase('zh-CN');
-  const rightText = String(normalizedRight).toLocaleLowerCase('zh-CN');
+  const leftRaw = String(normalizedLeft);
+  const rightRaw = String(normalizedRight);
+  const leftText = /^[\x00-\x7f]*$/.test(leftRaw) ? leftRaw.toLowerCase() : leftRaw.toLocaleLowerCase('zh-CN');
+  const rightText = /^[\x00-\x7f]*$/.test(rightRaw) ? rightRaw.toLowerCase() : rightRaw.toLocaleLowerCase('zh-CN');
   return leftText === rightText ? 0 : leftText < rightText ? -1 : 1;
 }
 
@@ -1792,7 +2262,13 @@ function inverseStandardNormal(probability: number): number {
   return finiteResult(result - error / (density + result * error / 2));
 }
 
+const RANGE_EXPANSION_CACHE = new Map<string, string[]>();
+const MAX_RANGE_CACHE_ENTRIES = 8_192;
+
 function expandRange(start: string, end: string) {
+  const cacheKey = `${start}:${end}`;
+  const cached = RANGE_EXPANSION_CACHE.get(cacheKey);
+  if (cached) return cached;
   const startParts = addressParts(start);
   const endParts = addressParts(end);
   const minimumColumn = Math.min(startParts.column, endParts.column);
@@ -1805,6 +2281,8 @@ function expandRange(start: string, end: string) {
   for (let row = minimumRow; row <= maximumRow; row++) {
     for (let column = minimumColumn; column <= maximumColumn; column++) addresses.push(`${numberToColumn(column)}${row}`);
   }
+  if (RANGE_EXPANSION_CACHE.size >= MAX_RANGE_CACHE_ENTRIES) RANGE_EXPANSION_CACHE.clear();
+  RANGE_EXPANSION_CACHE.set(cacheKey, addresses);
   return addresses;
 }
 

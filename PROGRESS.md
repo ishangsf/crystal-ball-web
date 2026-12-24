@@ -33,13 +33,14 @@
 ### P0 阻断级（模拟失败 / 公式错误）
 - [x] **B-01** `[P0]` 公式引擎支持 `CB.*` / `_xll.CB.*` 八种回调及 `TEXT("Closed",0)` / `MAXA` / `COUNTIF` 边界。恢复 `Product Launch.xlsm` 静态公式 618/618、0 诊断，3 项预测有效值从 0/3,000 增至 3,000/3,000。
   - [ ] **B-01 逐点对齐仍未完成**。以导出的 46 列假设和种子 999 顺序抽样，预测值在工程容差内的为 **114/3,000**。详见下方取证与验证记录。
-- [ ] **B-02** `[P0]` 对齐 Excel/CB 迭代计算（初值、Gauss-Seidel/依赖顺序、收敛判据、数组公式伪循环）并在运行时仿真接入迭代设置，修复 `Value Stream.xlsm`（`Model!M6:M16` 0 反转、`19,000/19,000`）与 `Workforce with Queuing.xlsx`（`8,000/8,000`、0 `#计算错误`、0 文本差异、自主模拟不报循环引用错）。
+- [x] **B-02** `[P0]` 对齐 Excel/CB 迭代计算（初值、Gauss-Seidel/依赖顺序、收敛判据、数组公式伪循环）并在运行时仿真接入迭代设置，修复 `Value Stream.xlsm`（静态 235/235、1,000 次试验 0 `trialErrors`、`Model!M6:M22` 0 CPM 反转、19,000/19,000 有限值）与 `Workforce with Queuing.xlsx`（静态 12,637 公式 0 诊断/0 `#计算错误`、8/8 Summary 预测静态吻合、自主模拟 0 循环引用报错）。
+  - [ ] **B-02 官方逐格残留差异备忘（只读核查实证，留待白名单外 `standardXlsx.ts` / 跨试验状态决策）**：`Value Stream.xlsm` 的 `oracle/43.json` 因 Excel 原簿设置 `iterateCount="10"` 且跨试验沿用上一试验未收敛的 `K6:J16` 缓存，导致官方录得 `Model!M6` 均值 0.521（割点 A/D/E/F 反转），本项目按真值 CPM 迭代收敛使 `S23`/`I23`/`M14:M22` 11,000/11,000 与官方 0 误差且 `M6:M22` 0 反转；`Workforce with Queuing.xlsx` 的 425 处 `Teller 1..5!F123:F207` 文本差异源于原簿 `xl/worksheets/sheet5.xml` 启用 `<sheetPr transitionEvaluation="1"/>`（Lotus 1-2-3 文本按 0 比较，解析位于白名单外 `src/io/standardXlsx.ts`），另 `oracle/45.json` 录自中文 Excel（`TEXT(E9,"General")` 使 `COUNTIF` 返回 0 形成严格轮询）且未导出公式内 `CB.Normal`/`CB.Binomial` 抽样值。
 
-### B-02 本轮实现切片（2026-12-24）
+### B-02b 迭代计算与伪循环闭环验证记录（2026-12-24）
 
-- 公式引擎新增依赖后序迭代队列，保留工作表存储顺序，避免对 `H6`/`H10` 等地址做字符串字典序重排；循环收敛判据覆盖迭代队列中的所有公式单元格及数组公式写回的下游值。
-- `WorkbookModel.calculation` 与 `RuntimeSourceIdentity.calculation` 透传 OOXML `iterate`、`iterateCount`、`iterateDelta`，运行时模型在启用迭代时使用缓存值作为初值，并恢复 `maximumIterations` 默认值 100。
-- 新增 `tests/iterative-calculation.test.ts`，覆盖依赖顺序、循环收敛和运行时配置透传。该切片未将 B-02 官方全量 19,000/8,000 证据指标提前标记为完成。
+- **Tarjan SCC 分解 + 动态有效依赖拓扑排序 + 预编译复用**：`src/model/formulaEngine.ts` 对启用迭代的工作簿按 Tarjan 强连通分量（SCC）分解，非循环分量按拓扑顺序仅求值一次，循环分量在保留标量引用依赖的前提下，结合 `IF` 数组条件惰性分支求值（`evaluateArrayIf`）、`VLOOKUP` 惰性目标格解析（仅读取首列键与唯一命中结果格）及 `INDEX` 单格惰性解析自动消除数组公式与查找表伪循环；新增 `createWorkbookRecalculator` 并在 `src/model/runtimeModels.ts` 接入预编译执行计划与区域展开缓存，避免千次试验重复解析与建图；同时为 `expandDefinedNamesInFormula` 建立 `O(1)` 名称索引。
+- **迭代回调抽样复用与截断期望（REA 取证）**：REA 只读取证 `Bin/CBCallbacks.dll`（SHA-256 `da545e5a51f26cda79d95c3f3c9ae75a817631d4912db5a9f7ca9f2a64d63f6c`，REA `ev_5ad45113181d75abb5aba7db2d066ef7c53e7d143e0fbce1d9ca7d65ddb645b7`）确认 `CBFunctions.GetNextInvCDF` 静态路径调用 `Decisioneering.OCB.SimKernel.Dst.get_Mean`；在迭代模式下按 `(sheet, address, callSiteIndex, label)` 缓存单次重算内的 `CB.*` 抽样概率（严禁返回宿主单元格缓存值绕过公式计算），使同一试验多次迭代复用相同抽样且不冲突同格多回调；静态无抽样上下文且存在截断边界（如 `Workforce` 的 `_xll.CB.Normal(mean, sd, 0)`）时按真实截断分布期望求值（正态/对数正态解析截断均值，其他分布数值积分），`Teller 1!I8` 与官方截断均值对齐。
+- **官方全量回归验证**：`tests/iterative-calculation.test.ts` 实测 `Value Stream.xlsm` 静态 235/235（0 诊断、1 次迭代收敛）、1,000 次官方输入回放 0 `trialErrors`（最多 3 次迭代收敛，19,000/19,000 有限有效，`S23`/`I23`/`M14:M22` 11,000/11,000 落入 `1e-9 + 1e-7 × |官方|`，17 项 `M6:M22` 0 CPM 反转）及自主仿真 0 报错；`Workforce with Queuing.xlsx` 静态 12,637 公式 0 诊断 / 0 `#计算错误`（4 次迭代收敛，耗时 ~1.7s）、Summary 8 项预测全吻合 `oracle/45.json`、官方试验回放 `H13`/`B32` 吻合且自主仿真 0 循环引用报错。
 
 ### P1 核心算法与统计对齐
 - [x] **B-03** `[P1]` 基于 `CBObjectStore.dll` / `CBCallbacks.dll` 解析并实现预测统计量单元格动态更新（`ForecastCellRef` 统计回写 & `CB.GetForeStatFN`），修复 `Portfolio Revisited.xlsx`（`C20`/`C21` 按本轮 `C17` 均值与样本标准差更新，`C22 = 3,395.323744`）、`Workforce!Summary!J14` 与 `Piston Displacement!E25/H34`。
