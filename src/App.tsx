@@ -5999,7 +5999,7 @@ function App() {
               <span><strong>{selected.name}</strong> · {activeSheet}!{selectedAddress}</span>
               <span>
                 {assumptionPreview
-                  ? <><span>期望值</span>: {assumptionPreview.expectedValue === null ? '不存在' : formatResultNumber(assumptionPreview.expectedValue)} · <span>{assumptionPreview.densityLabel}</span>: {formatResultNumber(assumptionPreview.densityValue)}</>
+                  ? <><span>期望值</span>: <span>{assumptionPreview.expectedValue === null ? '不存在，无法按期望值分析' : formatResultNumber(assumptionPreview.expectedValue)}</span> · <span>{assumptionPreview.densityLabel}</span>: {formatResultNumber(assumptionPreview.densityValue)}</>
                   : (assumptionDefinitionDiagnostic || assumptionTruncationDiagnostic ? '参数校验失败，请检查下方输入' : '当前参数无法生成密度预览')}
               </span>
               <span>截断: <code>{truncationSummary}</code></span>
@@ -6598,7 +6598,7 @@ function App() {
             onChange={setRunTab}
             label="运行偏好页面"
             labelOverrides={{ Trials: '试验次数', Sampling: '抽样', Speed: '速度', Options: '选项', Statistics: '统计值' }}
-            accessibleLabelOverrides={{ Speed: '计算方式' }}
+            accessibleLabelOverrides={{ Trials: '试验', Speed: '计算方式' }}
           />
           <div className="cb-win-tabpage cb-win-tabpage--run" role="tabpanel" aria-label={runTab}>
             {runTab === 'Trials' && <PreferenceTrials prefs={runPrefs} setPrefs={setRunPrefs} />}
