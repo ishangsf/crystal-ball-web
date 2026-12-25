@@ -6,6 +6,7 @@ import type { PredictorResult } from '../src/engine/timeSeries';
 import type { TornadoAnalysisResult } from '../src/engine/tornado';
 import type { SimulationResult } from '../src/engine/types';
 import {
+  buildCorrelationMatrixSheetCells,
   buildDecisionTableSheetCells,
   buildExtractionSheetCells,
   buildForecastAutoExtractCells,
@@ -365,5 +366,39 @@ describe('worksheetWriter pure helpers', () => {
     expect(pCells.A1?.value).toBe('预测器结果 — 销量预测');
     expect(pCells.B4?.value).toBe(105.5);
     expect(pCells.D4?.value).toBe(116);
+  });
+
+  it('buildCorrelationMatrixSheetCells builds lower and upper triangular matrices', () => {
+    const vars = [
+      { id: 'a1', name: '需求波动', address: 'C5' },
+      { id: 'a2', name: '成本弹性', address: 'C6' },
+    ];
+    const lower = buildCorrelationMatrixSheetCells({
+      matrixName: 'Matrix1',
+      startCell: 'A1',
+      orientation: 'lower',
+      includeNames: true,
+      format: true,
+      variables: vars,
+      values: { 'a1::a2': 0.65 },
+    });
+    expect(lower.A1?.value).toBe('Matrix1');
+    expect(lower.B2?.value).toBe(1);
+    expect(lower.C3?.value).toBe(1);
+    expect(lower.B3?.value).toBe(0.65);
+    expect(lower.C2).toBeUndefined();
+
+    const upper = buildCorrelationMatrixSheetCells({
+      matrixName: 'Matrix1',
+      startCell: 'A1',
+      orientation: 'upper',
+      includeNames: true,
+      format: false,
+      variables: vars,
+      values: { 'a1::a2': -0.4 },
+    });
+    expect(upper.A1?.style).toBeUndefined();
+    expect(upper.C2?.value).toBe(-0.4);
+    expect(upper.B3).toBeUndefined();
   });
 });

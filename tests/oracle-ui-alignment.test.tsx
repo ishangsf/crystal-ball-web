@@ -300,9 +300,18 @@ describe('Oracle Crystal Ball 官方界面与弹窗对齐回归', () => {
   it('其余功能弹窗全部启用 WinForms 桌面样式，且创建报表与提取数据提供双选项卡官方选项页', async () => {
     const user = await openScheduleRiskModel();
 
-    // 定义关联
+    // 定义关联：1:1 Oracle 列表视图 / 矩阵视图 + 顶部菜单栏
     await user.click(within(screen.getByRole('group', { name: '定义命令' })).getByRole('button', { name: /相关性/ }));
-    expect(screen.getByRole('dialog', { name: '定义相关性' })).toHaveClass('modal--winforms');
+    const corrDialog = screen.getByRole('dialog', { name: '定义相关性' });
+    expect(corrDialog).toHaveClass('modal--winforms');
+    expect(corrDialog).toHaveTextContent('定义关联 - 列表视图');
+    expect(within(corrDialog).getByRole('menubar', { name: '关联菜单栏' })).toBeInTheDocument();
+    expect(within(corrDialog).getByText('无可用数据')).toBeInTheDocument();
+    await user.click(within(corrDialog).getByRole('menuitem', { name: /查看/ }));
+    await user.click(within(corrDialog).getByRole('menuitem', { name: /矩阵视图/ }));
+    expect(corrDialog).toHaveTextContent('定义关联 - 矩阵视图');
+    await user.click(within(corrDialog).getByRole('menuitem', { name: /查看/ }));
+    await user.click(within(corrDialog).getByRole('menuitem', { name: /列表视图/ }));
     await user.keyboard('{Escape}');
 
     // 拟合分布

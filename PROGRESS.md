@@ -140,3 +140,63 @@
   - `npx.cmd vitest run tests/oracle-examples-full-regression-b09.test.ts --pool=threads --reporter=verbose` → 6/6 通过（34.3s），退出 0。
   - `npm.cmd run build`（`tsc -b && tsc -p tsconfig.server.json && vite build`）→ 退出 0。
   - 全量 `npx.cmd vitest run --reporter=dot --maxWorkers=4` → **361 文件、2,091/2,091 测试通过**（150.4s），退出 0。
+
+## 11. Oracle Crystal Ball 11.1 全功能界面与交互 1:1 对齐路线图（UI-01 ~ UI-08）
+
+> **只读官方参考依据**：`C:\Program Files\Oracle\Crystal Ball\Bin\` 及其 `zh-CHS` 卫星资源程序集（`CBRes.resources.dll` 的 `CBMenusOS12`、`CBForms.resources.dll`、`PrefControls.resources.dll`、`CBToolsWizard.resources.dll`），严禁写入官方安装目录或触碰 `CBLicense*` / `SecureCBAddin*`。
+> **已完成基线**：`单元格首选项`（4 标签 + 颜色选择器 + 应用于/默认值子弹窗 + 批注写回）、`定义决策变量`（5 类型含类别/自定义选区）、`定义预测`（LSL/USL/目标 + 4 实时标签）、`定义关联`（`NewCBCorrelationForm` 1:1 列表/矩阵视图 + 菜单栏 + 4 分层子弹窗 + Spearman 计算 + 写入工作表）、`报表/提取数据/工具` 写入 Univer 工作表。
+> **不可破坏的保护契约**：`tests/ribbon-layout-contract.test.ts`、`tests/control-panel-redesign-contract.test.tsx`（`RunStatusPanel` 与 `Welcome` 禁止修改）、全部 `data-*` 谱系属性、`tests/app.test.tsx` / `tests/components.test.tsx` 及全部既有 Vitest 回归。
+
+### 全面核查有序子批清单（对应编排台 `UI-01` ~ `UI-08`）
+
+- [ ] **UI-01** `[P0]` **水晶球 Ribbon 功能区 1:1 命令对齐、对象操作闭环与 Univer 自动列宽**
+  - 对照 `CBMenusOS12.zh-CHS.resources` 与官方 Ribbon：
+    - `定义` 分组补齐：复制（复制当前单元格假设/决策/预测定义到 CB 剪贴板）、粘贴（粘贴定义到当前选中单元格并刷新 Univer 着色与批注）、选择▼（选择全部假设 / 选择全部决策 / 选择全部预测 / 选择一些...）、冻结（切换冻结状态，冻结假设/决策在模拟中固定为单元格当前值且左侧导航器显示冻结徽标），可见文案对齐 `定义关联` / `清除`（保留原无障碍名兼容既有测试）。
+    - `运行` 分组补齐：试验次数行内输入框（与 `runPrefs.trials` 双向同步校验）与保存或还原▼（保存结果 / 还原结果），可见文案对齐 `启动` / `停止` / `重置` / `步骤`（保留 `开始，蒙特卡洛计算` / `单步` 无障碍名兼容测试）。
+    - `分析` 分组：查看图表▼（下拉直达：预测图/假设图/叠加图/趋势图/敏感度图/散点图/全部关闭）与创建报表▼（下拉直达：完整报表/预测报表/假设报表/决策变量报表/自定义报表）实现真正的 Split Button 下拉菜单。
+    - `工具` 分组：更多工具▼ 升级为官方下拉菜单（直达：批量拟合/Bootstrap/决策表/二维模拟/方案分析/Tornado 分析/数据分析，并保留完整浏览入口）。
+    - `src/components/univerWorkbookAdapter.ts` 按单元格文本显示宽度自动计算 `columnData` 列宽，消除生成 `报表`/`提取数据`/`关联矩阵` 工作表时中文表头截断。
+  - 保护要求：`tests/ribbon-layout-contract.test.ts`、`tests/oracle-ui-alignment.test.tsx`、`tests/app.test.tsx` 全绿。
+
+- [ ] **UI-02** `[P0]` **分布库 (`CBGalleryForm`) 与定义假设 (`CBAsmWindow`) 1:1 菜单栏与动态数学密度曲线重构**
+  - 对照 `CBGalleryForm.zh-CHS.resources`、`CBAsmWindow.zh-CHS.resources`、`AsmParmDialog.zh-CHS.resources`：
+    - `分布库`：增加顶部贴边 WinForms 菜单栏（`编辑(E)` / `查看(V)` 图标视图与详细信息三列视图 `名称|参数|摘要` 切换 / `类别(C)` / `帮助(H)`），替换现代圆角卡片为 WinForms 经典边框与蓝色焦点框。
+    - `定义假设`：增加顶部贴边 WinForms 菜单栏（`编辑(E)` 复制/粘贴/添加到库、`查看(V)` 概率/累计概率/反向累计概率、`参数(M)` 切换替代参数集如正态均值+标准差 vs 10%-50%-90% 百分位、`首选项(F)`、`帮助(H)`）。
+    - 核心交互补齐：将静态 `DistributionCurve` 升级为**实时数学 PDF/PMF/CDF 曲线绘制引擎**，根据用户输入的分布参数与截断下限/上限（`Min`/`Max`）实时重绘曲线、截断区阴影与垂直截断线，并随 `查看(V)` 切换概率/累计/反向累计形态。
+
+- [ ] **UI-03** `[P0]` **拟合分布 (`DstFitChooseForm` / `DstFitPrefsForm` / `比较拟合`) 1:1 WinForms 重构**
+  - 替换旧版现代 4 步侧栏卡片向导（`.fit-steps` / `.fit-candidates` / `.eyebrow`），对照 `PrefControls.resources.dll`：
+    - 配置页采用经典 WinForms 紧凑布局：数据范围（含 Univer `选选区` 按钮）、列/行方向与标题复选、候选分布分组（全部连续/全部离散/全部/自定义勾选）、排序依据（支持 `Anderson-Darling` / `Kolmogorov-Smirnov` / `卡方` 真实计算排序，默认 K-S 兼容既有测试）、`筛选数据...` 子弹窗（按数值上下限或 IQR 过滤）、`锁定参数...` 子弹窗（按分布锁定固定参数）。
+    - 结果页对齐 Oracle `比较拟合` WinForms 窗口：顶部菜单栏、左侧多指标排名表、右侧真实样本直方图+拟合曲线叠加与参数明细、底部 `<< 上一个(R)` / `下一个(N) >>` / `接受(A)` / `接受后编辑(D)` / `取消(C)` / `帮助(L)`。
+  - 保护要求：`tests/ana-001-distribution-fit-e2e.test.tsx` 与 `tests/app.test.tsx` 拟合用例全绿。
+
+- [ ] **UI-04** `[P0]` **查看图表 (`CBFrcWindow` 等 6 类图表窗口) 1:1 WinForms 菜单栏、拆分视图与底部确定性三框重构**
+  - 替换 `ChartWorkspace` 内部的现代圆角侧栏与青绿分段卡片（`.chart-sidebar` / `.segmented` / 现代 `.certainty-range`），对照 `CBFrcWindow.zh-CHS.resources`：
+    - 顶部贴边 WinForms 菜单栏：`编辑(E)`（复制图表 / 复制统计摘要 / 粘贴统计到 Univer 工作表）、`查看(V)`（频率 / 概率 / 密度 / 累计频率 / 反向累计频率 / 统计值 / 百分点 / 能力量度 / 拆分视图）、`首选项(F)`（预测首选项 / 图表首选项）、`帮助(H)`。
+    - 支持 Oracle **拆分视图 (`Split View`)**：左侧直方图/曲线图 + 右侧统计量/百分位/能力量度表同屏联动显示。
+    - 底部采用 Oracle 经典**三框确定性控制条**：左框下界（`-∞`）、中框 `确定性(C): [XX.XX%]`、右框上界（`+∞`），同步联动图表底纹与命中计数。
+  - 保护要求：保留全部 `data-*` 谱系属性，`tests/chart-result-ui-gate.test.tsx`、`tests/gfx-table-lineage.test.tsx`、`tests/run-configuration-lineage.test.ts` 全绿。
+
+- [ ] **UI-05** `[P1]` **创建报表 (`CreateReportPanel`) 与提取数据 (`ExtractDataPanel`) 内部 1:1 WinForms 重构**
+  - 清除 `ReportBuilder` 和 `ExtractBuilder` 内部残留的现代卡片、假纸张 `.paper-preview`、青色 `ResultBadge` 与现代 `<Button>` 页脚：
+    - `创建报表`（`报表` 页）：对照 `CreateReportPanel.zh-CHS.resources` 实现紧凑勾选列表（`选择报表:` `完整(L)` / `预测(F)` / `假设(A)` / `决策变量(D)` / `索引(I)` / `自定义(C)...` + `OptQuest`/`预测器` 提示），点击 `自定义(C)...` 弹出分层 `自定义报表` 子对话框勾选各章节；底栏统一为 `.cb-win-btn`（`确定(O)` 生成 Univer 工作表、`导出` HTML/CSV/XLSX/PDF、`取消(C)`、`默认值(D)...`、`帮助(H)`）。
+    - `提取数据`（`数据` 页）：对照 `ExtractDataPanel.zh-CHS.resources` 移除右侧现代大块 `结果预览` 表，采用干净双列 WinForms 布局（左：`选择要提取的数据(X):` 勾选列表 + `↑`/`↓` + 自定义百分位/图表分箱；右：`预测` 单选组 + `假设` 单选组）；底栏统一为 `.cb-win-btn`（`确定(O)` 提取到 Univer 工作表、`导出 CSV`、`取消(C)`、`默认值(D)...`、`帮助(H)`）。
+
+- [ ] **UI-06** `[P1]` **统一 WinForms `工具向导 (WizardForm)` 骨架与 6 大分析工具（决策表/方案分析/Tornado/Bootstrap/二维模拟/数据分析）1:1 重构**
+  - 新建统一 WinForms `WizardForm` 向导容器（顶部白底步骤标题横幅 + 中部 `#f0f0f0` 经典控件面板 + 底部 `帮助(H)` \| `< 上一步(B)` / `下一步(N) >` / `运行(R)` / `取消(C)`），逐项迁移并补齐交互与 Univer 工作表输出：
+    - `决策表`：目标预测 → 双栏穿梭框（`可用决策变量` `<< / >>` `选择决策变量`）→ 选项（`测试 N 个值` + 上下限步长 + `运行每个模拟时使用 M 次试验`）→ 写入 Univer 工作表。
+    - `方案分析`：目标预测 → 选项（支持 Oracle `选择百分点范围 P.. 到 P..` vs `选择预测值范围` + 多条件 AND + `包括非目标预测的方案`）→ 写入 Univer 工作表。
+    - `Tornado 分析`：目标预测 → 输入变量列表（`添加假设(A)` / `添加决策变量(D)` / `添加范围(E)...` / `删除选定项(S)` / `全部删除(M)`）→ 选项（`变量的百分点(P)` vs `偏差(按百分比)(D)`、基本情况、飓风图/蛛网图切换）→ 写入 Univer 工作表。
+    - `Bootstrap` / `二维模拟` / `数据分析`：从 `ToolsGallery` 现代壳升级为独立 `WizardForm` 向导，在 `src/model/worksheetWriter.ts` 新增 `buildBootstrapSheetCells`、`buildTwoDimensionalSheetCells`、`buildDataAnalysisSheetCells` 并提供 `写入工作表`。
+  - 保护要求：`tests/bootstrap-ui-contract.test.tsx`、`tests/two-dimensional-ui.test.tsx`、`tests/tornado-ui.test.tsx`、`tests/scenario-ui-lineage-contract.test.tsx` 全绿。
+
+- [ ] **UI-07** `[P1]` **OptQuest 与 预测器 (`Predictor`) 1:1 WinForms 向导与结果窗口重构**
+  - 对照 `CBToolsWizard.Tools.OptQuest.*`、`OptQuestResultsForm`、`CBToolsWizard.Tools.Predictor.*`、`PredictorResultsForm`：
+    - `OptQuest`：升级为 Oracle WinForms 向导（`目标` / `约束` / `决策变量` / `选项`：显式区分 `使用模拟(随机)` vs `不使用模拟(确定)`、`运行 N 次模拟`、决策变量单元格 `自动设置为最佳解决方案` vs `保留原始值`），结果页配备 `OptQuest 结果` WinForms 菜单栏、最佳解决方案表、收敛图及 `将解决方案复制到工作表`（Univer 写入+公式重算）。
+    - `预测器`：升级为 Oracle WinForms 向导（`输入数据` 含 Univer 选区 / `数据属性` 季节性·缺失值·离群值 / `方法` 勾选列表 / `选项` RMSE·MAD·MAPE 与标准/Holdout），结果页配备 `预测器结果` WinForms 窗口（`图表`/`表`/`自动关联` 视图切换、覆盖最佳方法、`粘贴到工作表` 写入 Univer）。
+  - 保护要求：`tests/ana-004-optimization-ui-gap.test.tsx`、`tests/ana-005-fixed-parameter-ui-contract.test.tsx`、`tests/app.test.tsx` 预测器与优化用例全绿。
+
+- [ ] **UI-08** `[P1]` **运行首选项 Six Sigma 能力选项子弹窗修复、`帮助与关于` WinForms 化与全量回归收口**
+  - 修复 `运行首选项 -> 统计值 -> 选项(T)...` 反向取消勾选 `capability` 的缺陷，真正弹出 Oracle `能力量度选项` (`RunSixSigmaStatsPanel`) 子弹窗（配置长期偏移 `Z-shift` 默认 `1.5` 及规格计算口径并接入 `computeCapabilityMetrics`）。
+  - 将 `帮助与关于` (`HelpContent`) 重构为经典 WinForms 对话框（去除 `.help-layout` 现代侧栏与渐变卡片）；保持 `RunStatusPanel` 与 `Welcome` 契约零改动。
+  - 执行全量验证：`npm.cmd run lint`（0 错误）、`npm.cmd run build`（退出 0）、全量 `npx.cmd vitest run`（0 失败），并更新 `PROGRESS.md` 完成记录。

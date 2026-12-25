@@ -166,7 +166,31 @@ describe('RunStatusPanel', () => {
 });
 
 describe('CorrelationMatrixEditor', () => {
-  it('显示中文标题、范围、变量列表，并在所有系数有效时启用确定', async () => {
+  it('默认呈现 Oracle 列表视图：菜单栏、空态占位、无可用数据与滑块', () => {
+    render(
+      <CorrelationMatrixEditor
+        variables={variables}
+        initialValues={emptyCorrelations}
+        onApply={vi.fn()}
+        onCancel={vi.fn()}
+      />,
+    );
+
+    const editor = screen.getByRole('region', { name: '相关性编辑器' });
+    expect(within(editor).getByRole('menubar', { name: '关联菜单栏' })).toBeInTheDocument();
+    expect(within(editor).getByRole('menuitem', { name: /编辑/ })).toBeInTheDocument();
+    expect(within(editor).getByRole('menuitem', { name: /查看/ })).toBeInTheDocument();
+    expect(within(editor).getByRole('menuitem', { name: /帮助/ })).toBeInTheDocument();
+    expect(within(editor).getByRole('combobox', { name: '显示假设的关联' })).toHaveValue('sales');
+    expect(within(editor).getByText('[ 单击“添加假设”以将其他假设与此假设相关联。 ]')).toBeInTheDocument();
+    expect(within(editor).getByText('无可用数据')).toBeInTheDocument();
+    expect(within(editor).getByRole('slider', { name: '系数滑块' })).toBeDisabled();
+    expect(within(editor).getByRole('button', { name: /删除/ })).toBeDisabled();
+    expect(within(editor).getByRole('button', { name: /计算/ })).toBeDisabled();
+    expect(within(editor).getByRole('button', { name: '确定' })).toBeEnabled();
+  });
+
+  it('已关联项自动显示在列表视图，支持滑块同步与删除', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     const onApply = vi.fn();
@@ -180,48 +204,61 @@ describe('CorrelationMatrixEditor', () => {
     );
 
     const editor = screen.getByRole('region', { name: '相关性编辑器' });
-    expect(within(editor).getByRole('heading', { name: '定义相关性' })).toBeInTheDocument();
-    expect(within(editor).getByText('设置假设对之间的相关系数')).toBeInTheDocument();
-    expect(within(editor).getByText('范围 −1.000 至 1.000')).toBeInTheDocument();
-    expect(within(editor).getByText('3 对变量')).toBeInTheDocument();
-    expect(within(editor).getByRole('tab', { name: '列表' })).toHaveAttribute('aria-selected', 'true');
     expect(within(editor).getByRole('table', { name: '相关性列表' })).toBeInTheDocument();
-    expect(within(editor).getByRole('columnheader', { name: '假设 A' })).toBeInTheDocument();
-    expect(within(editor).getByRole('columnheader', { name: '假设 B' })).toBeInTheDocument();
-    expect(within(editor).getByRole('columnheader', { name: '相关系数' })).toBeInTheDocument();
+    expect(within(editor).getByRole('columnheader', { name: '关联的假设' })).toBeInTheDocument();
+    expect(within(editor).getByRole('columnheader', { name: '系数' })).toBeInTheDocument();
     expect(within(editor).getByRole('textbox', { name: '销量 和 价格 的相关系数' })).toHaveValue('0.250');
     expect(within(editor).getByRole('textbox', { name: '销量 和 成本 的相关系数' })).toHaveValue('-0.500');
-    expect(within(editor).getByRole('button', { name: '确定' })).toBeEnabled();
+    expect(within(editor).getByRole('slider', { name: '系数滑块' })).toBeEnabled();
 
     await user.click(within(editor).getByRole('button', { name: '确定' }));
     expect(onApply).toHaveBeenCalledWith(initialCorrelations);
-    expect(onChange).not.toHaveBeenCalled();
+
+    await user.click(within(editor).getByRole('button', { name: /删除/ }));
+    expect(onChange).toHaveBeenCalled();
   });
 
-  it('缺少任一系数时禁用确定，输入 -1 与 1 边界后才可确定', async () => {
+  it('支持添加假设与从工作表范围计算 Spearman 秩相关系数', async () => {
     const user = userEvent.setup();
     const onApply = vi.fn();
-    render(<CorrelationMatrixEditor variables={variables} initialValues={emptyCorrelations} onApply={onApply} />);
+    const sheetCells = {
+      Sheet1: {
+        A1: { value: 1 }, A2: { value: 2 }, A3: { value: 3 }, A4: { value: 4 },
+        B1: { value: 10 }, B2: { value: 20 }, B3: { value: 30 }, B4: { value: 40 },
+      },
+    };
+    render(
+      <CorrelationMatrixEditor
+        variables={variables}
+        initialValues={emptyCorrelations}
+        sheetCells={sheetCells}
+        activeSheet="Sheet1"
+        selectedRange="A1:A4"
+        onApply={onApply}
+      />,
+    );
+
     const editor = screen.getByRole('region', { name: '相关性编辑器' });
-    const apply = within(editor).getByRole('button', { name: '确定' });
-    expect(apply).toBeDisabled();
-    expect(within(editor).getByText('请输入每一对变量的有效系数。')).toBeInTheDocument();
+    await user.click(within(editor).getByRole('button', { name: /添加假设/ }));
+    const picker = within(editor).getByRole('dialog', { name: '选择假设' });
+    await user.click(within(picker).getByRole('button', { name: /确定/ }));
 
-    const salesPrice = within(editor).getByRole('textbox', { name: '销量 和 价格 的相关系数' });
-    const salesCost = within(editor).getByRole('textbox', { name: '销量 和 成本 的相关系数' });
-    const priceCost = within(editor).getByRole('textbox', { name: '价格 和 成本 的相关系数' });
-    await user.type(salesPrice, '-1.000');
-    await user.type(salesCost, '1.000');
-    await user.type(priceCost, '0');
-    await user.tab();
+    expect(within(editor).getByRole('textbox', { name: '销量 和 价格 的相关系数' })).toHaveValue('0.000');
+    await user.click(within(editor).getByRole('button', { name: /计算/ }));
+    const calcDialog = within(editor).getByRole('dialog', { name: '计算相关系数' });
+    const r1 = within(calcDialog).getByRole('textbox', { name: '第一个单元格范围' });
+    const r2 = within(calcDialog).getByRole('textbox', { name: '第二个单元格范围' });
+    await user.clear(r1);
+    await user.type(r1, 'Sheet1!A1:A4');
+    await user.clear(r2);
+    await user.type(r2, 'Sheet1!B1:B4');
+    await user.click(within(calcDialog).getByRole('button', { name: /确定/ }));
 
-    expect(salesPrice).toHaveValue('-1.000');
-    expect(salesCost).toHaveValue('1.000');
-    expect(apply).toBeEnabled();
-    await user.click(apply);
+    expect(within(editor).getByRole('textbox', { name: '销量 和 价格 的相关系数' })).toHaveValue('1.000');
+    await user.click(within(editor).getByRole('button', { name: '确定' }));
     expect(onApply).toHaveBeenCalledWith({
-      'price::sales': -1,
-      'cost::sales': 1,
+      'price::sales': 1,
+      'cost::sales': 0,
       'cost::price': 0,
     });
   });
@@ -253,13 +290,13 @@ describe('CorrelationMatrixEditor', () => {
     expect(within(editor).getByRole('alert')).toHaveTextContent('请输入数字，例如 0.500。');
   });
 
-  it('可切换列表/矩阵视图，矩阵对角线固定只读且显示中文 aria 标签', async () => {
+  it('通过查看菜单切换列表/矩阵视图，矩阵对角线固定只读', async () => {
     const user = userEvent.setup();
     render(<CorrelationMatrixEditor variables={variables} initialValues={initialCorrelations} onApply={vi.fn()} />);
     const editor = screen.getByRole('region', { name: '相关性编辑器' });
 
-    await user.click(within(editor).getByRole('tab', { name: '矩阵' }));
-    expect(within(editor).getByRole('tab', { name: '矩阵' })).toHaveAttribute('aria-selected', 'true');
+    await user.click(within(editor).getByRole('menuitem', { name: /查看/ }));
+    await user.click(within(editor).getByRole('menuitem', { name: /矩阵视图/ }));
     expect(within(editor).getByRole('grid', { name: '相关性矩阵' })).toBeInTheDocument();
     expect(within(editor).queryByRole('table', { name: '相关性列表' })).not.toBeInTheDocument();
     expect(within(editor).getByRole('columnheader', { name: 'B2' })).toBeInTheDocument();
@@ -269,19 +306,18 @@ describe('CorrelationMatrixEditor', () => {
     const diagonal = within(editor).getByRole('textbox', { name: '销量自身相关系数，固定为 1.000' });
     expect(diagonal).toHaveValue('1.000');
     expect(diagonal).toHaveAttribute('readonly');
-    const matrixPair = within(editor).getByRole('textbox', { name: '销量 和 价格 的相关系数' });
-    expect(matrixPair).toHaveValue('0.250');
+    expect(within(editor).getByRole('textbox', { name: '价格 和 销量 的相关系数' })).toHaveValue('0.250');
 
-    await user.click(within(editor).getByRole('tab', { name: '列表' }));
+    await user.click(within(editor).getByRole('menuitem', { name: /查看/ }));
+    await user.click(within(editor).getByRole('menuitem', { name: /列表视图/ }));
     expect(within(editor).getByRole('table', { name: '相关性列表' })).toBeInTheDocument();
   });
 
-  it('变量少于两个时显示中文空状态并禁用确定', () => {
+  it('变量少于两个时显示中文空状态并禁用添加与确定', () => {
     render(<CorrelationMatrixEditor variables={[variables[0]]} initialValues={emptyCorrelations} onApply={vi.fn()} />);
     const editor = screen.getByRole('region', { name: '相关性编辑器' });
     expect(within(editor).getByRole('status')).toHaveTextContent('至少需要两个假设');
-    expect(within(editor).getByText('请先添加两个或更多变量，再编辑相关系数。')).toBeInTheDocument();
-    expect(within(editor).getByText('0 对变量')).toBeInTheDocument();
+    expect(within(editor).getByRole('button', { name: /添加假设/ })).toBeDisabled();
     expect(within(editor).getByRole('button', { name: '确定' })).toBeDisabled();
   });
 });

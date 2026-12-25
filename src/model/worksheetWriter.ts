@@ -638,3 +638,49 @@ export function buildPredictorSheetCells(result: PredictorResult): Record<string
   });
   return cells;
 }
+
+export function buildCorrelationMatrixSheetCells(params: {
+  matrixName: string;
+  startCell: string;
+  orientation: 'lower' | 'upper';
+  includeNames: boolean;
+  format: boolean;
+  variables: Array<{ id: string; name: string; address?: string }>;
+  values: Record<string, number>;
+}): Record<string, CellData> {
+  const origin = parseOracleCellAddress(params.startCell) ?? { col: 0, row: 0, normalized: 'A1' };
+  const cells: Record<string, CellData> = {};
+  const set = (col: number, row: number, value: string | number, style?: CellData['style']) => {
+    cells[addrAt(origin.col + col, origin.row + row)] = params.format && style ? { value, style } : { value };
+  };
+  const pairKey = (a: string, b: string) => [a, b].sort().join('::');
+  let rowOffset = 0;
+
+  if (params.includeNames) {
+    set(0, rowOffset, params.matrixName || 'Matrix1', titleStyle);
+    params.variables.forEach((v, c) => {
+      set(1 + c, rowOffset, v.name || v.address || v.id, headerStyle);
+    });
+    rowOffset += 1;
+  }
+
+  params.variables.forEach((rowVar, r) => {
+    const colStart = params.includeNames ? 1 : 0;
+    if (params.includeNames) {
+      set(0, rowOffset + r, rowVar.name || rowVar.address || rowVar.id, headerStyle);
+    }
+    params.variables.forEach((colVar, c) => {
+      if (r === c) {
+        set(colStart + c, rowOffset + r, 1, sectionStyle);
+        return;
+      }
+      const inTriangle = params.orientation === 'lower' ? r > c : r < c;
+      if (inTriangle) {
+        const coeff = params.values[pairKey(rowVar.id, colVar.id)] ?? 0;
+        set(colStart + c, rowOffset + r, Number(coeff.toFixed(3)));
+      }
+    });
+  });
+
+  return cells;
+}

@@ -11,6 +11,7 @@ import { GRID_MAX_ROWS, GRID_MAX_COLUMNS, GRID_RANGE_LABEL } from './components/
 import { createStageSnapshot, isFrozenStage, auditStageSnapshot } from './model/stageSnapshot';
 import { assertWorksheetCanDelete, renameWorksheet, validateSheetName } from './model/worksheetManagement';
 import {
+  buildCorrelationMatrixSheetCells,
   buildDecisionTableSheetCells,
   buildExtractionSheetCells,
   buildForecastAutoExtractCells,
@@ -3004,6 +3005,7 @@ function App() {
   }, [runState.result?.runId, runState.result?.modelHash, runState.result?.resultVersion, runState.result?.completedTrials, runState.result?.calculationErrors]);
   const [oracleReport, setOracleReport] = useState<OracleCbRecognitionReport | null>(null);
   const [oracleFileName, setOracleFileName] = useState('');
+  const [correlationView, setCorrelationView] = useState<'list' | 'matrix'>('list');
   const [assumptionName, setAssumptionName] = useState('新建假设');
   const [assumptionParams, setAssumptionParams] = useState<Record<string, string[]>>(() => ({ ...distributionDefaults }));
   const [assumptionTruncMin, setAssumptionTruncMin] = useState('');
@@ -6505,11 +6507,41 @@ function App() {
     }
     if (dialog === 'correlations') {
       return (
-        <Modal variant="winforms" className="modal--winforms-corr" title="定义关联" ariaLabel="定义相关性" onClose={() => setDialog(null)}>
-          {!session.correlationMetric && Object.values(session.correlations).some(Boolean) && <p role="alert">旧版为潜在高斯相关。请逐项复核，确定后将改用目标秩相关。</p>}
+        <Modal variant="winforms" className="modal--winforms-corr" title={correlationView === 'list' ? '定义关联 - 列表视图' : '定义关联 - 矩阵视图'} ariaLabel="定义相关性" onClose={() => setDialog(null)}>
+          {!session.correlationMetric && Object.values(session.correlations).some(Boolean) && <p role="alert" style={{ margin: '6px 12px 0' }}>旧版为潜在高斯相关。请逐项复核，确定后将改用目标秩相关。</p>}
           <CorrelationMatrixEditor
             variables={assumptions.map((item) => ({ id: item.id, name: item.name, address: item.address }))}
             initialValues={correlationInitialValues}
+            view={correlationView}
+            onViewChange={setCorrelationView}
+            initialPrimaryId={cellObject?.kind === 'assumption' ? cellObject.id : assumptions[0]?.id}
+            sheetCells={session.sheetCells}
+            activeSheet={activeSheet}
+            selectedRange={selectedRange}
+            onWriteMatrixToSheet={({ matrixName, sheetName, startCell, orientation, includeNames, format, variables: vars, values }) => {
+              const sheetCellsOut = buildCorrelationMatrixSheetCells({
+                matrixName,
+                startCell,
+                orientation,
+                includeNames,
+                format,
+                variables: vars,
+                values,
+              });
+              writeCellsToWorksheet(sheetName, sheetCellsOut, { mode: 'new-sheet', switchToSheet: true });
+            }}
+            onCheckConsistency={(values) => {
+              try {
+                prepareCorrelation(
+                  buildRuntimeModel(workbook, cells, session.assumptionDistributions).assumptions,
+                  correlationFromPairs(correlationValuesToDefinitions(values, 'spearman')),
+                );
+                return { valid: true, message: '矩阵一致性校验通过（半正定）。' };
+              } catch (error) {
+                return { valid: false, message: error instanceof Error ? error.message : '相关性矩阵不一致。' };
+              }
+            }}
+            onHelp={() => setDialog('help')}
             onApply={(values) => {
               try {
                 prepareCorrelation(buildRuntimeModel(workbook, cells, session.assumptionDistributions).assumptions,

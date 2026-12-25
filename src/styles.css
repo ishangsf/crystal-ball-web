@@ -1148,7 +1148,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .modal--winforms-gallery { width: min(685px, calc(100vw - 32px)); }
 .modal--winforms-report { width: min(780px, calc(100vw - 32px)); }
 .modal--winforms-extract { width: min(820px, calc(100vw - 32px)); }
-.modal--winforms-corr { width: min(820px, calc(100vw - 32px)); }
+.modal--winforms-corr { width: min(650px, calc(100vw - 32px)); }
+.modal--winforms-corr .modal__body { padding: 0; overflow: visible; z-index: 2; }
 .modal--winforms-wizard { width: min(940px, calc(100vw - 32px)); }
 .modal--winforms-wizard-lg { width: min(1020px, calc(100vw - 32px)); }
 .modal--winforms .modal__header {
@@ -2086,57 +2087,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 }
 
 /* CorrelationMatrixEditor inside WinForms modal (standalone component unaffected) */
-.modal--winforms .cb-correlation-editor {
-  min-width: 0;
-  border: 1px solid #c5c5c5;
-  border-radius: 0;
-  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
-}
-.modal--winforms .cb-correlation-editor__header { display: none; }
-.modal--winforms .cb-correlation-editor__toolbar {
-  min-height: 30px;
-  padding: 4px 8px 0;
-  background: #f0f0f0;
-  border-bottom: 1px solid #c5c5c5;
-}
-.modal--winforms .cb-correlation-editor__tabs { gap: 0; }
-.modal--winforms .cb-correlation-editor__tabs button {
-  height: 24px;
-  margin-right: -1px;
-  padding: 0 12px;
-  border: 1px solid #c5c5c5;
-  border-bottom: 0;
-  background: #f0f0f0;
-  color: #111111;
-  font-size: 12px;
-}
-.modal--winforms .cb-correlation-editor__tabs button.is-active {
-  margin-bottom: -1px;
-  height: 26px;
-  background: #ffffff;
-  color: #111111;
-  font-weight: 400;
-}
-.modal--winforms .cb-correlation-editor__footer {
-  padding: 8px 10px;
-  background: #f0f0f0;
-  border-top: 1px solid #d4d4d4;
-}
-.modal--winforms .cb-correlation-editor__button {
-  height: 26px;
-  min-width: 72px;
-  padding: 0 10px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  background: #fdfdfd;
-  color: #111111;
-  font-size: 12px;
-}
-.modal--winforms .cb-correlation-editor__button--primary {
-  border: 1.5px solid #0067c0;
-  background: #fdfdfd;
-  color: #111111;
-}
+/* CorrelationMatrixEditor now owns its exact 1:1 Oracle WinForms styling in CorrelationMatrixEditor.css */
 
 /* ReportBuilder & ExtractBuilder WinForms 2-tab layouts */
 .cb-win-report-layout {

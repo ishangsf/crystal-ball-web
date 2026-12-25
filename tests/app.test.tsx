@@ -933,6 +933,9 @@ describe('模型配置和导航', () => {
     const user = await openModel();
     await user.click(screen.getByRole('button', { name: /相关性/ }));
     const dialog = screen.getByRole('dialog', { name: '定义相关性' });
+    await user.click(within(dialog).getByRole('button', { name: /添加假设/ }));
+    const picker = within(dialog).getByRole('dialog', { name: '选择假设' });
+    await user.click(within(picker).getByRole('button', { name: /确定/ }));
     const coefficient = within(dialog).getByRole('textbox', { name: '需求变更率 和 单项变更工作量 的相关系数' });
     await user.clear(coefficient);
     await user.type(coefficient, '1.2');
