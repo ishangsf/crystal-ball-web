@@ -2100,6 +2100,13 @@ function isTruthy(value: FormulaValue) {
   return scalar.trim() !== '' && scalar.toUpperCase() !== 'FALSE' && scalar !== '假';
 }
 
+function isAsciiText(value: string) {
+  for (let index = 0; index < value.length; index += 1) {
+    if (value.charCodeAt(index) > 0x7f) return false;
+  }
+  return true;
+}
+
 function compareValues(left: FormulaAtom, right: FormulaAtom) {
   if (typeof left === 'number' && typeof right === 'number') {
     return left === right ? 0 : left < right ? -1 : 1;
@@ -2114,8 +2121,8 @@ function compareValues(left: FormulaAtom, right: FormulaAtom) {
   if (Number.isFinite(leftNumber) && Number.isFinite(rightNumber)) return leftNumber === rightNumber ? 0 : leftNumber < rightNumber ? -1 : 1;
   const leftRaw = String(normalizedLeft);
   const rightRaw = String(normalizedRight);
-  const leftText = /^[\x00-\x7f]*$/.test(leftRaw) ? leftRaw.toLowerCase() : leftRaw.toLocaleLowerCase('zh-CN');
-  const rightText = /^[\x00-\x7f]*$/.test(rightRaw) ? rightRaw.toLowerCase() : rightRaw.toLocaleLowerCase('zh-CN');
+  const leftText = isAsciiText(leftRaw) ? leftRaw.toLowerCase() : leftRaw.toLocaleLowerCase('zh-CN');
+  const rightText = isAsciiText(rightRaw) ? rightRaw.toLowerCase() : rightRaw.toLocaleLowerCase('zh-CN');
   return leftText === rightText ? 0 : leftText < rightText ? -1 : 1;
 }
 

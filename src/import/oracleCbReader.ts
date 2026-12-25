@@ -889,7 +889,7 @@ function parseCommentDistribution(text: string): {
   }
 
   const finite = (key: string) => Number.isFinite(parameters[key]);
-  let distribution: DistributionDefinition | null = null;
+  let distribution: DistributionDefinition;
   if (distributionName === 'normal') {
     if (!finite('mean') || !finite('standardDeviation') || parameters.standardDeviation <= 0) return unresolved('注释正态分布参数不完整或标准差不大于 0。');
     distribution = { type: 'normal', mean: parameters.mean, standardDeviation: parameters.standardDeviation };
