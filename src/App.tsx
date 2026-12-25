@@ -11,6 +11,24 @@ import { GRID_MAX_ROWS, GRID_MAX_COLUMNS, GRID_RANGE_LABEL } from './components/
 import { createStageSnapshot, isFrozenStage, auditStageSnapshot } from './model/stageSnapshot';
 import { assertWorksheetCanDelete, renameWorksheet, validateSheetName } from './model/worksheetManagement';
 import {
+  buildDecisionTableSheetCells,
+  buildExtractionSheetCells,
+  buildForecastAutoExtractCells,
+  buildPredictorSheetCells,
+  buildReportSheetCells,
+  buildScenarioSheetCells,
+  buildTornadoSheetCells,
+  computeCapabilityMetrics,
+  defaultForecastPreferences,
+  evaluateForecastPrecisionReached,
+  filterForecastValues,
+  forecastAutoExtractStatLabels,
+  formatOracleCellComment,
+  parseCustomDecisionValues,
+  parseOracleCellAddress,
+  validateOracleSheetName,
+} from './model/worksheetWriter';
+import {
   Activity,
   BarChart3,
   BookOpen,
@@ -53,6 +71,7 @@ import {
   StepForward,
   Table2,
   Target,
+  Trash2,
   TrendingUp,
   Undo2,
   X,
@@ -115,6 +134,7 @@ import { exportStandardXlsx, importStandardXlsx } from './io/standardXlsx';
 import { advanceSimulation, createSimulationRun, ENGINE_VERSION, snapshotSimulation, type SimulationRun } from './engine/simulation';
 import { hasCompleteSimulationLineage, hashRuntimeModel } from './engine/lineage';
 import { expectedDistributionValue, validateDistribution } from './engine/distributions';
+import { inverseSample } from './engine/sampling';
 import { buildDisplayDistributionView, buildDistributionView, buildHistogram, probabilityBetweenValues, probabilityBetweenValuesInterpolated, sensitivityResults, summarize } from './engine/statistics';
 import type { DistributionDefinition, DistributionView, OracleChartContract, RuntimeCorrelationDefinition, SensitivityMetric, SensitivityResult, SimulationResult, SimulationSeries, SimulationRunConfiguration } from './engine/types';
 import { buildRuntimeModel } from './model/runtimeModels';
@@ -123,7 +143,7 @@ import { correlationDefinitionsToValues, correlationValuesToDefinitions, createO
 import { auditDecisionTableSnapshot } from './model/decisionTableSnapshot';
 import { recalculateWorkbookCells } from './model/formulaEngine';
 import { excelColumnName, extractAnalysisRangeTable, extractNumericRange, extractNumericRangeTable, extractPeriodLabels, parseCellRange } from './model/rangeData';
-import type { CellKind, DialogId, ModelObject, SheetCellMap, SimulationStatus, WorkbookModel } from './types';
+import type { CellData, CellKind, DecisionDomainType, DialogId, ForecastAutoExtractStat, ForecastPreferences, ModelObject, SheetCellMap, SimulationStatus, WorkbookModel } from './types';
 import CorrelationMatrixEditor from './components/CorrelationMatrixEditor';
 import RunStatusPanel, { type RunStatus } from './components/RunStatusPanel';
 import WorkbookNavigator from './components/WorkbookNavigator';
@@ -468,6 +488,7 @@ const cellPrefTabLabels: Record<string, string> = {
   Assumptions: '假设',
   'Decision Variables': '决策变量',
   Forecasts: '预测',
+  Functions: '函数',
 };
 
 const tabLabels: Record<string, string> = {
@@ -635,6 +656,9 @@ function Modal({
   footer,
   onClose,
   size = 'medium',
+  variant = 'default',
+  className,
+  ariaLabel,
 }: {
   title: string;
   subtitle?: string;
@@ -643,6 +667,9 @@ function Modal({
   footer?: ReactNode;
   onClose: () => void;
   size?: 'small' | 'medium' | 'wide' | 'large';
+  variant?: 'default' | 'winforms';
+  className?: string;
+  ariaLabel?: string;
 }) {
   const modalRef = useRef<HTMLElement>(null);
   // Every dialog gets its own heading id so assistive technology never has to
@@ -686,18 +713,31 @@ function Modal({
     };
   }, []);
 
+  const isWinforms = variant === 'winforms';
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section ref={modalRef} className={cx('modal', `modal--${size}`, title === '水晶球网页版' ? 'modal--welcome' : 'modal--oracle')} role="dialog" aria-modal="true" aria-labelledby={dialogTitleId} tabIndex={-1}>
+      <section
+        ref={modalRef}
+        className={cx(
+          'modal',
+          !isWinforms && `modal--${size}`,
+          isWinforms ? 'modal--winforms' : title === '水晶球网页版' ? 'modal--welcome' : 'modal--oracle',
+          className,
+        )}
+        role="dialog"
+        aria-modal="true"
+        {...(ariaLabel ? { 'aria-label': ariaLabel } : { 'aria-labelledby': dialogTitleId })}
+        tabIndex={-1}
+      >
         <header className="modal__header">
           <div className="modal__identity">
-            {icon && <span className="modal__icon">{icon}</span>}
+            {!isWinforms && icon && <span className="modal__icon">{icon}</span>}
             <div>
               <h2 id={dialogTitleId}>{title}</h2>
-              {subtitle && <p>{subtitle}</p>}
+              {!isWinforms && subtitle && <p>{subtitle}</p>}
             </div>
           </div>
-          <IconButton label="关闭窗口" onClick={onClose}><X size={18} /></IconButton>
+          <IconButton label="关闭窗口" onClick={onClose}><X size={isWinforms ? 15 : 18} /></IconButton>
         </header>
         <div className="modal__body">{children}</div>
         {footer && <footer className="modal__footer">{footer}</footer>}
@@ -735,23 +775,118 @@ function navigateTabList<T extends string>(event: KeyboardEvent<HTMLButtonElemen
   tabs?.[nextIndex]?.focus();
 }
 
-function Tabs({ items, value, onChange, label }: { items: string[]; value: string; onChange: (value: string) => void; label: string }) {
+function Tabs({
+  items,
+  value,
+  onChange,
+  label,
+  variant = 'default',
+  labelOverrides,
+  accessibleLabelOverrides,
+}: {
+  items: string[];
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  variant?: 'default' | 'winforms';
+  labelOverrides?: Record<string, string>;
+  accessibleLabelOverrides?: Record<string, string>;
+}) {
+  const isWinforms = variant === 'winforms';
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className={isWinforms ? 'cb-win-tabs' : 'tabs'} role="tablist" aria-label={label}>
       {items.map((item) => (
         <button
           key={item}
           type="button"
           role="tab"
           aria-selected={value === item}
+          aria-label={accessibleLabelOverrides?.[item]}
           tabIndex={value === item ? 0 : -1}
-          className={cx('tab', value === item && 'is-active')}
+          className={cx(isWinforms ? 'cb-win-tab' : 'tab', value === item && 'is-active')}
           onClick={() => onChange(item)}
           onKeyDown={(event) => navigateTabList(event, items.indexOf(item), items, onChange)}
         >
-          {tabLabels[item] ?? item}
+          {labelOverrides?.[item] ?? tabLabels[item] ?? item}
         </button>
       ))}
+    </div>
+  );
+}
+
+const oracleCellColorOptions: ReadonlyArray<{ value: string; name: string }> = [
+  { value: '#ccffcc', name: '亮绿色' },
+  { value: '#e7f1fd', name: '浅蓝色' },
+  { value: '#dbeafe', name: '天蓝色' },
+  { value: '#fff0dc', name: '浅橙色' },
+  { value: '#fef3c7', name: '浅黄色' },
+  { value: '#e8f8ed', name: '浅绿色' },
+  { value: '#dcfce7', name: '淡绿色' },
+  { value: '#f3e8ff', name: '浅紫色' },
+  { value: '#f1f5f9', name: '浅灰色' },
+  { value: '#ffffff', name: '无颜色' },
+];
+
+function OracleColorSelect({
+  value,
+  onChange,
+  label,
+}: {
+  value: string;
+  onChange: (color: string) => void;
+  label: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const selected = oracleCellColorOptions.find((option) => option.value.toLowerCase() === value.toLowerCase()) ?? oracleCellColorOptions[0]!;
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', handleOutside);
+    return () => window.removeEventListener('mousedown', handleOutside);
+  }, [open]);
+  return (
+    <div className="cb-win-color-select" ref={containerRef}>
+      <button
+        type="button"
+        className="cb-win-color-trigger"
+        role="combobox"
+        aria-label={label}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        onClick={() => setOpen((current) => !current)}
+      >
+        <span className="cb-win-color-trigger__value">
+          <i className="cb-win-color-swatch" style={{ backgroundColor: selected.value }} aria-hidden="true" />
+          <span>{selected.name}</span>
+        </span>
+        <ChevronDown size={12} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="cb-win-color-menu" role="listbox" aria-label={`${label}选项`}>
+          {oracleCellColorOptions.map((option) => {
+            const isSelected = option.value.toLowerCase() === value.toLowerCase();
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                aria-label={`选择颜色 ${option.value}`}
+                className={cx('cb-win-color-option', isSelected && 'is-selected')}
+                onClick={() => { onChange(option.value); setOpen(false); }}
+              >
+                <i className="cb-win-color-swatch" style={{ backgroundColor: option.value }} aria-hidden="true" />
+                <span>{option.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -1180,7 +1315,7 @@ function inspectScenarioAnalysis(analysis: ScenarioAnalysisResult, result: Simul
   if (pairs.length !== rawPairs.length) {
     return { status: 'invalid', label: 'matchingTrialPairs 无效', detail: '匹配试验映射包含无效的保留位置或全局试验号，不能核验来源。', indexes: [] };
   }
-  const retainedLimit = analysis.forecast.values.length;
+  const retainedLimit = result.forecasts[analysis.definition.targetForecastId]?.values.length ?? result.completedTrials;
   const seenRetained = new Set<number>();
   for (const pair of pairs) {
     if (pair.retainedPosition < 0 || pair.retainedPosition >= retainedLimit || seenRetained.has(pair.retainedPosition)) {
@@ -1792,7 +1927,20 @@ function DistributionCurve({ type, large = false }: { type: string; large?: bool
 
 function FitParameterIntervals({ distribution, result }: { distribution: { params: string[] }; result?: DistributionFitResult }) {
   if (!result) return null;
-  return <div className="fit-parameter-intervals"><div className="fit-parameter-intervals__heading"><strong>参数置信区间</strong><span>{Number(result.confidenceLevel * 100).toFixed(0)}%</span></div>{result.parameterConfidenceIntervals.map((interval, index) => <div key={`${distribution.params[index] ?? 'parameter'}-${index}`}><span>{distribution.params[index] ?? `参数 ${index + 1}`}</span><code>{interval ? `${formatResultNumber(interval[0])} 至 ${formatResultNumber(interval[1])}` : (result.id === 'binomial' && index === 0) || (result.id === 'hypergeometric' && index > 0) ? '固定值 ' + result.parameters[index] : '不可可靠计算'}</code></div>)}{result.parameterConfidenceDiagnostic && <small>{result.parameterConfidenceDiagnostic}</small>}</div>;
+  return (
+    <>
+      <div className="fit-parameter-estimates">
+        <div className="fit-parameter-estimates__heading"><strong>估计参数</strong><span>点估计值</span></div>
+        {result.parameters.map((value, index) => (
+          <div key={`${distribution.params[index] ?? 'estimate'}-${index}`}>
+            <span>{distribution.params[index] ?? `参数 ${index + 1}`}</span>
+            <code>{formatResultNumber(value)}</code>
+          </div>
+        ))}
+      </div>
+      <div className="fit-parameter-intervals"><div className="fit-parameter-intervals__heading"><strong>参数置信区间</strong><span>{Number(result.confidenceLevel * 100).toFixed(0)}%</span></div>{result.parameterConfidenceIntervals.map((interval, index) => <div key={`${distribution.params[index] ?? 'parameter'}-${index}`}><span>{distribution.params[index] ?? `参数 ${index + 1}`}</span><code>{interval ? `${formatResultNumber(interval[0])} 至 ${formatResultNumber(interval[1])}` : (result.id === 'binomial' && index === 0) || (result.id === 'hypergeometric' && index > 0) ? '固定值 ' + result.parameters[index] : '不可可靠计算'}</code></div>)}{result.parameterConfidenceDiagnostic && <small>{result.parameterConfidenceDiagnostic}</small>}</div>
+    </>
+  );
 }
 
 function FitPreview({ type, values, fitResult, requestedBins = 14 }: { type: string; values: number[]; fitResult?: DistributionFitResult; requestedBins?: number }) {
@@ -2858,21 +3006,30 @@ function App() {
   const [oracleFileName, setOracleFileName] = useState('');
   const [assumptionName, setAssumptionName] = useState('新建假设');
   const [assumptionParams, setAssumptionParams] = useState<Record<string, string[]>>(() => ({ ...distributionDefaults }));
+  const [assumptionTruncMin, setAssumptionTruncMin] = useState('');
+  const [assumptionTruncMax, setAssumptionTruncMax] = useState('');
   const [definitionMore, setDefinitionMore] = useState(false);
   const [decisionName, setDecisionName] = useState('新建决策变量');
   const [decisionLower, setDecisionLower] = useState('0');
   const [decisionUpper, setDecisionUpper] = useState('100');
-  const [decisionType, setDecisionType] = useState<'Continuous' | 'Discrete'>('Continuous');
+  const [decisionDomainKind, setDecisionDomainKind] = useState<DecisionDomainType>('continuous');
+  const [decisionCustomText, setDecisionCustomText] = useState('');
   const [decisionStep, setDecisionStep] = useState('1');
+  const [selectedRange, setSelectedRange] = useState('A1');
   const [forecastName, setForecastName] = useState('新建预测');
   const [forecastUnits, setForecastUnits] = useState('数值');
+  const [forecastLsl, setForecastLsl] = useState('');
+  const [forecastUsl, setForecastUsl] = useState('');
+  const [forecastTarget, setForecastTarget] = useState('');
+  const [forecastPrefs, setForecastPrefs] = useState<ForecastPreferences>(() => defaultForecastPreferences());
   const [forecastTab, setForecastTab] = useState('Window');
+  const [forecastMore, setForecastMore] = useState(true);
 
   const [runTab, setRunTab] = useState('Trials');
   const [runPrefs, setRunPrefs] = useState<RunPrefs>(() => restorePreferences({
     trials: '5000', seed: '999', sampleSize: '500', method: 'Monte Carlo', speed: 'Normal',
-    stopErrors: true, precision: false, sameSequence: true, storeValues: true, correlations: true,
-    assumeZeroes: false, macros: false, showPanel: true, leaveOpen: false, percentile: 'Above a value', format: 'Percentile', capability: false,
+    stopErrors: true, precision: false, precisionConfidence: '95', sameSequence: true, storeValues: true, correlations: true,
+    assumeZeroes: false, macros: false, showPanel: true, leaveOpen: true, percentile: 'Above a value', format: 'Percentile', capability: false,
   }, restoredWorkspace?.runPrefs));
   const editSignatures = useMemo(() => Object.fromEntries(projectState.projects.map((book) => [book.id, hashModelDocument({ book, session: sessions[book.id] })])), [projectState.projects, sessions]);
   const initialEditSignatures = useRef(editSignatures);
@@ -2943,12 +3100,69 @@ function App() {
               : '已停止';
   const [controlMore, setControlMore] = useState(true);
   const [cellPrefTab, setCellPrefTab] = useState('Assumptions');
-  const [cellColor, setCellColor] = useState('#dbeafe');
-  const [cellPattern, setCellPattern] = useState('Solid');
-  const [addComment, setAddComment] = useState(true);
+  type CellTypePrefsState = {
+    Assumptions: { color: string; pattern: string; addComment: boolean; setValueEnabled: boolean; setValueMode: 'mean' | 'median' | 'percentile'; setValuePercentile: string };
+    'Decision Variables': { color: string; pattern: string; addComment: boolean; setValueEnabled: boolean; setValueMode: 'midpoint' | 'minimum' | 'maximum' };
+    Forecasts: { color: string; pattern: string; addComment: boolean };
+  };
+  const factoryCellTypePrefs: CellTypePrefsState = {
+    Assumptions: { color: '#ccffcc', pattern: 'Solid', addComment: true, setValueEnabled: false, setValueMode: 'mean', setValuePercentile: '50' },
+    'Decision Variables': { color: '#fff0dc', pattern: 'Solid', addComment: true, setValueEnabled: false, setValueMode: 'midpoint' },
+    Forecasts: { color: '#e7f1fd', pattern: 'Solid', addComment: true },
+  };
+  const [cellTypePrefs, setCellTypePrefs] = useState<CellTypePrefsState>({
+    Assumptions: { color: '#e7f1fd', pattern: 'Solid', addComment: true, setValueEnabled: false, setValueMode: 'mean', setValuePercentile: '50' },
+    'Decision Variables': { color: '#fff0dc', pattern: 'Solid', addComment: true, setValueEnabled: false, setValueMode: 'midpoint' },
+    Forecasts: { color: '#e8f8ed', pattern: 'Solid', addComment: true },
+  });
+  const [appliedKindBackgrounds, setAppliedKindBackgrounds] = useState<Record<Exclude<CellKind, 'normal'>, string>>({
+    assumption: '#e7f1fd',
+    decision: '#fff0dc',
+    forecast: '#e8f8ed',
+  });
+  const [cellSubDialog, setCellSubDialog] = useState<null | 'apply-to' | 'defaults'>(null);
+  const [cellApplyTabs, setCellApplyTabs] = useState<'all-tabs' | 'active-tab'>('all-tabs');
+  const [cellApplyScope, setCellApplyScope] = useState<'current-sheet' | 'current-workbook' | 'all-workbooks'>('all-workbooks');
+  const [cellDefaultScope, setCellDefaultScope] = useState<'current-tab' | 'all-tabs'>('current-tab');
+  const [cellFunctionMode, setCellFunctionMode] = useState<'distribution' | 'random'>('distribution');
+  const [cellFunctionStat, setCellFunctionStat] = useState<'mean' | 'median' | 'percentile'>('mean');
+  const [cellFunctionPercentile, setCellFunctionPercentile] = useState('50');
+  const [savedCellDefaults, setSavedCellDefaults] = useState<{
+    types: CellTypePrefsState;
+    functionMode: 'distribution' | 'random';
+    functionStat: 'mean' | 'median' | 'percentile';
+    functionPercentile: string;
+  }>(() => ({
+    types: factoryCellTypePrefs,
+    functionMode: 'distribution',
+    functionStat: 'mean',
+    functionPercentile: '50',
+  }));
+  const activeStaticFunctionMode = cellFunctionMode === 'random' ? 'random' : cellFunctionStat;
+  const parsedFunctionPercentile = Number(cellFunctionPercentile);
+  const activeStaticFunctionPercentile = Number.isFinite(parsedFunctionPercentile)
+    ? Math.min(99.9999, Math.max(0.0001, parsedFunctionPercentile)) / 100
+    : 0.5;
   const [reportType, setReportType] = useState('Full');
   const [reportSections, setReportSections] = useState(['Model summary', 'Assumptions', 'Decision variables', 'Forecasts', 'Charts', 'Statistics', 'Percentiles']);
+  const [reportLocation, setReportLocation] = useState<'new-workbook' | 'current-workbook'>('current-workbook');
+  const [reportSheetName, setReportSheetName] = useState('报表');
+  const [reportIncludeLocations, setReportIncludeLocations] = useState(true);
+  const [reportIncludeComments, setReportIncludeComments] = useState(false);
+  const [reportChartFormat, setReportChartFormat] = useState<'image' | 'excel-chart'>('image');
   const [extractTypes, setExtractTypes] = useState(['Statistics', 'Percentiles']);
+  const [extractForecastScope, setExtractForecastScope] = useState<'all' | 'chosen' | 'none'>('all');
+  const [extractChosenForecastIds, setExtractChosenForecastIds] = useState<string[]>([]);
+  const [extractAssumptionScope, setExtractAssumptionScope] = useState<'all' | 'chosen' | 'none'>('all');
+  const [extractChosenAssumptionIds, setExtractChosenAssumptionIds] = useState<string[]>([]);
+  const [extractPickerKind, setExtractPickerKind] = useState<null | 'forecast' | 'assumption'>(null);
+  const [extractLocation, setExtractLocation] = useState<'new-workbook' | 'current-workbook'>('current-workbook');
+  const [extractSheetMode, setExtractSheetMode] = useState<'new-sheet' | 'existing-sheet'>('new-sheet');
+  const [extractSheetName, setExtractSheetName] = useState('提取数据');
+  const [extractStartCell, setExtractStartCell] = useState('A1');
+  const [extractIncludeLabels, setExtractIncludeLabels] = useState(true);
+  const [extractIncludeCellLoc, setExtractIncludeCellLoc] = useState(true);
+  const [extractAutoFormat, setExtractAutoFormat] = useState(true);
   const [percentiles, setPercentiles] = useState('10, 25, 50, 75, 90');
   const [chartBinRange, setChartBinRange] = useState<ChartBinRange>('displayed');
   const [toolSelection, setToolSelection] = useState('Batch Fit');
@@ -3904,12 +4118,46 @@ function App() {
         if (runPrefs.stopErrors && run.calculationErrors > 0) break;
       } while (run.completedTrials < end && performance.now() < deadline);
       const stoppedByError = runPrefs.stopErrors && run.calculationErrors > 0;
-      const completed = run.completedTrials >= run.requestedTrials || stoppedByError;
-      const result = completed ? snapshotSimulation(run) : null;
+      let stoppedByPrecision = false;
+      const reachedLimit = run.completedTrials >= run.requestedTrials;
+      const intermediateResult = !stoppedByError && !reachedLimit && runPrefs.precision && run.completedTrials >= 30
+        ? snapshotSimulation(run)
+        : null;
+      if (intermediateResult && evaluateForecastPrecisionReached(intermediateResult, forecasts, Number(runPrefs.precisionConfidence) || 95)) {
+        stoppedByPrecision = true;
+      }
+      const completed = reachedLimit || stoppedByError || stoppedByPrecision;
+      const result = completed ? (intermediateResult ?? snapshotSimulation(run)) : null;
       if (completed && result) {
         dispatchRun(stoppedByError
           ? { type: 'fail', message: '计算错误触发停止条件。', result }
           : { type: 'complete', result });
+        // Run forecast auto-extract directly into the live Univer workbook.
+        const autoExtractUpdates: Record<string, Record<string, CellData>> = {};
+        let autoExtractCount = 0;
+        for (const fc of forecasts) {
+          const prefs = fc.forecastPreferences;
+          const series = result.forecasts[fc.id];
+          if (!prefs?.autoExtractEnabled || !series) continue;
+          const targetSheet = fc.sheet;
+          const generated = buildForecastAutoExtractCells({ forecast: fc, series, prefs });
+          autoExtractUpdates[targetSheet] = { ...(autoExtractUpdates[targetSheet] ?? {}), ...generated };
+          autoExtractCount += 1;
+        }
+        if (autoExtractCount > 0) {
+          updateSession((current) => {
+            const nextSheets = { ...current.sheetCells };
+            for (const [sheetName, incoming] of Object.entries(autoExtractUpdates)) {
+              nextSheets[sheetName] = { ...(nextSheets[sheetName] ?? {}), ...incoming };
+            }
+            return { ...current, sheetCells: nextSheets };
+          });
+        }
+        const autoShowForecast = forecasts.find((fc) => fc.forecastPreferences?.autoShow && fc.forecastPreferences.autoShowWhen === 'stopped');
+        if (autoShowForecast && !stoppedByError) {
+          setChartType('Forecast');
+          setDialog('charts');
+        }
       } else {
         dispatchRun({ type: 'progress', trial: run.completedTrials, errors: run.calculationErrors });
       }
@@ -3919,13 +4167,15 @@ function App() {
           id: Date.now(),
           message: stoppedByError
             ? `检测到计算错误，任务已在第 ${run.completedTrials.toLocaleString('zh-CN')} 次试验停止。`
-            : `计算完成：${run.completedTrials.toLocaleString('zh-CN')} 次试验，${run.calculationErrors} 个计算错误。`,
+            : stoppedByPrecision
+              ? `已达到所有预测的精度控制限制，模拟在第 ${run.completedTrials.toLocaleString('zh-CN')} 次试验自动停止。`
+              : `计算完成：${run.completedTrials.toLocaleString('zh-CN')} 次试验，${run.calculationErrors} 个计算错误。`,
           tone: run.calculationErrors ? 'warning' : 'success',
         });
       }
     }, 24);
     return () => window.clearInterval(timer);
-  }, [simulation.status, runPrefs.stopErrors]);
+  }, [simulation.status, runPrefs.stopErrors, runPrefs.precision, runPrefs.precisionConfidence, forecasts]);
 
   useEffect(() => {
     dialogRef.current = dialog;
@@ -4040,14 +4290,22 @@ function App() {
       if (existingDistribution) {
         setDistributionId(existingDistribution.type);
         setAssumptionParams((current) => ({ ...current, [existingDistribution.type]: fromDistributionDefinition(existingDistribution) }));
+        setAssumptionTruncMin(existingDistribution.truncation?.lower != null ? String(existingDistribution.truncation.lower) : '');
+        setAssumptionTruncMax(existingDistribution.truncation?.upper != null ? String(existingDistribution.truncation.upper) : '');
+      } else {
+        setAssumptionTruncMin('');
+        setAssumptionTruncMax('');
       }
       setDialog(existingDistribution && recentlySavedAssumptionRef.current === selectedObjectKey ? 'assumption' : 'gallery');
     } else {
       const domain = existing && decisionDefaults(existing);
+      const isBin = Boolean(domain && (domain.type === 'binary' || (domain.step === 1 && domain.lower === 0 && domain.upper === 1)));
+      const kindType: DecisionDomainType = domain?.type ?? (isBin ? 'binary' : domain?.step === undefined ? 'continuous' : 'discrete');
       setDecisionLower(String(domain?.lower ?? 0));
       setDecisionUpper(String(domain?.upper ?? 100));
-      setDecisionType(domain?.step === undefined ? 'Continuous' : 'Discrete');
+      setDecisionDomainKind(kindType);
       setDecisionStep(String(domain?.step ?? 1));
+      setDecisionCustomText(domain?.customRange ?? (domain?.customValues?.join(', ') ?? ''));
       setDecisionName(existing?.name ?? `${workbook.name} 决策变量`);
       setDialog('decision');
     }
@@ -4062,13 +4320,69 @@ function App() {
     const existing = cellObject?.kind === 'forecast' ? cellObject : undefined;
     setForecastUnits(existing?.unit ?? '数值');
     setForecastName(existing?.name ?? `${workbook.name} 预测`);
+    setForecastLsl(existing?.forecastSpecs?.lsl !== undefined ? String(existing.forecastSpecs.lsl) : '');
+    setForecastUsl(existing?.forecastSpecs?.usl !== undefined ? String(existing.forecastSpecs.usl) : '');
+    setForecastTarget(existing?.forecastSpecs?.target !== undefined ? String(existing.forecastSpecs.target) : '');
+    setForecastPrefs(existing?.forecastPreferences ? structuredClone(existing.forecastPreferences) : defaultForecastPreferences());
     setDialog('forecast');
+  };
+
+  const writeCellsToWorksheet = (
+    targetSheet: string,
+    incomingCells: Record<string, CellData>,
+    options: { mode: 'new-sheet' | 'merge-existing'; switchToSheet?: boolean } = { mode: 'new-sheet', switchToSheet: true },
+  ) => {
+    const trimmed = targetSheet.trim();
+    const sheetError = validateOracleSheetName(trimmed);
+    if (sheetError) {
+      notify(sheetError, 'error');
+      return false;
+    }
+    updateSession((current) => ({
+      ...current,
+      sheetCells: {
+        ...current.sheetCells,
+        [trimmed]: options.mode === 'merge-existing'
+          ? { ...(current.sheetCells[trimmed] ?? {}), ...incomingCells }
+          : { ...incomingCells },
+      },
+    }));
+    dispatchProject({ type: 'upsert-sheet', sheet: trimmed, select: options.switchToSheet ?? true });
+    notify(`已写入 Univer 工作表“${trimmed}”。`, 'success');
+    return true;
+  };
+
+  const parseTruncationBound = (raw: string, label: string): { value: number | null; error?: string } => {
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed === '-∞' || trimmed === '∞' || /^[-+]?infinity$/i.test(trimmed)) return { value: null };
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed)) return { value: null, error: `${label}必须是有限数值或留空（无界）。` };
+    return { value: parsed };
   };
 
   const saveDefinition = (kind: ModelObject['kind'], name: string) => {
     const parameters = assumptionParams[distributionId] ?? distributionDefaults[distributionId] ?? [];
     const assumptionDiagnostic = kind === 'assumption' ? getDistributionDefinitionDiagnostic(distributionId, parameters) : undefined;
-    const assumptionDistribution = kind === 'assumption' ? toDistributionDefinition(distributionId, parameters) : undefined;
+    let assumptionDistribution = kind === 'assumption' ? toDistributionDefinition(distributionId, parameters) : undefined;
+    if (kind === 'assumption') {
+      const lowerParsed = parseTruncationBound(assumptionTruncMin, '截断下限');
+      const upperParsed = parseTruncationBound(assumptionTruncMax, '截断上限');
+      if (lowerParsed.error || upperParsed.error) {
+        notify(lowerParsed.error ?? upperParsed.error!, 'error');
+        return false;
+      }
+      if (assumptionDistribution && (lowerParsed.value !== null || upperParsed.value !== null)) {
+        assumptionDistribution = {
+          ...assumptionDistribution,
+          truncation: { lower: lowerParsed.value, upper: upperParsed.value },
+        };
+        const truncationErrors = validateDistribution(assumptionDistribution);
+        if (truncationErrors.length > 0) {
+          notify(truncationErrors[0]!, 'error');
+          return false;
+        }
+      }
+    }
     if (kind === 'assumption' && (!assumptionDistribution || assumptionDiagnostic)) {
       notify(assumptionDiagnostic ?? '当前分布参数无法保存。', 'error');
       return false;
@@ -4082,10 +4396,52 @@ function App() {
     const nextObject: ModelObject = existing
       ? { ...existing, name }
       : { id: `${workbook.id}-${kind}-${Date.now()}`, address: selectedAddress, name, kind, sheet: activeSheet };
-    if (kind === 'forecast') nextObject.unit = forecastUnits.trim() || '数值';
+    if (kind === 'forecast') {
+      nextObject.unit = forecastUnits.trim() || '数值';
+      const lslVal = forecastLsl.trim() === '' ? undefined : Number(forecastLsl);
+      const uslVal = forecastUsl.trim() === '' ? undefined : Number(forecastUsl);
+      const targetVal = forecastTarget.trim() === '' ? undefined : Number(forecastTarget);
+      if ((lslVal !== undefined && !Number.isFinite(lslVal)) || (uslVal !== undefined && !Number.isFinite(uslVal)) || (targetVal !== undefined && !Number.isFinite(targetVal))) {
+        notify('LSL、USL 与目标值必须是有限数值或留空。', 'error');
+        return false;
+      }
+      if (lslVal !== undefined && uslVal !== undefined && lslVal >= uslVal) {
+        notify('LSL 必须小于 USL。', 'error');
+        return false;
+      }
+      if (forecastPrefs.autoExtractEnabled && !parseOracleCellAddress(forecastPrefs.autoExtractStartCell)) {
+        notify('自动提取的开始单元格必须是有效 A1 地址（例如 A1）。', 'error');
+        return false;
+      }
+      if (forecastPrefs.filterEnabled && forecastPrefs.filterMin !== undefined && forecastPrefs.filterMax !== undefined && forecastPrefs.filterMin >= forecastPrefs.filterMax) {
+        notify('范围中的最大值必须大于最小值。', 'error');
+        return false;
+      }
+      nextObject.forecastSpecs = (lslVal !== undefined || uslVal !== undefined || targetVal !== undefined)
+        ? { lsl: lslVal, usl: uslVal, target: targetVal }
+        : undefined;
+      nextObject.forecastPreferences = structuredClone(forecastPrefs);
+    }
     if (kind === 'decision') {
-      nextObject.decisionDomain = { lower:Number(decisionLower), upper:Number(decisionUpper),
-        ...(decisionType === 'Discrete' ? {step:Number(decisionStep)} : {}) };
+      if (decisionDomainKind === 'custom') {
+        const parsed = parseCustomDecisionValues(decisionCustomText, session.sheetCells, activeSheet);
+        if (parsed.error) { notify(parsed.error, 'error'); return false; }
+        const sorted = [...parsed.values].sort((a, b) => a - b);
+        nextObject.decisionDomain = {
+          lower: sorted[0]!,
+          upper: sorted[sorted.length - 1]!,
+          type: 'custom',
+          customValues: parsed.values,
+          ...(parsed.sourceRange ? { customRange: parsed.sourceRange } : {}),
+        };
+      } else {
+        nextObject.decisionDomain = {
+          lower: Number(decisionLower),
+          upper: Number(decisionUpper),
+          type: decisionDomainKind,
+          ...(decisionDomainKind === 'discrete' || decisionDomainKind === 'binary' ? { step: Number(decisionStep) } : decisionDomainKind === 'category' ? { step: 1 } : {}),
+        };
+      }
       try { assertDecisionValue(nextObject, selectedCell?.value ?? 0); }
       catch (error) { notify((error as Error).message, 'error'); return false; }
     }
@@ -4217,6 +4573,7 @@ function App() {
     dispatchRun({ type: 'reset' });
     setPredictorResult(null);
     clearScenarioAnalysis();
+    if (!runPrefs.leaveOpen && dialog === 'control-panel') setDialog(null);
     notify('运行状态和计算结果已重置；模型定义仍保留。', 'success');
   };
 
@@ -4263,7 +4620,11 @@ function App() {
         ? { ...currentCell, value: currentCell?.value ?? 0, formula: normalized }
         : { ...currentCell, value: parsedValue, formula: undefined, formulaType: undefined, formulaRef: undefined, kind: currentCell?.kind };
     }
-    const formulaResult = recalculateWorkbookCells(nextSheetCells, { preserveValuesOnEvaluationError: false, definedNames: session.definedNames });
+    const formulaResult = recalculateWorkbookCells(nextSheetCells, {
+      preserveValuesOnEvaluationError: false,
+      definedNames: session.definedNames,
+      crystalBall: { staticFunctionMode: activeStaticFunctionMode, staticFunctionPercentile: activeStaticFunctionPercentile },
+    });
     try {
       for (const change of changes) {
         const decision = decisions.find(item => item.sheet === activeSheet && item.address === change.address);
@@ -4387,7 +4748,7 @@ function App() {
           </>)}
           {ribbonGroup('显示', <>
             <RibbonButton icon={<PanelLeftOpen size={24} />} label="导航器" sublabel={sideOpen ? '当前显示' : '显示工作簿树'} onClick={() => setSideOpen(true)} />
-            <RibbonButton icon={<Settings2 size={24} />} label="单元格偏好" sublabel="对象标记外观" onClick={() => setDialog('cell-preferences')} />
+            <RibbonButton icon={<Settings2 size={24} />} label="单元格首选项" sublabel="对象标记外观" onClick={() => setDialog('cell-preferences')} />
           </>)}
         </div>
       );
@@ -4441,8 +4802,8 @@ function App() {
             <RibbonButton icon={<TrendingUp size={24} />} label="预测器" sublabel="时间序列预测" onClick={openPredictor} />
           </>)}
           {ribbonGroup('运行配置', <>
-            <RibbonButton icon={<Gauge size={24} />} label="运行偏好" sublabel="试验与抽样" onClick={() => setDialog('run-preferences')} />
-            <RibbonButton icon={<Settings2 size={24} />} label="单元格偏好" sublabel="对象显示设置" onClick={() => setDialog('cell-preferences')} />
+            <RibbonButton icon={<Gauge size={24} />} label="运行首选项" sublabel="试验与抽样" accessibleLabel="运行偏好，试验与抽样" onClick={() => setDialog('run-preferences')} />
+            <RibbonButton icon={<Settings2 size={24} />} label="单元格首选项" sublabel="对象显示设置" onClick={() => setDialog('cell-preferences')} />
             <RibbonButton icon={<Layers3 size={24} />} label="相关性" sublabel="联合抽样设置" onClick={() => setDialog('correlations')} />
           </>)}
           {ribbonGroup('扩展', <>
@@ -4483,6 +4844,8 @@ function App() {
             <RibbonButton icon={<SlidersHorizontal size={25} />} label="定义决策变量" sublabel="设置上下限" onClick={() => openInputDefinition('decision')} />
             <RibbonButton icon={<Target size={25} />} label="定义预测" sublabel="配置预测对象" shortSublabel="预测对象" onClick={openForecast} />
             <RibbonButton icon={<Layers3 size={25} />} label="相关性" sublabel="设置相关系数" shortSublabel="相关系数" onClick={() => setDialog('correlations')} compact />
+            <RibbonButton icon={<Settings2 size={24} />} label="单元格首选项" sublabel="对象显示设置" shortSublabel="显示设置" onClick={() => setDialog('cell-preferences')} compact />
+            <RibbonButton icon={<Trash2 size={24} />} label="清除数据" sublabel="移除对象定义" shortSublabel="移除定义" onClick={() => { if (cellObject) deleteObject(cellObject); }} disabled={!cellObject} compact />
           </div>
           <span className="ribbon-group__name">定义</span>
         </div>
@@ -4492,7 +4855,7 @@ function App() {
             <RibbonButton icon={<StepForward size={25} />} label="单步" sublabel={'逐步运行'} onClick={singleStep} disabled={simulation.status === 'running'} />
             <RibbonButton icon={<Square size={25} />} label={'停止'} sublabel={'停止运行'} onClick={stopSimulation} disabled={simulation.status !== 'running'} />
             <RibbonButton icon={<RotateCcw size={24} />} label="重置" sublabel="清除本次结果" shortSublabel="清除结果" onClick={resetSimulation} disabled={simulation.trial === 0 && !simulation.hasResults} compact />
-            <RibbonButton icon={<Gauge size={24} />} label="运行偏好" sublabel="运行设置" onClick={() => setDialog('run-preferences')} compact />
+            <RibbonButton icon={<Gauge size={24} />} label="运行首选项" sublabel="运行设置" accessibleLabel="运行偏好，运行设置" onClick={() => setDialog('run-preferences')} compact />
           </div>
           <span className="ribbon-group__name">运行</span>
         </div>
@@ -4515,7 +4878,6 @@ function App() {
             <RibbonButton icon={<Target size={25} />} label="优化求解" sublabel="优化工作流" onClick={openOptimization} />
             <RibbonButton icon={<TrendingUp size={25} />} label="时间序列" sublabel="预测工作流" accessibleLabel="时间序列预测，预测工作流" onClick={openPredictor} />
             <RibbonButton icon={<Box size={24} />} label="更多工具" sublabel="扩展工具" onClick={() => setDialog('more-tools')} compact />
-            <RibbonButton icon={<Settings2 size={24} />} label="单元格偏好" sublabel="对象显示设置" shortSublabel="显示设置" onClick={() => setDialog('cell-preferences')} compact />
           </div>
           <span className="ribbon-group__name">工具</span>
         </div>
@@ -4529,11 +4891,15 @@ function App() {
     );
   };
 
+  const decisionCustomParsed = decisionDomainKind === 'custom'
+    ? parseCustomDecisionValues(decisionCustomText, session.sheetCells, activeSheet)
+    : { values: [], error: undefined };
   const decisionErrors = {
-    bounds: Number(decisionLower) > Number(decisionUpper) ? '下界不能大于上界。' : '',
-    lower: decisionLower.trim() === '' || !Number.isFinite(Number(decisionLower)) ? '请输入有效下界。' : '',
-    upper: decisionUpper.trim() === '' || !Number.isFinite(Number(decisionUpper)) ? '请输入有效上界。' : '',
-    step: decisionType === 'Discrete' && (!(Number(decisionStep) > 0)) ? '离散步长必须大于 0。' : '',
+    bounds: decisionDomainKind !== 'custom' && Number(decisionLower) > Number(decisionUpper) ? '下界不能大于上界。' : '',
+    lower: decisionDomainKind !== 'custom' && (decisionLower.trim() === '' || !Number.isFinite(Number(decisionLower))) ? '请输入有效下界。' : '',
+    upper: decisionDomainKind !== 'custom' && (decisionUpper.trim() === '' || !Number.isFinite(Number(decisionUpper))) ? '请输入有效上界。' : '',
+    step: decisionDomainKind === 'discrete' && (!(Number(decisionStep) > 0)) ? '离散步长必须大于 0。' : '',
+    custom: decisionDomainKind === 'custom' ? (decisionCustomParsed.error ?? '') : '',
   };
   const decisionValid = decisionName.trim() !== '' && !Object.values(decisionErrors).some(Boolean);
   const percentileError = extractTypes.includes('Percentiles') && percentiles.split(',').some((item) => item.trim() === '' || !Number.isFinite(Number(item.trim())) || Number(item.trim()) < 0 || Number(item.trim()) > 100)
@@ -4590,9 +4956,22 @@ function App() {
     return getDistributionParameterDiagnostic(selectedDistribution.id, currentAssumptionParams.map(Number))?.index ?? 0;
   })();
   const assumptionParamErrors = selectedDistribution.params.map((_, index) => index === assumptionDiagnosticIndex ? assumptionDefinitionDiagnostic ?? '' : '');
-  const currentAssumptionDefinition = assumptionDefinitionDiagnostic ? undefined : toDistributionDefinition(selectedDistribution.id, currentAssumptionParams);
+  const truncLowerCheck = parseTruncationBound(assumptionTruncMin, '截断下限');
+  const truncUpperCheck = parseTruncationBound(assumptionTruncMax, '截断上限');
+  const assumptionTruncationDiagnostic = truncLowerCheck.error
+    ?? truncUpperCheck.error
+    ?? (truncLowerCheck.value !== null && truncUpperCheck.value !== undefined && truncUpperCheck.value !== null && truncLowerCheck.value >= truncUpperCheck.value
+      ? '截断下限必须小于截断上限。'
+      : undefined);
+  const currentAssumptionDefinition = assumptionDefinitionDiagnostic || assumptionTruncationDiagnostic ? undefined : (() => {
+    const base = toDistributionDefinition(selectedDistribution.id, currentAssumptionParams);
+    if (!base) return undefined;
+    return truncLowerCheck.value !== null || truncUpperCheck.value !== null
+      ? { ...base, truncation: { lower: truncLowerCheck.value, upper: truncUpperCheck.value } }
+      : base;
+  })();
   const assumptionPreview = currentAssumptionDefinition ? getDistributionPreview(currentAssumptionDefinition) : undefined;
-  const assumptionValid = assumptionName.trim() !== '' && !assumptionDefinitionDiagnostic;
+  const assumptionValid = assumptionName.trim() !== '' && !assumptionDefinitionDiagnostic && !assumptionTruncationDiagnostic;
   const forecastValid = forecastName.trim() !== '' && forecastUnits.trim() !== '';
 
   const invalidateDistributionFittingExecution = () => {
@@ -5368,16 +5747,6 @@ function App() {
     if (closeDialog) setDialog(null);
   };
 
-  const footer = (onApply: () => unknown, valid = true, defaults?: () => void) => (
-    <>
-      {defaults && <Button variant="ghost" onClick={defaults}>默认值</Button>}
-      <span className="footer-spacer" />
-      <Button onClick={() => setDialog(null)}>取消</Button>
-      <Button onClick={onApply} disabled={!valid}>应用</Button>
-      <Button variant="primary" disabled={!valid} onClick={() => { if (onApply() !== false) setDialog(null); }}>确定</Button>
-    </>
-  );
-
   const renderDialog = () => {
     if (!dialog) return null;
     if (dialog === 'welcome') {
@@ -5389,13 +5758,13 @@ function App() {
     }
     if (dialog === 'visible-migration') {
       const back = () => setDialog('welcome');
-      return <Modal title="旧工作簿迁移" subtitle="支持 .xlsx / .xlsm 只读预检、隐藏项复核与开放模型转换" icon={<FileDown size={20} />} size="large" onClose={back}>
+      return <Modal variant="winforms" className="modal--winforms-wizard" title="旧工作簿迁移" onClose={back}>
         <MigrationWizard onBack={back} />
       </Modal>;
     }
     if (dialog === 'oracle-import') {
       return (
-        <Modal title="Oracle 工作簿兼容报告" subtitle={oracleFileName} icon={<FileDown size={20} />} onClose={() => setDialog('welcome')} size="large" footer={<><Button onClick={() => setDialog('welcome')}>返回项目入口</Button><span className="footer-spacer" /><Button variant="primary" disabled>语义映射需确认</Button></>}>
+        <Modal variant="winforms" className="modal--winforms-wizard-lg" title={oracleFileName ? `Oracle 工作簿兼容报告 - ${oracleFileName}` : 'Oracle 工作簿兼容报告'} ariaLabel="Oracle 工作簿兼容报告" onClose={() => setDialog('welcome')} footer={<><Button onClick={() => setDialog('welcome')}>返回项目入口</Button><span className="footer-spacer" /><Button variant="primary" disabled>语义映射需确认</Button></>}>
           {!oracleReport ? <EmptyState icon={<FileDown size={28} />} title="尚无识别报告" text="请从项目入口选择 .xlsx 或 .xlsm 文件。" /> : <div className="compatibility-report" data-oracle-compatibility-status="blocked" data-oracle-private-payload-read="false" data-oracle-macros-executed="false" data-oracle-workbook-written="false">
             <div className="compatibility-summary"><div><span>识别结果</span><strong>{oracleReport.recognized ? '已识别 Crystal Ball 数据' : '普通 Excel 工作簿'}</strong>{oracleReport.recognized && <small className="compatibility-summary-note">只读识别，不等同兼容通过</small>}</div><div><span>可信度</span><strong>{oracleReport.confidence === 'high' ? '高' : oracleReport.confidence === 'medium' ? '中' : '无'}</strong></div><div><span>对象引用</span><strong>{oracleReport.objectReferences.length}</strong></div><div><span>私有数据块</span><strong>{oracleReport.dataBlocks.length}</strong></div><div><span>文件类型</span><strong>{oracleReport.sourceType.toUpperCase()}</strong></div><div><span>VBA</span><strong>{oracleReport.hasVbaProject ? '包含但不执行' : '无（不执行）'}</strong></div><div><span>版本适配器</span><strong>{oracleReport.adapter.label}</strong></div><div><span>映射候选</span><strong>{oracleReport.semanticMappings.length}</strong></div></div>
             <section className="oracle-evidence-gate" aria-label="Oracle 兼容证据门禁" data-oracle-chart-bins-golden="missing" data-oracle-svg-golden="missing">
@@ -5421,27 +5790,80 @@ function App() {
       });
       const selected = distributionCatalog.find((item) => item.id === distributionId) ?? distributionCatalog[0];
       return (
-         <Modal title="分布库" subtitle={`为 ${activeSheet}!${selectedAddress} 选择概率分布`} icon={<Sparkles size={20} />} onClose={() => setDialog(null)} size="large" footer={<><Button onClick={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }}><Activity size={14} /> 拟合…</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>取消</Button><Button variant="primary" onClick={() => setDialog('assumption')}>继续</Button></>}>
-          <div className="gallery-layout">
-            <aside className="gallery-sidebar">
-              <Tabs items={['Basic', 'All', 'Favorites']} value={galleryCategory} onChange={setGalleryCategory} label="分布分类" />
-              <label className="search-box"><Search size={15} /><input value={gallerySearch} onChange={(event) => setGallerySearch(event.target.value)} placeholder="搜索概率分布" aria-label="搜索分布" /></label>
-              <div className="distribution-grid">
+        <Modal
+          variant="winforms"
+          className="modal--winforms-gallery"
+          title="分布库"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" aria-label="继续" onClick={() => setDialog('assumption')}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="取消" onClick={() => setDialog(null)}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="拟合…" onClick={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }}>拟合(<u>F</u>)...</button>
+              <button type="button" className="cb-win-btn" aria-label="帮助" onClick={() => setDialog('help')}>帮助(<u>L</u>)</button>
+            </>
+          }
+        >
+          <div className="cb-win-gallery-shell">
+            <aside className="cb-win-gallery-rail" role="tablist" aria-label="分布分类">
+              {(['Basic', 'All', 'Favorites'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={galleryCategory === cat}
+                  className={cx(galleryCategory === cat && 'is-active')}
+                  onClick={() => setGalleryCategory(cat)}
+                >
+                  {tabLabels[cat] ?? cat}
+                </button>
+              ))}
+            </aside>
+            <div className="cb-win-gallery-main">
+              <div className="cb-win-gallery-toolbar">
+                <span className="cb-win-label">{activeSheet}!{selectedAddress}</span>
+                <span className="footer-spacer" />
+                <input
+                  type="text"
+                  className="cb-win-input"
+                  style={{ width: 170 }}
+                  value={gallerySearch}
+                  onChange={(event) => setGallerySearch(event.target.value)}
+                  placeholder="搜索概率分布"
+                  aria-label="搜索分布"
+                />
+              </div>
+              <div className="cb-win-gallery-grid">
                 {filtered.map((item) => (
-                  <button key={item.id} className={cx('distribution-card', distributionId === item.id && 'is-selected')} onClick={() => setDistributionId(item.id)}>
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={cx('cb-win-gallery-card', distributionId === item.id && 'is-selected')}
+                    onClick={() => setDistributionId(item.id)}
+                    onDoubleClick={() => { setDistributionId(item.id); setDialog('assumption'); }}
+                  >
                     <DistributionCurve type={item.id} />
-                    <strong>{item.name}</strong><span>{item.zh}</span>
+                    <strong>{item.name}</strong>
+                    <span>{item.zh}</span>
                   </button>
                 ))}
               </div>
-            </aside>
-            <section className="gallery-detail">
-              <div className="section-heading"><div><span className="eyebrow">已选分布</span><h3>{selected.name}</h3></div><IconButton label={favorites.includes(selected.id) ? '从收藏移除' : '添加到收藏'} active={favorites.includes(selected.id)} onClick={() => setFavorites((current) => current.includes(selected.id) ? current.filter((id) => id !== selected.id) : [...current, selected.id])}><Sparkles size={17} /></IconButton></div>
-              <DistributionCurve type={selected.id} large />
-              <p className="detail-copy">{selected.description}</p>
-              <div className="parameter-list"><strong>参数</strong>{selected.params.map((param, index) => <div key={param}><span>{param}</span><code>{(assumptionParams[selected.id] ?? distributionDefaults[selected.id] ?? [])[index] ?? '—'}</code></div>)}</div>
-              <div className="notice notice--info"><Info size={16} /><span>保存假设后，该概率分布将用于下一次蒙特卡洛计算。</span></div>
-            </section>
+            </div>
+          </div>
+          <div className="cb-win-gallery-desc">
+            <div>
+              <p><strong>{selected.name}</strong>（{selected.zh}）：{selected.description}</p>
+              <small>参数：{selected.params.map((param, index) => `${param} = ${(assumptionParams[selected.id] ?? distributionDefaults[selected.id] ?? [])[index] ?? '—'}`).join('，')}</small>
+            </div>
+            <button
+              type="button"
+              className="cb-win-btn cb-win-btn--narrow"
+              aria-label={favorites.includes(selected.id) ? '从收藏移除' : '添加到收藏'}
+              aria-pressed={favorites.includes(selected.id)}
+              onClick={() => setFavorites((current) => current.includes(selected.id) ? current.filter((id) => id !== selected.id) : [...current, selected.id])}
+            >
+              {favorites.includes(selected.id) ? '已收藏' : '收藏'}
+            </button>
           </div>
         </Modal>
       );
@@ -5459,11 +5881,11 @@ function App() {
              : true;
       return (
         <Modal
-          title="分布拟合"
-          subtitle={`${fitRange || '尚未选择数据'} · 统计拟合`}
-          icon={<Activity size={20} />}
+          variant="winforms"
+          className="modal--winforms-wizard"
+          title="拟合分布"
+          ariaLabel="分布拟合"
           onClose={() => { invalidateDistributionFittingExecution(); setDialog(null); }}
-          size="large"
           footer={<>
             <Button onClick={() => setDialog('gallery')}><ChevronLeft size={14} /> 返回分布库</Button>
             <span className="footer-spacer" />
@@ -5527,64 +5949,563 @@ function App() {
     }
     if (dialog === 'assumption') {
       const selected = selectedDistribution;
+      const truncationSummary = truncLowerCheck.value !== null || truncUpperCheck.value !== null
+        ? `[${truncLowerCheck.value ?? '-∞'}, ${truncUpperCheck.value ?? '+∞'}]`
+        : '未截断';
+      const applyAssumption = () => saveDefinition('assumption', assumptionName);
+      const resetAssumption = () => {
+        setAssumptionName('新建假设');
+        setAssumptionTruncMin('');
+        setAssumptionTruncMax('');
+        setAssumptionParams((current) => ({ ...current, [selected.id]: [...(distributionDefaults[selected.id] ?? selected.params.map(() => '0'))] }));
+      };
       return (
-        <Modal title="定义假设" subtitle={`${activeSheet}!${selectedAddress} · ${selected.name}`} icon={<Sparkles size={20} />} onClose={() => setDialog(null)} size="wide" footer={footer(() => saveDefinition('assumption', assumptionName), assumptionValid, () => { setAssumptionName('新建假设'); setAssumptionParams((current) => ({ ...current, [selected.id]: [...(distributionDefaults[selected.id] ?? selected.params.map(() => '0'))] })); })}>
-          <div className="definition-layout">
-            <section>
-              <Field label="名称" error={!assumptionName.trim() ? '名称不能为空。' : undefined}><input value={assumptionName} onChange={(event) => setAssumptionName(event.target.value)} /></Field>
-              <div className="distribution-selection"><DistributionCurve type={selected.id} large /><div><span className="eyebrow">概率分布</span><h3>{selected.name}</h3><button className="text-button" onClick={() => setDialog('gallery')}>更改分布</button></div></div>
-              {selected.id === 'piecewise-uniform-mixture' ? <div className="form-stack" data-piecewise-component-count={currentAssumptionParams.length / 3}>
+        <Modal
+          variant="winforms"
+          className="modal--winforms-asm"
+          title="定义假设"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" aria-label="确定" disabled={!assumptionValid} onClick={() => { if (applyAssumption() !== false) setDialog(null); }}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="取消" onClick={() => setDialog(null)}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="应用" disabled={!assumptionValid} onClick={applyAssumption}>输入(<u>N</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="分布库…" onClick={() => setDialog('gallery')}>库(<u>G</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="相关性…" onClick={() => setDialog('correlations')}>关联(<u>R</u>)...</button>
+              <button type="button" className="cb-win-btn" aria-label="默认值" onClick={resetAssumption}>默认值</button>
+              <button type="button" className="cb-win-btn" aria-label="帮助" onClick={() => setDialog('help')}>帮助(<u>P</u>)</button>
+            </>
+          }
+        >
+          <div className="cb-win-asm-top">
+            <label className="cb-win-label" htmlFor="cb-asm-name">名称(<u>A</u>):</label>
+            <input
+              id="cb-asm-name"
+              type="text"
+              className={cx('cb-win-input cb-win-input--full', !assumptionName.trim() && 'input-error')}
+              aria-label="名称"
+              value={assumptionName}
+              onChange={(event) => setAssumptionName(event.target.value)}
+            />
+            <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setDefinitionMore((value) => !value)} aria-expanded={definitionMore}>
+              {definitionMore ? '<< 收起' : '更多 >>'}
+            </button>
+          </div>
+          {!assumptionName.trim() && <span className="cb-win-error" role="alert">名称不能为空。</span>}
+          <div className="cb-win-asm-plot">
+            <div className="cb-win-asm-plot__readout">
+              <span><strong>{selected.name}</strong> · {activeSheet}!{selectedAddress}</span>
+              <span>
+                {assumptionPreview
+                  ? <><span>期望值</span>: {assumptionPreview.expectedValue === null ? '不存在' : formatResultNumber(assumptionPreview.expectedValue)} · <span>{assumptionPreview.densityLabel}</span>: {formatResultNumber(assumptionPreview.densityValue)}</>
+                  : (assumptionDefinitionDiagnostic || assumptionTruncationDiagnostic ? '参数校验失败，请检查下方输入' : '当前参数无法生成密度预览')}
+              </span>
+              <span>截断: <code>{truncationSummary}</code></span>
+            </div>
+            <DistributionCurve type={selected.id} large />
+          </div>
+          {definitionMore && (
+            <div className="cb-win-asm-cuts">
+              <div className="cb-win-asm-cut-pair">
+                <div>
+                  <label className="cb-win-label" htmlFor="cb-asm-trunc-min">截断下限（Min）:</label>
+                  <input
+                    id="cb-asm-trunc-min"
+                    type="text"
+                    inputMode="decimal"
+                    className={cx('cb-win-input cb-win-input--full', truncLowerCheck.error && 'input-error')}
+                    placeholder="-∞"
+                    value={assumptionTruncMin}
+                    onChange={(event) => setAssumptionTruncMin(event.target.value)}
+                  />
+                </div>
+                {truncLowerCheck.error && <span className="cb-win-error" role="alert">{truncLowerCheck.error}</span>}
+              </div>
+              <div className="cb-win-asm-cut-pair">
+                <div>
+                  <label className="cb-win-label" htmlFor="cb-asm-trunc-max">截断上限（Max）:</label>
+                  <input
+                    id="cb-asm-trunc-max"
+                    type="text"
+                    inputMode="decimal"
+                    className={cx('cb-win-input cb-win-input--full', (truncUpperCheck.error || assumptionTruncationDiagnostic) && 'input-error')}
+                    placeholder="+∞"
+                    value={assumptionTruncMax}
+                    onChange={(event) => setAssumptionTruncMax(event.target.value)}
+                  />
+                </div>
+                {(truncUpperCheck.error || (assumptionTruncationDiagnostic && !truncLowerCheck.error)) && (
+                  <span className="cb-win-error" role="alert">{truncUpperCheck.error ?? assumptionTruncationDiagnostic}</span>
+                )}
+              </div>
+            </div>
+          )}
+          <fieldset className="cb-win-group">
+            <legend>参数</legend>
+            {selected.id === 'piecewise-uniform-mixture' ? (
+              <div className="cb-win-asm-piecewise" data-piecewise-component-count={currentAssumptionParams.length / 3}>
                 {Array.from({ length: currentAssumptionParams.length / 3 }, (_, componentIndex) => {
                   const offset = componentIndex * 3;
                   const labels = ['最小值', '最大值', '权重'];
-                  return <fieldset key={componentIndex} aria-label={`分段 ${componentIndex + 1}`} className="advanced-panel"><legend>分段 {componentIndex + 1}</legend><div className="form-grid form-grid--2">{labels.map((label, parameterIndex) => { const index = offset + parameterIndex; return <Field key={label} label={label} hint="数值参数" error={assumptionDiagnosticIndex === index ? assumptionDefinitionDiagnostic : undefined}><input type="number" aria-label={`分段 ${componentIndex + 1} ${label}`} value={currentAssumptionParams[index] ?? ''} onChange={(event) => setAssumptionParams((current) => { const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])]; next[index] = event.target.value; return { ...current, [selected.id]: next }; })} /></Field>; })}<button type="button" className="button button--secondary" aria-label={`删除分段 ${componentIndex + 1}`} disabled={currentAssumptionParams.length <= 3} onClick={() => setAssumptionParams((current) => { const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])]; next.splice(offset, 3); return { ...current, [selected.id]: next }; })}>删除分段</button></div></fieldset>;
+                  return (
+                    <fieldset key={componentIndex} aria-label={`分段 ${componentIndex + 1}`} className="cb-win-group">
+                      <legend>分段 {componentIndex + 1}</legend>
+                      <div className="cb-win-asm-piecewise-row">
+                        {labels.map((label, parameterIndex) => {
+                          const index = offset + parameterIndex;
+                          return (
+                            <label key={label} className="cb-win-asm-param">
+                              <span className="cb-win-asm-param__label">{label}</span>
+                              <input
+                                type="number"
+                                className={cx('cb-win-input cb-win-input--full', assumptionDiagnosticIndex === index && assumptionDefinitionDiagnostic && 'input-error')}
+                                aria-label={`分段 ${componentIndex + 1} ${label}`}
+                                value={currentAssumptionParams[index] ?? ''}
+                                onChange={(event) => setAssumptionParams((current) => {
+                                  const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])];
+                                  next[index] = event.target.value;
+                                  return { ...current, [selected.id]: next };
+                                })}
+                              />
+                            </label>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          className="cb-win-btn cb-win-btn--narrow"
+                          aria-label={`删除分段 ${componentIndex + 1}`}
+                          disabled={currentAssumptionParams.length <= 3}
+                          onClick={() => setAssumptionParams((current) => {
+                            const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])];
+                            next.splice(offset, 3);
+                            return { ...current, [selected.id]: next };
+                          })}
+                        >
+                          删除分段
+                        </button>
+                      </div>
+                      {assumptionDiagnosticIndex !== undefined && assumptionDiagnosticIndex >= offset && assumptionDiagnosticIndex < offset + 3 && assumptionDefinitionDiagnostic && (
+                        <span className="cb-win-error" role="alert">{assumptionDefinitionDiagnostic}</span>
+                      )}
+                    </fieldset>
+                  );
                 })}
-                <Button disabled={currentAssumptionParams.length >= 64 * 3} onClick={() => setAssumptionParams((current) => ({ ...current, [selected.id]: [...(current[selected.id] ?? distributionDefaults[selected.id] ?? []), '', '', ''] }))}>添加分段</Button>
-              </div> : <div className="form-grid form-grid--2">
-                {selected.params.map((parameter, index) => <Field key={parameter} label={parameter} hint="数值参数" error={assumptionParamErrors[index]}><input type="number" value={currentAssumptionParams[index] ?? ''} onChange={(event) => setAssumptionParams((current) => { const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])]; next[index] = event.target.value; return { ...current, [selected.id]: next }; })} /></Field>)}
-              </div>}
-              <button className="more-toggle" onClick={() => setDefinitionMore((value) => !value)}><ChevronRight size={15} className={definitionMore ? 'rotate-90' : ''} /> 更多设置</button>
-              {definitionMore && <div className="advanced-panel"><Field label="备用参数"><select><option>标准参数</option><option>百分位数</option></select></Field><label className="check-row"><input type="checkbox" /> 编辑时锁定参数</label><label className="check-row"><input type="checkbox" defaultChecked /> 在单元格中显示分布标记</label></div>}
-            </section>
-            <aside className="dialog-summary"><h3>假设摘要</h3><dl><dt>单元格</dt><dd>{selectedAddress}</dd><dt>工作表</dt><dd>{activeSheet}</dd><dt>分布</dt><dd>{selected.name}</dd>{assumptionPreview ? <><dt>期望值</dt><dd>{assumptionPreview.expectedValue === null ? '不存在，无法按期望值分析' : formatResultNumber(assumptionPreview.expectedValue)}</dd><dt>{assumptionPreview.densityLabel}</dt><dd>{formatResultNumber(assumptionPreview.densityValue)}（x = {formatResultNumber(assumptionPreview.densityPoint)}）</dd></> : <><dt>参数诊断</dt><dd>{assumptionDefinitionDiagnostic ? '参数校验失败，请查看字段提示。' : '当前参数无法生成密度预览。'}</dd></>}<dt>抽样</dt><dd>在运行偏好中配置</dd></dl><div className="notice notice--neutral"><Info size={16} /><span>应用只保存配置，不会生成样本。</span></div></aside>
-          </div>
+                <div>
+                  <button
+                    type="button"
+                    className="cb-win-btn"
+                    disabled={currentAssumptionParams.length >= 64 * 3}
+                    onClick={() => setAssumptionParams((current) => ({ ...current, [selected.id]: [...(current[selected.id] ?? distributionDefaults[selected.id] ?? []), '', '', ''] }))}
+                  >
+                    添加分段
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="cb-win-asm-params">
+                {selected.params.map((parameter, index) => (
+                  <div key={parameter} className="cb-win-asm-param">
+                    <div className="cb-win-asm-param__row">
+                      <label className="cb-win-asm-param__label" htmlFor={`cb-asm-p-${index}`} title={parameter}>{parameter}:</label>
+                      <input
+                        id={`cb-asm-p-${index}`}
+                        type="number"
+                        className={cx('cb-win-input cb-win-input--full', assumptionParamErrors[index] && 'input-error')}
+                        aria-label={parameter}
+                        value={currentAssumptionParams[index] ?? ''}
+                        onChange={(event) => setAssumptionParams((current) => {
+                          const next = [...(current[selected.id] ?? distributionDefaults[selected.id] ?? [])];
+                          next[index] = event.target.value;
+                          return { ...current, [selected.id]: next };
+                        })}
+                      />
+                    </div>
+                    {assumptionParamErrors[index] && <span className="cb-win-error" role="alert">{assumptionParamErrors[index]}</span>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </fieldset>
         </Modal>
       );
     }
     if (dialog === 'decision') {
+      const applyDecision = () => saveDefinition('decision', decisionName);
+      const isBinary = decisionDomainKind === 'binary';
       return (
-        <Modal title="定义决策变量" subtitle={`${activeSheet}!${selectedAddress}`} icon={<SlidersHorizontal size={20} />} onClose={() => setDialog(null)} size="wide" footer={footer(() => saveDefinition('decision', decisionName), decisionValid, () => { setDecisionLower('0'); setDecisionUpper('100'); setDecisionStep('1'); setDecisionType('Continuous'); })}>
-          <div className="definition-layout">
-            <section>
-              <Field label="名称" error={!decisionName.trim() ? '名称不能为空。' : undefined}><input value={decisionName} onChange={(event) => setDecisionName(event.target.value)} /></Field>
-              <fieldset className="segmented-field"><legend>类型</legend><div className="segmented"><button className={decisionType === 'Continuous' ? 'is-active' : ''} onClick={() => setDecisionType('Continuous')}>连续</button><button className={decisionType === 'Discrete' ? 'is-active' : ''} onClick={() => setDecisionType('Discrete')}>离散</button></div></fieldset>
-              <div className="form-grid form-grid--2">
-                <Field label="下限" error={decisionErrors.lower || decisionErrors.bounds}><input type="number" value={decisionLower} onChange={(event) => setDecisionLower(event.target.value)} /></Field>
-                <Field label="上限" error={decisionErrors.upper}><input type="number" value={decisionUpper} onChange={(event) => setDecisionUpper(event.target.value)} /></Field>
-                {decisionType === 'Discrete' && <Field label="步长" error={decisionErrors.step} hint="必须大于 0"><input type="number" value={decisionStep} onChange={(event) => setDecisionStep(event.target.value)} /></Field>}
-                <Field label="初始值" hint="当前单元格值"><input readOnly type="number" defaultValue={typeof selectedCell?.value === 'number' ? selectedCell.value : 0} /></Field>
-              </div>
-              <p>上下限均包含在范围内。初始值请在工作表中修改。</p>
-            </section>
-            <aside className="dialog-summary"><h3>范围预览</h3><div className="range-preview"><span>{decisionLower || '—'}</span><div><i style={{ left: '42%' }} /></div><span>{decisionUpper || '—'}</span></div><dl><dt>单元格</dt><dd>{selectedAddress}</dd><dt>变量类型</dt><dd>{decisionType === 'Continuous' ? '连续' : '离散'}</dd><dt>使用范围</dt><dd>优化模型</dd></dl><div className="notice notice--info"><Info size={16} /><span>该变量配置将由优化计算模块读取。</span></div></aside>
+        <Modal
+          variant="winforms"
+          className="modal--winforms-def"
+          title="定义决策变量"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" aria-label="确定" disabled={!decisionValid} onClick={() => { if (applyDecision() !== false) setDialog(null); }}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="取消" onClick={() => setDialog(null)}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="应用" disabled={!decisionValid} onClick={applyDecision}>应用(<u>A</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="帮助" onClick={() => setDialog('help')}>帮助(<u>H</u>)</button>
+            </>
+          }
+        >
+          <div className="cb-win-row">
+            <label className="cb-win-label cb-win-label--fixed" htmlFor="cb-dec-name">名称(<u>N</u>):</label>
+            <input
+              id="cb-dec-name"
+              type="text"
+              className={cx('cb-win-input cb-win-input--full', !decisionName.trim() && 'input-error')}
+              aria-label="名称"
+              value={decisionName}
+              onChange={(event) => setDecisionName(event.target.value)}
+            />
           </div>
+          {!decisionName.trim() && <span className="cb-win-error" role="alert">名称不能为空。</span>}
+          <fieldset className="cb-win-group">
+            <legend>界限</legend>
+            <div className="cb-win-bounds-grid">
+              <div className="cb-win-bound-field">
+                <div className="cb-win-bound-field__row">
+                  <label className="cb-win-label" htmlFor="cb-dec-lower">下限(<u>L</u>):</label>
+                  <input id="cb-dec-lower" type="number" disabled={decisionDomainKind === 'custom' || isBinary} className={cx('cb-win-input cb-win-input--full', (decisionErrors.lower || decisionErrors.bounds) && 'input-error')} aria-label="下限" value={decisionLower} onChange={(event) => setDecisionLower(event.target.value)} />
+                </div>
+                {(decisionErrors.lower || decisionErrors.bounds) && <span className="cb-win-error" role="alert">{decisionErrors.lower || decisionErrors.bounds}</span>}
+              </div>
+              <div className="cb-win-bound-field">
+                <div className="cb-win-bound-field__row">
+                  <label className="cb-win-label" htmlFor="cb-dec-upper">上限(<u>U</u>):</label>
+                  <input id="cb-dec-upper" type="number" disabled={decisionDomainKind === 'custom' || isBinary} className={cx('cb-win-input cb-win-input--full', decisionErrors.upper && 'input-error')} aria-label="上限" value={decisionUpper} onChange={(event) => setDecisionUpper(event.target.value)} />
+                </div>
+                {decisionErrors.upper && <span className="cb-win-error" role="alert">{decisionErrors.upper}</span>}
+              </div>
+            </div>
+          </fieldset>
+          <fieldset className="cb-win-group">
+            <legend>类型</legend>
+            <div className="cb-win-stack">
+              <label className="cb-win-radio">
+                <input type="radio" name="cb-dec-type" checked={decisionDomainKind === 'continuous'} onChange={() => setDecisionDomainKind('continuous')} />
+                <span>连续(<u>T</u>)</span>
+              </label>
+              <div className="cb-win-type-row">
+                <label className="cb-win-radio">
+                  <input type="radio" name="cb-dec-type" checked={decisionDomainKind === 'discrete'} onChange={() => setDecisionDomainKind('discrete')} />
+                  <span>离散(<u>D</u>)</span>
+                </label>
+                <label className="cb-win-label" htmlFor="cb-dec-step">步长(<u>S</u>):</label>
+                <input
+                  id="cb-dec-step"
+                  type="number"
+                  className={cx('cb-win-input cb-win-input--sm', decisionErrors.step && 'input-error')}
+                  aria-label="步长"
+                  disabled={decisionDomainKind !== 'discrete' && decisionDomainKind !== 'binary'}
+                  value={decisionStep}
+                  onChange={(event) => setDecisionStep(event.target.value)}
+                />
+              </div>
+              {decisionDomainKind === 'discrete' && decisionErrors.step && <span className="cb-win-error" role="alert">{decisionErrors.step}</span>}
+              <label className="cb-win-radio">
+                <input type="radio" name="cb-dec-type" checked={isBinary} onChange={() => { setDecisionDomainKind('binary'); setDecisionLower('0'); setDecisionUpper('1'); setDecisionStep('1'); }} />
+                <span>二进制 (是-否)(<u>B</u>)</span>
+              </label>
+              <label className="cb-win-radio">
+                <input type="radio" name="cb-dec-type" checked={decisionDomainKind === 'category'} onChange={() => { setDecisionDomainKind('category'); setDecisionStep('1'); }} />
+                <span>类别 (名目)(<u>A</u>)</span>
+              </label>
+              <div className="cb-win-type-row">
+                <label className="cb-win-radio">
+                  <input type="radio" name="cb-dec-type" checked={decisionDomainKind === 'custom'} onChange={() => setDecisionDomainKind('custom')} />
+                  <span>自定义(<u>M</u>):</span>
+                </label>
+                <input
+                  type="text"
+                  className={cx('cb-win-input cb-win-input--full', decisionErrors.custom && 'input-error')}
+                  aria-label="自定义取值列表或范围"
+                  disabled={decisionDomainKind !== 'custom'}
+                  placeholder="100, 200, 400 或 C5:C7"
+                  value={decisionCustomText}
+                  onChange={(event) => setDecisionCustomText(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className="cb-win-btn cb-win-btn--narrow"
+                  disabled={decisionDomainKind !== 'custom'}
+                  title="读取当前 Univer 工作表选区"
+                  onClick={() => setDecisionCustomText(`${activeSheet}!${selectedRange}`)}
+                >
+                  选选区
+                </button>
+              </div>
+              <div className="cb-win-row cb-win-row--spread" style={{ marginLeft: 20 }}>
+                <span className="cb-win-example" style={{ marginLeft: 0 }}>(示例: 100, 200, 400)</span>
+                {decisionDomainKind === 'custom' && <span className="cb-win-muted-note" style={{ margin: 0 }}>{decisionCustomParsed.values.length} 个值</span>}
+              </div>
+              {decisionErrors.custom && <span className="cb-win-error cb-win-row--indent" role="alert">{decisionErrors.custom}</span>}
+            </div>
+          </fieldset>
+          <p className="cb-win-muted-note">单元格：{activeSheet}!{selectedAddress} · 初始值：{typeof selectedCell?.value === 'number' ? selectedCell.value : 0}（在工作表中修改）</p>
         </Modal>
       );
     }
     if (dialog === 'forecast') {
+      const applyForecast = () => saveDefinition('forecast', forecastName);
+      const resetForecast = () => {
+        setForecastName('新建预测');
+        setForecastUnits('数值');
+        setForecastLsl('');
+        setForecastUsl('');
+        setForecastTarget('');
+        setForecastPrefs(defaultForecastPreferences());
+      };
+      const allExtractStats: ForecastAutoExtractStat[] = ['trials', 'mean', 'median', 'stdDev', 'min', 'max', 'p10', 'p50', 'p90'];
+      const orderedStats = [
+        ...forecastPrefs.autoExtractStats,
+        ...allExtractStats.filter((st) => !forecastPrefs.autoExtractStats.includes(st)),
+      ];
+      const moveExtractStat = (stat: ForecastAutoExtractStat, delta: -1 | 1) => {
+        const list = [...forecastPrefs.autoExtractStats];
+        const idx = list.indexOf(stat);
+        if (idx < 0) return;
+        const target = idx + delta;
+        if (target < 0 || target >= list.length) return;
+        [list[idx], list[target]] = [list[target]!, list[idx]!];
+        setForecastPrefs((p) => ({ ...p, autoExtractStats: list }));
+      };
       return (
-        <Modal title="定义预测" subtitle={`${activeSheet}!${selectedAddress}`} icon={<Target size={20} />} onClose={() => setDialog(null)} size="wide" footer={footer(() => saveDefinition('forecast', forecastName), forecastValid, () => { setForecastName('新建预测'); setForecastUnits('数值'); })}>
-          <div className="forecast-head form-grid form-grid--2"><Field label="名称" error={!forecastName.trim() ? '名称不能为空。' : undefined}><input value={forecastName} onChange={(event) => setForecastName(event.target.value)} /></Field><Field label="单位"><input value={forecastUnits} onChange={(event) => setForecastUnits(event.target.value)} /></Field></div>
-          <Tabs items={Object.keys(forecastTabLabels)} value={forecastTab} onChange={setForecastTab} label="预测偏好" />
-          <div className="tab-page">
-            <p className="notice notice--neutral">{forecastTabLabels[forecastTab]}设置暂未接入计算，当前仅保存预测名称和单位。</p>
+        <Modal
+          variant="winforms"
+          className="modal--winforms-def"
+          title="定义预测"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" aria-label="确定" disabled={!forecastValid} onClick={() => { if (applyForecast() !== false) setDialog(null); }}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="取消" onClick={() => setDialog(null)}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="应用" disabled={!forecastValid} onClick={applyForecast}>应用(<u>A</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="默认值" onClick={resetForecast}>默认值(<u>D</u>)...</button>
+              <button type="button" className="cb-win-btn" aria-label="帮助" onClick={() => setDialog('help')}>帮助(<u>H</u>)</button>
+            </>
+          }
+        >
+          <div className="cb-win-frc-top">
+            <div className="cb-win-frc-fields">
+              <div className="cb-win-row">
+                <label className="cb-win-label cb-win-label--fixed" htmlFor="cb-frc-name">名称(<u>N</u>):</label>
+                <input id="cb-frc-name" type="text" className={cx('cb-win-input cb-win-input--full', !forecastName.trim() && 'input-error')} aria-label="名称" value={forecastName} onChange={(event) => setForecastName(event.target.value)} />
+              </div>
+              {!forecastName.trim() && <span className="cb-win-error" role="alert">名称不能为空。</span>}
+              <div className="cb-win-row">
+                <label className="cb-win-label cb-win-label--fixed" htmlFor="cb-frc-units">单位(<u>U</u>):</label>
+                <input id="cb-frc-units" type="text" className="cb-win-input cb-win-input--full" aria-label="单位" value={forecastUnits} onChange={(event) => setForecastUnits(event.target.value)} />
+              </div>
+              <div className="cb-win-frc-grid2">
+                <div className="cb-win-row">
+                  <label className="cb-win-label cb-win-label--fixed" htmlFor="cb-frc-lsl"><u>L</u>SL:</label>
+                  <input id="cb-frc-lsl" type="number" step="any" className="cb-win-input cb-win-input--full" aria-label="LSL" placeholder="下规范限" value={forecastLsl} onChange={(e) => setForecastLsl(e.target.value)} />
+                </div>
+                <div className="cb-win-row">
+                  <label className="cb-win-label" htmlFor="cb-frc-usl">U<u>S</u>L:</label>
+                  <input id="cb-frc-usl" type="number" step="any" className="cb-win-input cb-win-input--full" aria-label="USL" placeholder="上规范限" value={forecastUsl} onChange={(e) => setForecastUsl(e.target.value)} />
+                </div>
+              </div>
+              <div className="cb-win-row">
+                <label className="cb-win-label cb-win-label--fixed" htmlFor="cb-frc-target">目标(<u>T</u>):</label>
+                <input id="cb-frc-target" type="number" step="any" className="cb-win-input" style={{ width: 120 }} aria-label="目标值" placeholder="可选" value={forecastTarget} onChange={(e) => setForecastTarget(e.target.value)} />
+              </div>
+            </div>
+            <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setForecastMore((value) => !value)} aria-expanded={forecastMore}>
+              {forecastMore ? '<< 收起' : '更多 >>'}
+            </button>
           </div>
+          {forecastMore && (
+            <div className="cb-win-frc-tabs">
+              <Tabs
+                variant="winforms"
+                items={Object.keys(forecastTabLabels)}
+                value={forecastTab}
+                onChange={setForecastTab}
+                label="预测偏好"
+                labelOverrides={{ Window: '预测窗口', Precision: '精度', Filter: '筛选器', 'Auto Extract': '自动提取' }}
+              />
+              <div className="cb-win-tabpage cb-win-tabpage--compact" role="tabpanel" aria-label={forecastTab}>
+                {forecastTab === 'Window' && (
+                  <>
+                    <div className="cb-win-row">
+                      <label className="cb-win-label" htmlFor="cb-frc-view">查看(<u>V</u>):</label>
+                      <select
+                        id="cb-frc-view"
+                        className="cb-win-select cb-win-select--full"
+                        value={forecastPrefs.defaultView}
+                        onChange={(e) => setForecastPrefs((p) => ({ ...p, defaultView: e.target.value as ForecastPreferences['defaultView'] }))}
+                      >
+                        <option value="Frequency">频率</option>
+                        <option value="Cumulative">累计频率</option>
+                        <option value="Percentiles">百分点</option>
+                        <option value="Statistics">统计值</option>
+                      </select>
+                    </div>
+                    <fieldset className="cb-win-group">
+                      <legend>窗口</legend>
+                      <div className="cb-win-stack">
+                        <label className="cb-win-check">
+                          <input type="checkbox" checked={forecastPrefs.autoShow} onChange={(e) => setForecastPrefs((p) => ({ ...p, autoShow: e.target.checked }))} />
+                          <span>自动显示(<u>W</u>)</span>
+                        </label>
+                        <label className="cb-win-radio cb-win-row--indent">
+                          <input type="radio" name="fc-win-preview" disabled={!forecastPrefs.autoShow} checked={forecastPrefs.autoShowWhen === 'running'} onChange={() => setForecastPrefs((p) => ({ ...p, autoShowWhen: 'running' }))} />
+                          <span>运行模拟时(<u>I</u>)</span>
+                        </label>
+                        <label className="cb-win-radio cb-win-row--indent">
+                          <input type="radio" name="fc-win-preview" disabled={!forecastPrefs.autoShow} checked={forecastPrefs.autoShowWhen === 'stopped'} onChange={() => setForecastPrefs((p) => ({ ...p, autoShowWhen: 'stopped' }))} />
+                          <span>模拟停止时(<u>E</u>)</span>
+                        </label>
+                      </div>
+                    </fieldset>
+                  </>
+                )}
+                {forecastTab === 'Precision' && (
+                  <>
+                    <label className="cb-win-check">
+                      <input type="checkbox" checked={forecastPrefs.precisionEnabled} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionEnabled: e.target.checked }))} />
+                      <span>指定预测统计值所需的精度(<u>E</u>)</span>
+                    </label>
+                    <div className="cb-win-stack cb-win-row--indent" style={{ marginTop: 6 }}>
+                      <label className="cb-win-check">
+                        <input type="checkbox" disabled={!forecastPrefs.precisionEnabled} checked={forecastPrefs.precisionMean} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionMean: e.target.checked }))} />
+                        <span>平均值(<u>M</u>)</span>
+                      </label>
+                      <label className="cb-win-check">
+                        <input type="checkbox" disabled={!forecastPrefs.precisionEnabled} checked={forecastPrefs.precisionStdDev} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionStdDev: e.target.checked }))} />
+                        <span>标准偏差(<u>V</u>)</span>
+                      </label>
+                      <div className="cb-win-row">
+                        <label className="cb-win-check">
+                          <input type="checkbox" disabled={!forecastPrefs.precisionEnabled} checked={forecastPrefs.precisionPercentileEnabled} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionPercentileEnabled: e.target.checked }))} />
+                          <span>百分点(<u>P</u>):</span>
+                        </label>
+                        <input type="number" className="cb-win-input cb-win-input--xs" disabled={!forecastPrefs.precisionEnabled || !forecastPrefs.precisionPercentileEnabled} value={forecastPrefs.precisionPercentile} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionPercentile: Number(e.target.value) || 95 }))} />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <p className="cb-win-muted-note" style={{ marginTop: 10 }}>必须在正负范围内：</p>
+                    <div className="cb-win-stack cb-win-row--indent" style={{ marginTop: 4 }}>
+                      <div className="cb-win-row">
+                        <label className="cb-win-radio">
+                          <input type="radio" name="fc-prec-unit" disabled={!forecastPrefs.precisionEnabled} checked={forecastPrefs.precisionMode === 'absolute'} onChange={() => setForecastPrefs((p) => ({ ...p, precisionMode: 'absolute' }))} />
+                          <span>绝对单位(<u>B</u>):</span>
+                        </label>
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" disabled={!forecastPrefs.precisionEnabled || forecastPrefs.precisionMode !== 'absolute'} value={forecastPrefs.precisionValue} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionValue: Number(e.target.value) || 0 }))} />
+                      </div>
+                      <div className="cb-win-row">
+                        <label className="cb-win-radio">
+                          <input type="radio" name="fc-prec-unit" disabled={!forecastPrefs.precisionEnabled} checked={forecastPrefs.precisionMode === 'percent'} onChange={() => setForecastPrefs((p) => ({ ...p, precisionMode: 'percent' }))} />
+                          <span>百分比(<u>R</u>):</span>
+                        </label>
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" disabled={!forecastPrefs.precisionEnabled || forecastPrefs.precisionMode !== 'percent'} value={forecastPrefs.precisionValue} onChange={(e) => setForecastPrefs((p) => ({ ...p, precisionValue: Number(e.target.value) || 0 }))} />
+                        <span>%</span>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {forecastTab === 'Filter' && (
+                  <>
+                    <label className="cb-win-check">
+                      <input type="checkbox" checked={forecastPrefs.filterEnabled} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterEnabled: e.target.checked }))} />
+                      <span>对预测值设置筛选器(<u>F</u>)</span>
+                    </label>
+                    <div className="cb-win-stack cb-win-row--indent" style={{ marginTop: 6 }}>
+                      <label className="cb-win-radio">
+                        <input type="radio" name="fc-flt-preview" disabled={!forecastPrefs.filterEnabled} checked={forecastPrefs.filterMode === 'include'} onChange={() => setForecastPrefs((p) => ({ ...p, filterMode: 'include' }))} />
+                        <span>包含以下范围中的值(<u>I</u>):</span>
+                      </label>
+                      <div className="cb-win-row cb-win-row--indent">
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" aria-label="筛选下限" disabled={!forecastPrefs.filterEnabled || forecastPrefs.filterMode !== 'include'} placeholder="-∞" value={forecastPrefs.filterMin ?? ''} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterMin: e.target.value === '' ? undefined : Number(e.target.value) }))} />
+                        <span>到:</span>
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" aria-label="筛选上限" disabled={!forecastPrefs.filterEnabled || forecastPrefs.filterMode !== 'include'} placeholder="+∞" value={forecastPrefs.filterMax ?? ''} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterMax: e.target.value === '' ? undefined : Number(e.target.value) }))} />
+                      </div>
+                      <label className="cb-win-radio">
+                        <input type="radio" name="fc-flt-preview" disabled={!forecastPrefs.filterEnabled} checked={forecastPrefs.filterMode === 'exclude'} onChange={() => setForecastPrefs((p) => ({ ...p, filterMode: 'exclude' }))} />
+                        <span>排除以下范围中的值(<u>E</u>):</span>
+                      </label>
+                      <div className="cb-win-row cb-win-row--indent">
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" disabled={!forecastPrefs.filterEnabled || forecastPrefs.filterMode !== 'exclude'} placeholder="-∞" value={forecastPrefs.filterMin ?? ''} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterMin: e.target.value === '' ? undefined : Number(e.target.value) }))} />
+                        <span>到:</span>
+                        <input type="number" step="any" className="cb-win-input cb-win-input--sm" disabled={!forecastPrefs.filterEnabled || forecastPrefs.filterMode !== 'exclude'} placeholder="+∞" value={forecastPrefs.filterMax ?? ''} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterMax: e.target.value === '' ? undefined : Number(e.target.value) }))} />
+                      </div>
+                      <label className="cb-win-check">
+                        <input type="checkbox" disabled={!forecastPrefs.filterEnabled} checked={forecastPrefs.filterGlobal} onChange={(e) => setForecastPrefs((p) => ({ ...p, filterGlobal: e.target.checked }))} />
+                        <span>筛选该预测的值时，同时删除其他预测中相同试验的值(<u>W</u>)</span>
+                      </label>
+                    </div>
+                  </>
+                )}
+                {forecastTab === 'Auto Extract' && (
+                  <>
+                    <label className="cb-win-check" style={{ marginBottom: 8 }}>
+                      <input type="checkbox" checked={forecastPrefs.autoExtractEnabled} onChange={(e) => setForecastPrefs((p) => ({ ...p, autoExtractEnabled: e.target.checked }))} />
+                      <span>模拟停止后将预测统计值自动提取到电子表格(<u>E</u>)</span>
+                    </label>
+                    <div className="cb-win-forecast-extract-grid">
+                      <div className="cb-win-extract-list">
+                        {orderedStats.map((stat) => {
+                          const checked = forecastPrefs.autoExtractStats.includes(stat);
+                          return (
+                            <div key={stat} className="cb-win-row cb-win-row--spread" style={{ marginBottom: 2 }}>
+                              <label className="cb-win-check">
+                                <input
+                                  type="checkbox"
+                                  disabled={!forecastPrefs.autoExtractEnabled}
+                                  checked={checked}
+                                  onChange={(e) => setForecastPrefs((p) => ({
+                                    ...p,
+                                    autoExtractStats: e.target.checked
+                                      ? [...p.autoExtractStats, stat]
+                                      : p.autoExtractStats.filter((item) => item !== stat),
+                                  }))}
+                                />
+                                <span>{forecastAutoExtractStatLabels[stat]}</span>
+                              </label>
+                              {checked && forecastPrefs.autoExtractEnabled && (
+                                <span style={{ display: 'inline-flex', gap: 2 }}>
+                                  <button type="button" className="cb-win-btn" style={{ minWidth: 22, height: 19, padding: 0, fontSize: 10 }} aria-label={`上移 ${forecastAutoExtractStatLabels[stat]}`} onClick={() => moveExtractStat(stat, -1)}>↑</button>
+                                  <button type="button" className="cb-win-btn" style={{ minWidth: 22, height: 19, padding: 0, fontSize: 10 }} aria-label={`下移 ${forecastAutoExtractStatLabels[stat]}`} onClick={() => moveExtractStat(stat, 1)}>↓</button>
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="cb-win-stack">
+                        <div className="cb-win-row"><label className="cb-win-label" htmlFor="cb-frc-extract-cell">开始单元格(<u>G</u>):</label></div>
+                        <div className="cb-win-row">
+                          <input id="cb-frc-extract-cell" type="text" className="cb-win-input cb-win-input--full" aria-label="自动提取开始单元格" disabled={!forecastPrefs.autoExtractEnabled} placeholder="例如 A15" value={forecastPrefs.autoExtractStartCell} onChange={(e) => setForecastPrefs((p) => ({ ...p, autoExtractStartCell: e.target.value }))} />
+                          <button type="button" className="cb-win-btn" style={{ minWidth: 44, padding: '0 4px', fontSize: 11 }} disabled={!forecastPrefs.autoExtractEnabled} onClick={() => setForecastPrefs((p) => ({ ...p, autoExtractStartCell: selectedAddress }))}>当前</button>
+                        </div>
+                        <fieldset className="cb-win-group">
+                          <legend>格式设置</legend>
+                          <div className="cb-win-stack">
+                            <label className="cb-win-check"><input type="checkbox" disabled={!forecastPrefs.autoExtractEnabled} checked={forecastPrefs.autoExtractIncludeLabels} onChange={(e) => setForecastPrefs((p) => ({ ...p, autoExtractIncludeLabels: e.target.checked }))} /> <span>包含标签(<u>I</u>)</span></label>
+                            <label className="cb-win-check"><input type="checkbox" disabled={!forecastPrefs.autoExtractEnabled} checked={forecastPrefs.autoExtractAutoFormat} onChange={(e) => setForecastPrefs((p) => ({ ...p, autoExtractAutoFormat: e.target.checked }))} /> <span>自动设置格式(<u>M</u>)</span></label>
+                          </div>
+                        </fieldset>
+                        <fieldset className="cb-win-group">
+                          <legend>方向</legend>
+                          <div className="cb-win-stack">
+                            <label className="cb-win-radio"><input type="radio" name="fc-ext-dir" disabled={!forecastPrefs.autoExtractEnabled} checked={forecastPrefs.autoExtractDirection === 'vertical'} onChange={() => setForecastPrefs((p) => ({ ...p, autoExtractDirection: 'vertical' }))} /> <span>向下填充(<u>F</u>)</span></label>
+                            <label className="cb-win-radio"><input type="radio" name="fc-ext-dir" disabled={!forecastPrefs.autoExtractEnabled} checked={forecastPrefs.autoExtractDirection === 'horizontal'} onChange={() => setForecastPrefs((p) => ({ ...p, autoExtractDirection: 'horizontal' }))} /> <span>向右填充(<u>R</u>)</span></label>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </Modal>
       );
     }
     if (dialog === 'correlations') {
       return (
-        <Modal title="定义相关性" subtitle="设置目标秩相关系数（Spearman），0 表示独立" icon={<Layers3 size={20} />} onClose={() => setDialog(null)} size="large">
+        <Modal variant="winforms" className="modal--winforms-corr" title="定义关联" ariaLabel="定义相关性" onClose={() => setDialog(null)}>
           {!session.correlationMetric && Object.values(session.correlations).some(Boolean) && <p role="alert">旧版为潜在高斯相关。请逐项复核，确定后将改用目标秩相关。</p>}
           <CorrelationMatrixEditor
             variables={assumptions.map((item) => ({ id: item.id, name: item.name, address: item.address }))}
@@ -5612,13 +6533,45 @@ function App() {
       );
     }
     if (dialog === 'run-preferences') {
+      const canApplyRunPrefs = validTrialCount(runPrefs.trials) && validRunSeed(runPrefs);
+      const applyRunPrefs = () => {
+        simulationRunRef.current = null;
+        dispatchRun({ type: 'reset' });
+        setPredictorResult(null);
+        clearScenarioAnalysis();
+        notify('运行偏好已应用到下一次计算；旧计算结果已清除。', 'success');
+      };
+      const resetRunPrefs = () => setRunPrefs((current) => ({ ...current, trials: '5000', seed: '999', sampleSize: '500', method: 'Monte Carlo', speed: 'Normal' }));
       return (
-        <Modal title="运行偏好" subtitle="设置下一次蒙特卡洛计算参数" icon={<Gauge size={20} />} onClose={() => setDialog(null)} size="large" footer={footer(() => {  simulationRunRef.current = null; dispatchRun({ type: 'reset' }); setPredictorResult(null); clearScenarioAnalysis(); notify('运行偏好已应用到下一次计算；旧计算结果已清除。', 'success'); }, validTrialCount(runPrefs.trials) && validRunSeed(runPrefs), () => setRunPrefs((current) => ({ ...current, trials: '5000', seed: '999', sampleSize: '500', method: 'Monte Carlo', speed: 'Normal' })))}>
-          <Tabs items={Object.keys(runTabLabels)} value={runTab} onChange={setRunTab} label="运行偏好页面" />
-          <div className="tab-page run-preferences-page">
+        <Modal
+          variant="winforms"
+          className="modal--winforms-run"
+          title="运行首选项"
+          ariaLabel="运行偏好"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" aria-label="确定" disabled={!canApplyRunPrefs} onClick={() => { applyRunPrefs(); setDialog(null); }}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="取消" onClick={() => setDialog(null)}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="应用" disabled={!canApplyRunPrefs} onClick={applyRunPrefs}>应用(<u>A</u>)</button>
+              <button type="button" className="cb-win-btn" aria-label="默认值" onClick={resetRunPrefs}>默认值(<u>D</u>)...</button>
+              <button type="button" className="cb-win-btn" aria-label="帮助" onClick={() => setDialog('help')}>帮助(<u>H</u>)</button>
+            </>
+          }
+        >
+          <Tabs
+            variant="winforms"
+            items={Object.keys(runTabLabels)}
+            value={runTab}
+            onChange={setRunTab}
+            label="运行偏好页面"
+            labelOverrides={{ Trials: '试验次数', Sampling: '抽样', Speed: '速度', Options: '选项', Statistics: '统计值' }}
+            accessibleLabelOverrides={{ Speed: '计算方式' }}
+          />
+          <div className="cb-win-tabpage cb-win-tabpage--run" role="tabpanel" aria-label={runTab}>
             {runTab === 'Trials' && <PreferenceTrials prefs={runPrefs} setPrefs={setRunPrefs} />}
             {runTab === 'Sampling' && <PreferenceSampling prefs={runPrefs} setPrefs={setRunPrefs} />}
-            {runTab === 'Speed' && <PreferenceSection title="本地计算" description="仿真及分析在当前浏览器中运行。"><div className="notice notice--info"><Info size={16} /><span>计算期间请保持页面打开。需要保留结果时，请导出开放模型。</span></div></PreferenceSection>}
+            {runTab === 'Speed' && <PreferenceSpeed />}
             {runTab === 'Options' && <PreferenceOptions prefs={runPrefs} setPrefs={setRunPrefs} />}
             {runTab === 'Statistics' && <PreferenceStatistics prefs={runPrefs} setPrefs={setRunPrefs} />}
           </div>
@@ -5685,45 +6638,524 @@ function App() {
           ? JSON.stringify({ model: simulation.result.modelName, seed: simulation.result.seed, trials: simulation.result.completedTrials, forecasts: Object.fromEntries(Object.values(simulation.result.forecasts).map((item) => [item.name, item.statistics])) }, null, 2)
           : '';
       return (
-        <Modal title="图表" subtitle={`${workbook.name} · ${chartTypeLabels[chartType]}`} icon={<BarChart3 size={20} />} onClose={() => setDialog(null)} size="large" footer={<><Button onClick={() => { void navigator.clipboard?.writeText(chartSummary); notify('当前图表统计摘要已复制。', 'success'); }} disabled={!chartSummary}><Copy size={14} /> 复制摘要</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>关闭</Button></>}>
+        <Modal variant="winforms" className="modal--winforms-wizard-lg" title="图表" onClose={() => setDialog(null)} footer={<><Button onClick={() => { void navigator.clipboard?.writeText(chartSummary); notify('当前图表统计摘要已复制。', 'success'); }} disabled={!chartSummary}><Copy size={14} /> 复制摘要</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>关闭</Button></>}>
           {hasUsableSimulationResult && !runState.result?.samplingVersion && !runState.result?.executionMode &&
             <p role="note">历史抽样结果待复核，不能直接归档。请核对输入后使用当前版本重算。</p>}
           {schedule && <p>承诺工期 {String(durationSheet?.C9?.value)} 天 · 按期完成 {schedule.attained} / {schedule.total} · 达标概率 {(100 * schedule.probability).toFixed(2)}%</p>}
-          {canShowPredictorTrend ? <PredictorTrendWorkspace type={chartType} setType={setChartType} result={predictorResult} diagnosticOverride={predictorResultForExport ? undefined : predictorExportAudit.diagnostic} /> : !simulation.hasResults || !simulation.result ? <ResultsGate onStart={startSimulation} /> : <ChartWorkspace type={chartType} setType={setChartType} forecasts={forecasts} assumptions={assumptions} result={simulation.result} predictorResult={predictorResult} executionStatus={runState.status}     />}
+          {canShowPredictorTrend ? <PredictorTrendWorkspace type={chartType} setType={setChartType} result={predictorResult} diagnosticOverride={predictorResultForExport ? undefined : predictorExportAudit.diagnostic} /> : !simulation.hasResults || !simulation.result ? <ResultsGate onStart={startSimulation} /> : <ChartWorkspace type={chartType} setType={setChartType} forecasts={forecasts} assumptions={assumptions} result={simulation.result} predictorResult={predictorResult} executionStatus={runState.status} showCapabilityMetrics={runPrefs.capability} />}
         </Modal>
       );
     }
     if (dialog === 'report') {
+      const reportSheetError = validateOracleSheetName(reportSheetName);
+      const writeReportToUniver = () => {
+        if (!simulation.result || !hasUsableSimulationResult || reportSheetError) return;
+        const sheetCells = buildReportSheetCells({
+          workbookName: workbook.name,
+          result: simulation.result,
+          assumptions,
+          decisions,
+          forecasts,
+          distributions: session.assumptionDistributions,
+          sections: reportSections,
+          includeLocations: reportIncludeLocations,
+          includeComments: reportIncludeComments,
+        });
+        if (writeCellsToWorksheet(reportSheetName, sheetCells, { mode: 'new-sheet', switchToSheet: true })) {
+          setDialog(null);
+        }
+      };
       return (
-          <Modal title="创建报告" subtitle="选择章节并导出真实计算结果" icon={<FileBarChart size={20} />} onClose={() => setDialog(null)} size="large" footer={<><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>取消</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('csv')}><FileDown size={14} /> 下载 CSV</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('xlsx')}><FileDown size={14} /> 下载 XLSX</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('pdf')}><FileDown size={14} /> 下载 PDF</Button><Button variant="primary" disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('html')}><FileDown size={14} /> 下载 HTML</Button></>}>
-          {!hasUsableSimulationResult ? <SimulationResultGate result={simulation.result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <ReportBuilder type={reportType} setType={setReportType} sections={reportSections} setSections={setReportSections} workbook={workbook.name} scenarioResult={scenarioResult} hasPredictorResult={hasUsablePredictorResult} predictorDiagnostic={predictorResult ? predictorExportAudit.diagnostic : undefined} hasBootstrapResult={Boolean(bootstrapResultForExport)} bootstrapDiagnostic={analysisResultDiagnostics.bootstrap} hasDataAnalysisResult={Boolean(dataAnalysisResultForExport)} dataAnalysisDiagnostic={analysisResultDiagnostics.dataAnalysis} hasTwoDimensionalResult={Boolean(twoDimensionalResultForExport)} twoDimensionalDiagnostic={analysisResultDiagnostics.twoDimensional} hasTornadoResult={Boolean(tornadoResultForExport)} tornadoDiagnostic={analysisResultDiagnostics.tornado} />}
+          <Modal variant="winforms" className="modal--winforms-report" title="创建报表" ariaLabel="创建报告" onClose={() => setDialog(null)} footer={<><Button disabled={!hasUsableSimulationResult || !reportSections.length || Boolean(reportSheetError)} onClick={writeReportToUniver}><Table2 size={14} /> 生成到工作表</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>取消</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('csv')}><FileDown size={14} /> 下载 CSV</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('xlsx')}><FileDown size={14} /> 下载 XLSX</Button><Button disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('pdf')}><FileDown size={14} /> 下载 PDF</Button><Button variant="primary" disabled={!hasUsableSimulationResult || !reportSections.length} onClick={() => downloadReport('html')}><FileDown size={14} /> 下载 HTML</Button></>}>
+          {!hasUsableSimulationResult ? <SimulationResultGate result={simulation.result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <ReportBuilder type={reportType} setType={setReportType} sections={reportSections} setSections={setReportSections} workbook={workbook.name} scenarioResult={scenarioResult} hasPredictorResult={hasUsablePredictorResult} predictorDiagnostic={predictorResult ? predictorExportAudit.diagnostic : undefined} hasBootstrapResult={Boolean(bootstrapResultForExport)} bootstrapDiagnostic={analysisResultDiagnostics.bootstrap} hasDataAnalysisResult={Boolean(dataAnalysisResultForExport)} dataAnalysisDiagnostic={analysisResultDiagnostics.dataAnalysis} hasTwoDimensionalResult={Boolean(twoDimensionalResultForExport)} twoDimensionalDiagnostic={analysisResultDiagnostics.twoDimensional} hasTornadoResult={Boolean(tornadoResultForExport)} tornadoDiagnostic={analysisResultDiagnostics.tornado} location={reportLocation} setLocation={setReportLocation} sheetName={reportSheetName} setSheetName={setReportSheetName} sheetNameError={reportSheetError} includeLocations={reportIncludeLocations} setIncludeLocations={setReportIncludeLocations} includeComments={reportIncludeComments} setIncludeComments={setReportIncludeComments} chartFormat={reportChartFormat} setChartFormat={setReportChartFormat} />}
         </Modal>
       );
     }
     if (dialog === 'extract-data') {
+      const extractSheetError = extractSheetMode === 'new-sheet' ? validateOracleSheetName(extractSheetName) : null;
+      const extractCellError = parseOracleCellAddress(extractStartCell) ? null : '请提供有效的开始单元格（例如 A1）。';
+      const selectedForecastObjects = extractForecastScope === 'none'
+        ? []
+        : extractForecastScope === 'chosen'
+          ? forecasts.filter((item) => extractChosenForecastIds.includes(item.id))
+          : forecasts;
+      const selectedAssumptionObjects = extractAssumptionScope === 'none'
+        ? []
+        : extractAssumptionScope === 'chosen'
+          ? assumptions.filter((item) => extractChosenAssumptionIds.includes(item.id))
+          : assumptions;
+      const writeExtractToUniver = () => {
+        if (!simulation.result || !hasUsableSimulationResult || extractSheetError || extractCellError || !extractTypes.length) return;
+        const sheetCells = buildExtractionSheetCells({
+          result: simulation.result,
+          types: extractTypes,
+          forecasts: selectedForecastObjects,
+          assumptions: selectedAssumptionObjects,
+          startCell: extractStartCell,
+          includeLabels: extractIncludeLabels,
+          includeLocations: extractIncludeLabels && extractIncludeCellLoc,
+          autoFormat: extractAutoFormat,
+        });
+        const targetSheet = extractSheetMode === 'existing-sheet' ? activeSheet : extractSheetName;
+        if (writeCellsToWorksheet(targetSheet, sheetCells, { mode: extractSheetMode === 'existing-sheet' ? 'merge-existing' : 'new-sheet', switchToSheet: true })) {
+          setDialog(null);
+        }
+      };
       return (
-          <Modal title="提取数据" subtitle="从当前计算结果生成 CSV 数据集" icon={<FileDown size={20} />} onClose={() => setDialog(null)} size="large" footer={<><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>取消</Button><Button variant="primary" disabled={!hasUsableSimulationResult || Boolean(percentileError) || !extractTypes.length} onClick={downloadExtraction}><FileDown size={14} /> 下载 CSV</Button></>}>
-          {!hasUsableSimulationResult ? <SimulationResultGate result={simulation.result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <ExtractBuilder types={extractTypes} setTypes={setExtractTypes} percentiles={percentiles} setPercentiles={setPercentiles} error={percentileError} chartBinRange={chartBinRange} setChartBinRange={setChartBinRange} forecasts={forecasts} result={simulation.result} scenarioResult={scenarioResult} hasPredictorResult={hasUsablePredictorResult} predictorDiagnostic={predictorResult ? predictorExportAudit.diagnostic : undefined} hasBootstrapResult={Boolean(bootstrapResultForExport)} bootstrapDiagnostic={analysisResultDiagnostics.bootstrap} hasDataAnalysisResult={Boolean(dataAnalysisResultForExport)} dataAnalysisDiagnostic={analysisResultDiagnostics.dataAnalysis} hasTwoDimensionalResult={Boolean(twoDimensionalResultForExport)} twoDimensionalDiagnostic={analysisResultDiagnostics.twoDimensional} hasTornadoResult={Boolean(tornadoResultForExport)} tornadoDiagnostic={analysisResultDiagnostics.tornado} />}
+          <Modal variant="winforms" className="modal--winforms-extract" title="提取数据" onClose={() => { if (extractPickerKind) { setExtractPickerKind(null); return; } setDialog(null); }} footer={<><Button disabled={!hasUsableSimulationResult || Boolean(percentileError) || !extractTypes.length || Boolean(extractSheetError) || Boolean(extractCellError)} onClick={writeExtractToUniver}><Table2 size={14} /> 提取到工作表</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>取消</Button><Button variant="primary" disabled={!hasUsableSimulationResult || Boolean(percentileError) || !extractTypes.length} onClick={downloadExtraction}><FileDown size={14} /> 下载 CSV</Button></>}>
+          {!hasUsableSimulationResult ? <SimulationResultGate result={simulation.result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <ExtractBuilder types={extractTypes} setTypes={setExtractTypes} percentiles={percentiles} setPercentiles={setPercentiles} error={percentileError} chartBinRange={chartBinRange} setChartBinRange={setChartBinRange} forecasts={forecasts} assumptions={assumptions} result={simulation.result} scenarioResult={scenarioResult} hasPredictorResult={hasUsablePredictorResult} predictorDiagnostic={predictorResult ? predictorExportAudit.diagnostic : undefined} hasBootstrapResult={Boolean(bootstrapResultForExport)} bootstrapDiagnostic={analysisResultDiagnostics.bootstrap} hasDataAnalysisResult={Boolean(dataAnalysisResultForExport)} dataAnalysisDiagnostic={analysisResultDiagnostics.dataAnalysis} hasTwoDimensionalResult={Boolean(twoDimensionalResultForExport)} twoDimensionalDiagnostic={analysisResultDiagnostics.twoDimensional} hasTornadoResult={Boolean(tornadoResultForExport)} tornadoDiagnostic={analysisResultDiagnostics.tornado} forecastScope={extractForecastScope} setForecastScope={setExtractForecastScope} chosenForecastIds={extractChosenForecastIds} setChosenForecastIds={setExtractChosenForecastIds} assumptionScope={extractAssumptionScope} setAssumptionScope={setExtractAssumptionScope} chosenAssumptionIds={extractChosenAssumptionIds} setChosenAssumptionIds={setExtractChosenAssumptionIds} pickerKind={extractPickerKind} setPickerKind={setExtractPickerKind} location={extractLocation} setLocation={setExtractLocation} sheetMode={extractSheetMode} setSheetMode={setExtractSheetMode} sheetName={extractSheetName} setSheetName={setExtractSheetName} sheetNameError={extractSheetError} startCell={extractStartCell} setStartCell={setExtractStartCell} startCellError={extractCellError} selectedAddress={selectedAddress} includeLabels={extractIncludeLabels} setIncludeLabels={setExtractIncludeLabels} includeLocations={extractIncludeCellLoc} setIncludeLocations={setExtractIncludeCellLoc} autoFormat={extractAutoFormat} setAutoFormat={setExtractAutoFormat} />}
         </Modal>
       );
     }
     if (dialog === 'cell-preferences') {
+      const isTypeTab = cellPrefTab === 'Assumptions' || cellPrefTab === 'Decision Variables' || cellPrefTab === 'Forecasts';
+      const activeTypeKey = isTypeTab ? cellPrefTab : 'Assumptions';
+      const activeTypePref = cellTypePrefs[activeTypeKey];
+      const updateActiveTypePref = (patch: Partial<{ color: string; pattern: string; addComment: boolean }>) => {
+        setCellTypePrefs((current) => ({
+          ...current,
+          [activeTypeKey]: { ...current[activeTypeKey], ...patch },
+        }));
+      };
+      const resolveBg = (pref: { color: string; pattern: string }) => (pref.pattern === 'None' ? '#ffffff' : pref.color);
+      const saveCellDefaults = () => {
+        if (cellDefaultScope === 'current-tab') {
+          if (cellPrefTab === 'Functions') {
+            setSavedCellDefaults((current) => ({
+              ...current,
+              functionMode: cellFunctionMode,
+              functionStat: cellFunctionStat,
+              functionPercentile: cellFunctionPercentile,
+            }));
+          } else {
+            setSavedCellDefaults((current) => ({
+              ...current,
+              types: { ...current.types, [activeTypeKey]: cellTypePrefs[activeTypeKey] },
+            }));
+          }
+          notify(`已将当前选项卡（${cellPrefTabLabels[cellPrefTab]}）设为默认首选项。`, 'success');
+        } else {
+          setSavedCellDefaults({
+            types: cellTypePrefs,
+            functionMode: cellFunctionMode,
+            functionStat: cellFunctionStat,
+            functionPercentile: cellFunctionPercentile,
+          });
+          notify('已将全部选项卡设为默认首选项。', 'success');
+        }
+        setCellSubDialog(null);
+      };
+      const restoreCellDefaults = () => {
+        if (cellDefaultScope === 'current-tab') {
+          if (cellPrefTab === 'Functions') {
+            setCellFunctionMode(savedCellDefaults.functionMode);
+            setCellFunctionStat(savedCellDefaults.functionStat);
+            setCellFunctionPercentile(savedCellDefaults.functionPercentile);
+          } else {
+            setCellTypePrefs((current) => ({ ...current, [activeTypeKey]: savedCellDefaults.types[activeTypeKey] }));
+          }
+          notify(`已还原当前选项卡（${cellPrefTabLabels[cellPrefTab]}）默认值。`, 'info');
+        } else {
+          setCellTypePrefs(savedCellDefaults.types);
+          setCellFunctionMode(savedCellDefaults.functionMode);
+          setCellFunctionStat(savedCellDefaults.functionStat);
+          setCellFunctionPercentile(savedCellDefaults.functionPercentile);
+          notify('已还原全部选项卡默认值。', 'info');
+        }
+        setCellSubDialog(null);
+      };
+      const applyCellPreferences = () => {
+        const tabsToApply = cellApplyTabs === 'active-tab'
+          ? new Set([cellPrefTab])
+          : new Set(['Assumptions', 'Decision Variables', 'Forecasts', 'Functions']);
+        const targetSheets = cellApplyScope === 'current-sheet' ? new Set([activeSheet]) : new Set(workbook.sheets);
+        const nextBg = { ...appliedKindBackgrounds };
+        if (tabsToApply.has('Assumptions')) nextBg.assumption = resolveBg(cellTypePrefs.Assumptions);
+        if (tabsToApply.has('Decision Variables')) nextBg.decision = resolveBg(cellTypePrefs['Decision Variables']);
+        if (tabsToApply.has('Forecasts')) nextBg.forecast = resolveBg(cellTypePrefs.Forecasts);
+        setAppliedKindBackgrounds(nextBg);
+
+        let nextCells = structuredClone(session.sheetCells);
+        let valueChanged = false;
+        let skippedCount = 0;
+
+        if (tabsToApply.has('Assumptions') && cellTypePrefs.Assumptions.setValueEnabled) {
+          const parsedAsmPct = Number(cellTypePrefs.Assumptions.setValuePercentile);
+          const asmP = Number.isFinite(parsedAsmPct)
+            ? Math.min(99.9999, Math.max(0.0001, parsedAsmPct)) / 100
+            : 0.5;
+          for (const item of assumptions) {
+            if (!targetSheets.has(item.sheet)) continue;
+            const dist = session.assumptionDistributions[item.id];
+            if (!dist) continue;
+            try {
+              const nextVal = cellTypePrefs.Assumptions.setValueMode === 'median'
+                ? inverseSample(dist, 0.5)
+                : cellTypePrefs.Assumptions.setValueMode === 'percentile'
+                  ? inverseSample(dist, asmP)
+                  : expectedDistributionValue(dist);
+              if (!Number.isFinite(nextVal)) { skippedCount += 1; continue; }
+              if (nextCells[item.sheet]?.[item.address]) {
+                nextCells[item.sheet][item.address] = { ...nextCells[item.sheet][item.address], value: nextVal };
+                valueChanged = true;
+              }
+            } catch {
+              skippedCount += 1;
+            }
+          }
+        }
+
+        if (tabsToApply.has('Decision Variables') && cellTypePrefs['Decision Variables'].setValueEnabled) {
+          for (const item of decisions) {
+            if (!targetSheets.has(item.sheet)) continue;
+            const domain = decisionDefaults(item);
+            if (!domain) continue;
+            const { lower, upper, step } = domain;
+            let nextVal: number;
+            if (cellTypePrefs['Decision Variables'].setValueMode === 'minimum') {
+              nextVal = lower;
+            } else if (cellTypePrefs['Decision Variables'].setValueMode === 'maximum') {
+              nextVal = upper;
+            } else {
+              const rawMid = (lower + upper) / 2;
+              nextVal = step && step > 0
+                ? Math.min(upper, Math.max(lower, lower + Math.round((rawMid - lower) / step) * step))
+                : rawMid;
+            }
+            if (Number.isFinite(nextVal) && nextCells[item.sheet]?.[item.address]) {
+              nextCells[item.sheet][item.address] = { ...nextCells[item.sheet][item.address], value: nextVal };
+              valueChanged = true;
+            }
+          }
+        }
+
+        let commentsChanged = false;
+        const applyCommentForItems = (items: ModelObject[], enabled: boolean) => {
+          for (const item of items) {
+            if (!targetSheets.has(item.sheet)) continue;
+            const currentCell = nextCells[item.sheet]?.[item.address];
+            if (!currentCell) continue;
+            const nextComment = enabled
+              ? formatOracleCellComment(item, item.kind === 'assumption' ? session.assumptionDistributions[item.id] : undefined)
+              : undefined;
+            if (currentCell.comment !== nextComment) {
+              nextCells[item.sheet][item.address] = { ...currentCell, comment: nextComment };
+              commentsChanged = true;
+            }
+          }
+        };
+        if (tabsToApply.has('Assumptions')) applyCommentForItems(assumptions, cellTypePrefs.Assumptions.addComment);
+        if (tabsToApply.has('Decision Variables')) applyCommentForItems(decisions, cellTypePrefs['Decision Variables'].addComment);
+        if (tabsToApply.has('Forecasts')) applyCommentForItems(forecasts, cellTypePrefs.Forecasts.addComment);
+
+        const hasCallbackFormula = tabsToApply.has('Functions') && Object.entries(nextCells).some(([sn, sheet]) => (
+          targetSheets.has(sn) && Object.values(sheet).some((cell) => Boolean(cell.formula && /(?:_xll\.)?CB\./i.test(cell.formula)))
+        ));
+        if (valueChanged || hasCallbackFormula || commentsChanged) {
+          if (valueChanged || hasCallbackFormula) {
+            nextCells = recalculateWorkbookCells(nextCells, {
+              preserveValuesOnEvaluationError: false,
+              definedNames: session.definedNames,
+              crystalBall: { staticFunctionMode: activeStaticFunctionMode, staticFunctionPercentile: activeStaticFunctionPercentile },
+            }).sheetCells;
+          }
+          updateSession((current) => ({ ...current, sheetCells: nextCells }));
+          if (valueChanged) {
+            simulationRunRef.current = null;
+            dispatchRun({ type: 'reset' });
+            setPredictorResult(null);
+            clearScenarioAnalysis();
+          }
+        }
+        const scopeLabel = cellApplyScope === 'current-sheet' ? '此工作表' : cellApplyScope === 'current-workbook' ? '此工作薄' : '所有打开和新的工作簿';
+        const suffix = skippedCount > 0 ? `（${skippedCount} 项无有限均值已跳过）` : '';
+        notify(`单元格首选项已应用到${scopeLabel}${suffix}。`, 'success');
+        setCellSubDialog(null);
+        setDialog(null);
+      };
       return (
-        <Modal title="单元格偏好" subtitle="设置工作表中的对象标记外观" icon={<Settings2 size={20} />} onClose={() => setDialog(null)} size="wide" footer={footer(() => notify('单元格显示偏好已保存到当前会话。', 'success'), true, () => { setCellColor('#dbeafe'); setCellPattern('Solid'); setAddComment(true); })}>
-          <Tabs items={Object.keys(cellPrefTabLabels)} value={cellPrefTab} onChange={setCellPrefTab} label="单元格偏好类型" />
-          <div className="cell-pref-layout"><section className="form-stack"><Field label="颜色"><div className="swatches">{['#dbeafe', '#ffedd5', '#dcfce7', '#fef3c7', '#f3e8ff', '#f1f5f9'].map((color) => <button key={color} className={cx('swatch', cellColor === color && 'is-selected')} style={{ background: color }} aria-label={`选择颜色 ${color}`} onClick={() => setCellColor(color)} />)}</div></Field><Field label="图案"><select value={cellPattern} onChange={(event) => setCellPattern(event.target.value)}><option value="Solid">纯色</option><option value="Diagonal hatch">斜线</option><option value="Dots">点状</option><option value="None">无</option></select></Field><label className="toggle-row"><span><strong>为单元格添加批注</strong><small>保存对象名称和类型批注</small></span><input type="checkbox" checked={addComment} onChange={(event) => setAddComment(event.target.checked)} /></label></section><aside className="cell-preview"><span>预览</span><div className="preview-cell" style={{ background: cellColor }}><b>{cellPrefTab === 'Assumptions' ? '假' : cellPrefTab === 'Forecasts' ? '预' : '决'}</b><strong>C5</strong><span>{cellPrefTabLabels[cellPrefTab]}</span></div><p>颜色与字母标记共同区分对象类型。</p></aside></div>
+        <Modal
+          variant="winforms"
+          className="modal--winforms-cell"
+          title="单元格首选项"
+          onClose={() => { if (cellSubDialog) { setCellSubDialog(null); return; } setDialog(null); }}
+          footer={
+            <>
+              <button type="button" className="cb-win-btn cb-win-btn--default" onClick={() => setCellSubDialog('apply-to')}>应用于(<u>A</u>)...</button>
+              <button type="button" className="cb-win-btn" onClick={() => { setCellSubDialog(null); setDialog(null); }}>取消(<u>C</u>)</button>
+              <button type="button" className="cb-win-btn" onClick={() => setCellSubDialog('defaults')}>默认值(<u>D</u>)...</button>
+              <button type="button" className="cb-win-btn" onClick={() => { setCellSubDialog(null); setDialog('help'); }}>帮助(<u>H</u>)</button>
+            </>
+          }
+        >
+          <Tabs variant="winforms" items={Object.keys(cellPrefTabLabels)} value={cellPrefTab} onChange={setCellPrefTab} label="单元格首选项类型" />
+          <div className="cb-win-tabpage" role="tabpanel" aria-label={cellPrefTabLabels[cellPrefTab]}>
+            {cellPrefTab === 'Functions' ? (
+              <>
+                <fieldset className="cb-win-group">
+                  <legend>不运行模拟时</legend>
+                  <div className="cb-win-stack">
+                    <div className="cb-win-row cb-win-row--spread">
+                      <label className="cb-win-radio">
+                        <input
+                          type="radio"
+                          name="cb-function-static-mode"
+                          checked={cellFunctionMode === 'distribution'}
+                          onChange={() => setCellFunctionMode('distribution')}
+                        />
+                        <span>将单元格值设为分布(<u>S</u>):</span>
+                      </label>
+                      <select
+                        className="cb-win-select cb-win-select--stat"
+                        aria-label="函数静态分布取值"
+                        disabled={cellFunctionMode !== 'distribution'}
+                        value={cellFunctionStat}
+                        onChange={(event) => setCellFunctionStat(event.target.value as 'mean' | 'median' | 'percentile')}
+                      >
+                        <option value="mean">平均值</option>
+                        <option value="median">中间值</option>
+                        <option value="percentile">百分点...</option>
+                      </select>
+                    </div>
+                    {cellFunctionMode === 'distribution' && cellFunctionStat === 'percentile' && (
+                      <label className="cb-win-pct-inline">
+                        <span>百分点值:</span>
+                        <input
+                          type="number"
+                          className="cb-win-input cb-win-input--xs"
+                          min="0.01"
+                          max="99.99"
+                          step="1"
+                          aria-label="函数静态百分位"
+                          value={cellFunctionPercentile}
+                          onChange={(event) => setCellFunctionPercentile(event.target.value)}
+                        />
+                        <span>%</span>
+                      </label>
+                    )}
+                    <label className="cb-win-radio">
+                      <input
+                        type="radio"
+                        name="cb-function-static-mode"
+                        checked={cellFunctionMode === 'random'}
+                        onChange={() => setCellFunctionMode('random')}
+                      />
+                      <span>允许单元格值随机变化(<u>L</u>)</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p className="cb-win-func-note">
+                  可使用分布函数（例如 <button type="button" className="cb-win-link" onClick={() => setDialog('help')}>CB.Normal</button>）替代在电子表格模型中输入假设。
+                </p>
+              </>
+            ) : (
+              <>
+                <fieldset className="cb-win-group">
+                  <legend>单元格底纹</legend>
+                  <div className="cb-win-row">
+                    <span className="cb-win-label cb-win-label--fixed">颜色(<u>L</u>):</span>
+                    <OracleColorSelect label="颜色" value={activeTypePref.color} onChange={(color) => updateActiveTypePref({ color })} />
+                  </div>
+                  <div className="cb-win-row">
+                    <label className="cb-win-label cb-win-label--fixed" htmlFor={`cb-pattern-${activeTypeKey}`}>图案(<u>P</u>):</label>
+                    <select
+                      id={`cb-pattern-${activeTypeKey}`}
+                      className="cb-win-select cb-win-select--fixed"
+                      aria-label="图案"
+                      value={activeTypePref.pattern}
+                      onChange={(event) => updateActiveTypePref({ pattern: event.target.value })}
+                    >
+                      <option value="None">无</option>
+                      <option value="Solid">纯色</option>
+                      <option value="Diagonal hatch">斜线</option>
+                      <option value="Dots">点状</option>
+                    </select>
+                  </div>
+                </fieldset>
+                <label className="cb-win-check">
+                  <input
+                    type="checkbox"
+                    checked={activeTypePref.addComment}
+                    onChange={(event) => updateActiveTypePref({ addComment: event.target.checked })}
+                  />
+                  <span>向单元格添加注释(<u>M</u>)</span>
+                </label>
+                {cellPrefTab === 'Assumptions' && (
+                  <div className="cb-win-cell-static">
+                    <div className="cb-win-row cb-win-row--spread">
+                      <label className="cb-win-check">
+                        <input
+                          type="checkbox"
+                          checked={cellTypePrefs.Assumptions.setValueEnabled}
+                          onChange={(event) => setCellTypePrefs((current) => ({
+                            ...current,
+                            Assumptions: { ...current.Assumptions, setValueEnabled: event.target.checked },
+                          }))}
+                        />
+                        <span>将单元格值设为分布(<u>S</u>):</span>
+                      </label>
+                      <select
+                        className="cb-win-select cb-win-select--stat"
+                        aria-label="假设静态分布取值"
+                        disabled={!cellTypePrefs.Assumptions.setValueEnabled}
+                        value={cellTypePrefs.Assumptions.setValueMode}
+                        onChange={(event) => setCellTypePrefs((current) => ({
+                          ...current,
+                          Assumptions: { ...current.Assumptions, setValueMode: event.target.value as 'mean' | 'median' | 'percentile' },
+                        }))}
+                      >
+                        <option value="mean">平均值</option>
+                        <option value="median">中间值</option>
+                        <option value="percentile">百分点...</option>
+                      </select>
+                    </div>
+                    {cellTypePrefs.Assumptions.setValueEnabled && cellTypePrefs.Assumptions.setValueMode === 'percentile' && (
+                      <label className="cb-win-pct-inline">
+                        <span>百分点值:</span>
+                        <input
+                          type="number"
+                          className="cb-win-input cb-win-input--xs"
+                          min="0.01"
+                          max="99.99"
+                          step="1"
+                          aria-label="假设静态百分位"
+                          value={cellTypePrefs.Assumptions.setValuePercentile}
+                          onChange={(event) => setCellTypePrefs((current) => ({
+                            ...current,
+                            Assumptions: { ...current.Assumptions, setValuePercentile: event.target.value },
+                          }))}
+                        />
+                        <span>%</span>
+                      </label>
+                    )}
+                  </div>
+                )}
+                {cellPrefTab === 'Decision Variables' && (
+                  <div className="cb-win-cell-static">
+                    <div className="cb-win-row cb-win-row--spread">
+                      <label className="cb-win-check">
+                        <input
+                          type="checkbox"
+                          checked={cellTypePrefs['Decision Variables'].setValueEnabled}
+                          onChange={(event) => setCellTypePrefs((current) => ({
+                            ...current,
+                            'Decision Variables': { ...current['Decision Variables'], setValueEnabled: event.target.checked },
+                          }))}
+                        />
+                        <span>将单元格值设为范围(<u>S</u>):</span>
+                      </label>
+                      <select
+                        className="cb-win-select cb-win-select--stat"
+                        aria-label="决策变量静态范围取值"
+                        disabled={!cellTypePrefs['Decision Variables'].setValueEnabled}
+                        value={cellTypePrefs['Decision Variables'].setValueMode}
+                        onChange={(event) => setCellTypePrefs((current) => ({
+                          ...current,
+                          'Decision Variables': { ...current['Decision Variables'], setValueMode: event.target.value as 'midpoint' | 'minimum' | 'maximum' },
+                        }))}
+                      >
+                        <option value="midpoint">中点</option>
+                        <option value="minimum">最小值</option>
+                        <option value="maximum">最大值</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+          {cellSubDialog === 'apply-to' && (
+            <div className="cb-win-sub-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setCellSubDialog(null)}>
+              <section className="cb-win-sub-dialog cb-win-sub-dialog--apply" role="dialog" aria-modal="true" aria-label="应用于">
+                <header className="cb-win-sub-header">
+                  <h3>应用于</h3>
+                  <IconButton label="关闭应用于窗口" onClick={() => setCellSubDialog(null)}><X size={15} /></IconButton>
+                </header>
+                <div className="cb-win-sub-body">
+                  <fieldset className="cb-win-group">
+                    <legend>应用以下首选项</legend>
+                    <div className="cb-win-stack">
+                      <label className="cb-win-radio">
+                        <input type="radio" name="cell-apply-tabs" checked={cellApplyTabs === 'active-tab'} onChange={() => setCellApplyTabs('active-tab')} />
+                        <span>此选项卡(<u>T</u>)</span>
+                      </label>
+                      <label className="cb-win-radio">
+                        <input type="radio" name="cell-apply-tabs" checked={cellApplyTabs === 'all-tabs'} onChange={() => setCellApplyTabs('all-tabs')} />
+                        <span>所有选项卡(<u>A</u>)</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <fieldset className="cb-win-group">
+                    <legend>应用于以下位置的所有单元格</legend>
+                    <div className="cb-win-stack">
+                      <label className="cb-win-radio">
+                        <input type="radio" name="cell-apply-scope" checked={cellApplyScope === 'current-sheet'} onChange={() => setCellApplyScope('current-sheet')} />
+                        <span>此工作表(<u>S</u>)</span>
+                      </label>
+                      <label className="cb-win-radio">
+                        <input type="radio" name="cell-apply-scope" checked={cellApplyScope === 'current-workbook'} onChange={() => setCellApplyScope('current-workbook')} />
+                        <span>此工作薄(<u>B</u>)</span>
+                      </label>
+                      <label className="cb-win-radio">
+                        <input type="radio" name="cell-apply-scope" checked={cellApplyScope === 'all-workbooks'} onChange={() => setCellApplyScope('all-workbooks')} />
+                        <span>所有打开和新的工作簿(<u>L</u>)</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer className="cb-win-sub-footer">
+                  <button type="button" className="cb-win-btn cb-win-btn--default cb-win-btn--narrow" onClick={applyCellPreferences}>确定(<u>O</u>)</button>
+                  <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setCellSubDialog(null)}>取消(<u>C</u>)</button>
+                  <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => { setCellSubDialog(null); setDialog('help'); }}>帮助(<u>H</u>)</button>
+                </footer>
+              </section>
+            </div>
+          )}
+          {cellSubDialog === 'defaults' && (
+            <div className="cb-win-sub-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setCellSubDialog(null)}>
+              <section className="cb-win-sub-dialog cb-win-sub-dialog--defaults" role="dialog" aria-modal="true" aria-label="默认首选项">
+                <header className="cb-win-sub-header">
+                  <h3>默认首选项</h3>
+                  <IconButton label="关闭默认首选项窗口" onClick={() => setCellSubDialog(null)}><X size={15} /></IconButton>
+                </header>
+                <div className="cb-win-sub-body">
+                  <div className="cb-win-defaults-grid">
+                    <fieldset className="cb-win-group">
+                      <legend>首选项用于</legend>
+                      <div className="cb-win-stack">
+                        <label className="cb-win-radio">
+                          <input type="radio" name="cell-default-scope" checked={cellDefaultScope === 'current-tab'} onChange={() => setCellDefaultScope('current-tab')} />
+                          <span>当前选项卡(<u>R</u>)</span>
+                        </label>
+                        <label className="cb-win-radio">
+                          <input type="radio" name="cell-default-scope" checked={cellDefaultScope === 'all-tabs'} onChange={() => setCellDefaultScope('all-tabs')} />
+                          <span>所有选项卡(<u>A</u>)</span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <div className="cb-win-stack">
+                      <button type="button" className="cb-win-btn cb-win-btn--wide" onClick={saveCellDefaults}>设为默认值(<u>S</u>)</button>
+                      <button type="button" className="cb-win-btn cb-win-btn--wide" onClick={restoreCellDefaults}>还原默认值(<u>R</u>)</button>
+                      <button type="button" className="cb-win-btn cb-win-btn--wide" onClick={() => setCellSubDialog(null)}>取消(<u>C</u>)</button>
+                      <button type="button" className="cb-win-btn cb-win-btn--wide" onClick={() => { setCellSubDialog(null); setDialog('help'); }}>帮助(<u>H</u>)</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
         </Modal>
       );
     }
     if (dialog === 'more-tools') {
-      return <Modal title="更多工具" subtitle="水晶球扩展工具入口" icon={<Box size={20} />} onClose={() => setDialog(null)} size="large"><ToolsGallery selection={toolSelection} setSelection={setToolSelection} onBack={() => setDialog(null)} hasResults={hasUsableSimulationResult} simulationResult={simulation.result} canRunDecisionTable={decisions.length > 0 && forecasts.length > 0} assumptions={assumptions} forecasts={forecasts} workbookId={workbook.id} key={currentModelVersion}  twoDimensionalModelKey={currentModelHash} workbookName={workbook.name} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={session.sheetCells} bootstrapResult={bootstrapResult} onBootstrapResult={setBootstrapResult} dataAnalysisResult={dataAnalysisResult} onDataAnalysisResult={setDataAnalysisResult} twoDimensionalResult={twoDimensionalResult} onTwoDimensionalResult={setTwoDimensionalResult}     onRunTwoDimensional={(options) => runTwoDimensionalSimulation(buildRuntimeModel(workbook, cells, session.assumptionDistributions), options)} onRunFit={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }} onRunDecisionTable={openDecisionTable} onRunScenario={() => { const initialSeriesId = assumptions[0]?.id ?? forecasts[0]?.id ?? ''; if (!scenarioResult && !pendingScenarioRestore) { setScenarioTargetId(forecasts[0]?.id ?? ''); setScenarioConditions([{ id: `condition-${Date.now()}`, seriesId: initialSeriesId, operator: 'greater-than-or-equal', lower: '0', upper: '100' }]); setScenarioAnalysisError(''); } setDialog('scenario-analysis'); }} onRunTornado={() => { const source = runState.status === 'completed' ? simulation.result : null; const low = Number(tornadoLowPercentile) / 100; const high = Number(tornadoHighPercentile) / 100; const diagnostic = tornadoResult && source && tornadoUiStatus === 'completed' && Number.isFinite(low) && Number.isFinite(high) ? tornadoResultDiagnostic(tornadoResult, source, tornadoTargetId, low, high) : '没有可保留的当前龙卷风结果。'; if (!diagnostic) { setDialog('tornado-analysis'); return; } invalidateTornadoExecution(); setTornadoTargetId(forecasts[0]?.id ?? ''); setDialog('tornado-analysis'); }} /></Modal>;
+      return <Modal variant="winforms" className="modal--winforms-wizard-lg" title="更多工具" onClose={() => setDialog(null)}><ToolsGallery selection={toolSelection} setSelection={setToolSelection} onBack={() => setDialog(null)} hasResults={hasUsableSimulationResult} simulationResult={simulation.result} canRunDecisionTable={decisions.length > 0 && forecasts.length > 0} assumptions={assumptions} forecasts={forecasts} workbookId={workbook.id} key={currentModelVersion}  twoDimensionalModelKey={currentModelHash} workbookName={workbook.name} activeSheet={activeSheet} selectedAddress={selectedAddress} sheetCells={session.sheetCells} bootstrapResult={bootstrapResult} onBootstrapResult={setBootstrapResult} dataAnalysisResult={dataAnalysisResult} onDataAnalysisResult={setDataAnalysisResult} twoDimensionalResult={twoDimensionalResult} onTwoDimensionalResult={setTwoDimensionalResult}     onRunTwoDimensional={(options) => runTwoDimensionalSimulation(buildRuntimeModel(workbook, cells, session.assumptionDistributions), options)} onRunFit={() => { const column = selectedAddress.replace(/\d+$/, ''); const startRow = Number(selectedAddress.match(/\d+$/)?.[0] ?? 1); setFitRange(`${activeSheet}!${selectedAddress}:${column}${Math.max(startRow + 19, 24)}`); setFitTab('Data'); setFitPreviewReady(false); setDialog('distribution-fit'); }} onRunDecisionTable={openDecisionTable} onRunScenario={() => { const initialSeriesId = assumptions[0]?.id ?? forecasts[0]?.id ?? ''; if (!scenarioResult && !pendingScenarioRestore) { setScenarioTargetId(forecasts[0]?.id ?? ''); setScenarioConditions([{ id: `condition-${Date.now()}`, seriesId: initialSeriesId, operator: 'greater-than-or-equal', lower: '0', upper: '100' }]); setScenarioAnalysisError(''); } setDialog('scenario-analysis'); }} onRunTornado={() => { const source = runState.status === 'completed' ? simulation.result : null; const low = Number(tornadoLowPercentile) / 100; const high = Number(tornadoHighPercentile) / 100; const diagnostic = tornadoResult && source && tornadoUiStatus === 'completed' && Number.isFinite(low) && Number.isFinite(high) ? tornadoResultDiagnostic(tornadoResult, source, tornadoTargetId, low, high) : '没有可保留的当前龙卷风结果。'; if (!diagnostic) { setDialog('tornado-analysis'); return; } invalidateTornadoExecution(); setTornadoTargetId(forecasts[0]?.id ?? ''); setDialog('tornado-analysis'); }} /></Modal>;
     }
     if (dialog === 'risk-decision' || dialog === 'risk-optimization') {
       const optimization = dialog === 'risk-optimization';
       const back = () => setDialog(optimization ? 'optquest' : 'decision-table');
       const inputs = optimization ? optimizationRanges : decisionTableRanges;
       const source = { ...workbook, activeSheet, sheetCells: { ...session.sheetCells, [activeSheet]: cells }, definedNames: session.definedNames };
-      return <Modal title="随机决策表与风险优化" subtitle={workbook.name} icon={<Table2 size={20} />} size="wide"
+      return <Modal variant="winforms" className="modal--winforms-wizard" title="随机决策表与风险优化"
         onClose={back} footer={<Button onClick={back}>返回确定性模式</Button>}>
         <RiskGridPanel key={currentModelVersion + currentModelHash} decisions={decisions} forecasts={forecasts}
 
@@ -5747,7 +7179,7 @@ function App() {
       const canRunDecisionTable = !Object.values(decisionTableErrors).some(Boolean) && !rangeErrors.some((item) => item.message);
       const decisionTablePrimaryLabel = decisionTableResult ? '重新计算' : '执行决策表';
 
-      return <Modal title="决策表" subtitle={`${workbook.name} · 本地离散组合重算`} icon={<Table2 size={20} />} onClose={() => { setDialog(null); }} size="large" footer={<><Button onClick={() => { setDialog('more-tools'); }}>返回更多工具</Button><span className="footer-spacer" /><Button onClick={() => { setDialog(null); }}>关闭</Button><Button variant="primary" disabled={!canRunDecisionTable} onClick={runDecisionTable}>{decisionTablePrimaryLabel}</Button></>}>
+      return <Modal variant="winforms" className="modal--winforms-wizard" title="决策表" onClose={() => { setDialog(null); }} footer={<><Button onClick={() => { setDialog('more-tools'); }}>返回更多工具</Button><Button disabled={!decisionTableResult} onClick={() => { if (!decisionTableResult) return; if (writeCellsToWorksheet('决策表', buildDecisionTableSheetCells(decisionTableResult), { mode: 'new-sheet', switchToSheet: true })) setDialog(null); }}><Table2 size={14} /> 写入工作表</Button><span className="footer-spacer" /><Button onClick={() => { setDialog(null); }}>关闭</Button><Button variant="primary" disabled={!canRunDecisionTable} onClick={runDecisionTable}>{decisionTablePrimaryLabel}</Button></>}>
         <div className="decision-table-layout" data-execution-mode="local" data-task-source={decisionTableResultOrigin === 'snapshot' ? 'historical-snapshot' : 'local'} data-task-status={decisionTableUiStatus} data-completed-combinations={decisionTableResult?.totalCombinations ?? 0} data-requested-combinations={decisionTableResult?.totalCombinations ?? ''} data-result-origin={decisionTableResultOrigin ?? ''}>
           <section className="decision-table-config form-stack">
             <div className="section-heading"><div><span className="eyebrow">确定性组合分析</span><h3>配置决策变量范围</h3></div>{decisionTableResult && <ResultBadge label={`${decisionTableResult.totalCombinations.toLocaleString('zh-CN')} 组结果`} />}</div>
@@ -5847,7 +7279,7 @@ function App() {
         URL.revokeObjectURL(url);
         notify(`已生成 ${anchor.download}。`, 'success');
       };
-      return <Modal title="情景分析" subtitle={`${workbook.name} · 基于实际仿真序列`} icon={<Layers3 size={20} />} onClose={() => setDialog(null)} size="wide" footer={<><Button disabled={!scenarioResult || scenarioAnalysisStatus === 'running'} onClick={downloadScenarioSummary}><FileDown size={14} /> 导出情景摘要</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>关闭</Button><Button variant="primary" disabled={!canAnalyze || scenarioAnalysisStatus === 'running'} onClick={() => { void runScenario(); }}>{scenarioAnalysisStatus === 'running' ? '分析中' : '执行分析'}</Button></>}>
+      return <Modal variant="winforms" className="modal--winforms-wizard" title="方案分析" ariaLabel="情景分析" onClose={() => setDialog(null)} footer={<><Button disabled={!scenarioResult || scenarioAnalysisStatus === 'running'} onClick={downloadScenarioSummary}><FileDown size={14} /> 导出情景摘要</Button><Button disabled={!scenarioResult || scenarioAnalysisStatus === 'running'} onClick={() => { if (!scenarioResult) return; const targetName = forecasts.find((item) => item.id === scenarioResult.definition.targetForecastId)?.name ?? scenarioResult.definition.targetForecastId; if (writeCellsToWorksheet('方案分析', buildScenarioSheetCells(scenarioResult, targetName), { mode: 'new-sheet', switchToSheet: true })) setDialog(null); }}><Table2 size={14} /> 写入工作表</Button><span className="footer-spacer" /><Button onClick={() => setDialog(null)}>关闭</Button><Button variant="primary" disabled={!canAnalyze || scenarioAnalysisStatus === 'running'} onClick={() => { void runScenario(); }}>{scenarioAnalysisStatus === 'running' ? '分析中' : '执行分析'}</Button></>}>
         {!hasUsableSimulationResult ? <SimulationResultGate result={result} diagnostic={simulationResultDiagnostic} onStart={startSimulation} /> : <div className="scenario-layout"><section className="form-stack"><Field label="情景名称" error={!scenarioName.trim() ? '名称不能为空。' : undefined}><input value={scenarioName} onChange={(event) => { setScenarioName(event.target.value); clearScenarioAnalysis(); }} /></Field><Field label="目标预测" error={!target ? '请选择当前运行中的目标预测。' : undefined}><select value={scenarioTargetId} onChange={(event) => { setScenarioTargetId(event.target.value); clearScenarioAnalysis(); }}><option value="">请选择</option>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="section-heading"><div><span className="eyebrow">筛选条件</span><h3>全部条件同时满足</h3></div><Button onClick={addScenarioCondition} disabled={!variableOptions.length || scenarioAnalysisStatus === 'running'}>新增条件</Button></div>{!hasConditions && <p className="field__error" role="alert">至少需要一个情景条件。</p>}{scenarioAlignmentError && <p className="field__error" role="alert">{scenarioAlignmentError}</p>}{scenarioConditions.map((condition, index) => <section className="scenario-condition" key={condition.id} aria-label={`情景条件 ${index + 1}`}><div className="scenario-condition__heading"><strong>条件 {index + 1}</strong>{scenarioConditions.length > 1 && <Button onClick={() => removeScenarioCondition(condition.id)} disabled={scenarioAnalysisStatus === 'running'}>删除</Button>}</div><Field label="筛选序列" error={conditionErrors[index]}><select value={condition.seriesId} onChange={(event) => updateScenarioCondition(condition.id, { seriesId: event.target.value })} disabled={scenarioAnalysisStatus === 'running'}><option value="">请选择</option>{variableOptions.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.kind === 'assumption' ? '假设' : '预测'}</option>)}</select></Field><Field label="比较条件"><select value={condition.operator} onChange={(event) => updateScenarioCondition(condition.id, { operator: event.target.value as ScenarioOperator })} disabled={scenarioAnalysisStatus === 'running'}><option value="greater-than">大于</option><option value="greater-than-or-equal">大于等于</option><option value="less-than">小于</option><option value="less-than-or-equal">小于等于</option><option value="equal">等于</option><option value="between">介于</option></select></Field><div className="form-grid form-grid--2"><Field label={condition.operator === 'between' ? '下限' : '阈值'}><input type="number" value={condition.lower} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, lower: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>{condition.operator === 'between' && <Field label="上限"><input type="number" value={condition.upper} disabled={scenarioAnalysisStatus === 'running'} onChange={(event) => { setScenarioConditions((current) => current.map((item) => item.id === condition.id ? { ...item, upper: event.target.value } : item)); clearScenarioAnalysis(); }} /></Field>}</div></section>)}</section><aside className="dialog-summary"><ScenarioResultPanel result={result!} analysis={scenarioResult} error={scenarioAnalysisError} audit={scenarioMappingAudit} retainedTrials={retainedScenarioTrials} status={scenarioAnalysisStatus} /></aside></div>}
       </Modal>;
     }
@@ -5942,13 +7374,13 @@ function App() {
         }
       };
 
-      return <Modal title="龙卷风图" subtitle={`${workbook.name} · 基于真实试验序列`} icon={<ChartNoAxesCombined size={20} />} onClose={closeTornado} size="wide" footer={<><Button onClick={cancelTornado} disabled={tornadoUiStatus !== 'running'}>{tornadoUiStatus === 'cancelling' ? '正在取消…' : '取消分析'}</Button><span className="footer-spacer" /><Button onClick={closeTornado}>关闭</Button><Button variant="primary" disabled={!canAnalyze || tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling'} onClick={() => { void runTornado(); }}>{tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling' ? '分析中…' : tornadoUiStatus === 'completed' || tornadoUiStatus === 'cancelled' ? '重新执行分析' : '执行分析'}</Button></>}>
+      return <Modal variant="winforms" className="modal--winforms-wizard" title="Tornado 分析" ariaLabel="龙卷风图" onClose={closeTornado} footer={<><Button onClick={cancelTornado} disabled={tornadoUiStatus !== 'running'}>{tornadoUiStatus === 'cancelling' ? '正在取消…' : '取消分析'}</Button><Button disabled={!tornadoResult || tornadoUiStatus === 'running'} onClick={() => { if (!tornadoResult) return; const targetName = forecasts.find((item) => item.id === tornadoTargetId)?.name ?? tornadoTargetId; if (writeCellsToWorksheet('Tornado', buildTornadoSheetCells(tornadoResult, targetName), { mode: 'new-sheet', switchToSheet: true })) setDialog(null); }}><Table2 size={14} /> 写入工作表</Button><span className="footer-spacer" /><Button onClick={closeTornado}>关闭</Button><Button variant="primary" disabled={!canAnalyze || tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling'} onClick={() => { void runTornado(); }}>{tornadoUiStatus === 'running' || tornadoUiStatus === 'cancelling' ? '分析中…' : tornadoUiStatus === 'completed' || tornadoUiStatus === 'cancelled' ? '重新执行分析' : '执行分析'}</Button></>}>
         {tornadoSourceError || !result ? <SimulationResultGate result={result} diagnostic={tornadoSourceError} onStart={startSimulation} /> : <div className="tornado-layout"><section className="form-stack"><Field label="目标预测"><select value={tornadoTargetId} onChange={(event) => { setTornadoTargetId(event.target.value); invalidateTornado(); }}>{forecasts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field><div className="form-grid form-grid--2"><Field label="低分位（%）" error={percentileError}><input type="number" min="0" max="99" value={tornadoLowPercentile} onChange={(event) => { setTornadoLowPercentile(event.target.value); invalidateTornado(); }} /></Field><Field label="高分位（%）"><input type="number" min="1" max="100" value={tornadoHighPercentile} onChange={(event) => { setTornadoHighPercentile(event.target.value); invalidateTornado(); }} /></Field></div><div className="notice notice--info"><Info size={16} /><span>每个假设分别取低/高分位试验子集，以目标预测整体均值为零轴，按影响绝对值降序显示。异步执行按假设边界响应取消；自主结果不声明 Oracle 一致。</span></div></section><aside className="dialog-summary tornado-summary"><TornadoResultView analysis={tornadoResult} source={result} targetId={tornadoTargetId} lowPercentile={low} highPercentile={high} status={tornadoUiStatus} error={tornadoAnalysisError} progress={tornadoProgress} /></aside></div>}
       </Modal>;
     }
     if (dialog === 'optquest') {
       const objectiveError = optimizationErrors.targetValue || optimizationErrors.target;
-      return <Modal title="优化求解器" subtitle={`${workbook.name} · ${optimizationAlgorithmLabel(optimizationAlgorithm)}`} icon={<Target size={20} />} onClose={() => cancelOptimization(true)} size="large" footer={<><Button onClick={() => cancelOptimization()} disabled={optimizationUiStatus !== 'running'}>取消优化</Button><span className="footer-spacer" /><Button onClick={() => cancelOptimization(true)}>返回工作区</Button><Button variant="primary" disabled={!canRunOptimization || optimizationUiStatus === 'running'} onClick={() => { void runOptimization(); }}>{optimizationUiStatus === 'running' ? '正在求解…' : optimizationResult ? '重新运行优化' : '运行优化'}</Button></>}>
+      return <Modal variant="winforms" className="modal--winforms-wizard-lg" title="OptQuest" ariaLabel="优化求解器" onClose={() => cancelOptimization(true)} footer={<><Button onClick={() => cancelOptimization()} disabled={optimizationUiStatus !== 'running'}>取消优化</Button><Button disabled={!optimizationResult?.best || optimizationUiStatus === 'running'} onClick={() => { if (!optimizationResult?.best) return; const nextCells = structuredClone(session.sheetCells); for (const [id, val] of Object.entries(optimizationResult.best.values)) { const item = decisions.find((d) => d.id === id); if (item && nextCells[item.sheet]?.[item.address]) nextCells[item.sheet][item.address] = { ...nextCells[item.sheet][item.address], value: val }; } const recalculated = recalculateWorkbookCells(nextCells, { preserveValuesOnEvaluationError: false, definedNames: session.definedNames, crystalBall: { staticFunctionMode: activeStaticFunctionMode, staticFunctionPercentile: activeStaticFunctionPercentile } }).sheetCells; updateSession((current) => ({ ...current, sheetCells: recalculated })); notify('已将最优决策解写回 Univer 工作表并完成公式重算。', 'success'); setDialog(null); }}><Table2 size={14} /> 应用最优解到工作表</Button><span className="footer-spacer" /><Button onClick={() => cancelOptimization(true)}>返回工作区</Button><Button variant="primary" disabled={!canRunOptimization || optimizationUiStatus === 'running'} onClick={() => { void runOptimization(); }}>{optimizationUiStatus === 'running' ? '正在求解…' : optimizationResult ? '重新运行优化' : '运行优化'}</Button></>}>
         <div className="optimization-layout">
           <aside className="optimization-steps" role="tablist" aria-label="优化步骤">{['Welcome', 'Decision Variables', 'Objectives', 'Constraints', 'Options', 'Results'].map((item, index, items) => <button key={item} type="button" id={`optimization-${item.toLowerCase().replace(/ /g, '-')}-tab`} role="tab" aria-controls="optimization-panel" aria-selected={optTab === item} tabIndex={optTab === item ? 0 : -1} className={optTab === item ? 'is-active' : ''} onClick={() => setOptTab(item)} onKeyDown={(event) => navigateTabList(event, index, items, setOptTab)}><span>{index + 1}</span>{wizardTabLabels[item]}</button>)}</aside>
           <section className="optimization-page" id="optimization-panel" role="tabpanel" aria-labelledby={`optimization-${optTab.toLowerCase().replace(/ /g, '-')}-tab`} tabIndex={0}>
@@ -5973,7 +7405,7 @@ function App() {
       const predictorTaskRunning = predictorUiStatus === 'running';
 
       const closePredictor = () => predictorTaskRunning ? cancelPredictor(true) : setDialog(null);
-      return <Modal title="时间序列预测器" subtitle={`${workbook.name} · 本地预测`} icon={<TrendingUp size={20} />} onClose={closePredictor} size="large" footer={<>{predictorTaskRunning && <Button onClick={() => cancelPredictor()}>取消预测</Button>}<span className="footer-spacer" /><Button onClick={closePredictor}>返回工作区</Button><Button variant="primary" disabled={!canRunPredictor || predictorTaskRunning} onClick={() => { void runPredictor(); }}>{predictorTaskRunning ? '预测任务运行中…' : predictorResult ? '重新预测' : '开始预测'}</Button></>}>
+      return <Modal variant="winforms" className="modal--winforms-wizard-lg" title="预测器" ariaLabel="时间序列预测器" onClose={closePredictor} footer={<>{predictorTaskRunning && <Button onClick={() => cancelPredictor()}>取消预测</Button>}<Button disabled={!predictorResult || predictorTaskRunning} onClick={() => { if (!predictorResult) return; if (writeCellsToWorksheet('预测结果', buildPredictorSheetCells(predictorResult), { mode: 'new-sheet', switchToSheet: true })) setDialog(null); }}><Table2 size={14} /> 写入工作表</Button><span className="footer-spacer" /><Button onClick={closePredictor}>返回工作区</Button><Button variant="primary" disabled={!canRunPredictor || predictorTaskRunning} onClick={() => { void runPredictor(); }}>{predictorTaskRunning ? '预测任务运行中…' : predictorResult ? '重新预测' : '开始预测'}</Button></>}>
         <div className="predictor-layout" data-execution-mode="local" data-task-source={predictorResultOrigin === 'snapshot' ? 'historical-snapshot' : 'local'} data-task-status={predictorUiStatus}>
           <aside className="optimization-steps" role="tablist" aria-label="预测步骤">{['Welcome', 'Input Data', 'Methods', 'Options', 'Results'].map((item, index, items) => <button key={item} type="button" id={`predictor-${item.toLowerCase().replace(/ /g, '-')}-tab`} role="tab" aria-controls="predictor-panel" aria-selected={predictorTab === item} tabIndex={predictorTab === item ? 0 : -1} className={predictorTab === item ? 'is-active' : ''} onClick={() => setPredictorTab(item)} onKeyDown={(event) => navigateTabList(event, index, items, setPredictorTab)}><span>{index + 1}</span>{wizardTabLabels[item]}</button>)}</aside>
           <section className="optimization-page" id="predictor-panel" role="tabpanel" aria-labelledby={`predictor-${predictorTab.toLowerCase().replace(/ /g, '-')}-tab`} tabIndex={0}>
@@ -5989,7 +7421,7 @@ function App() {
       </Modal>;
     }
     return (
-      <Modal title="帮助与关于" subtitle="水晶球网页版" icon={<CircleHelp size={20} />} onClose={() => setDialog(null)} size="wide" footer={<><span className="footer-spacer" /><Button variant="primary" onClick={() => setDialog(null)}>关闭</Button></>}>
+      <Modal variant="winforms" className="modal--winforms-corr" title="帮助与关于" onClose={() => setDialog(null)} footer={<><span className="footer-spacer" /><Button variant="primary" onClick={() => setDialog(null)}>关闭</Button></>}>
         <HelpContent />
       </Modal>
     );
@@ -6045,7 +7477,9 @@ function App() {
                   selectedAddress={selectedAddress}
                   zoom={zoom}
                   columns={colLabels}
+                  kindBackgrounds={appliedKindBackgrounds}
                   onSelectAddress={setSelectedAddress}
+                  onSelectRange={setSelectedRange}
                   onCommitCells={commitWorksheetChanges}
                 />
               </Suspense>
@@ -6098,7 +7532,7 @@ function SimulationResultGate({ result, diagnostic, onStart }: { result?: Simula
 }
 
 type RunPrefs = {
-  trials: string; seed: string; sampleSize: string; method: string; speed: string; stopErrors: boolean; precision: boolean; sameSequence: boolean; storeValues: boolean; correlations: boolean; assumeZeroes: boolean; macros: boolean; showPanel: boolean; leaveOpen: boolean; percentile: string; format: string; capability: boolean;
+  trials: string; seed: string; sampleSize: string; method: string; speed: string; stopErrors: boolean; precision: boolean; precisionConfidence: string; sameSequence: boolean; storeValues: boolean; correlations: boolean; assumeZeroes: boolean; macros: boolean; showPanel: boolean; leaveOpen: boolean; percentile: string; format: string; capability: boolean;
 };
 function validTrialCount(value: string) {
   return Number.isSafeInteger(Number(value)) && Number(value) > 0;
@@ -6110,21 +7544,177 @@ function validRunSeed(prefs: RunPrefs) {
 
 type SetRunPrefs = React.Dispatch<React.SetStateAction<RunPrefs>>;
 
-function PreferenceSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  return <section className="preference-section"><div><h3>{title}</h3><p>{description}</p></div><div className="preference-section__content">{children}</div></section>;
-}
 function PreferenceTrials({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <><PreferenceSection title="试验控制" description="设置蒙特卡洛计算的最大试验次数。"><Field label="最大试验次数" error={validTrialCount(prefs.trials) ? undefined : '必须为正整数。'}><input type="number" value={prefs.trials} onChange={(e) => setPrefs((p) => ({ ...p, trials: e.target.value }))} /></Field></PreferenceSection><PreferenceSection title="停止条件" description="计算错误可立即终止当前任务。"><label className="check-row"><input type="checkbox" checked={prefs.stopErrors} onChange={(e) => setPrefs((p) => ({ ...p, stopErrors: e.target.checked }))} /> 计算错误时停止</label><label className="check-row"><input type="checkbox" checked={prefs.precision} disabled /> 精度收敛控制（统计增强阶段）</label></PreferenceSection></>;
+  const trialsValid = validTrialCount(prefs.trials);
+  return (
+    <div className="cb-win-stack">
+      <div className="cb-win-row cb-win-row--spread">
+        <label className="cb-win-label" htmlFor="cb-run-trials">要运行的试验次数(<u>N</u>):</label>
+        <input
+          id="cb-run-trials"
+          type="number"
+          className={cx('cb-win-input cb-win-input--sm', !trialsValid && 'input-error')}
+          style={{ width: 96 }}
+          aria-label="最大试验次数"
+          value={prefs.trials}
+          onChange={(e) => setPrefs((p) => ({ ...p, trials: e.target.value }))}
+        />
+      </div>
+      {!trialsValid && <span className="cb-win-error" role="alert">必须为正整数。</span>}
+      <label className="cb-win-check" style={{ marginTop: 8 }}>
+        <input type="checkbox" checked={prefs.stopErrors} onChange={(e) => setPrefs((p) => ({ ...p, stopErrors: e.target.checked }))} />
+        <span>出现计算错误时停止(<u>S</u>)</span>
+      </label>
+      <label className="cb-win-check" style={{ marginTop: 4 }}>
+        <input type="checkbox" checked={prefs.precision} onChange={(e) => setPrefs((p) => ({ ...p, precision: e.target.checked }))} />
+        <span>达到精度控制限制时停止(<u>T</u>)</span>
+      </label>
+      <div className="cb-win-row cb-win-row--indent">
+        <label className="cb-win-label" htmlFor="cb-run-prec-conf">置信度(<u>L</u>):</label>
+        <input id="cb-run-prec-conf" type="number" min="50" max="99.9" step="0.5" className="cb-win-input cb-win-input--xs" disabled={!prefs.precision} value={prefs.precisionConfidence} onChange={(e) => setPrefs((p) => ({ ...p, precisionConfidence: e.target.value }))} />
+        <span>%</span>
+      </div>
+    </div>
+  );
 }
 function PreferenceSampling({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <><PreferenceSection title="抽样方法" description="选择可复现的蒙特卡洛或拉丁超立方抽样。"><fieldset className="radio-list"><label><input type="radio" name="sampling" checked={prefs.method === 'Monte Carlo'} onChange={() => setPrefs((p) => ({ ...p, method: 'Monte Carlo' }))} /> 蒙特卡洛</label><label><input type="radio" name="sampling" checked={prefs.method === 'Latin Hypercube'} onChange={() => setPrefs((p) => ({ ...p, method: 'Latin Hypercube' }))} /> 拉丁超立方</label></fieldset></PreferenceSection><PreferenceSection title="随机序列" description="固定随机种子可使计算结果完全复现。"><div className="form-grid form-grid--2"><Field label="随机种子" error={validRunSeed(prefs) ? undefined : '必须为安全整数。'}><input type="number" value={prefs.seed} disabled={!prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, seed: e.target.value }))} /></Field><Field label="每批样本数量"><input type="number" value={prefs.sampleSize} disabled /></Field></div><label className="check-row"><input type="checkbox" checked={prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, sameSequence: e.target.checked }))} /> 使用相同随机数序列</label></PreferenceSection></>;
+  const seedValid = validRunSeed(prefs);
+  return (
+    <>
+      <fieldset className="cb-win-group">
+        <legend>生成随机数</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-check">
+            <input type="checkbox" checked={prefs.sameSequence} onChange={(e) => setPrefs((p) => ({ ...p, sameSequence: e.target.checked }))} />
+            <span>使用相同的随机数序列(<u>R</u>)</span>
+          </label>
+          <div className="cb-win-row cb-win-row--indent">
+            <label className="cb-win-label cb-win-label--wide" htmlFor="cb-run-seed">初始种子值(<u>I</u>):</label>
+            <input
+              id="cb-run-seed"
+              type="number"
+              className={cx('cb-win-input cb-win-input--sm', !seedValid && 'input-error')}
+              aria-label="随机种子"
+              value={prefs.seed}
+              disabled={!prefs.sameSequence}
+              onChange={(e) => setPrefs((p) => ({ ...p, seed: e.target.value }))}
+            />
+          </div>
+          {!seedValid && <span className="cb-win-error cb-win-row--indent" role="alert">必须为安全整数。</span>}
+        </div>
+      </fieldset>
+      <fieldset className="cb-win-group">
+        <legend>抽样方法</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-radio">
+            <input type="radio" name="sampling" checked={prefs.method === 'Monte Carlo'} onChange={() => setPrefs((p) => ({ ...p, method: 'Monte Carlo' }))} />
+            <span>Monte Carlo 抽样(随机性较高)(<u>E</u>)</span>
+          </label>
+          <label className="cb-win-radio">
+            <input type="radio" name="sampling" checked={prefs.method === 'Latin Hypercube'} onChange={() => setPrefs((p) => ({ ...p, method: 'Latin Hypercube' }))} />
+            <span>拉丁超立方抽样 (较为平均)(<u>L</u>)</span>
+          </label>
+          <div className="cb-win-row cb-win-row--indent">
+            <label className="cb-win-label cb-win-label--wide" htmlFor="cb-run-sample-size">样本大小(<u>S</u>):</label>
+            <input id="cb-run-sample-size" type="number" min="2" step="1" className="cb-win-input cb-win-input--sm" aria-label="每批样本数量" value={prefs.sampleSize} disabled={prefs.method !== 'Latin Hypercube'} onChange={(e) => setPrefs((p) => ({ ...p, sampleSize: e.target.value }))} />
+            <span className="cb-win-label">区段数</span>
+          </div>
+        </div>
+      </fieldset>
+    </>
+  );
 }
-
+function PreferenceSpeed() {
+  return (
+    <>
+      <fieldset className="cb-win-group">
+        <legend>运行模式</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-radio"><input type="radio" name="cb-run-mode" disabled /> <span>极限速度(<u>E</u>)</span></label>
+          <label className="cb-win-radio"><input type="radio" name="cb-run-mode" checked readOnly /> <span>正常速度(<u>N</u>)</span></label>
+          <label className="cb-win-radio"><input type="radio" name="cb-run-mode" disabled /> <span>演示速度(<u>M</u>)</span></label>
+          <label className="cb-win-check" style={{ marginTop: 4 }}><input type="checkbox" disabled /> <span>服务器执行(<u>S</u>)</span></label>
+        </div>
+      </fieldset>
+      <fieldset className="cb-win-group">
+        <legend>图表窗口</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-radio"><input type="radio" name="cb-chart-mode" checked readOnly /> <span>隐藏图表窗口 (速度最快)(<u>U</u>)</span></label>
+          <div className="cb-win-row"><label className="cb-win-radio"><input type="radio" name="cb-chart-mode" disabled /> <span>重绘间隔(<u>R</u>):</span></label><input type="number" className="cb-win-input cb-win-input--xs" disabled defaultValue="1" /><span>秒</span></div>
+        </div>
+      </fieldset>
+      <p className="cb-win-muted-note"><span>本地计算</span>：仿真及分析在当前浏览器中运行，计算期间请保持页面打开。需要保留结果时，请导出开放模型。</p>
+    </>
+  );
+}
 function PreferenceOptions({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <PreferenceSection title="常规选项" description="运行控制和结果存储行为。"><div className="toggle-list"><label className="toggle-row"><span><strong>保留假设值</strong><small>用于敏感性、散点和结果追溯</small></span><input type="checkbox" checked disabled /></label><label className="toggle-row"><span><strong>显示控制面板</strong><small>开始计算时自动打开进度窗口</small></span><input type="checkbox" checked={prefs.showPanel} onChange={(e) => setPrefs((p) => ({ ...p, showPanel: e.target.checked }))} /></label><label className="toggle-row"><span><strong>启用相关性</strong><small>高斯 Copula 支持蒙特卡洛与拉丁超立方抽样</small></span><input type="checkbox" checked={prefs.correlations} onChange={(e) => setPrefs((p) => ({ ...p, correlations: e.target.checked }))} /></label><label className="toggle-row"><span><strong>运行宏</strong><small>为保障安全，网页端不执行 VBA</small></span><input type="checkbox" checked={false} disabled /></label></div></PreferenceSection>;
+  return (
+    <div className="cb-win-stack" style={{ gap: 8 }}>
+      <label className="cb-win-check">
+        <input type="checkbox" checked disabled />
+        <span>存储假设值用于敏感度分析(<u>S</u>)</span>
+      </label>
+      <label className="cb-win-check">
+        <input type="checkbox" checked={prefs.correlations} onChange={(e) => setPrefs((p) => ({ ...p, correlations: e.target.checked }))} />
+        <span>启用关联(<u>E</u>)</span>
+      </label>
+      <label className="cb-win-check cb-win-row--indent">
+        <input type="checkbox" checked={prefs.assumeZeroes} disabled={!prefs.correlations} onChange={(e) => setPrefs((p) => ({ ...p, assumeZeroes: e.target.checked }))} />
+        <span>将未指定的关联假设为零(<u>Z</u>)</span>
+      </label>
+      <label className="cb-win-check">
+        <input type="checkbox" checked={false} disabled />
+        <span>运行用户定义的宏(<u>R</u>)（网页端禁用了 VBA）</span>
+      </label>
+      <label className="cb-win-check">
+        <input type="checkbox" checked={prefs.showPanel} onChange={(e) => setPrefs((p) => ({ ...p, showPanel: e.target.checked }))} />
+        <span>显示控制面板(<u>N</u>)</span>
+      </label>
+      <label className="cb-win-check cb-win-row--indent">
+        <input type="checkbox" checked={prefs.leaveOpen} disabled={!prefs.showPanel} onChange={(e) => setPrefs((p) => ({ ...p, leaveOpen: e.target.checked }))} />
+        <span>重置时保持控制面板打开(<u>L</u>)</span>
+      </label>
+    </div>
+  );
 }
 function PreferenceStatistics({ prefs, setPrefs }: { prefs: RunPrefs; setPrefs: SetRunPrefs }) {
-  return <><PreferenceSection title="百分位数" description="设置结果窗口中的标签方向。"><div className="form-grid form-grid--2"><Field label="方向"><select value={prefs.percentile} onChange={(e) => setPrefs((p) => ({ ...p, percentile: e.target.value }))}><option value="Above a value">高于某个值</option><option value="Below a value">低于某个值</option></select></Field><Field label="格式"><select value={prefs.format} onChange={(e) => setPrefs((p) => ({ ...p, format: e.target.value }))}><option value="Percentile">百分位数</option><option value="Probability">概率</option></select></Field></div></PreferenceSection><PreferenceSection title="过程能力指标" description="过程能力计算将在统计增强阶段提供。"><label className="check-row"><input type="checkbox" checked={false} disabled /> 计算过程能力指标</label></PreferenceSection></>;
+  return (
+    <>
+      <fieldset className="cb-win-group">
+        <legend>百分点计算方式</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-radio">
+            <input type="radio" name="cb-pct-dir" checked={prefs.percentile === 'Below a value'} onChange={() => setPrefs((p) => ({ ...p, percentile: 'Below a value' }))} />
+            <span>低于某一值的概率(<u>B</u>)</span>
+          </label>
+          <label className="cb-win-radio">
+            <input type="radio" name="cb-pct-dir" checked={prefs.percentile === 'Above a value'} onChange={() => setPrefs((p) => ({ ...p, percentile: 'Above a value' }))} />
+            <span>高于某一值的概率(<u>A</u>)</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset className="cb-win-group">
+        <legend>将百分点格式设置为</legend>
+        <div className="cb-win-stack">
+          <label className="cb-win-radio">
+            <input type="radio" name="cb-pct-fmt" checked={prefs.format === 'Probability'} onChange={() => setPrefs((p) => ({ ...p, format: 'Probability' }))} />
+            <span>10%、90% 等(<u>1</u>)</span>
+          </label>
+          <label className="cb-win-radio">
+            <input type="radio" name="cb-pct-fmt" checked={prefs.format === 'Percentile'} onChange={() => setPrefs((p) => ({ ...p, format: 'Percentile' }))} />
+            <span>P10、P90 等(<u>P</u>)</span>
+          </label>
+        </div>
+      </fieldset>
+      <div className="cb-win-row cb-win-row--spread" style={{ marginTop: 10 }}>
+        <label className="cb-win-check">
+          <input type="checkbox" checked={prefs.capability} onChange={(e) => setPrefs((p) => ({ ...p, capability: e.target.checked }))} />
+          <span>计算能力量度(<u>L</u>)</span>
+        </label>
+        <button type="button" className="cb-win-btn cb-win-btn--narrow" disabled={!prefs.capability} onClick={() => setPrefs((p) => ({ ...p, capability: !p.capability }))}>选项(<u>T</u>)...</button>
+      </div>
+    </>
+  );
 }
 
 type TrendPeriod = {
@@ -6740,7 +8330,7 @@ function inspectOracleAxisTicks(value: unknown, requireZeroMinimum: boolean): bo
   return isIntegral(intervalCount) && isIntegral(minimumStep) && isIntegral(maximumStep);
 }
 
-function ChartWorkspace({ type, setType, forecasts, assumptions, result, predictorResult, executionStatus = 'completed' }: {
+function ChartWorkspace({ type, setType, forecasts, assumptions, result, predictorResult, executionStatus = 'completed', showCapabilityMetrics = true }: {
   type: ChartType;
   setType: (type: ChartType) => void;
   forecasts: ModelObject[];
@@ -6748,7 +8338,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
   result: SimulationResult;
   predictorResult?: PredictorResult | null;
   executionStatus?: string;
-
+  showCapabilityMetrics?: boolean;
 }) {
   const workspaceRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState('Probability');
@@ -6847,7 +8437,42 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
     const variable = allVariables.find((item) => item.id === id);
     return variable?.kind === 'forecast' ? result.forecasts[id] : variable?.kind === 'assumption' ? result.assumptions[id] : undefined;
   };
-  const primarySeries = selectedPrimary ? getSeries(selectedPrimary.id) : undefined;
+  const rawPrimarySeries = selectedPrimary ? getSeries(selectedPrimary.id) : undefined;
+  const primaryFilterPrefs = type === 'Forecast' ? selectedPrimary?.forecastPreferences : undefined;
+  const primaryFilterResult = rawPrimarySeries && primaryFilterPrefs?.filterEnabled
+    ? filterForecastValues(rawPrimarySeries.values, primaryFilterPrefs)
+    : null;
+  const primarySeries = useMemo(() => {
+    if (!rawPrimarySeries || !primaryFilterResult || primaryFilterResult.excludedCount === 0) {
+      return rawPrimarySeries;
+    }
+    if (primaryFilterResult.values.length === 0) return rawPrimarySeries;
+    const hasMin = typeof primaryFilterPrefs?.filterMin === 'number' && Number.isFinite(primaryFilterPrefs.filterMin);
+    const hasMax = typeof primaryFilterPrefs?.filterMax === 'number' && Number.isFinite(primaryFilterPrefs.filterMax);
+    const low = hasMin ? primaryFilterPrefs!.filterMin! : Number.NEGATIVE_INFINITY;
+    const high = hasMax ? primaryFilterPrefs!.filterMax! : Number.POSITIVE_INFINITY;
+    const keptIndexes = Array.isArray(rawPrimarySeries.trialIndexes)
+      ? rawPrimarySeries.values.reduce<number[]>((acc, value, index) => {
+        if (!Number.isFinite(value)) return acc;
+        const inside = value >= low && value <= high;
+        if (primaryFilterPrefs?.filterMode === 'include' ? inside : !inside) {
+          const globalIndex = rawPrimarySeries.trialIndexes?.[index];
+          if (typeof globalIndex === 'number') acc.push(globalIndex);
+        }
+        return acc;
+      }, [])
+      : undefined;
+    return {
+      ...rawPrimarySeries,
+      values: primaryFilterResult.values,
+      statistics: summarize(primaryFilterResult.values),
+      ...(keptIndexes && keptIndexes.length === primaryFilterResult.values.length ? { trialIndexes: keptIndexes } : {}),
+    };
+  }, [rawPrimarySeries, primaryFilterResult, primaryFilterPrefs]);
+  const primaryCapabilityMetrics = useMemo(() => {
+    if (!showCapabilityMetrics || type !== 'Forecast' || !primarySeries || !selectedPrimary?.forecastSpecs) return undefined;
+    return computeCapabilityMetrics(primarySeries.values, selectedPrimary.forecastSpecs);
+  }, [showCapabilityMetrics, type, primarySeries, selectedPrimary?.forecastSpecs]);
   useEffect(() => {
     const firstId = (type === 'Assumption' ? assumptions : forecasts)[0]?.id ?? '';
     setPrimaryId(firstId);
@@ -7013,6 +8638,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
         </div>
         {type === 'Sensitivity' && <div className="notice notice--neutral" role="note" data-sensitivity-guidance data-recommended-trials="10000" data-completed-trials={result.completedTrials}><Info size={16} /><span>方差贡献是等级相关系数平方后归一化得到的近似方差贡献；条形长度表示贡献比例，左右方向沿用等级相关符号。敏感性分析建议至少 10,000 次试验。{result.completedTrials < 10_000 ? `当前运行 ${result.completedTrials.toLocaleString('zh-CN')} 次，低于建议值；仍可查看当前结果。` : ''}</span></div>}
         {type === 'Sensitivity' && <div className="notice notice--neutral" data-sensitivity-analysis-source={'offline-browser'} data-sensitivity-analysis-status={sensitivityMappingAudit.status === 'provided' ? 'completed' : 'idle'}><Info size={16} /><span>{'敏感性分析使用当前仿真的本地试验序列。'}</span></div>}
+        {primaryFilterResult && primaryFilterResult.excludedCount > 0 && <div className="notice notice--neutral" role="note" data-forecast-filter-active="true"><Info size={16} /><span>{primaryFilterResult.values.length === 0 ? `已应用预测筛选器：全部 ${primaryFilterResult.excludedCount.toLocaleString('zh-CN')} 次试验被排除，当前回退显示未筛选结果。` : `已应用预测筛选器：已排除 ${primaryFilterResult.excludedCount.toLocaleString('zh-CN')} 次试验（保留 ${primaryFilterResult.values.length.toLocaleString('zh-CN')} 次，非破坏性显示）。`}</span></div>}
         <div className="chart-toolbar">
           {(type === 'Forecast' || type === 'Assumption') && <div className="chart-toolbar__views">
             <div className="segmented compact">{['Frequency', 'Probability', 'Density', 'Cumulative', 'Reverse Cumulative', 'Statistics', 'Percentiles'].map((item) => <button key={item} className={view === item ? 'is-active' : ''} onClick={() => setView(item)}>{viewLabels[item]}</button>)}</div>
@@ -7033,7 +8659,7 @@ function ChartWorkspace({ type, setType, forecasts, assumptions, result, predict
           <div className="certainty-range__inputs"><Field label="确定性范围下界"><input type="text" inputMode="decimal" placeholder="-∞" aria-label="确定性范围下界" value={certaintyMinimum} onChange={(event) => setCertaintyMinimum(event.target.value)} /></Field><Field label="确定性范围上界"><input type="text" inputMode="decimal" placeholder="∞" aria-label="确定性范围上界" value={certaintyMaximum} onChange={(event) => setCertaintyMaximum(event.target.value)} /></Field><span className="certainty-range__hint">闭区间；输入 -∞ / ∞ 表示无界</span></div>
           <div className="certainty-range__result" role="status" aria-live="polite" data-testid="certainty-range-result" data-certainty-minimum={certaintyRange?.minimum} data-certainty-maximum={certaintyRange?.maximum} data-certainty-probability={certaintyRange?.probability} data-certainty-count={certaintyRange?.count} data-certainty-total-count={certaintyRange?.totalCount}>{certaintyDiagnostic ? <><strong>范围无效</strong><span>{certaintyDiagnostic}</span></> : <><strong>闭区间确定性 {(certaintyProbability * 100).toFixed(2)}%</strong><span>{formatCertaintyBound(certaintyMinimumValue!)} ≤ X ≤ {formatCertaintyBound(certaintyMaximumValue!)} · {certaintyCount.toLocaleString('zh-CN')} / {(primarySeries?.values.length ?? 0).toLocaleString('zh-CN')} 次有效试验</span></>}</div>
         </section>}
-        {missingOverlaySelection ? <EmptyState icon={<ChartNoAxesCombined size={28} />} title="至少选择两个预测" text="请在上方勾选两个或更多预测变量形成对比。" /> : !lineageComplete ? <div className="chart-frame" role="status" aria-live="polite"><ResultLineage result={result} compact /><EmptyState icon={<ChartNoAxesCombined size={28} />} title="结果谱系不完整" text="当前结果缺少运行版本、运行标识、模型哈希或生成时间，不能展示数值图形。请重新启动计算。" /></div> : !chartDataAvailable ? <ChartDataUnavailable result={result} type={type} selectedSeries={selectedSeries} reason={chartDataReason} trialIndexAudit={trialIndexAudit} /> : type === 'Trend' && !trendData ? <div className="chart-frame"><div className="chart-title"><div><span className="eyebrow">{chartTypeLabels[type]}图表</span><h3>{chartTitle ?? '计算输出'}</h3></div><ResultBadge label="当前运行结果" /></div><ResultLineage result={result} compact /><TrialIndexAuditNotice audit={trialIndexAudit} /><TrendUnavailable /></div> : <div className="chart-frame"><div className="chart-title"><div><span className="eyebrow">{chartTypeLabels[type]}图表</span><h3>{chartTitle ?? '计算输出'}</h3></div><ResultBadge label="当前运行结果" /></div>{isTableView && summary ? <StatisticsTable series={selectedSeries[0]} result={result} view={view} /> : isSensitivityDataView ? <SensitivityDataTable sensitivities={displayedSensitivities} pairCounts={sensitivityPairCountByLabel} result={result} /> : <ChartSvg type={type} view={view} distributionChartStyle={distributionChartStyle} renderProfile={renderProfile} valueLabelFormat={valueLabelFormat} zoom={chartZoom} cursor={cursor} cursorIndex={cursorIndex} onCursorIndexChange={setCursorIndex} series={selectedSeries} sensitivities={renderableSensitivities} sensitivityMetric={sensitivityMetric} result={result} trendData={trendData} overlayDistribution={overlayDistribution} certaintyRange={canShowCertaintyRange ? certaintyRange : undefined} showMeanMarker={showMeanMarker} onCertaintyMinimumChange={(value) => setCertaintyMinimum(String(value))} onCertaintyMaximumChange={(value) => setCertaintyMaximum(String(value))} />}<TrialIndexAuditNotice audit={trialIndexAudit} /><div className="chart-legend">{type === 'Trend' ? <>{trendData?.series.map((item, index) => <span key={item.id}><i className={`legend-color ${index === 0 ? 'one' : index === 1 ? 'two' : ''}`} />{item.name}中位数</span>)}<span><i className="legend-color legend-color--trend-band" />{trendData?.intervalLabel}</span><span className="chart-summary">{trendData?.labels.length ?? 0} 个真实期间 · {trendData?.series.length ?? 0} 条显式预测序列</span></> : <>{(type === 'Forecast' || type === 'Assumption') && !isTableView && <><span><i className="legend-color--histogram" />{isCumulativeViewName(view) ? '轮廓' : distributionChartStyle === 'column' ? '柱形' : distributionChartStyle === 'area' ? '面积' : '轮廓'}：{viewLabels[view] ?? view}</span>{view === 'Probability' && <span><i className="legend-color--axis" />右轴：频数</span>}</>}<span><i className="legend-color one" />{selectedSeries[0]?.name ?? '当前序列'}</span>{selectedSeries[1] && <span><i className="legend-color two" />{selectedSeries[1].name}</span>}{meanReadoutVisible && meanReadoutLabel && <span className="chart-mean-readout" data-mean-readout="true" data-mean-readout-value={summary?.mean}>{meanReadoutLabel}</span>}{summary && <span className="chart-summary">有效试验 {summary.count.toLocaleString('zh-CN')} / 总试验 {totalTrials.toLocaleString('zh-CN')} · 均值 {formatResultNumber(summary.mean)} · 中位数 {formatResultNumber(summary.median)} · 标准差 {formatResultNumber(summary.standardDeviation)}</span>}</>}</div><ResultLineage result={result} compact /></div>}
+        {missingOverlaySelection ? <EmptyState icon={<ChartNoAxesCombined size={28} />} title="至少选择两个预测" text="请在上方勾选两个或更多预测变量形成对比。" /> : !lineageComplete ? <div className="chart-frame" role="status" aria-live="polite"><ResultLineage result={result} compact /><EmptyState icon={<ChartNoAxesCombined size={28} />} title="结果谱系不完整" text="当前结果缺少运行版本、运行标识、模型哈希或生成时间，不能展示数值图形。请重新启动计算。" /></div> : !chartDataAvailable ? <ChartDataUnavailable result={result} type={type} selectedSeries={selectedSeries} reason={chartDataReason} trialIndexAudit={trialIndexAudit} /> : type === 'Trend' && !trendData ? <div className="chart-frame"><div className="chart-title"><div><span className="eyebrow">{chartTypeLabels[type]}图表</span><h3>{chartTitle ?? '计算输出'}</h3></div><ResultBadge label="当前运行结果" /></div><ResultLineage result={result} compact /><TrialIndexAuditNotice audit={trialIndexAudit} /><TrendUnavailable /></div> : <div className="chart-frame"><div className="chart-title"><div><span className="eyebrow">{chartTypeLabels[type]}图表</span><h3>{chartTitle ?? '计算输出'}</h3></div><ResultBadge label="当前运行结果" /></div>{isTableView && summary ? <StatisticsTable series={selectedSeries[0]} result={result} view={view} capabilityMetrics={type === 'Forecast' ? primaryCapabilityMetrics : undefined} /> : isSensitivityDataView ? <SensitivityDataTable sensitivities={displayedSensitivities} pairCounts={sensitivityPairCountByLabel} result={result} /> : <ChartSvg type={type} view={view} distributionChartStyle={distributionChartStyle} renderProfile={renderProfile} valueLabelFormat={valueLabelFormat} zoom={chartZoom} cursor={cursor} cursorIndex={cursorIndex} onCursorIndexChange={setCursorIndex} series={selectedSeries} sensitivities={renderableSensitivities} sensitivityMetric={sensitivityMetric} result={result} trendData={trendData} overlayDistribution={overlayDistribution} certaintyRange={canShowCertaintyRange ? certaintyRange : undefined} showMeanMarker={showMeanMarker} onCertaintyMinimumChange={(value) => setCertaintyMinimum(String(value))} onCertaintyMaximumChange={(value) => setCertaintyMaximum(String(value))} />}<TrialIndexAuditNotice audit={trialIndexAudit} /><div className="chart-legend">{type === 'Trend' ? <>{trendData?.series.map((item, index) => <span key={item.id}><i className={`legend-color ${index === 0 ? 'one' : index === 1 ? 'two' : ''}`} />{item.name}中位数</span>)}<span><i className="legend-color legend-color--trend-band" />{trendData?.intervalLabel}</span><span className="chart-summary">{trendData?.labels.length ?? 0} 个真实期间 · {trendData?.series.length ?? 0} 条显式预测序列</span></> : <>{(type === 'Forecast' || type === 'Assumption') && !isTableView && <><span><i className="legend-color--histogram" />{isCumulativeViewName(view) ? '轮廓' : distributionChartStyle === 'column' ? '柱形' : distributionChartStyle === 'area' ? '面积' : '轮廓'}：{viewLabels[view] ?? view}</span>{view === 'Probability' && <span><i className="legend-color--axis" />右轴：频数</span>}</>}<span><i className="legend-color one" />{selectedSeries[0]?.name ?? '当前序列'}</span>{selectedSeries[1] && <span><i className="legend-color two" />{selectedSeries[1].name}</span>}{meanReadoutVisible && meanReadoutLabel && <span className="chart-mean-readout" data-mean-readout="true" data-mean-readout-value={summary?.mean}>{meanReadoutLabel}</span>}{summary && <span className="chart-summary">有效试验 {summary.count.toLocaleString('zh-CN')} / 总试验 {totalTrials.toLocaleString('zh-CN')} · 均值 {formatResultNumber(summary.mean)} · 中位数 {formatResultNumber(summary.median)} · 标准差 {formatResultNumber(summary.standardDeviation)}</span>}</>}</div><ResultLineage result={result} compact /></div>}
         {import.meta.env.DEV && hasRenderableSvg && <DevelopmentAcceptanceRaster workspaceRef={workspaceRef} result={result} view={view} chartStyle={acceptanceChartStyle} sourceSignature={acceptanceRasterSourceSignature} />}
         {type === 'Trend' && chartDataAvailable && trendData && <div className="notice notice--neutral"><Info size={16} /><span>当前趋势仅消费仿真引擎或结果快照提供的显式期间元数据，共 {trendData.labels.length} 个真实期间、{trendData.series.length} 条预测序列；不会把 Forecast 顺序或汇总统计解释为期间。尚无 Oracle Trend Chart SVG 或快照黄金，不声明 Oracle 一致。</span></div>}
          {lineageComplete && !runResultDiagnostic && type === 'Trend' && trendData && <p className="chart-a11y">趋势图替代摘要：展示 {trendData.labels.length} 个真实期间与 {trendData.series.length} 条显式预测序列，区间口径为 {trendData.intervalLabel}；{trendData.series.map((item) => `${item.name} 的中位数依次为 ${item.periods.map((period) => `${period.label} ${formatResultNumber(period.median)}`).join('，')}`).join('；')}。</p>}
@@ -7160,7 +8786,7 @@ function downsample(values: number[], count = 24) {
   });
 }
 
-function StatisticsTable({ series, result, view }: { series?: SimulationSeries; result: SimulationResult; view: string }) {
+function StatisticsTable({ series, result, view, capabilityMetrics }: { series?: SimulationSeries; result: SimulationResult; view: string; capabilityMetrics?: ReturnType<typeof computeCapabilityMetrics> }) {
   // ChartWorkspace owns the single lineage panel for every chart view. Keep
   // the table focused on statistics so switching to table mode does not
   // duplicate the same run metadata.
@@ -7187,7 +8813,23 @@ function StatisticsTable({ series, result, view }: { series?: SimulationSeries; 
       ['最大值', formatResultNumber(statistics.maximum)],
       ['极差', formatResultNumber(statistics.range ?? statistics.maximum - statistics.minimum)],
     ];
-  return <div className="statistics-table-wrap"><TrialIndexAuditNotice audit={trialIndexAudit} /><table className="statistics-table" aria-label={`${series.name}${view === 'Percentiles' ? '百分位数' : '统计量'}表`} data-run-id={lineage.runId} data-model-hash={lineage.modelHash} data-result-version={lineage.resultVersion} data-created-at={lineage.createdAt} data-engine-version={result.engineVersion || '未提供'} data-seed={result.seed} data-requested-trials={result.requestedTrials} data-completed-trials={result.completedTrials} data-calculation-errors={result.calculationErrors} data-sampling-method={result.runConfiguration?.samplingMethod ?? result.samplingMethod} data-percentile-direction={result.runConfiguration?.percentileDirection ?? result.percentileDirection ?? 'below'} data-same-random-numbers={String(result.runConfiguration?.useSameRandomNumbers ?? true)} data-trial-index-status={trialIndexAudit.status} data-trial-index-count={trialIndexAudit.count}><thead><tr><th>指标</th><th>值</th></tr></thead><tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table><p className="table-footnote">有效试验数 / 总试验数：{statistics.count.toLocaleString('zh-CN')} / {result.completedTrials.toLocaleString('zh-CN')}；{trialIndexAudit.label}</p></div>;
+  const capabilityRows: Array<[string, string]> = view === 'Statistics' && capabilityMetrics
+    ? [
+      ...(capabilityMetrics.lsl !== undefined ? [['LSL (规格下限)', formatResultNumber(capabilityMetrics.lsl)] as [string, string]] : []),
+      ...(capabilityMetrics.usl !== undefined ? [['USL (规格上限)', formatResultNumber(capabilityMetrics.usl)] as [string, string]] : []),
+      ...(capabilityMetrics.target !== undefined ? [['目标 (T)', formatResultNumber(capabilityMetrics.target)] as [string, string]] : []),
+      ...(capabilityMetrics.cp !== undefined ? [['Cp', capabilityMetrics.cp.toFixed(4)] as [string, string]] : []),
+      ...(capabilityMetrics.cpk !== undefined ? [['Cpk', capabilityMetrics.cpk.toFixed(4)] as [string, string]] : []),
+      ...(capabilityMetrics.pp !== undefined ? [['Pp', capabilityMetrics.pp.toFixed(4)] as [string, string]] : []),
+      ...(capabilityMetrics.ppk !== undefined ? [['Ppk', capabilityMetrics.ppk.toFixed(4)] as [string, string]] : []),
+      ...(capabilityMetrics.cpm !== undefined ? [['Cpm', capabilityMetrics.cpm.toFixed(4)] as [string, string]] : []),
+      ...(capabilityMetrics.belowLslPct !== undefined ? [['低于 LSL (%)', `${capabilityMetrics.belowLslPct.toFixed(2)}%`] as [string, string]] : []),
+      ...(capabilityMetrics.aboveUslPct !== undefined ? [['高于 USL (%)', `${capabilityMetrics.aboveUslPct.toFixed(2)}%`] as [string, string]] : []),
+      ...(capabilityMetrics.withinSpecPct !== undefined ? [['合格率 (%)', `${capabilityMetrics.withinSpecPct.toFixed(2)}%`] as [string, string]] : []),
+      ...(capabilityMetrics.dpmo !== undefined ? [['DPMO', Math.round(capabilityMetrics.dpmo).toLocaleString('zh-CN')] as [string, string]] : []),
+    ]
+    : [];
+  return <div className="statistics-table-wrap"><TrialIndexAuditNotice audit={trialIndexAudit} /><table className="statistics-table" aria-label={`${series.name}${view === 'Percentiles' ? '百分位数' : '统计量'}表`} data-run-id={lineage.runId} data-model-hash={lineage.modelHash} data-result-version={lineage.resultVersion} data-created-at={lineage.createdAt} data-engine-version={result.engineVersion || '未提供'} data-seed={result.seed} data-requested-trials={result.requestedTrials} data-completed-trials={result.completedTrials} data-calculation-errors={result.calculationErrors} data-sampling-method={result.runConfiguration?.samplingMethod ?? result.samplingMethod} data-percentile-direction={result.runConfiguration?.percentileDirection ?? result.percentileDirection ?? 'below'} data-same-random-numbers={String(result.runConfiguration?.useSameRandomNumbers ?? true)} data-trial-index-status={trialIndexAudit.status} data-trial-index-count={trialIndexAudit.count}><thead><tr><th>指标</th><th>值</th></tr></thead><tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>{capabilityRows.length > 0 && <table className="statistics-table" aria-label={`${series.name}过程能力量度表`} style={{ marginTop: 12 }}><thead><tr><th colSpan={2}>过程能力量度 (Six Sigma)</th></tr></thead><tbody>{capabilityRows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>}<p className="table-footnote">有效试验数 / 总试验数：{statistics.count.toLocaleString('zh-CN')} / {result.completedTrials.toLocaleString('zh-CN')}；{trialIndexAudit.label}</p></div>;
 }
 
 function SensitivityDataTable({ sensitivities, pairCounts, result }: { sensitivities: SensitivityResult[]; pairCounts: Record<string, number>; result: SimulationResult }) {
@@ -8022,8 +9664,72 @@ function ChartSvg({ type, view, distributionChartStyle, renderProfile, valueLabe
   return <svg className="result-chart" viewBox={svgViewBox} role="img" aria-label={accessibleChartName} onMouseMove={handleCursorMove} data-result-origin="simulation" data-evidence-provenance={externalForecastSequenceLoaded ? 'oracle-public-captured-output' : 'product-derived'} data-execution-mode={typeof resultExecutionMode === 'string' ? resultExecutionMode : 'product-runtime'} data-forecast-value-provenance={forecastValueProvenance} data-render-data-source={renderDataSource} data-oracle-replay-available={String(oracleReferenceSequenceLoaded)} data-oracle-chart-evidence-bound={String(Boolean(oracleChartContract))} data-oracle-layout-evidence-bound={String(Boolean(oracleChartContract || partialOracleChartCompatibility))} data-oracle-chart-endpoint-status={partialOracleChartCompatibility ? 'unresolved' : oracleChartContract ? 'resolved' : 'unbound'} data-oracle-chart-contract-version={oracleChartContract?.version} data-oracle-chart-layout-profile={oracleChartContract?.version === '1.1.0' ? oracleChartContract.layoutProfileId : partialOracleChartCompatibility?.layout.layoutProfileId} data-oracle-chart-evidence-id={oracleChartContract?.sourceEvidenceId ?? partialOracleChartCompatibility?.sourceEvidenceId} data-display-include-maximum={type === 'Forecast' ? String(forecastDisplayIncludeMaximum) : undefined} data-oracle-native-crop-width={oracleChartContract?.nativeContentCrop.width ?? partialOracleChartCompatibility?.layout.nativeContentCrop.width} data-oracle-native-crop-height={oracleChartContract?.nativeContentCrop.height ?? partialOracleChartCompatibility?.layout.nativeContentCrop.height} data-rendering-fallback={partialOracleChartCompatibility ? String(partialOracleChartCompatibility.automaticDisplay.renderingFallback) : undefined} data-chart-contract={`simulation-${type.toLowerCase()}`} data-geometry-contract-version={isDistributionChart(type) ? 'distribution-svg-1.0.0' : undefined} data-render-profile={effectiveRenderProfile} data-value-label-format={compatibilityProfile ? valueLabelFormat : 'auto'} data-view-box={svgViewBox} data-canvas-color={compatibilityProfile ? '#F0F0F0' : undefined} data-plot-background-color={compatibilityProfile ? '#FFFFF2' : undefined} data-plot-x={isDistributionChart(type) ? distributionPlot.x : undefined} data-plot-y={isDistributionChart(type) ? distributionPlot.y : undefined} data-plot-width={isDistributionChart(type) ? distributionPlot.width : undefined} data-plot-height={isDistributionChart(type) ? distributionPlot.height : undefined} data-plot-baseline={isDistributionChart(type) ? distributionPlot.baseline : undefined} data-x-axis-minimum={evidenceXAxisTicks?.minimum} data-x-axis-maximum={evidenceXAxisTicks?.maximum} data-x-axis-tick-step={evidenceXAxisTicks?.step} data-count-axis-minimum={evidenceFrequencyAxisTicks?.minimum} data-count-axis-maximum={evidenceFrequencyAxisTicks?.maximum ?? secondaryCountAxisMaximum} data-count-axis-tick-step={evidenceFrequencyAxisTicks?.step ?? secondaryCountAxisTickStep} data-unit={partialContentLayout?.unit} data-mean-marker-visible={String(meanMarkerVisible)} data-mean={meanGeometry?.value} data-mean-x={meanGeometry?.x} data-chart-style={isCumulativeView ? 'outline' : distributionChartStyle} data-run-id={lineage.runId} data-model-hash={lineage.modelHash} data-result-version={lineage.resultVersion} data-created-at={lineage.createdAt} data-engine-version={result.engineVersion || '未提供'} data-seed={result.seed} data-requested-trials={result.requestedTrials} data-completed-trials={result.completedTrials} data-calculation-errors={result.calculationErrors} data-sampling-method={result.runConfiguration?.samplingMethod ?? result.samplingMethod} data-percentile-direction={result.runConfiguration?.percentileDirection ?? result.percentileDirection ?? 'below'} data-same-random-numbers={String(result.runConfiguration?.useSameRandomNumbers ?? true)} data-displayed-trials={distributionDisplay.displayedCount} data-below-range={distributionDisplay.belowRangeCount} data-above-range={distributionDisplay.aboveRangeCount} data-trial-index-status={trialIndexAudit.status} data-trial-index-count={trialIndexAudit.count} data-certainty-minimum={certaintyRange?.minimum} data-certainty-maximum={certaintyRange?.maximum} data-certainty-probability={certaintyRange?.probability} data-certainty-count={certaintyRange?.count} data-certainty-total-count={certaintyRange?.totalCount} data-axis-left-label={leftAxisLabel} data-axis-right-label={secondaryAxisLabel ?? ''} data-axis-description={axisDescription} data-bin-count={distributionBins.length} data-display-standard-deviations={type === 'Forecast' ? forecastDisplayStandardDeviations : undefined} data-trend-source={type === 'Trend' ? trendData?.source : undefined} data-trend-forecast-ids={type === 'Trend' ? JSON.stringify(series.map((item) => item.id)) : undefined} data-trend-period-labels={type === 'Trend' ? JSON.stringify(trendData?.labels ?? []) : undefined} data-trend-interval-label={type === 'Trend' ? trendData?.intervalLabel : undefined}><title>{accessibleChartName} · {axisDescription}</title>{compatibilityProfile && <rect className="compatibility-canvas-background" x="0" y="0" width={chartGeometry.svgWidth} height={chartGeometry.svgHeight} fill="#F0F0F0" data-profile-canvas-background="oracle-crystal-ball-11.1" />}<g transform={`translate(${(1 - scale) * chartGeometry.svgWidth / 2} ${(1 - scale) * chartGeometry.svgHeight / 2}) scale(${scale})`}>{partialContentHeader}{isDistributionChart(type) && <rect className="distribution-plot-background" x={chartGeometry.frameX} y={chartGeometry.frameY} width={chartGeometry.frameWidth} height={chartGeometry.frameHeight} />}{oracleThreeDimensionalFrame}<path className="chart-gridline" d={gridPath} data-grid-tick-count={compatibilityGridTickCount} data-grid-tick-step={compatibilityGridTickStep} /><path className="chart-axis" d={axisPath} />{renderNumericAxes()}{renderDistributionXAxis()}{partialContentLayout ? null : certaintyMarkup}{tailSummary}{trendUnit}{chartContent}{baselineEndpointHandles}{partialContentAnnotations}{isDistributionChart(type) && <g className="distribution-geometry-contract" aria-hidden="true">{distributionGeometryMetadata}</g>}{meanMarkup}{type === 'Trend' && renderTrendLabels()}{cursorMarkup}{!compatibilityProfile && <text className="axis-title" x={chartGeometry.axisTitleX} y={chartGeometry.axisTitleY}>{axisTitle}</text>}</g>{oracleCertaintyFooter}</svg>;
 }
 
-function ReportBuilder({ type, setType, sections, setSections, workbook, scenarioResult, hasPredictorResult, predictorDiagnostic, hasBootstrapResult, bootstrapDiagnostic, hasDataAnalysisResult, dataAnalysisDiagnostic, hasTwoDimensionalResult, twoDimensionalDiagnostic, hasTornadoResult, tornadoDiagnostic }: { type: string; setType: (value: string) => void; sections: string[]; setSections: React.Dispatch<React.SetStateAction<string[]>>; workbook: string; scenarioResult: ScenarioAnalysisResult | null; hasPredictorResult: boolean; predictorDiagnostic?: string; hasBootstrapResult: boolean; bootstrapDiagnostic: string; hasDataAnalysisResult: boolean; dataAnalysisDiagnostic: string; hasTwoDimensionalResult: boolean; twoDimensionalDiagnostic: string; hasTornadoResult: boolean; tornadoDiagnostic: string }) {
+function ReportBuilder({
+  type,
+  setType,
+  sections,
+  setSections,
+  workbook,
+  scenarioResult,
+  hasPredictorResult,
+  predictorDiagnostic,
+  hasBootstrapResult,
+  bootstrapDiagnostic,
+  hasDataAnalysisResult,
+  dataAnalysisDiagnostic,
+  hasTwoDimensionalResult,
+  twoDimensionalDiagnostic,
+  hasTornadoResult,
+  tornadoDiagnostic,
+  location,
+  setLocation,
+  sheetName,
+  setSheetName,
+  sheetNameError,
+  includeLocations,
+  setIncludeLocations,
+  includeComments,
+  setIncludeComments,
+  chartFormat,
+  setChartFormat,
+}: {
+  type: string;
+  setType: (value: string) => void;
+  sections: string[];
+  setSections: React.Dispatch<React.SetStateAction<string[]>>;
+  workbook: string;
+  scenarioResult: ScenarioAnalysisResult | null;
+  hasPredictorResult: boolean;
+  predictorDiagnostic?: string;
+  hasBootstrapResult: boolean;
+  bootstrapDiagnostic: string;
+  hasDataAnalysisResult: boolean;
+  dataAnalysisDiagnostic: string;
+  hasTwoDimensionalResult: boolean;
+  twoDimensionalDiagnostic: string;
+  hasTornadoResult: boolean;
+  tornadoDiagnostic: string;
+  location: 'new-workbook' | 'current-workbook';
+  setLocation: (value: 'new-workbook' | 'current-workbook') => void;
+  sheetName: string;
+  setSheetName: (value: string) => void;
+  sheetNameError: string | null;
+  includeLocations: boolean;
+  setIncludeLocations: (value: boolean) => void;
+  includeComments: boolean;
+  setIncludeComments: (value: boolean) => void;
+  chartFormat: 'image' | 'excel-chart';
+  setChartFormat: (value: 'image' | 'excel-chart') => void;
+}) {
+  const [activeTab, setActiveTab] = useState<'Report' | 'Options'>('Report');
   const types = ['Assumptions', 'Decision Variables', 'Forecasts', 'Full', 'Index', 'Custom', 'OptQuest', 'Predictor'];
+  const presetSections: Record<string, string[]> = {
+    Assumptions: ['Model summary', 'Assumptions'],
+    'Decision Variables': ['Model summary', 'Decision variables'],
+    Forecasts: ['Model summary', 'Forecasts', 'Charts', 'Statistics', 'Percentiles'],
+    Full: ['Model summary', 'Assumptions', 'Decision variables', 'Forecasts', 'Charts', 'Statistics', 'Percentiles'],
+    Index: ['Model summary'],
+  };
   const sectionOptions = ['Model summary', 'Assumptions', 'Decision variables', 'Forecasts', 'Charts', 'Statistics', 'Percentiles', ...(scenarioResult ? ['Scenario analysis'] : []), ...(hasPredictorResult ? ['Predictor'] : []), 'Bootstrap', 'Data analysis', 'Two-dimensional simulation', 'Tornado analysis'];
   const sectionStatus: Record<string, { available: boolean; diagnostic: string }> = {
     Bootstrap: { available: hasBootstrapResult, diagnostic: bootstrapDiagnostic },
@@ -8031,71 +9737,417 @@ function ReportBuilder({ type, setType, sections, setSections, workbook, scenari
     'Two-dimensional simulation': { available: hasTwoDimensionalResult, diagnostic: twoDimensionalDiagnostic },
     'Tornado analysis': { available: hasTornadoResult, diagnostic: tornadoDiagnostic },
   };
-  return <div className="builder-layout"><aside className="report-types">{types.map((item) => { const disabled = item === 'OptQuest' || (item === 'Predictor' && !hasPredictorResult); return <button key={item} className={type === item ? 'is-active' : ''} disabled={disabled} onClick={() => { setType(item); if (item === 'Predictor') setSections((current) => current.includes('Predictor') ? current : [...current, 'Predictor']); }}><FileBarChart size={16} /><span><strong>{reportTypeLabels[item]}</strong><small>{item === 'OptQuest' ? '当前运行无对应结果' : item === 'Predictor' ? (hasPredictorResult ? '包含当前预测结果' : '尚无有效预测结果') : item === 'Custom' ? '选择报告章节' : '内置报告布局'}</small></span></button>; })}</aside><section className="builder-options"><div className="section-heading"><div><span className="eyebrow">报告类型</span><h3>{reportTypeLabels[type]}</h3></div><ResultBadge label="计算结果报告" /></div><h4>包含章节</h4><div className="section-checks">{sectionOptions.map((section) => { const status = sectionStatus[section]; const disabled = Boolean(status && !status.available); return <label key={section} title={disabled ? status.diagnostic : undefined}><input type="checkbox" disabled={disabled} checked={sections.includes(section)} onChange={(event) => setSections((current) => event.target.checked ? [...current, section] : current.filter((item) => item !== section))} /> <span>{reportSectionLabels[section]}</span><MoreHorizontal size={14} /></label>; })}</div>{type === 'Predictor' && !hasPredictorResult && <div className="notice notice--warning"><Info size={16} /><span>{predictorDiagnostic ?? '请先完成一次有效的时间序列预测。'}</span></div>}{Object.entries(sectionStatus).filter(([, status]) => !status.available).map(([section, status]) => <div className="notice notice--warning" role="note" key={section}><Info size={16} /><span>{reportSectionLabels[section]}：{status.diagnostic}</span></div>)}</section><aside className="report-preview"><div className="paper-preview"><span>水晶球网页版</span><h3>{workbook}</h3><small>计算结果报告</small><hr />{sections.slice(0, 5).map((section, index) => <div className="paper-section" key={section}><strong>{reportSectionLabels[section]}</strong><i style={{ width: `${82 - index * 7}%` }} /><i style={{ width: `${66 + index * 4}%` }} /></div>)}</div><p>报告结构预览</p></aside></div>;
+  return (
+    <>
+      <Tabs
+        variant="winforms"
+        items={['Report', 'Options']}
+        value={activeTab}
+        onChange={(value) => setActiveTab(value as 'Report' | 'Options')}
+        label="创建报表页面"
+        labelOverrides={{ Report: '报表', Options: '选项' }}
+      />
+      <div className="cb-win-tabpage cb-win-tabpage--compact" role="tabpanel" aria-label={activeTab === 'Report' ? '报表' : '选项'}>
+        {activeTab === 'Report' ? (
+          <div className="cb-win-report-layout">
+            <aside className="report-types">
+              {types.map((item) => {
+                const disabled = item === 'OptQuest' || (item === 'Predictor' && !hasPredictorResult);
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    className={type === item ? 'is-active' : ''}
+                    disabled={disabled}
+                    onClick={() => {
+                      setType(item);
+                      if (presetSections[item]) setSections(presetSections[item]!);
+                      else if (item === 'Predictor') setSections((current) => current.includes('Predictor') ? current : [...current, 'Predictor']);
+                    }}
+                  >
+                    <FileBarChart size={15} />
+                    <span>
+                      <strong>{reportTypeLabels[item]}</strong>
+                      <small>{item === 'OptQuest' ? '当前运行无对应结果' : item === 'Predictor' ? (hasPredictorResult ? '包含当前预测结果' : '尚无有效预测结果') : item === 'Custom' ? '选择报告章节' : '内置报告布局'}</small>
+                    </span>
+                  </button>
+                );
+              })}
+            </aside>
+            <section className="builder-options">
+              <div className="section-heading"><div><span className="eyebrow">报告类型</span><h3>{reportTypeLabels[type]}</h3></div><ResultBadge label="计算结果报告" /></div>
+              <fieldset className="cb-win-group">
+                <legend>包含章节</legend>
+                <div className="section-checks">
+                  {sectionOptions.map((section) => {
+                    const status = sectionStatus[section];
+                    const disabled = Boolean(status && !status.available);
+                    return (
+                      <label key={section} className="cb-win-check" title={disabled ? status.diagnostic : undefined}>
+                        <input type="checkbox" disabled={disabled} checked={sections.includes(section)} onChange={(event) => setSections((current) => event.target.checked ? [...current, section] : current.filter((item) => item !== section))} />
+                        <span>{reportSectionLabels[section]}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              {type === 'Predictor' && !hasPredictorResult && <div className="notice notice--warning"><Info size={16} /><span>{predictorDiagnostic ?? '请先完成一次有效的时间序列预测。'}</span></div>}
+              {Object.entries(sectionStatus).filter(([, status]) => !status.available).map(([section, status]) => <div className="notice notice--warning" role="note" key={section}><Info size={16} /><span>{reportSectionLabels[section]}：{status.diagnostic}</span></div>)}
+            </section>
+            <aside className="report-preview">
+              <div className="paper-preview">
+                <span>水晶球网页版</span>
+                <h3>{workbook}</h3>
+                <small>计算结果报告</small>
+                <hr />
+                {sections.slice(0, 5).map((section, index) => <div className="paper-section" key={section}><strong>{reportSectionLabels[section]}</strong><i style={{ width: `${82 - index * 7}%` }} /><i style={{ width: `${66 + index * 4}%` }} /></div>)}
+              </div>
+              <p>报告结构预览</p>
+            </aside>
+          </div>
+        ) : (
+          <>
+            <fieldset className="cb-win-group">
+              <legend>位置</legend>
+              <div className="cb-win-options-grid2">
+                <div className="cb-win-stack">
+                  <label className="cb-win-radio"><input type="radio" name="cb-report-loc" checked={location === 'new-workbook'} onChange={() => setLocation('new-workbook')} /> <span>新建工作簿(<u>N</u>)</span></label>
+                  <label className="cb-win-radio"><input type="radio" name="cb-report-loc" checked={location === 'current-workbook'} onChange={() => setLocation('current-workbook')} /> <span>当前工作簿(<u>U</u>)</span></label>
+                </div>
+                <div>
+                  <div className="cb-win-row">
+                    <label className="cb-win-label" htmlFor="cb-report-sheet-name">工作表名称(<u>T</u>):</label>
+                    <input id="cb-report-sheet-name" type="text" className={cx('cb-win-input cb-win-input--full', Boolean(sheetNameError) && 'input-error')} aria-label="报表工作表名称" value={sheetName} onChange={(e) => setSheetName(e.target.value)} />
+                  </div>
+                  {sheetNameError && <span className="cb-win-error" role="alert">{sheetNameError}</span>}
+                </div>
+              </div>
+            </fieldset>
+            <div className="cb-win-options-grid2">
+              <fieldset className="cb-win-group">
+                <legend>格式设置</legend>
+                <div className="cb-win-stack">
+                  <label className="cb-win-check"><input type="checkbox" checked={includeLocations} onChange={(e) => setIncludeLocations(e.target.checked)} /> <span>包含单元格位置(<u>L</u>)</span></label>
+                  <label className="cb-win-check"><input type="checkbox" checked={includeComments} onChange={(e) => setIncludeComments(e.target.checked)} /> <span>包含单元格注释(<u>D</u>)</span></label>
+                </div>
+              </fieldset>
+              <fieldset className="cb-win-group">
+                <legend>图表格式</legend>
+                <div className="cb-win-stack">
+                  <label className="cb-win-radio"><input type="radio" name="cb-report-chart-fmt" checked={chartFormat === 'image'} onChange={() => setChartFormat('image')} /> <span>图像(<u>G</u>)</span></label>
+                  <label className="cb-win-radio"><input type="radio" name="cb-report-chart-fmt" checked={chartFormat === 'excel-chart'} onChange={() => setChartFormat('excel-chart')} /> <span>工作表原生格式(<u>E</u>)</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p className="cb-win-muted-note">点击底部“生成到工作表”可直接将报表写入 Univer 工作表“{sheetName || '报表'}”；也可导出 HTML / CSV / XLSX / PDF 文件。</p>
+          </>
+        )}
+      </div>
+    </>
+  );
 }
 
-function ExtractBuilder({ types, setTypes, percentiles, setPercentiles, error, chartBinRange, setChartBinRange, forecasts, result, scenarioResult, hasPredictorResult, predictorDiagnostic, hasBootstrapResult, bootstrapDiagnostic, hasDataAnalysisResult, dataAnalysisDiagnostic, hasTwoDimensionalResult, twoDimensionalDiagnostic, hasTornadoResult, tornadoDiagnostic }: { types: string[]; setTypes: React.Dispatch<React.SetStateAction<string[]>>; percentiles: string; setPercentiles: (value: string) => void; error: string; chartBinRange: ChartBinRange; setChartBinRange: (value: ChartBinRange) => void; forecasts: ModelObject[]; result: SimulationResult | null; scenarioResult: ScenarioAnalysisResult | null; hasPredictorResult: boolean; predictorDiagnostic?: string; hasBootstrapResult: boolean; bootstrapDiagnostic: string; hasDataAnalysisResult: boolean; dataAnalysisDiagnostic: string; hasTwoDimensionalResult: boolean; twoDimensionalDiagnostic: string; hasTornadoResult: boolean; tornadoDiagnostic: string }) {
+function ExtractBuilder({
+  types,
+  setTypes,
+  percentiles,
+  setPercentiles,
+  error,
+  chartBinRange,
+  setChartBinRange,
+  forecasts,
+  assumptions,
+  result,
+  scenarioResult,
+  hasPredictorResult,
+  predictorDiagnostic,
+  hasBootstrapResult,
+  bootstrapDiagnostic,
+  hasDataAnalysisResult,
+  dataAnalysisDiagnostic,
+  hasTwoDimensionalResult,
+  twoDimensionalDiagnostic,
+  hasTornadoResult,
+  tornadoDiagnostic,
+  forecastScope,
+  setForecastScope,
+  chosenForecastIds,
+  setChosenForecastIds,
+  assumptionScope,
+  setAssumptionScope,
+  chosenAssumptionIds,
+  setChosenAssumptionIds,
+  pickerKind,
+  setPickerKind,
+  location,
+  setLocation,
+  sheetMode,
+  setSheetMode,
+  sheetName,
+  setSheetName,
+  sheetNameError,
+  startCell,
+  setStartCell,
+  startCellError,
+  selectedAddress,
+  includeLabels,
+  setIncludeLabels,
+  includeLocations,
+  setIncludeLocations,
+  autoFormat,
+  setAutoFormat,
+}: {
+  types: string[];
+  setTypes: React.Dispatch<React.SetStateAction<string[]>>;
+  percentiles: string;
+  setPercentiles: (value: string) => void;
+  error: string;
+  chartBinRange: ChartBinRange;
+  setChartBinRange: (value: ChartBinRange) => void;
+  forecasts: ModelObject[];
+  assumptions: ModelObject[];
+  result: SimulationResult | null;
+  scenarioResult: ScenarioAnalysisResult | null;
+  hasPredictorResult: boolean;
+  predictorDiagnostic?: string;
+  hasBootstrapResult: boolean;
+  bootstrapDiagnostic: string;
+  hasDataAnalysisResult: boolean;
+  dataAnalysisDiagnostic: string;
+  hasTwoDimensionalResult: boolean;
+  twoDimensionalDiagnostic: string;
+  hasTornadoResult: boolean;
+  tornadoDiagnostic: string;
+  forecastScope: 'all' | 'chosen' | 'none';
+  setForecastScope: (value: 'all' | 'chosen' | 'none') => void;
+  chosenForecastIds: string[];
+  setChosenForecastIds: React.Dispatch<React.SetStateAction<string[]>>;
+  assumptionScope: 'all' | 'chosen' | 'none';
+  setAssumptionScope: (value: 'all' | 'chosen' | 'none') => void;
+  chosenAssumptionIds: string[];
+  setChosenAssumptionIds: React.Dispatch<React.SetStateAction<string[]>>;
+  pickerKind: null | 'forecast' | 'assumption';
+  setPickerKind: (value: null | 'forecast' | 'assumption') => void;
+  location: 'new-workbook' | 'current-workbook';
+  setLocation: (value: 'new-workbook' | 'current-workbook') => void;
+  sheetMode: 'new-sheet' | 'existing-sheet';
+  setSheetMode: (value: 'new-sheet' | 'existing-sheet') => void;
+  sheetName: string;
+  setSheetName: (value: string) => void;
+  sheetNameError: string | null;
+  startCell: string;
+  setStartCell: (value: string) => void;
+  startCellError: string | null;
+  selectedAddress: string;
+  includeLabels: boolean;
+  setIncludeLabels: (value: boolean) => void;
+  includeLocations: boolean;
+  setIncludeLocations: (value: boolean) => void;
+  autoFormat: boolean;
+  setAutoFormat: (value: boolean) => void;
+}) {
+  const [activeTab, setActiveTab] = useState<'Data' | 'Options'>('Data');
   const options = ['Statistics', 'Percentiles', 'Chart Bins', 'Sensitivity', 'Values'];
   if (scenarioResult) options.push('Scenario analysis');
   if (hasPredictorResult) options.push('Predictor');
   options.push('Bootstrap', 'Data analysis', 'Two-dimensional simulation', 'Tornado analysis');
+  const orderedOptions = [...types.filter((t) => options.includes(t)), ...options.filter((t) => !types.includes(t))];
   const optionStatus: Record<string, { available: boolean; diagnostic: string }> = {
     Bootstrap: { available: hasBootstrapResult, diagnostic: bootstrapDiagnostic },
     'Data analysis': { available: hasDataAnalysisResult, diagnostic: dataAnalysisDiagnostic },
     'Two-dimensional simulation': { available: hasTwoDimensionalResult, diagnostic: twoDimensionalDiagnostic },
     'Tornado analysis': { available: hasTornadoResult, diagnostic: tornadoDiagnostic },
   };
+  const moveType = (item: string, delta: -1 | 1) => {
+    setTypes((current) => {
+      const idx = current.indexOf(item);
+      if (idx < 0) return current;
+      const target = idx + delta;
+      if (target < 0 || target >= current.length) return current;
+      const next = [...current];
+      [next[idx], next[target]] = [next[target]!, next[idx]!];
+      return next;
+    });
+  };
   const previewSeries = forecasts.slice(0, 3)
     .map((item) => result?.forecasts[item.id])
     .filter((item): item is SimulationSeries => Boolean(item));
   const trialIndexAudit = inspectTrialIndexMappings(previewSeries, result?.completedTrials ?? 0);
+  const pickerItems = pickerKind === 'forecast' ? forecasts : assumptions;
+  const pickerSelected = pickerKind === 'forecast' ? chosenForecastIds : chosenAssumptionIds;
+  const setPickerSelected = pickerKind === 'forecast' ? setChosenForecastIds : setChosenAssumptionIds;
   return (
-    <div className="builder-layout extract-layout">
-      <section className="builder-options">
-        <span className="eyebrow">提取数据类型</span>
-        <div className="extract-options">
-          {options.map((item) => {
-            const status = optionStatus[item];
-            const disabled = Boolean(status && !status.available);
-            const description = item === 'Values'
-              ? '逐次试验值'
-              : item === 'Predictor'
-                ? '时间序列预测拟合与未来区间'
-                : disabled
-                  ? status.diagnostic
-                  : `提取${extractTypeLabels[item]}`;
-            return (
-              <label key={item} title={disabled ? status.diagnostic : undefined}>
-                <input
-                  type="checkbox"
-                  disabled={disabled}
-                  checked={types.includes(item)}
-                  onChange={(event) => setTypes((current) => event.target.checked ? [...current, item] : current.filter((value) => value !== item))}
-                />
-                <span><strong>{extractTypeLabels[item]}</strong><small>{description}</small></span>
-              </label>
-            );
-          })}
+    <>
+      <Tabs
+        variant="winforms"
+        items={['Data', 'Options']}
+        value={activeTab}
+        onChange={(value) => setActiveTab(value as 'Data' | 'Options')}
+        label="提取数据页面"
+        labelOverrides={{ Data: '数据', Options: '选项' }}
+      />
+      <div className="cb-win-tabpage cb-win-tabpage--compact" role="tabpanel" aria-label={activeTab === 'Data' ? '数据' : '选项'}>
+        {activeTab === 'Data' ? (
+          <div className="cb-win-extract-layout">
+            <section className="builder-options">
+              <fieldset className="cb-win-group">
+                <legend>选择要提取的数据</legend>
+                <div className="extract-options">
+                  {orderedOptions.map((item) => {
+                    const status = optionStatus[item];
+                    const disabled = Boolean(status && !status.available);
+                    const checked = types.includes(item);
+                    const description = item === 'Values'
+                      ? '逐次试验值'
+                      : item === 'Predictor'
+                        ? '时间序列预测拟合与未来区间'
+                        : disabled
+                          ? status.diagnostic
+                          : `提取${extractTypeLabels[item]}`;
+                    return (
+                      <div key={item} className="cb-win-row cb-win-row--spread" style={{ marginBottom: 2 }}>
+                        <label title={disabled ? status.diagnostic : undefined} style={{ flex: 1 }}>
+                          <input
+                            type="checkbox"
+                            disabled={disabled}
+                            checked={checked}
+                            onChange={(event) => setTypes((current) => event.target.checked ? [...current, item] : current.filter((value) => value !== item))}
+                          />
+                          <span><strong>{extractTypeLabels[item]}</strong><small>{description}</small></span>
+                        </label>
+                        {checked && (
+                          <span style={{ display: 'inline-flex', gap: 2 }}>
+                            <button type="button" className="cb-win-btn" style={{ minWidth: 24, height: 21, padding: 0, fontSize: 11 }} aria-label={`上移 ${extractTypeLabels[item]}`} onClick={() => moveType(item, -1)}>↑</button>
+                            <button type="button" className="cb-win-btn" style={{ minWidth: 24, height: 21, padding: 0, fontSize: 11 }} aria-label={`下移 ${extractTypeLabels[item]}`} onClick={() => moveType(item, 1)}>↓</button>
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              {types.includes('Predictor') && !hasPredictorResult && <div className="notice notice--warning"><Info size={16} /><span>{predictorDiagnostic ?? '请先完成一次有效的时间序列预测。'}</span></div>}
+              {Object.entries(optionStatus).filter(([, status]) => !status.available).map(([item, status]) => <div className="notice notice--warning" role="note" key={item}><Info size={16} /><span>{extractTypeLabels[item]}：{status.diagnostic}</span></div>)}
+              {types.includes('Percentiles') && <Field label="自定义百分位数" error={error} hint="使用逗号分隔"><input value={percentiles} onChange={(event) => setPercentiles(event.target.value)} /></Field>}
+              {types.includes('Chart Bins') && <Field label="图表分箱范围"><select value={chartBinRange} onChange={(event) => setChartBinRange(event.target.value as ChartBinRange)}><option value="displayed">当前显示范围（预测图默认 2.8σ）</option><option value="entire">完整范围（包含极端值）</option></select></Field>}
+              <Field label="目标文件"><select><option>下载 CSV：当前模型提取结果</option></select></Field>
+            </section>
+            <aside className="cb-win-extract-preview">
+              <div className="cb-win-extract-scopes">
+                <fieldset className="cb-win-group">
+                  <legend>预测</legend>
+                  <div className="cb-win-stack">
+                    <label className="cb-win-radio"><input type="radio" name="cb-ext-frc" checked={forecastScope === 'all'} onChange={() => setForecastScope('all')} /> <span>全部(<u>A</u>)</span></label>
+                    <label className="cb-win-radio">
+                      <input type="radio" name="cb-ext-frc" checked={forecastScope === 'chosen'} onChange={() => { setForecastScope('chosen'); if (!chosenForecastIds.length) setChosenForecastIds(forecasts.map((f) => f.id)); setPickerKind('forecast'); }} />
+                      <span>选择(<u>H</u>)...</span>
+                    </label>
+                    <label className="cb-win-radio"><input type="radio" name="cb-ext-frc" checked={forecastScope === 'none'} onChange={() => setForecastScope('none')} /> <span>无(<u>N</u>)</span></label>
+                  </div>
+                </fieldset>
+                <fieldset className="cb-win-group">
+                  <legend>假设</legend>
+                  <div className="cb-win-stack">
+                    <label className="cb-win-radio"><input type="radio" name="cb-ext-asm" checked={assumptionScope === 'all'} onChange={() => setAssumptionScope('all')} /> <span>全部(<u>L</u>)</span></label>
+                    <label className="cb-win-radio">
+                      <input type="radio" name="cb-ext-asm" checked={assumptionScope === 'chosen'} onChange={() => { setAssumptionScope('chosen'); if (!chosenAssumptionIds.length) setChosenAssumptionIds(assumptions.map((a) => a.id)); setPickerKind('assumption'); }} />
+                      <span>选择(<u>S</u>)...</span>
+                    </label>
+                    <label className="cb-win-radio"><input type="radio" name="cb-ext-asm" checked={assumptionScope === 'none'} onChange={() => setAssumptionScope('none')} /> <span>无(<u>E</u>)</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div className="section-heading"><div><span className="eyebrow">结果预览</span><h3>当前计算结果</h3></div><ResultBadge label="当前运行结果" /></div>
+              <TrialIndexAuditNotice audit={trialIndexAudit} />
+              {hasPredictorResult && <div className="notice notice--success"><Check size={16} /><span>已接入当前 Predictor 结果，可提取历史拟合、未来预测、指标和运行谱系。</span></div>}
+              <table><thead><tr><th>预测</th><th>均值</th><th>{percentileResultLabel(50, result?.percentileDirection)}</th><th>{percentileResultLabel(90, result?.percentileDirection)}</th></tr></thead><tbody>
+                {forecasts.slice(0, 3).map((item) => {
+                  const stats = result?.forecasts[item.id]?.statistics;
+                  return <tr key={item.id}><td>{item.name}</td><td>{stats ? formatResultNumber(stats.mean) : '—'}</td><td>{stats ? formatResultNumber(stats.percentiles.p50) : '—'}</td><td>{stats ? formatResultNumber(stats.percentiles.p90) : '—'}</td></tr>;
+                })}
+              </tbody></table>
+              <div className="notice notice--neutral"><Info size={16} /><span>下载文件包含所选数据类型、模型地址和当前种子对应的真实结果；也可点击底部“提取到工作表”直接写入 Univer 工作表。</span></div>
+            </aside>
+          </div>
+        ) : (
+          <>
+            <fieldset className="cb-win-group">
+              <legend>位置</legend>
+              <div className="cb-win-options-grid2">
+                <div className="cb-win-stack">
+                  <label className="cb-win-radio"><input type="radio" name="cb-extract-loc" checked={location === 'new-workbook'} onChange={() => setLocation('new-workbook')} /> <span>新建工作簿(<u>N</u>)</span></label>
+                  <label className="cb-win-radio"><input type="radio" name="cb-extract-loc" checked={location === 'current-workbook'} onChange={() => setLocation('current-workbook')} /> <span>当前工作簿(<u>U</u>)</span></label>
+                  <label className="cb-win-radio cb-win-row--indent"><input type="radio" name="cb-extract-sheet" disabled={location !== 'current-workbook'} checked={sheetMode === 'new-sheet'} onChange={() => setSheetMode('new-sheet')} /> <span>新建工作表(<u>S</u>)</span></label>
+                  <label className="cb-win-radio cb-win-row--indent"><input type="radio" name="cb-extract-sheet" disabled={location !== 'current-workbook'} checked={sheetMode === 'existing-sheet'} onChange={() => setSheetMode('existing-sheet')} /> <span>当前工作表(<u>E</u>)</span></label>
+                </div>
+                <div className="cb-win-stack">
+                  <div>
+                    <div className="cb-win-row">
+                      <label className="cb-win-label cb-win-label--wide" htmlFor="cb-extract-sheet-name">工作表名称(<u>T</u>):</label>
+                      <input id="cb-extract-sheet-name" type="text" className={cx('cb-win-input cb-win-input--full', Boolean(sheetNameError) && 'input-error')} aria-label="提取工作表名称" disabled={sheetMode === 'existing-sheet' && location === 'current-workbook'} value={sheetName} onChange={(e) => setSheetName(e.target.value)} />
+                    </div>
+                    {sheetNameError && <span className="cb-win-error" role="alert">{sheetNameError}</span>}
+                  </div>
+                  <div>
+                    <div className="cb-win-row">
+                      <label className="cb-win-label cb-win-label--wide" htmlFor="cb-extract-start-cell">开始单元格(<u>R</u>):</label>
+                      <input id="cb-extract-start-cell" type="text" className={cx('cb-win-input cb-win-input--sm', Boolean(startCellError) && 'input-error')} aria-label="提取开始单元格" value={startCell} onChange={(e) => setStartCell(e.target.value)} />
+                      <button type="button" className="cb-win-btn" style={{ minWidth: 44, padding: '0 6px', fontSize: 11 }} onClick={() => setStartCell(selectedAddress)}>当前</button>
+                    </div>
+                    {startCellError && <span className="cb-win-error" role="alert">{startCellError}</span>}
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset className="cb-win-group">
+              <legend>格式设置</legend>
+              <div className="cb-win-options-grid2">
+                <div className="cb-win-stack">
+                  <label className="cb-win-check"><input type="checkbox" checked={includeLabels} onChange={(e) => setIncludeLabels(e.target.checked)} /> <span>包含标签(<u>I</u>)</span></label>
+                  <label className="cb-win-check cb-win-row--indent"><input type="checkbox" disabled={!includeLabels} checked={includeLocations} onChange={(e) => setIncludeLocations(e.target.checked)} /> <span>包含单元格位置(<u>L</u>)</span></label>
+                </div>
+                <div className="cb-win-stack">
+                  <label className="cb-win-check"><input type="checkbox" checked={autoFormat} onChange={(e) => setAutoFormat(e.target.checked)} /> <span>自动设置格式(<u>A</u>)</span></label>
+                </div>
+              </div>
+            </fieldset>
+            <p className="cb-win-muted-note">点击底部“提取到工作表”可直接将结果写入 Univer 工作表；也可导出 CSV 数据集。</p>
+          </>
+        )}
+      </div>
+      {pickerKind && (
+        <div className="cb-win-sub-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setPickerKind(null)}>
+          <section className="cb-win-sub-dialog cb-win-sub-dialog--apply" role="dialog" aria-modal="true" aria-label={pickerKind === 'forecast' ? '选择预测' : '选择假设'}>
+            <header className="cb-win-sub-header">
+              <h3>{pickerKind === 'forecast' ? '选择预测' : '选择假设'}</h3>
+              <IconButton label="关闭选择窗口" onClick={() => setPickerKind(null)}><X size={15} /></IconButton>
+            </header>
+            <div className="cb-win-sub-body">
+              <div className="cb-win-row" style={{ marginBottom: 8 }}>
+                <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setPickerSelected(pickerItems.map((item) => item.id))}>全选</button>
+                <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setPickerSelected([])}>清除</button>
+              </div>
+              <div className="cb-win-extract-list" style={{ height: 180 }}>
+                {pickerItems.map((item) => (
+                  <label key={item.id} className="cb-win-check">
+                    <input
+                      type="checkbox"
+                      checked={pickerSelected.includes(item.id)}
+                      onChange={(e) => setPickerSelected((current) => e.target.checked ? [...current, item.id] : current.filter((id) => id !== item.id))}
+                    />
+                    <span>{item.name}（{item.sheet}!{item.address}）</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+            <footer className="cb-win-sub-footer">
+              <button type="button" className="cb-win-btn cb-win-btn--default cb-win-btn--narrow" onClick={() => setPickerKind(null)}>确定(<u>O</u>)</button>
+              <button type="button" className="cb-win-btn cb-win-btn--narrow" onClick={() => setPickerKind(null)}>取消(<u>C</u>)</button>
+            </footer>
+          </section>
         </div>
-        {types.includes('Predictor') && !hasPredictorResult && <div className="notice notice--warning"><Info size={16} /><span>{predictorDiagnostic ?? '请先完成一次有效的时间序列预测。'}</span></div>}
-        {Object.entries(optionStatus).filter(([, status]) => !status.available).map(([item, status]) => <div className="notice notice--warning" role="note" key={item}><Info size={16} /><span>{extractTypeLabels[item]}：{status.diagnostic}</span></div>)}
-        {types.includes('Percentiles') && <Field label="自定义百分位数" error={error} hint="使用逗号分隔"><input value={percentiles} onChange={(event) => setPercentiles(event.target.value)} /></Field>}
-        {types.includes('Chart Bins') && <Field label="图表分箱范围"><select value={chartBinRange} onChange={(event) => setChartBinRange(event.target.value as ChartBinRange)}><option value="displayed">当前显示范围（预测图默认 2.8σ）</option><option value="entire">完整范围（包含极端值）</option></select></Field>}
-        <Field label="目标文件"><select><option>下载 CSV：当前模型提取结果</option></select></Field>
-      </section>
-      <aside className="extract-preview">
-        <div className="section-heading"><div><span className="eyebrow">结果预览</span><h3>当前计算结果</h3></div><ResultBadge label="当前运行结果" /></div>
-        <TrialIndexAuditNotice audit={trialIndexAudit} />
-        {hasPredictorResult && <div className="notice notice--success"><Check size={16} /><span>已接入当前 Predictor 结果，可提取历史拟合、未来预测、指标和运行谱系。</span></div>}
-        <table><thead><tr><th>预测</th><th>均值</th><th>{percentileResultLabel(50, result?.percentileDirection)}</th><th>{percentileResultLabel(90, result?.percentileDirection)}</th></tr></thead><tbody>
-          {forecasts.slice(0, 3).map((item) => {
-            const stats = result?.forecasts[item.id]?.statistics;
-            return <tr key={item.id}><td>{item.name}</td><td>{stats ? formatResultNumber(stats.mean) : '—'}</td><td>{stats ? formatResultNumber(stats.percentiles.p50) : '—'}</td><td>{stats ? formatResultNumber(stats.percentiles.p90) : '—'}</td></tr>;
-          })}
-        </tbody></table>
-        <div className="notice notice--neutral"><Info size={16} /><span>下载文件包含所选数据类型、模型地址和当前种子对应的真实结果；全局试验位置映射按序列实际提供情况保留。</span></div>
-      </aside>
-    </div>
+      )}
+    </>
   );
 }
 

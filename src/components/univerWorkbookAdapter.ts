@@ -15,10 +15,12 @@ export type UniverWorkbookAdapterInput = {
   cells: Record<string, CellData>;
   mergedRanges: string[];
   columns: string[];
+  kindBackgrounds?: Partial<Record<Exclude<CellKind, 'normal'>, string>>;
 };
 
 export function buildUniverWorkbookData(input: UniverWorkbookAdapterInput): IWorkbookData {
   const sheetId = `sheet-${stableId(input.sheetName)}`;
+  const mergedBackgrounds = input.kindBackgrounds ? { ...kindBackgrounds, ...input.kindBackgrounds } : kindBackgrounds;
   return {
     id: `workbook-${stableId(`${input.workbookName}\u0000${input.sheetName}`)}`,
     appVersion: '0.25.1',
@@ -31,7 +33,7 @@ export function buildUniverWorkbookData(input: UniverWorkbookAdapterInput): IWor
         name: input.sheetName,
         rowCount: MAX_ROWS,
         columnCount: input.columns.length,
-        cellData: buildUniverCellData(input.cells, input.columns),
+        cellData: buildUniverCellData(input.cells, input.columns, mergedBackgrounds),
         mergeData: buildUniverMergeData(input.mergedRanges, input.columns),
       },
     },
@@ -39,17 +41,36 @@ export function buildUniverWorkbookData(input: UniverWorkbookAdapterInput): IWor
   };
 }
 
-export function buildUniverCellData(cells: Record<string, CellData>, columns: string[]) {
+export function buildUniverCellData(
+  cells: Record<string, CellData>,
+  columns: string[],
+  backgrounds: Record<Exclude<CellKind, 'normal'>, string> = kindBackgrounds,
+) {
   const cellData: Record<number, Record<number, ICellData>> = {};
   for (const [address, cell] of Object.entries(cells)) {
     const parsed = parseGridAddress(address, columns);
     if (!parsed) continue;
     const kind = cell.kind && cell.kind !== 'normal' ? cell.kind : undefined;
+    const styleObj: Record<string, unknown> = {};
+    const bgHex = cell.style?.bg ?? (kind ? backgrounds[kind] : undefined);
+    if (bgHex) styleObj.bg = { rgb: bgHex };
+    if (cell.style?.bold) styleObj.bl = 1;
+    if (cell.style?.color) styleObj.cl = { rgb: cell.style.color };
+    if (cell.style?.align) {
+      styleObj.ht = cell.style.align === 'center' ? 2 : cell.style.align === 'right' ? 3 : 1;
+    }
+    if (cell.comment) {
+      // Visual top-right red accent mirroring Excel / Crystal Ball cell comments.
+      styleObj.bd = {
+        r: { s: 1, cl: { rgb: '#d13438' } },
+        t: { s: 1, cl: { rgb: '#d13438' } },
+      };
+    }
     cellData[parsed.row] ??= {};
     cellData[parsed.row][parsed.column] = {
       v: cell.value,
       ...(cell.formula ? { f: cell.formula } : {}),
-      ...(kind ? { s: { bg: { rgb: kindBackgrounds[kind] } } } : {}),
+      ...(Object.keys(styleObj).length > 0 ? { s: styleObj } : {}),
     };
   }
   return cellData;

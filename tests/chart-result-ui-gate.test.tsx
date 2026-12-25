@@ -62,7 +62,7 @@ async function openCompletedChart(direction: 'Above a value' | 'Below a value') 
   await user.clear(trials);
   await user.type(trials, '12');
   await user.click(within(preferences).getByRole('tab', { name: /统计/ }));
-  await user.selectOptions(within(preferences).getByRole('combobox', { name: '方向' }), direction);
+  await user.click(within(preferences).getByRole('radio', { name: direction === 'Above a value' ? /高于某一值的概率/ : /低于某一值的概率/ }));
   await user.click(within(preferences).getByRole('button', { name: '应用' }));
   await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
 
@@ -158,7 +158,7 @@ describe('真实结果图表门禁', () => {
     const trials = within(preferences).getByRole('spinbutton', { name: '最大试验次数' });
     await user.clear(trials);
     await user.type(trials, '25');
-    expect(within(preferences).getByRole('checkbox', { name: '计算错误时停止' })).toBeChecked();
+    expect(within(preferences).getByRole('checkbox', { name: /出现计算错误时停止/ })).toBeChecked();
     await user.click(within(preferences).getByRole('button', { name: '应用' }));
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
 

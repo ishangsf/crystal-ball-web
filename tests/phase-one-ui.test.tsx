@@ -81,7 +81,7 @@ it.each([['0.25',5],['0.5',3]] as const)('已保存的决策步长 %s 驱动实�
   click('应用公式栏内容');
   click(/定义决策变量/);
   const dialog=within(screen.getByRole('dialog',{name:'定义决策变量'}));
-  fireEvent.click(dialog.getByRole('button',{name:'离散'}));
+  fireEvent.click(dialog.getByRole('radio',{name:/离散/}));
   fireEvent.change(dialog.getByRole('spinbutton',{name:/步长/}),{target:{value:step}});
   fireEvent.click(dialog.getByRole('button',{name:'确定'}));
   click(/更多工具/);

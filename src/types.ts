@@ -2,6 +2,13 @@ export type CellKind = 'normal' | 'assumption' | 'decision' | 'forecast';
 
 export type CellValue = string | number | boolean;
 
+export type CellStyle = {
+  bg?: string;
+  bold?: boolean;
+  color?: string;
+  align?: 'left' | 'center' | 'right';
+};
+
 export type CellData = {
   /** Formula evaluation and OOXML t="b" cells preserve native booleans at runtime. */
   value: string | number;
@@ -10,6 +17,8 @@ export type CellData = {
   formulaRef?: string;
   styleIndex?: number;
   kind?: CellKind;
+  comment?: string;
+  style?: CellStyle;
 };
 
 export type SheetCellMap = Record<string, Record<string, CellData>>;
@@ -37,9 +46,50 @@ export type XlsxPreservation = {
   drawingRelationships: Record<string, string>;
 };
 
+export type ForecastAutoExtractStat = 'trials' | 'mean' | 'median' | 'stdDev' | 'min' | 'max' | 'p10' | 'p50' | 'p90';
+
+export type ForecastPreferences = {
+  defaultView: 'Frequency' | 'Cumulative' | 'Percentiles' | 'Statistics';
+  autoShow: boolean;
+  autoShowWhen: 'running' | 'stopped';
+  precisionEnabled: boolean;
+  precisionMean: boolean;
+  precisionStdDev: boolean;
+  precisionPercentileEnabled: boolean;
+  precisionPercentile: number;
+  precisionMode: 'percent' | 'absolute';
+  precisionValue: number;
+  filterEnabled: boolean;
+  filterMode: 'include' | 'exclude';
+  filterMin?: number;
+  filterMax?: number;
+  filterGlobal: boolean;
+  autoExtractEnabled: boolean;
+  autoExtractStats: ForecastAutoExtractStat[];
+  autoExtractStartCell: string;
+  autoExtractIncludeLabels: boolean;
+  autoExtractAutoFormat: boolean;
+  autoExtractDirection: 'vertical' | 'horizontal';
+};
+
+export type DecisionDomainType = 'continuous' | 'discrete' | 'binary' | 'category' | 'custom';
+
 export type ModelObject = {
   unit?: string;
-  decisionDomain?: { lower: number; upper: number; step?: number };
+  decisionDomain?: {
+    lower: number;
+    upper: number;
+    step?: number;
+    type?: DecisionDomainType;
+    customValues?: number[];
+    customRange?: string;
+  };
+  forecastSpecs?: {
+    lsl?: number;
+    usl?: number;
+    target?: number;
+  };
+  forecastPreferences?: ForecastPreferences;
   id: string;
   address: string;
   name: string;

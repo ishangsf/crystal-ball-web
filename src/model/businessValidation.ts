@@ -20,6 +20,14 @@ export function assertObjectDefinition(item: ModelObject) {
     || d.lower > d.upper || (d.step !== undefined && (!Number.isFinite(d.step) || d.step <= 0))) {
     throw new Error('决策变量的上下限或步长无效。');
   }
+  if (d.type === 'custom') {
+    if (!Array.isArray(d.customValues) || d.customValues.length < 2 || d.customValues.some((v) => !Number.isFinite(v))) {
+      throw new Error('自定义决策变量至少需要两个有限数值。');
+    }
+  }
+  if (d.type === 'category' && (!Number.isSafeInteger(d.lower) || !Number.isSafeInteger(d.upper))) {
+    throw new Error('类别决策变量的上下限必须为整数。');
+  }
   if (ratios.has(item.id) && (d.lower < 0 || d.upper > 1)) throw new Error(item.name + '的范围必须在 0 到 1 之间。');
   if (rounds.has(item.id) && (!Number.isSafeInteger(d.lower) || d.lower < 1 || !Number.isSafeInteger(d.upper)
     || !Number.isSafeInteger(d.step))) throw new Error(item.name + '必须设置正整数范围和整数步长。');
@@ -31,7 +39,17 @@ export function assertDecisionValue(item: ModelObject, value: unknown) {
   if (ratios.has(item.id) && (typeof value !== 'number' || !(value >= 0 && value <= 1))) throw new Error(item.name + '必须介于 0 与 1。');
   if (rounds.has(item.id) && (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 1)) throw new Error(item.name + '必须是正整数。');
   if (!d) return;
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < d.lower || value > d.upper) throw new Error(item.name + '超出决策范围。');
+  if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(item.name + '必须是有限数值。');
+  if (d.type === 'custom' && d.customValues?.length) {
+    if (!d.customValues.some((candidate) => Math.abs(candidate - value) <= 1e-8)) {
+      throw new Error(item.name + '的值不在自定义列表内。');
+    }
+    return;
+  }
+  if (value < d.lower || value > d.upper) throw new Error(item.name + '超出决策范围。');
+  if (d.type === 'category' && !Number.isSafeInteger(value)) {
+    throw new Error(item.name + '必须为整数类别值。');
+  }
   if (d.step !== undefined) {
     const position = (value - d.lower) / d.step;
     if (!Number.isSafeInteger(Math.round(position)) || Math.abs(position - Math.round(position)) > 1e-8) throw new Error(item.name + '不符合离散步长。');

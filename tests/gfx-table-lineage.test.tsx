@@ -60,14 +60,14 @@ async function openChartFromRealRun() {
   await user.type(trials, '24');
 
   await user.click(within(preferences).getByRole('tab', { name: '抽样' }));
-  expect(within(preferences).getByRole('radio', { name: '蒙特卡洛' })).toBeChecked();
-  expect(within(preferences).getByRole('checkbox', { name: '使用相同随机数序列' })).toBeChecked();
+  expect(within(preferences).getByRole('radio', { name: /Monte Carlo 抽样/ })).toBeChecked();
+  expect(within(preferences).getByRole('checkbox', { name: /使用相同的随机数序列/ })).toBeChecked();
   const seed = within(preferences).getByRole('spinbutton', { name: '随机种子' });
   await user.clear(seed);
   await user.type(seed, '20260815');
 
   await user.click(within(preferences).getByRole('tab', { name: /统计/ }));
-  await user.selectOptions(within(preferences).getByRole('combobox', { name: '方向' }), 'Below a value');
+  await user.click(within(preferences).getByRole('radio', { name: /低于某一值的概率/ }));
   await user.click(within(preferences).getByRole('button', { name: '应用' }));
 
   await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));

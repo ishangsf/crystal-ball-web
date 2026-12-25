@@ -112,7 +112,7 @@ async function runModel(document: OpenModelDocument, trials = 6) {
   const trialInput = within(preferences).getByRole('spinbutton', { name: '最大试验次数' });
   await user.clear(trialInput);
   await user.type(trialInput, String(trials));
-  const stopOnError = within(preferences).getByRole('checkbox', { name: '计算错误时停止' });
+  const stopOnError = within(preferences).getByRole('checkbox', { name: /出现计算错误时停止/ });
   if ((stopOnError as HTMLInputElement).checked) await user.click(stopOnError);
   await user.click(within(preferences).getByRole('button', { name: '应用' }));
   await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));

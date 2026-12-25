@@ -23,7 +23,23 @@ export default function UniverWorkbookGrid(props: UniverWorkbookGridProps) {
   const apiRef = useRef<FUniver | null>(null);
   const propsRef = useRef(props);
   const synchronizingRef = useRef(false);
-  const contextKey = useMemo(() => `${props.workbookName}\u0000${props.sheetName}\u0000${props.columns.join(',')}\u0000${props.mergedRanges.join(',')}`, [props.columns, props.mergedRanges, props.sheetName, props.workbookName]);
+  const contextKey = useMemo(() => [
+    props.workbookName,
+    props.sheetName,
+    props.columns.join(','),
+    props.mergedRanges.join(','),
+    props.kindBackgrounds?.assumption ?? '',
+    props.kindBackgrounds?.decision ?? '',
+    props.kindBackgrounds?.forecast ?? '',
+  ].join('\u0000'), [
+    props.columns,
+    props.kindBackgrounds?.assumption,
+    props.kindBackgrounds?.decision,
+    props.kindBackgrounds?.forecast,
+    props.mergedRanges,
+    props.sheetName,
+    props.workbookName,
+  ]);
   propsRef.current = props;
 
   useEffect(() => {
@@ -46,6 +62,10 @@ export default function UniverWorkbookGrid(props: UniverWorkbookGridProps) {
       const currentProps = propsRef.current;
       const address = gridAddressFromPosition(focus.startRow, focus.startColumn, currentProps.columns);
       if (address) currentProps.onSelectAddress(address);
+      const endAddress = gridAddressFromPosition(focus.endRow, focus.endColumn, currentProps.columns);
+      if (address && endAddress) {
+        currentProps.onSelectRange?.(address === endAddress ? address : `${address}:${endAddress}`);
+      }
     });
     const editDisposable = sheetEventApi.getSheetHooks().onAfterCellEdit(() => {
       if (synchronizingRef.current) return;

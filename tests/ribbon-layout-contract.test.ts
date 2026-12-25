@@ -10,14 +10,14 @@ describe('水晶球功能区密度合同', () => {
     for (const group of ['definition', 'run', 'analysis', 'crystal-tools', 'crystal-help']) {
       expect(appSource).toContain(`ribbon-group--${group}`);
     }
-    expect(stylesSource).toMatch(/ribbon-group--definition[^}]*flex-basis:\s*266px/);
+    expect(stylesSource).toMatch(/ribbon-group--definition[^}]*flex-basis:\s*386px/);
     expect(stylesSource).toMatch(/ribbon-group--run[^}]*flex-basis:\s*306px/);
     expect(stylesSource).toMatch(/ribbon-group--analysis[^}]*flex-basis:\s*218px/);
-    expect(stylesSource).toMatch(/ribbon-group--crystal-tools[^}]*flex-basis:\s*318px/);
-    expect(stylesSource).toMatch(/ribbon-group--definition \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(4/);
+    expect(stylesSource).toMatch(/ribbon-group--crystal-tools[^}]*flex-basis:\s*238px/);
+    expect(stylesSource).toMatch(/ribbon-group--definition \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(6/);
     expect(stylesSource).toMatch(/ribbon-group--run \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(5/);
     expect(stylesSource).toMatch(/ribbon-group--analysis \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(3/);
-    expect(stylesSource).toMatch(/ribbon-group--crystal-tools \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(4/);
+    expect(stylesSource).toMatch(/ribbon-group--crystal-tools \.ribbon-group__commands[^}]*grid-template-columns:\s*repeat\(3/);
   });
 
   it('所有选项卡按内容分配按钮宽度，标题和说明保持单行，滚动条不挤占分组名称', () => {

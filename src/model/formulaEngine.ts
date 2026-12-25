@@ -1182,7 +1182,25 @@ function evaluateCallback(node: CallbackNode, resolve: FormulaResolver): Formula
   const from = low === -Infinity ? 0 : cutoffCdf(distribution, low, true);
   const to = high === Infinity ? 1 : cutoffCdf(distribution, high, false);
   if (!(from < to)) throw new Error(`${name} 的截断区间没有概率质量。`);
-  if (!context?.nextProbability) return finiteResult(truncatedCallbackExpectedValue(distribution, low, high, from, to));
+  if (!context?.nextProbability) {
+    const mode = context?.staticFunctionMode;
+    if (!mode || mode === 'mean') {
+      return finiteResult(truncatedCallbackExpectedValue(distribution, low, high, from, to));
+    }
+    const rawPercentile = Number.isFinite(context?.staticFunctionPercentile) ? context!.staticFunctionPercentile! : 0.5;
+    const probability = mode === 'median' ? 0.5
+      : mode === 'percentile' ? Math.min(1 - 1e-6, Math.max(1e-6, rawPercentile))
+        : mode === 'p10' ? 0.1
+          : mode === 'p25' ? 0.25
+            : mode === 'p75' ? 0.75
+              : mode === 'p90' ? 0.9
+                : Math.random();
+    const sampled = inverseSample(distribution, from + probability * (to - from));
+    if (distribution.type === 'binomial' || distribution.type === 'negative-binomial') {
+      return finiteResult(Math.max(Math.ceil(low), Math.min(Math.floor(high), sampled)));
+    }
+    return finiteResult(Math.max(low, Math.min(high, sampled)));
+  }
   const labelText = typeof label === 'string' ? label : undefined;
   const callIndex = resolve.nextCallbackIndex ? resolve.nextCallbackIndex() : 0;
   let probability: number;

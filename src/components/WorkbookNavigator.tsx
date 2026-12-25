@@ -68,7 +68,7 @@ export default function WorkbookNavigator({
           ))}
         </div>
       </section>
-      <section className="selection-details"><h2>当前选区</h2><dl><dt>地址</dt><dd>{selectedAddress}</dd><dt>类型</dt><dd>{selectedType}</dd><dt>工作表</dt><dd>{activeSheet}</dd></dl></section>
+      <section className="selection-details"><h2>当前选区</h2><dl><dt>地址</dt><dd>{selectedAddress}</dd><dt>类型</dt><dd>{selectedType}</dd><dt>工作表</dt><dd>{activeSheet}</dd>{selectedCell?.comment && <><dt>批注</dt><dd title={selectedCell.comment}>{selectedCell.comment}</dd></>}</dl></section>
     </aside>
   );
 }

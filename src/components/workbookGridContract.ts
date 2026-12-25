@@ -1,4 +1,4 @@
-import type { CellData } from '../types';
+import type { CellData, CellKind } from '../types';
 import { GRID_MAX_ROWS } from './gridLimits';
 
 export type WorkbookCellChange = {
@@ -21,7 +21,9 @@ export type UniverWorkbookGridProps = {
   selectedAddress: string;
   zoom: number;
   columns: string[];
+  kindBackgrounds?: Partial<Record<Exclude<CellKind, 'normal'>, string>>;
   onSelectAddress: (address: string) => void;
+  onSelectRange?: (rangeA1: string) => void;
   onCommitCells?: (changes: WorkbookCellChange[], context: WorkbookCommitContext) => void;
 };
 

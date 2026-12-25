@@ -10,6 +10,7 @@ export type ProjectAction =
   | { type: 'restore-state'; state: ProjectState }
   | { type: 'select-project'; projectId: string }
   | { type: 'select-sheet'; sheet: string }
+  | { type: 'upsert-sheet'; sheet: string; select?: boolean }
   | { type: 'upsert-project'; project: WorkbookModel; select?: boolean }
   | { type: 'upsert-object'; object: ModelObject }
   | { type: 'add-object'; object: ModelObject }
@@ -74,6 +75,18 @@ export function selectWorksheet(state: ProjectState, sheet: string): ProjectStat
   if (!project) return fail(state, '请先选择项目。');
   if (!project.sheets.includes(sheet)) return fail(state, `工作表“${sheet}”不属于当前项目。`);
   return updateSelectedProject(state, (current) => ({ ...current, activeSheet: sheet }));
+}
+
+export function upsertWorksheet(state: ProjectState, sheet: string, select = true): ProjectState {
+  const trimmed = sheet.trim();
+  if (!trimmed) return fail(state, '工作表名称不能为空。');
+  const project = getSelectedProject(state);
+  if (!project) return fail(state, '请先选择项目。');
+  return updateSelectedProject(state, (current) => ({
+    ...current,
+    sheets: current.sheets.includes(trimmed) ? current.sheets : [...current.sheets, trimmed],
+    activeSheet: select ? trimmed : current.activeSheet,
+  }));
 }
 
 export function upsertProject(state: ProjectState, project: WorkbookModel, select = false): ProjectState {
@@ -150,6 +163,7 @@ export function projectStateReducer(state: ProjectState, action: ProjectAction):
   switch (action.type) {
     case 'select-project': return selectProject(state, action.projectId);
     case 'select-sheet': return selectWorksheet(state, action.sheet);
+    case 'upsert-sheet': return upsertWorksheet(state, action.sheet, action.select);
     case 'upsert-project': return upsertProject(state, action.project, action.select);
     case 'upsert-object': return upsertModelObject(state, action.object);
     case 'add-object': return addModelObject(state, action.object);

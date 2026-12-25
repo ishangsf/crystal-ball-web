@@ -206,9 +206,9 @@ describe('GFX-005 浏览器结果图谱系', () => {
     await user.clear(trials);
     await user.type(trials, '2');
     await user.click(within(preferences).getByRole('tab', { name: '抽样' }));
-    await user.click(within(preferences).getByRole('checkbox', { name: '使用相同随机数序列' }));
+    await user.click(within(preferences).getByRole('checkbox', { name: /使用相同的随机数序列/ }));
     await user.click(within(preferences).getByRole('tab', { name: /统计/ }));
-    await user.selectOptions(within(preferences).getByRole('combobox', { name: '方向' }), 'Below a value');
+    await user.click(within(preferences).getByRole('radio', { name: /低于某一值的概率/ }));
     await user.click(within(preferences).getByRole('button', { name: '应用' }));
     await user.click(screen.getByRole('button', { name: /开始，蒙特卡洛计算/ }));
 

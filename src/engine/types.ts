@@ -73,11 +73,13 @@ export type RuntimeSourceIdentity = {
   objects: ModelObject[];
 };
 
-/** Without a probability source, worksheet distributions return their nominal means. */
+/** Without a probability source, worksheet distributions return their nominal means (or configured static mode). */
 export type CrystalBallContext = {
   nextProbability?: (cell: { sheet: string; address: string; name?: string }) => number;
   runPreferences?: Readonly<Record<number, number | boolean>>;
   forecastStatistic?: (sheet: string, address: string, index: number) => number | undefined;
+  staticFunctionMode?: 'mean' | 'median' | 'percentile' | 'p10' | 'p25' | 'p75' | 'p90' | 'random';
+  staticFunctionPercentile?: number;
 };
 
 export type RuntimeModel = {
